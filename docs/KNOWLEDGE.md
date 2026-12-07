@@ -51,7 +51,7 @@
 - **`[...slug]` 动态路由参数是字符串**（整段路径），不是数组；`getStaticPaths` 里 `params.slug = entry.slug`。
 - **Tailwind typography 的 `.prose` 默认 `max-width: 65ch`**：会把正文限制在 ~500px，point 卡片无法占满宽度 → 覆盖 `.prose { max-width: none }`。
 - **`@counter-style` 实现章节中文序号**：`system: cyclic; symbols: '一' '二' …` + `counter-increment` + `content: counter(sec, chinese-sec)`，让序号显示在深靛方块里（对标 prototype 的 `.num`）。
-- **`base` 路径拼接**：`import.meta.env.BASE_URL` 无尾斜杠，拼接链接要 `replace(/\/$/, '')` 再加 `/`。
+- **路径自适应部署**：`astro.config.mjs` 启用 `build.inlineStylesheets: 'always'` 并通过 `src/lib/relative-paths.mjs` 在 `astro:build:done` 把所有站内根路径转为相对路径，使同一份静态产物可直接挂在任意域名与子路径（`/`、`/ai-digest/` 等）下；`Base.astro` 在 `astro:before-swap` 中按目标地址解析相对资源，避免 `ViewTransitions` 跨目录层级切换错位。
 - **markmap 踩坑**（已弃用，留档）：连线锚点在节点底边需后处理居中；`feDisplacementMap` 用 `objectBoundingBox` 会裁掉水平线（需 `userSpaceOnUse` + 固定大区域）。
 - **XMind 文件是 zip**（内含 `content.json`），可用脚本提取节点文字；用户的 `GDC.xmind` 在 WSL 挂载 iCloud 路径（`/mnt/c/Users/jskyzero/iCloudDrive/Moons-Project/GDC.xmind`）。
 - **图像核读取决于实际模型能力**：脚本只能提取文本节点，不能代替视觉核读。具备视觉能力的模型应查看截图、PDF 图表与 drawio 图片；不具备时记录缺口，不能以历史模型限制代表所有模型。
@@ -60,7 +60,7 @@
 ## 6. 常用命令与脚本
 
 ```bash
-npm run dev          # 本地开发（http://localhost:4321/action-game-design-by-ai/，base 由 GITHUB_REPOSITORY / BASE_PATH 推导）
+npm run dev          # 本地开发（http://localhost:4321/）
 npm run build        # 构建到 dist/
 npm run validate     # 校验所有条目 frontmatter
 node scripts/convert-xmind.mjs  <file.xmind>  [out.md]   # xmind 节点 → markdown 大纲

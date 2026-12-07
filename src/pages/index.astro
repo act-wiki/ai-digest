@@ -3,8 +3,6 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SourceMeta from '../components/SourceMeta.astro';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-
 const entries = (await getCollection('docs'))
   .filter((e) => e.id !== 'index.mdx' && !e.id.endsWith('/index.mdx'))
   .map((e) => ({
@@ -15,7 +13,7 @@ const entries = (await getCollection('docs'))
     source: e.data.source,
     wip: e.data.status === 'wip',
     n: 'card-' + e.slug.replace(/[^a-zA-Z0-9_-]+/g, '-'),
-    href: `${base}/${e.slug}/`,
+    href: `/${e.slug}/`,
   }))
   .sort((a, b) => {
     const av = typeof a.y === 'number' ? a.y : -Infinity;

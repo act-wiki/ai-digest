@@ -22,6 +22,20 @@ function lastUpdated() {
   }
 }
 const updated = lastUpdated();
+
+function resolveRepoUrl() {
+  const envRepo = process.env.GITHUB_REPOSITORY?.trim();
+  if (envRepo && envRepo.includes('/')) return `https://github.com/${envRepo}`;
+  try {
+    const raw = execSync('git remote get-url origin', { encoding: 'utf8' }).trim();
+    const m = raw.match(/github\.com[:/]([^/]+\/[^/]+?)(?:\.git)?$/i);
+    if (m) return `https://github.com/${m[1]}`;
+  } catch {
+    // ignore
+  }
+  return 'https://github.com/act-wiki/ai-digest';
+}
+const repoUrl = resolveRepoUrl();
 ---
 
 <!doctype html>
@@ -41,8 +55,8 @@ const updated = lastUpdated();
 
     <footer class="site-footer">
       <div class="inner">
-        <p>喜欢本项目？<a data-repo-suffix="" target="_blank" rel="noopener">点个Star </a>吧！</p>
-        <p>Last updated: <a data-repo-suffix="/commits/master" target="_blank" rel="noopener">{updated}</a><span id="visit-count" hidden> | Hits <span id="busuanzi_value_site_pv"></span></span></p>
+        <p>喜欢本项目？<a href={repoUrl} data-repo-suffix="" target="_blank" rel="noopener">点个Star </a>吧！</p>
+        <p>Last updated: <a href={`${repoUrl}/commits/master`} data-repo-suffix="/commits/master" target="_blank" rel="noopener">{updated}</a><span id="visit-count" hidden> | Hits <span id="busuanzi_value_site_pv"></span></span></p>
         <p>Compiled by <a href="https://www.deepseek.com" target="_blank" rel="noopener">DeepSeek-V4-Pro</a> | Powered by <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> + <a href="https://tailwindcss.com" target="_blank" rel="noopener">Tailwind CSS</a> | Hosted on <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a></p>
         <p>Copyright © 2017-2026 设计者笔记. All rights reserved.</p>
       </div>
@@ -50,7 +64,43 @@ const updated = lastUpdated();
   </div>
 
   <script>
-    // 运行时从当前域名推导 GitHub 仓库地址，避免写死账号
+    // ViewTransitions 在 pushState 前就会把新文档写入 DOM；
+    // 将相对资源路径按目标地址 e.to 归一化，避免跨目录层级切换时图片或脚本相对路径错位。
+    document.addEventListener('astro:before-swap', (e) => {
+      const to = e.to;
+      const doc = e.newDocument;
+      if (!to || !doc) return;
+      const isRelative = (val) =>
+        Boolean(val) && !val.startsWith('#') && !val.startsWith('//') && !/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(val);
+      const toSitePath = (val) => {
+        const resolved = new URL(val, to);
+        return resolved.pathname + resolved.search + resolved.hash;
+      };
+      doc.querySelectorAll('img[src], source[src], script[src], link[href]:not([rel="canonical"])').forEach((el) => {
+        for (const attr of ['src', 'href']) {
+          const raw = el.getAttribute(attr);
+          if (isRelative(raw)) el.setAttribute(attr, toSitePath(raw));
+        }
+      });
+      doc.querySelectorAll('img[srcset], source[srcset]').forEach((el) => {
+        const srcset = el.getAttribute('srcset');
+        if (!srcset) return;
+        el.setAttribute(
+          'srcset',
+          srcset
+            .split(',')
+            .map((part) => {
+              const m = part.trim().match(/^(\S+)([\s\S]*)$/);
+              if (!m || !isRelative(m[1])) return part;
+              return `${toSitePath(m[1])}${m[2]}`;
+            })
+            .join(', ')
+        );
+      });
+    });
+
+    // 在 *.github.io/<repo>/ 访问时按当前域名动态推导仓库地址（支持 fork 部署）；
+    // 自定义域名（如 jsky.wiki/ai-digest/）则保留构建时注入的默认仓库链接。
     function setRepoLinks() {
       const host = window.location.hostname;
       if (!host.endsWith('.github.io')) return;
