@@ -58,26 +58,18 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
 </Base>
 
 <script>
-  // 滚动 → 按当前可见卡片高亮年份（近似）
-  let io: IntersectionObserver | undefined;
-  function observe() {
-    if (io) io.disconnect();
-    if (!document.getElementById('rail')) return;
-    io = new IntersectionObserver(
-      (es) => {
-        es.forEach((en) => {
-          if (en.isIntersecting && (en.target as HTMLElement).dataset.year) {
-            const y = (en.target as HTMLElement).dataset.year;
-            document.querySelectorAll<HTMLElement>('.tnode').forEach((n) => n.classList.toggle('active', n.dataset.year === y));
-          }
-        });
-      },
-      { rootMargin: '-25% 0px -65% 0px', threshold: 0 }
-    );
-    document.querySelectorAll('.art').forEach((a) => io!.observe(a));
+  import { bindScrollSpy } from '../lib/scrollspy';
+
+  let cleanup: (() => void) | undefined;
+  function initRail() {
+    cleanup?.();
+    cleanup = bindScrollSpy('#rail');
   }
-  document.addEventListener('astro:page-load', observe);
-  document.addEventListener('astro:before-swap', () => io?.disconnect());
+  document.addEventListener('astro:page-load', initRail);
+  document.addEventListener('astro:before-swap', () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
 </script>
 
 <style is:global>
@@ -108,11 +100,19 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
   .rail {
     grid-column: 1;
     justify-self: end;
-    padding-right: 44px;
+    /* 固定宽度 + 左侧留白，防止高亮切换或圆点放大时整条时间轴左右位移/裁切 */
+    width: 180px;
+    padding: 0 28px 0 10px;
     position: sticky;
     top: 40px;
     max-height: calc(100vh - 80px);
-    overflow: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    contain: layout style;
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
   }
   @media (max-width: 860px) {
     .layout {
@@ -124,8 +124,9 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
   }
   .rail .line {
     position: relative;
-    padding-left: 26px;
+    padding-left: 20px;
     border-left: 2px solid var(--line);
+    scroll-target-group: auto;
   }
   .tnode {
     position: relative;
@@ -135,25 +136,38 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
     cursor: pointer;
     color: #b0b0ba;
     font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
     transition: color 0.2s;
   }
   .tnode .dot {
     position: absolute;
-    left: -31px;
+    left: -25.5px;
     width: 9px;
     height: 9px;
     border-radius: 50%;
     background: #d8d5cc;
     border: 2px solid var(--bg);
-    transition: all 0.2s;
+    transition: transform 0.2s, background-color 0.2s;
   }
+  /* 不改 font-weight，改用颜色与微弱 text-shadow 呈现高亮，避免字宽变化引发整栏抖动 */
   .tnode.active {
     color: var(--primary);
-    font-weight: 700;
+    text-shadow: 0 0 0.45px currentColor;
   }
   .tnode.active .dot {
     background: var(--primary);
     transform: scale(1.35);
+  }
+  @supports (scroll-target-group: auto) {
+    .tnode:target-current {
+      color: var(--primary);
+      text-shadow: 0 0 0.45px currentColor;
+    }
+    .tnode:target-current .dot {
+      background: var(--primary);
+      transform: scale(1.35);
+    }
   }
   .tnode.total {
     margin-bottom: 4px;
@@ -182,6 +196,7 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
     position: relative;
     display: flex;
     flex-direction: column;
+    scroll-margin-top: 32px;
     aspect-ratio: 1.618 / 1; /* 黄金矩形（宽:高 = φ:1） */
     min-height: 210px; /* 窄屏兜底，保证内容不裁切 */
     padding: 16px;

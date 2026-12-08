@@ -58,28 +58,18 @@ const transitionName = 'card-' + entry.slug.replace(/[^a-zA-Z0-9_-]+/g, '-');
 </Base>
 
 <script>
-  let io: IntersectionObserver | undefined;
-  function observe() {
-    io?.disconnect();
-    const links = Array.from(document.querySelectorAll('.toc nav a'));
-    const heads = Array.from(document.querySelectorAll('.prose h2, .prose h3'));
-    if (links.length && heads.length) {
-      io = new IntersectionObserver(
-        (es) => {
-          es.forEach((en) => {
-            if (en.isIntersecting) {
-              const href = '#' + en.target.id;
-              links.forEach((l) => l.classList.toggle('active', l.getAttribute('href') === href));
-            }
-          });
-        },
-        { rootMargin: '-15% 0px -70% 0px', threshold: 0 }
-      );
-      heads.forEach((h) => io!.observe(h));
-    }
+  import { bindScrollSpy } from '../lib/scrollspy';
+
+  let cleanup: (() => void) | undefined;
+  function initToc() {
+    cleanup?.();
+    cleanup = bindScrollSpy('.toc nav');
   }
-  document.addEventListener('astro:page-load', observe);
-  document.addEventListener('astro:before-swap', () => io?.disconnect());
+  document.addEventListener('astro:page-load', initToc);
+  document.addEventListener('astro:before-swap', () => {
+    cleanup?.();
+    cleanup = undefined;
+  });
 </script>
 
 <style>
@@ -126,6 +116,10 @@ const transitionName = 'card-' + entry.slug.replace(/[^a-zA-Z0-9_-]+/g, '-');
   .prose {
     margin-top: 24px;
   }
+  .prose :global(h2),
+  .prose :global(h3) {
+    scroll-margin-top: 32px;
+  }
 
   /* 右侧目录 */
   .toc {
@@ -139,6 +133,9 @@ const transitionName = 'card-' + entry.slug.replace(/[^a-zA-Z0-9_-]+/g, '-');
     padding-left: 28px;
     max-height: calc(100vh - 80px);
     overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    contain: layout style;
     font-size: 13px;
   }
   .toc-title {
@@ -151,23 +148,19 @@ const transitionName = 'card-' + entry.slug.replace(/[^a-zA-Z0-9_-]+/g, '-');
     padding-bottom: 14px;
     border-bottom: 1px dashed var(--line);
   }
+  .toc nav {
+    scroll-target-group: auto;
+  }
   .toc nav a {
+    position: relative;
     display: block;
     color: var(--muted);
     padding: 4px 0;
     line-height: 1.5;
     overflow-wrap: anywhere;
-    text-wrap: pretty;
+    transition: color 0.15s;
   }
-  .toc nav a:hover {
-    color: var(--primary);
-  }
-  .toc nav a.active {
-    position: relative;
-    color: var(--primary);
-    font-weight: 600;
-  }
-  .toc nav a.active::before {
+  .toc nav a::before {
     content: '';
     position: absolute;
     left: -21px;
@@ -176,6 +169,28 @@ const transitionName = 'card-' + entry.slug.replace(/[^a-zA-Z0-9_-]+/g, '-');
     width: 3px;
     border-radius: 3px;
     background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .toc nav a:hover {
+    color: var(--primary);
+  }
+  /* 不改 font-weight，避免高亮时目录项重新换行导致下方条目上下跳动 */
+  .toc nav a.active {
+    color: var(--primary);
+    text-shadow: 0 0 0.45px currentColor;
+  }
+  .toc nav a.active::before {
+    opacity: 1;
+  }
+  @supports (scroll-target-group: auto) {
+    .toc nav a:target-current {
+      color: var(--primary);
+      text-shadow: 0 0 0.45px currentColor;
+    }
+    .toc nav a:target-current::before {
+      opacity: 1;
+    }
   }
   .toc nav a.h3 {
     padding-left: 12px;
