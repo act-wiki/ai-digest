@@ -1,0 +1,1188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>视觉与配色实验台 · 动作游戏设计知识库</title>
+<style>
+  /* ========================================================================
+     0. 通用基础与布局（严格保留现行站点结构，仅对配色、材质、光影与层次做实验）
+     ======================================================================== */
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.7;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  /* ========================================================================
+     1. 主题 Token 定义（60-30-10 + 双色模糊背景 + 第三点缀色）
+     ======================================================================== */
+
+  /* 方案 0：现行样式（对照基线） */
+  :root,
+  [data-theme='baseline'] {
+    --font-serif: 'LXGW WenKai', 'Kaiti SC', 'STKaiti', 'PingFang SC', 'Microsoft YaHei', serif;
+    --font-sans: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+    --r-card: 18px;
+    --r-pill: 999px;
+
+    --bg: #f5f3ee;
+    --ink: #23232b;
+    --muted: #8b8b96;
+    --line: #ece8e0;
+    --primary: #26264f;
+    --accent: #ff5a4e;
+
+    --surface: #ffffff;
+    --surface-hover: #ffffff;
+    --surface-border: #ece8e0;
+    --surface-border-hover: #e0dbd0;
+    --surface-highlight: transparent;
+    --surface-blur: 0px;
+
+    --chip-bg: #f5f3ee;
+    --chip-border: #ece8e0;
+    --chip-ink: #8b8b96;
+
+    --hook-bg: #ffffff;
+    --hook-accent-tint: rgba(255, 90, 78, 0.08);
+    --quote-bg: #fff0ed;
+    --quote-ink: #a33a30;
+    --quote-border: transparent;
+
+    --hl-bg: linear-gradient(transparent 62%, rgba(255, 90, 78, 0.18) 62%);
+    --badge-bg: transparent;
+    --badge-ink: inherit;
+    --badge-border: transparent;
+
+    --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.05);
+    --shadow-card-hover: 0 18px 38px rgba(0, 0, 0, 0.12);
+
+    --orb-1: transparent;
+    --orb-2: transparent;
+    --orb-3: transparent;
+    --orb-opacity: 0;
+    --grain-opacity: 0;
+
+    --rail-line: #ece8e0;
+    --rail-dot: #d8d5cc;
+    --rail-idle: #b0b0ba;
+    --toolbar-bg: rgba(255, 255, 255, 0.92);
+    --toolbar-border: rgba(35, 35, 43, 0.09);
+  }
+
+  /* 方案 A：晨雾暖纸 × 釉蓝微光 + 朱砂珊瑚（Editorial Warm Mist）
+     两色模糊背景：暖杏桃 #f6cfb4 + 淡天釉蓝 #bedaf6
+     第三点缀色：朱砂珊瑚 #e44b3c（严格 10% 焦点） */
+  [data-theme='warm-mist'] {
+    --bg: #f6f3ee;
+    --ink: #1e202b;
+    --muted: #5d6070;
+    --line: rgba(38, 45, 76, 0.10);
+    --primary: #252b54;
+    --accent: #e44b3c;
+
+    --surface: rgba(255, 254, 252, 0.74);
+    --surface-hover: rgba(255, 255, 255, 0.90);
+    --surface-border: rgba(255, 255, 255, 0.85);
+    --surface-border-hover: rgba(228, 75, 60, 0.28);
+    --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --surface-blur: 18px;
+
+    --chip-bg: rgba(37, 43, 84, 0.05);
+    --chip-border: rgba(37, 43, 84, 0.08);
+    --chip-ink: #4f5368;
+
+    --hook-bg: linear-gradient(135deg, rgba(255, 253, 250, 0.88), rgba(255, 244, 240, 0.72));
+    --hook-accent-tint: rgba(228, 75, 60, 0.10);
+    --quote-bg: rgba(255, 238, 233, 0.78);
+    --quote-ink: #9c3429;
+    --quote-border: rgba(228, 75, 60, 0.22);
+
+    --hl-bg: linear-gradient(transparent 66%, rgba(228, 75, 60, 0.16) 66%);
+    --badge-bg: rgba(37, 43, 84, 0.07);
+    --badge-ink: #252b54;
+    --badge-border: rgba(37, 43, 84, 0.12);
+
+    --shadow-card: 0 1px 2px rgba(31, 36, 66, 0.04), 0 8px 24px -6px rgba(37, 43, 84, 0.08);
+    --shadow-card-hover: 0 4px 10px rgba(37, 43, 84, 0.06), 0 22px 42px -12px rgba(37, 43, 84, 0.16);
+
+    --orb-1: radial-gradient(circle at center, rgba(247, 198, 163, 0.62) 0%, rgba(247, 198, 163, 0) 70%);
+    --orb-2: radial-gradient(circle at center, rgba(173, 206, 245, 0.58) 0%, rgba(173, 206, 245, 0) 70%);
+    --orb-3: radial-gradient(circle at center, rgba(228, 75, 60, 0.14) 0%, rgba(228, 75, 60, 0) 68%);
+    --orb-opacity: 1;
+    --grain-opacity: 0.03;
+
+    --rail-line: rgba(37, 43, 84, 0.12);
+    --rail-dot: rgba(37, 43, 84, 0.25);
+    --rail-idle: #898c9c;
+    --toolbar-bg: rgba(252, 250, 247, 0.80);
+    --toolbar-border: rgba(37, 43, 84, 0.10);
+  }
+
+  /* 方案 B：冰瓷靛蓝 × 雾紫弥散 + 暖琥珀橙（Nordic Ceramic & Amber）
+     两色模糊背景：冷雾天蓝 #b8d7fb + 柔薰衣草 #d4c8fa
+     第三点缀色：暖琥珀橙 #d96b1f（冷底暖点缀，Apple HIG / Stripe 质感） */
+  [data-theme='nordic-amber'] {
+    --bg: #f3f5fa;
+    --ink: #161b2e;
+    --muted: #565f78;
+    --line: rgba(29, 44, 92, 0.10);
+    --primary: #1d2f6f;
+    --accent: #d96b1f;
+
+    --surface: rgba(255, 255, 255, 0.72);
+    --surface-hover: rgba(255, 255, 255, 0.90);
+    --surface-border: rgba(255, 255, 255, 0.88);
+    --surface-border-hover: rgba(29, 47, 111, 0.22);
+    --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    --surface-blur: 22px;
+
+    --chip-bg: rgba(29, 47, 111, 0.055);
+    --chip-border: rgba(29, 47, 111, 0.09);
+    --chip-ink: #475270;
+
+    --hook-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(255, 247, 238, 0.74));
+    --hook-accent-tint: rgba(217, 107, 31, 0.10);
+    --quote-bg: rgba(255, 243, 232, 0.82);
+    --quote-ink: #8f4412;
+    --quote-border: rgba(217, 107, 31, 0.24);
+
+    --hl-bg: linear-gradient(transparent 66%, rgba(217, 107, 31, 0.18) 66%);
+    --badge-bg: rgba(29, 47, 111, 0.075);
+    --badge-ink: #1d2f6f;
+    --badge-border: rgba(29, 47, 111, 0.14);
+
+    --shadow-card: 0 1px 2px rgba(22, 27, 46, 0.04), 0 10px 28px -8px rgba(29, 47, 111, 0.09);
+    --shadow-card-hover: 0 6px 14px rgba(29, 47, 111, 0.08), 0 24px 44px -12px rgba(64, 84, 178, 0.20);
+
+    --orb-1: radial-gradient(circle at center, rgba(160, 203, 252, 0.65) 0%, rgba(160, 203, 252, 0) 70%);
+    --orb-2: radial-gradient(circle at center, rgba(203, 189, 250, 0.60) 0%, rgba(203, 189, 250, 0) 70%);
+    --orb-3: radial-gradient(circle at center, rgba(245, 162, 92, 0.20) 0%, rgba(245, 162, 92, 0) 66%);
+    --orb-opacity: 1;
+    --grain-opacity: 0.022;
+
+    --rail-line: rgba(29, 47, 111, 0.13);
+    --rail-dot: rgba(29, 47, 111, 0.26);
+    --rail-idle: #838ca6;
+    --toolbar-bg: rgba(246, 248, 253, 0.80);
+    --toolbar-border: rgba(29, 47, 111, 0.10);
+  }
+
+  /* 方案 C：和风青瓷 × 暖沙宣纸 + 印泥朱红（Kyoto Celadon & Vermilion）
+     两色模糊背景：薄青瓷绿 #bfe2d5 + 暖沙宣纸 #efdcb9
+     第三点缀色：印泥绯红 #c93b2b（美术馆画册 / 日厂动作设计年鉴感） */
+  [data-theme='kyoto-celadon'] {
+    --bg: #f5f4ef;
+    --ink: #1d2624;
+    --muted: #596561;
+    --line: rgba(29, 58, 54, 0.10);
+    --primary: #1b433e;
+    --accent: #c93b2b;
+
+    --surface: rgba(255, 255, 252, 0.76);
+    --surface-hover: rgba(255, 255, 253, 0.92);
+    --surface-border: rgba(255, 255, 255, 0.85);
+    --surface-border-hover: rgba(27, 67, 62, 0.24);
+    --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.94);
+    --surface-blur: 16px;
+
+    --chip-bg: rgba(27, 67, 62, 0.055);
+    --chip-border: rgba(27, 67, 62, 0.10);
+    --chip-ink: #435752;
+
+    --hook-bg: linear-gradient(135deg, rgba(255, 254, 251, 0.88), rgba(252, 241, 237, 0.72));
+    --hook-accent-tint: rgba(201, 59, 43, 0.09);
+    --quote-bg: rgba(252, 237, 233, 0.80);
+    --quote-ink: #8f281d;
+    --quote-border: rgba(201, 59, 43, 0.22);
+
+    --hl-bg: linear-gradient(transparent 66%, rgba(201, 59, 43, 0.15) 66%);
+    --badge-bg: rgba(27, 67, 62, 0.08);
+    --badge-ink: #1b433e;
+    --badge-border: rgba(27, 67, 62, 0.14);
+
+    --shadow-card: 0 1px 2px rgba(27, 67, 62, 0.04), 0 8px 24px -6px rgba(27, 67, 62, 0.08);
+    --shadow-card-hover: 0 5px 12px rgba(27, 67, 62, 0.07), 0 22px 40px -12px rgba(27, 67, 62, 0.16);
+
+    --orb-1: radial-gradient(circle at center, rgba(169, 217, 200, 0.60) 0%, rgba(169, 217, 200, 0) 70%);
+    --orb-2: radial-gradient(circle at center, rgba(238, 212, 168, 0.58) 0%, rgba(238, 212, 168, 0) 70%);
+    --orb-3: radial-gradient(circle at center, rgba(201, 59, 43, 0.13) 0%, rgba(201, 59, 43, 0) 68%);
+    --orb-opacity: 1;
+    --grain-opacity: 0.032;
+
+    --rail-line: rgba(27, 67, 62, 0.14);
+    --rail-dot: rgba(27, 67, 62, 0.26);
+    --rail-idle: #81908b;
+    --toolbar-bg: rgba(248, 247, 242, 0.82);
+    --toolbar-border: rgba(27, 67, 62, 0.10);
+  }
+
+  /* 方案 D：暮夜星云 × 松石微光 + 珊瑚金（Obsidian Aurora · 深色探索）
+     两色模糊背景：深靛星云 #2a3e8f + 深松石青 #166073
+     第三点缀色：电光珊瑚金 #ff7b54（Linear / 游戏工具夜间沉浸质感） */
+  [data-theme='obsidian-aurora'] {
+    --bg: #0d1018;
+    --ink: #eef0f6;
+    --muted: #98a1b8;
+    --line: rgba(226, 234, 255, 0.10);
+    --primary: #d8e1ff;
+    --accent: #ff7b54;
+
+    --surface: rgba(22, 27, 42, 0.62);
+    --surface-hover: rgba(30, 37, 56, 0.78);
+    --surface-border: rgba(226, 234, 255, 0.10);
+    --surface-border-hover: rgba(255, 123, 84, 0.42);
+    --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    --surface-blur: 22px;
+
+    --chip-bg: rgba(226, 234, 255, 0.06);
+    --chip-border: rgba(226, 234, 255, 0.10);
+    --chip-ink: #b2bbd1;
+
+    --hook-bg: linear-gradient(135deg, rgba(30, 36, 56, 0.78), rgba(48, 30, 34, 0.52));
+    --hook-accent-tint: rgba(255, 123, 84, 0.16);
+    --quote-bg: rgba(255, 123, 84, 0.11);
+    --quote-ink: #ffb59e;
+    --quote-border: rgba(255, 123, 84, 0.25);
+
+    --hl-bg: linear-gradient(transparent 66%, rgba(255, 123, 84, 0.26) 66%);
+    --badge-bg: rgba(154, 180, 255, 0.12);
+    --badge-ink: #c7d6ff;
+    --badge-border: rgba(154, 180, 255, 0.22);
+
+    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.32), 0 14px 32px -10px rgba(0, 0, 0, 0.50);
+    --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.45), 0 24px 52px -12px rgba(255, 123, 84, 0.18);
+
+    --orb-1: radial-gradient(circle at center, rgba(64, 96, 224, 0.44) 0%, rgba(64, 96, 224, 0) 70%);
+    --orb-2: radial-gradient(circle at center, rgba(24, 152, 168, 0.36) 0%, rgba(24, 152, 168, 0) 70%);
+    --orb-3: radial-gradient(circle at center, rgba(255, 123, 84, 0.20) 0%, rgba(255, 123, 84, 0) 68%);
+    --orb-opacity: 1;
+    --grain-opacity: 0.035;
+
+    --rail-line: rgba(226, 234, 255, 0.12);
+    --rail-dot: rgba(226, 234, 255, 0.28);
+    --rail-idle: #6e7790;
+    --toolbar-bg: rgba(16, 20, 31, 0.82);
+    --toolbar-border: rgba(226, 234, 255, 0.12);
+  }
+
+  /* 氛围强度调节 */
+  [data-glow='subtle'] { --glow-scale: 0.65; }
+  [data-glow='normal'] { --glow-scale: 1; }
+  [data-glow='vivid']  { --glow-scale: 1.45; }
+  [data-glow='off']    { --glow-scale: 0; }
+
+  /* ========================================================================
+     2. 模糊两色渐变 + 第三微光氛围背景层（固定在视口底层，不随滚动抖动）
+     ======================================================================== */
+  .ambient-bg {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: calc(var(--orb-opacity, 1) * var(--glow-scale, 1));
+    transition: opacity 0.4s ease;
+  }
+  .ambient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(72px);
+    transform: translateZ(0);
+    transition: background 0.5s ease;
+  }
+  .ambient-orb.orb-1 {
+    width: 58vw;
+    height: 58vw;
+    max-width: 820px;
+    max-height: 820px;
+    top: -18vw;
+    left: -10vw;
+    background: var(--orb-1);
+  }
+  .ambient-orb.orb-2 {
+    width: 60vw;
+    height: 60vw;
+    max-width: 860px;
+    max-height: 860px;
+    top: 12vh;
+    right: -14vw;
+    background: var(--orb-2);
+  }
+  .ambient-orb.orb-3 {
+    width: 44vw;
+    height: 44vw;
+    max-width: 640px;
+    max-height: 640px;
+    bottom: -16vw;
+    left: 28vw;
+    background: var(--orb-3);
+  }
+  /* 极细纸面噪点：消除 8-bit 渐变色带并提升印刷触感 */
+  .ambient-grain {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: var(--grain-opacity, 0);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  /* ========================================================================
+     3. 顶部实验控制栏（仅原型对比用，不影响正文布局）
+     ======================================================================== */
+  .lab-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--toolbar-bg);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border-bottom: 1px solid var(--toolbar-border);
+    padding: 12px 24px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
+  .lab-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .lab-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+  }
+  .lab-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .lab-label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-right: 4px;
+    font-weight: 600;
+  }
+  .lab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 12.5px;
+    transition: all 0.18s ease;
+  }
+  .lab-btn:hover {
+    border-color: var(--primary);
+  }
+  .lab-btn[aria-pressed='true'] {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--bg);
+  }
+  [data-theme='obsidian-aurora'] .lab-btn[aria-pressed='true'] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0d1018;
+    font-weight: 600;
+  }
+  .swatches {
+    display: inline-flex;
+    align-items: center;
+  }
+  .swatches i {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.14);
+    margin-left: -3px;
+  }
+  .swatches i:first-child { margin-left: 0; }
+  .lab-note {
+    font-size: 12.5px;
+    color: var(--muted);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    line-height: 1.5;
+  }
+  .lab-note strong { color: var(--ink); font-weight: 600; }
+  .lab-ratio {
+    font-size: 11.5px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+    color: var(--chip-ink);
+    white-space: nowrap;
+  }
+
+  /* ========================================================================
+     4. 页面主体（与正式站结构一致）
+     ======================================================================== */
+  .page {
+    position: relative;
+    z-index: 1;
+    padding: 44px 24px 60px;
+  }
+
+  /* —— 首页 —— */
+  .home-view { --content-width: 1080px; }
+  .hero {
+    max-width: var(--content-width);
+    margin: 0 auto 44px;
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: 46px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    letter-spacing: 1px;
+    color: var(--ink);
+  }
+  .hero .sub {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+    max-width: 820px;
+  }
+  .title-hl {
+    background: var(--hl-bg);
+    padding: 0 3px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  /* 10% 克制模式：卡片标题不再全量涂底色，让第三色只聚焦在真正需要的地方 */
+  [data-restrained='true'] .art .title-hl {
+    background: none;
+    padding: 0;
+  }
+  [data-restrained='true'] .meta-badge {
+    display: inline-block;
+    padding: 0 6px;
+    border-radius: 5px;
+    background: var(--badge-bg);
+    color: var(--badge-ink);
+    border: 1px solid var(--badge-border);
+    font-weight: 600;
+    letter-spacing: 0.4px;
+  }
+  [data-restrained='false'] .meta-badge {
+    background: var(--hl-bg);
+    padding: 0 3px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(0, var(--content-width)) minmax(0, 1fr);
+    align-items: start;
+  }
+  .rail {
+    grid-column: 1;
+    justify-self: end;
+    width: 180px;
+    padding: 0 28px 0 10px;
+    position: sticky;
+    top: 112px;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .rail .line {
+    position: relative;
+    padding-left: 20px;
+    border-left: 2px solid var(--rail-line);
+  }
+  .tnode {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 38px;
+    cursor: pointer;
+    color: var(--rail-idle);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    transition: color 0.2s;
+  }
+  .tnode:hover { color: var(--ink); }
+  .tnode .dot {
+    position: absolute;
+    left: -25.5px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--rail-dot);
+    border: 2px solid var(--bg);
+    transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+  }
+  .tnode.active {
+    color: var(--primary);
+    text-shadow: 0 0 0.45px currentColor;
+  }
+  .tnode.active .dot {
+    background: var(--accent);
+    transform: scale(1.35);
+    box-shadow: 0 0 0 4px var(--hook-accent-tint);
+  }
+  [data-theme='baseline'] .tnode.active .dot {
+    background: var(--primary);
+    box-shadow: none;
+  }
+  .tnode.total {
+    margin-bottom: 4px;
+    border-bottom: 1px dashed var(--line);
+    color: var(--muted);
+    font-weight: 600;
+    cursor: default;
+  }
+  .tnode.total .dot { display: none; }
+
+  #content { grid-column: 2; min-width: 0; }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: 16px;
+  }
+  .art {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 1.618 / 1;
+    min-height: 214px;
+    padding: 18px 18px 16px;
+    border-radius: var(--r-card);
+    overflow: hidden;
+    color: var(--ink);
+    background: var(--surface);
+    backdrop-filter: blur(var(--surface-blur)) saturate(145%);
+    -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(145%);
+    border: 1px solid var(--surface-border);
+    box-shadow: var(--shadow-card), var(--surface-highlight);
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.22s ease,
+                background-color 0.22s ease,
+                border-color 0.22s ease;
+  }
+  .art:hover {
+    transform: translateY(-4px);
+    background: var(--surface-hover);
+    border-color: var(--surface-border-hover);
+    box-shadow: var(--shadow-card-hover), var(--surface-highlight);
+  }
+  .art-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 6px;
+    height: 100%;
+  }
+  .art .meta-top {
+    font-size: 11.5px;
+    letter-spacing: 0.6px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+  }
+  .art .head {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    height: 110px;
+  }
+  .art .title-text {
+    font-family: var(--font-serif);
+    font-size: 20.5px;
+    font-weight: 700;
+    line-height: 1.42;
+    color: var(--ink);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    transition: color 0.18s;
+  }
+  .art:hover .title-text {
+    color: var(--primary);
+  }
+  .art .hook {
+    position: relative;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.65;
+    overflow: hidden;
+    flex: 1 1 auto;
+    min-height: 0;
+    -webkit-mask-image: linear-gradient(#000 58%, transparent);
+    mask-image: linear-gradient(#000 58%, transparent);
+  }
+  .art .chiprow {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 6px;
+    margin-top: auto;
+    overflow: hidden;
+  }
+  .art .chip {
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: var(--r-pill);
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+    color: var(--chip-ink);
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  /* —— 文章页 —— */
+  .article-view { --content-width: 880px; }
+  .page-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--content-width)) minmax(0, 1fr);
+    grid-template-areas: '. main toc';
+  }
+  .article { grid-area: main; min-width: 0; }
+  .cover-hero { margin: 8px 0 32px; }
+  .cover-hero .meta-top {
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+    margin: 0 0 12px;
+  }
+  .cover-hero h1 {
+    font-family: var(--font-serif);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 0 0 14px;
+    color: var(--ink);
+  }
+  .cover-hero .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cover-hero .tag {
+    font-size: 12px;
+    color: var(--chip-ink);
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+    padding: 4px 12px;
+    border-radius: var(--r-pill);
+  }
+
+  .hook-box {
+    margin: 24px 0 16px;
+    padding: 20px 24px;
+    border-radius: var(--r-card);
+    background: var(--hook-bg);
+    backdrop-filter: blur(var(--surface-blur)) saturate(145%);
+    -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(145%);
+    border: 1px solid var(--surface-border);
+    border-left: 4px solid var(--accent);
+    box-shadow: var(--shadow-card), var(--surface-highlight);
+  }
+  .hook-box .label {
+    display: block;
+    font-size: 11.5px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .hook-box p { margin: 0; font-size: 17px; line-height: 1.9; color: var(--ink); }
+
+  .info-box {
+    margin: 18px 0 28px;
+    background: var(--surface);
+    backdrop-filter: blur(var(--surface-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(140%);
+    border-radius: var(--r-card);
+    border: 1px solid var(--surface-border);
+    padding: 6px 20px;
+    box-shadow: var(--shadow-card), var(--surface-highlight);
+  }
+  .info-box .row {
+    display: flex;
+    padding: 11px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .info-box .row:last-child { border-bottom: 0; }
+  .info-box .k { flex: 0 0 76px; color: var(--muted); font-size: 13.5px; }
+  .info-box .v { flex: 1; min-width: 0; font-size: 14.5px; color: var(--ink); }
+  .info-box .v a {
+    color: var(--primary);
+    border-bottom: 1px solid var(--line);
+  }
+  .info-box .v a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .prose h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-serif);
+    color: var(--primary);
+    font-weight: 700;
+    font-size: 22px;
+    margin: 34px 0 16px;
+    scroll-margin-top: 110px;
+  }
+  .prose h2 .sec-num {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--primary);
+    color: var(--bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    flex-shrink: 0;
+  }
+  [data-theme='obsidian-aurora'] .prose h2 .sec-num {
+    background: rgba(154, 180, 255, 0.16);
+    color: var(--primary);
+    border: 1px solid rgba(154, 180, 255, 0.28);
+  }
+  .article-point {
+    background: var(--surface);
+    backdrop-filter: blur(var(--surface-blur)) saturate(140%);
+    -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(140%);
+    border: 1px solid var(--surface-border);
+    border-radius: var(--r-card);
+    padding: 16px 20px;
+    margin: 0 0 14px;
+    box-shadow: var(--shadow-card), var(--surface-highlight);
+  }
+  .article-point h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    color: var(--primary);
+    font-weight: 600;
+    margin: 0 0 10px;
+    scroll-margin-top: 110px;
+  }
+  .article-point h3::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .article-point ul { margin: 0; padding-left: 1.4em; }
+  .article-point li { margin: 6px 0; font-size: 14.5px; color: var(--ink); }
+  .article-point strong { color: var(--ink); font-weight: 600; }
+
+  .summary-quote {
+    margin: 24px 0 0;
+    padding: 16px 20px;
+    border-radius: var(--r-card);
+    background: var(--quote-bg);
+    border: 1px solid var(--quote-border);
+    color: var(--quote-ink);
+    font-size: 14.5px;
+    line-height: 1.8;
+  }
+
+  .toc {
+    grid-area: toc;
+    width: min(300px, 100%);
+    position: sticky;
+    top: 112px;
+    align-self: start;
+    justify-self: start;
+    padding-left: 28px;
+    font-size: 13px;
+  }
+  .toc .back {
+    display: block;
+    margin-bottom: 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--line);
+    color: var(--muted);
+  }
+  .toc .back:hover { color: var(--primary); }
+  .toc-title { font-weight: 600; color: var(--primary); margin-bottom: 10px; }
+  .toc nav a {
+    position: relative;
+    display: block;
+    color: var(--muted);
+    padding: 4px 0;
+    line-height: 1.5;
+    transition: color 0.15s;
+  }
+  .toc nav a::before {
+    content: '';
+    position: absolute;
+    left: -21px;
+    top: 4px;
+    bottom: 4px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--accent);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .toc nav a.active {
+    color: var(--primary);
+    text-shadow: 0 0 0.45px currentColor;
+  }
+  .toc nav a.active::before { opacity: 1; }
+  .toc nav a.h3 { padding-left: 12px; font-size: 12px; }
+
+  [hidden] { display: none !important; }
+
+  @media (max-width: 1120px) {
+    .page-grid { grid-template-columns: 1fr; grid-template-areas: 'main'; }
+    .toc { display: none; }
+  }
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; }
+    .rail { display: none; }
+    #content { grid-column: 1; }
+    .hero h1 { font-size: 32px; }
+  }
+  @media print {
+    .lab-bar, .ambient-bg, .ambient-grain { display: none !important; }
+    body { background: #fff; color: #111; }
+  }
+</style>
+</head>
+<body data-theme="warm-mist" data-glow="normal" data-restrained="true">
+
+  <!-- 双色模糊背景 + 第三微光层 -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+  <div class="ambient-grain" aria-hidden="true"></div>
+
+  <!-- 顶部方案切换栏 -->
+  <header class="lab-bar">
+    <div class="lab-inner">
+      <div class="lab-row">
+        <div class="lab-group" role="group" aria-label="配色方案">
+          <span class="lab-label">配色方案</span>
+          <button class="lab-btn" data-set-theme="baseline" aria-pressed="false">
+            <span class="swatches"><i style="background:#f5f3ee"></i><i style="background:#26264f"></i><i style="background:#ff5a4e"></i></span>
+            0 · 现行样式
+          </button>
+          <button class="lab-btn" data-set-theme="warm-mist" aria-pressed="true">
+            <span class="swatches"><i style="background:#f7c6a3"></i><i style="background:#adcef5"></i><i style="background:#e44b3c"></i></span>
+            A · 晨雾暖纸 × 釉蓝
+          </button>
+          <button class="lab-btn" data-set-theme="nordic-amber" aria-pressed="false">
+            <span class="swatches"><i style="background:#a0cbfc"></i><i style="background:#cbbdfa"></i><i style="background:#d96b1f"></i></span>
+            B · 冰瓷雾紫 × 琥珀
+          </button>
+          <button class="lab-btn" data-set-theme="kyoto-celadon" aria-pressed="false">
+            <span class="swatches"><i style="background:#a9d9c8"></i><i style="background:#eed4a8"></i><i style="background:#c93b2b"></i></span>
+            C · 和风青瓷 × 朱印
+          </button>
+          <button class="lab-btn" data-set-theme="obsidian-aurora" aria-pressed="false">
+            <span class="swatches"><i style="background:#2a3e8f"></i><i style="background:#1898a8"></i><i style="background:#ff7b54"></i></span>
+            D · 暮夜星云（深色）
+          </button>
+        </div>
+
+        <div class="lab-group">
+          <button class="lab-btn" data-set-view="home" aria-pressed="true">首页视图</button>
+          <button class="lab-btn" data-set-view="article" aria-pressed="false">文章页视图</button>
+          <button class="lab-btn" id="toggle-glow" title="切换模糊氛围光斑浓度">氛围光：标准</button>
+          <button class="lab-btn" id="toggle-restrained" aria-pressed="true" title="对比：标题全涂底色 vs 仅焦点用第三色">克制强调（10%法则）</button>
+        </div>
+      </div>
+
+      <div class="lab-note">
+        <span id="theme-desc"></span>
+        <span class="lab-ratio" id="theme-ratio"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- ==================== 首页视图 ==================== -->
+    <section class="home-view" id="view-home">
+      <header class="hero">
+        <h1><span class="title-hl">动作游戏设计知识库.AI驱动</span></h1>
+        <p class="sub">本站是由AI驱动整理的动作游戏设计知识库：把 GDC、CEDEC 等专业会议上的分享，提炼成带「一句话结论」与标签的速览笔记，覆盖战斗、关卡、动画、AI 等主题。每篇都附原始出处与参考链接，方便回到源头核实；左侧时间轴可按年份快速跳转。</p>
+      </header>
+
+      <div class="layout">
+        <aside class="rail" aria-label="按年份浏览">
+          <div class="line">
+            <div class="tnode total">合计70篇</div>
+            <a class="tnode active" href="#y2026"><span class="dot"></span>2026年（5篇）</a>
+            <a class="tnode" href="#y2025"><span class="dot"></span>2025年（5篇）</a>
+            <a class="tnode" href="#y2024"><span class="dot"></span>2024年（6篇）</a>
+            <a class="tnode" href="#y2023"><span class="dot"></span>2023年（4篇）</a>
+            <a class="tnode" href="#y2021"><span class="dot"></span>2021年（5篇）</a>
+            <a class="tnode" href="#y2019"><span class="dot"></span>2019年（10篇）</a>
+          </div>
+        </aside>
+
+        <div id="content">
+          <div class="cards" id="cards-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 文章页视图 ==================== -->
+    <section class="article-view" id="view-article" hidden>
+      <div class="page-grid">
+        <article class="article">
+          <header class="cover-hero">
+            <div class="meta-top">2026 · <span class="meta-badge">CEDEC</span> · Cygames</div>
+            <h1><span class="title-hl">《碧蓝幻想 Relink》的特效设计：华丽战斗中的信息取舍</span></h1>
+            <div class="tags">
+              <span class="tag">✨ 战斗特效</span>
+              <span class="tag">👁️ 可读性</span>
+              <span class="tag">🧭 视觉引导</span>
+            </div>
+          </header>
+
+          <div class="hook-box">
+            <span class="label">核心观点</span>
+            <p>把特效当作「判断信息」，用边缘、空间线索与明暗建立主次，再控制同屏密度，才能兼顾华丽和可读性。</p>
+          </div>
+
+          <div class="info-box">
+            <div class="row"><span class="k">原标题</span><span class="v">『グランブルーファンタジー リリンク』におけるバトルVFXの情報整理と視認性設計</span></div>
+            <div class="row"><span class="k">原链接</span><span class="v"><a href="javascript:void(0)">https://cedec.cesa.or.jp/2026/session/vfx-relink</a></span></div>
+            <div class="row"><span class="k">作者简介</span><span class="v">蔦直樹 · Cygames VFX 首席设计师</span></div>
+          </div>
+
+          <div class="prose">
+            <h2 id="sec-1"><span class="sec-num">一</span>为什么华丽特效反而让战斗失控</h2>
+            <div class="article-point">
+              <h3 id="sec-1-1">把特效当「信号」而不是「装饰」</h3>
+              <ul>
+                <li><strong>信息分层先于美术堆料</strong>：动作游戏里的每一帧特效都必须回答「危险从哪来、何时命中、影响多大范围」，不能只追求截图好看。</li>
+                <li><strong>同屏预算上限</strong>：四人联机时叠加技能会迅速淹没敌人预兆，需要按威胁等级对友方特效做透明度和亮度让位。</li>
+              </ul>
+            </div>
+            <div class="article-point">
+              <h3 id="sec-1-2">位置锚点：让体积和距离有参照</h3>
+              <ul>
+                <li><strong>发光形状 ≠ 体积判断</strong>：纯高亮能量体在三维空间中缺乏纵深线索，玩家难以估计真实判定边界。</li>
+                <li><strong>地面投影与透视轮廓</strong>：在地面补充接触环与贴地透视边缘，让视觉边界与碰撞体严格对齐。</li>
+              </ul>
+            </div>
+
+            <h2 id="sec-2"><span class="sec-num">二</span>用色彩与明暗建立主次秩序</h2>
+            <div class="article-point">
+              <h3 id="sec-2-1">60-30-10 的战斗画面分配</h3>
+              <ul>
+                <li><strong>背景退让</strong>：场景与地面压低饱和度与明度对比，为高饱和危险攻击留出对比空间。</li>
+                <li><strong>第三色只给关键机制</strong>：把高纯度暖红/金留给不可格挡与破防窗口，避免玩家在视觉噪声中错过判读时机。</li>
+              </ul>
+            </div>
+
+            <blockquote class="summary-quote">
+              ✦ 华丽与清晰并不对立：当 60% 的背景氛围柔和退让、30% 的结构清晰分层、只有 10% 的高纯度第三色用来标出关键信号时，画面既有张力又一眼可读。
+            </blockquote>
+          </div>
+        </article>
+
+        <aside class="toc" aria-label="文章目录">
+          <a class="back" href="javascript:void(0)" id="back-home">← 返回首页</a>
+          <div class="toc-title">目录</div>
+          <nav>
+            <a href="#sec-1" class="active">一、为什么华丽特效反而让战斗失控</a>
+            <a href="#sec-1-1" class="h3">把特效当「信号」而不是「装饰」</a>
+            <a href="#sec-1-2" class="h3">位置锚点：让体积和距离有参照</a>
+            <a href="#sec-2">二、用色彩与明暗建立主次秩序</a>
+            <a href="#sec-2-1" class="h3">60-30-10 的战斗画面分配</a>
+          </nav>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+<script>
+  const CARDS = [
+    {
+      year: 2026, type: 'CEDEC', company: 'Cygames',
+      title: '《碧蓝幻想 Relink》的特效设计：华丽战斗中的信息取舍',
+      hook: '把特效当作「判断信息」，用边缘、空间线索与明暗建立主次，再控制同屏密度，才能兼顾华丽和可读性。',
+      tags: ['✨ 战斗特效', '👁️ 可读性', '🧭 视觉引导']
+    },
+    {
+      year: 2026, type: 'GDC', company: 'Sucker Punch Productions',
+      title: '《羊蹄山之魂》：近战战斗的打磨与进化',
+      hook: '「取消架势、还权于玩家」——让每把武器自成完整战斗体系，是《羊蹄山之魂》近战进化的核心思路。',
+      tags: ['⚔️ 战斗设计', '🗡️ 武器系统', '🔧 设计迭代']
+    },
+    {
+      year: 2026, type: 'CEDEC', company: 'Bandai Namco',
+      title: '《铁拳》：用中国武术「元素分解」重构真实攻击动画',
+      hook: '用「元素分解」拆解武术动作的基本单元，先懂真实的发力与重心、再夸张演出——攻击动画才既流畅又可信。',
+      tags: ['🥋 动作动画', '🐉 中国武术', '🧩 元素分解']
+    },
+    {
+      year: 2025, type: 'CEDEC', company: 'Capcom',
+      title: '《怪物猎人》从世界到荒野：让动作更流畅，也更容易理解',
+      hook: '扩展动作受众，需要分清「必须保留的判断」与「可以去掉的阻碍」：让玩家看懂攻击效果，同时保留观察空间。',
+      tags: ['🔧 动作迭代', '🎮 操作反馈', '🤝 协作狩猎']
+    },
+    {
+      year: 2025, type: 'CEDEC', company: 'FromSoftware',
+      title: '《艾尔登法环》的背景布局：在限制中强化世界的印象',
+      hook: '用「消除单调、引导视线、放进违和感」三步强化背景，再把资源集中到视点与限制的夹缝里。',
+      tags: ['🖼️ 背景布局', '👁️ 视线引导', '🗺️ 世界观构筑']
+    },
+    {
+      year: 2024, type: 'GDC', company: 'Nintendo',
+      title: '《王国之泪》：物理交互与声音反馈',
+      hook: '玩家可以任意组合物体，系统就要让「如何运动」与「听起来怎样」共同遵守可理解的规则。',
+      tags: ['🧩 物理交互', '🔊 操作反馈']
+    },
+    {
+      year: 2023, type: 'GDC', company: 'Santa Monica Studio',
+      title: '《战神：诸神黄昏》：高压力终局战斗编排',
+      hook: '终局场面拼的不是特效密度，而是关键信息能否被玩家看见和听见——加料解决不了认知过载，取舍与声音引导才能。',
+      tags: ['🎯 关卡设计', '🎬 场面编排', '📖 演出叙事']
+    },
+    {
+      year: 2021, type: 'GDC', company: 'Sucker Punch Productions',
+      title: '大师之刃：《对马岛之魂》的近身战斗',
+      hook: '「玩家觉得最高效的玩法，就是他们觉得最有意思的玩法」——不惩罚旧打法，把新玩法做得更顺手、更直观。',
+      tags: ['⚔️ 近战设计', '🥋 架势系统', '🧭 玩家引导']
+    },
+    {
+      year: 2019, type: 'GDC', company: 'Capcom',
+      title: '《鬼泣5》：打造一款出类拔萃的动作游戏',
+      hook: '动作游戏的核心乐趣，是克服困难挑战后获得的成就感——这是 30 多年未变的真理。',
+      tags: ['🎮 核心乐趣', '🏆 成就感']
+    }
+  ];
+
+  const THEME_META = {
+    baseline: {
+      desc: '<strong>0 · 现行样式（对照）</strong>：纯色暖纸底 + 纯白实心卡片 + 标题全量涂珊瑚底色；次级文字偏浅（#8b8b96），画面层次偏平。',
+      ratio: '纯色底 / 无氛围层次'
+    },
+    'warm-mist': {
+      desc: '<strong>A · 晨雾暖纸 × 釉蓝微光（推荐 · 延续原气质）</strong>：暖杏米 + 淡天釉蓝双色高斯弥散背景，叠加毛玻璃宣纸卡片与 1px 顶部高光；第三色「朱砂珊瑚」严格收束到核心观点/活跃态。',
+      ratio: '60% 暖雾底 · 30% 深靛结构 · 10% 朱砂点缀'
+    },
+    'nordic-amber': {
+      desc: '<strong>B · 冰瓷雾紫 × 琥珀橙（Apple HIG / Stripe 风格）</strong>：冷天蓝 + 薰衣草紫双色模糊弥散营造现代通透感，引入互补暖色「琥珀橙」作为第三焦点色，冷暖张力鲜明。',
+      ratio: '60% 冷瓷雾 · 30% 海军蓝结构 · 10% 琥珀点缀'
+    },
+    'kyoto-celadon': {
+      desc: '<strong>C · 和风青瓷 × 朱印（策展年鉴 / 美术馆画册感）</strong>：薄青瓷绿 + 暖沙宣纸双色弥散，配合深墨青主字与「印泥朱红」第三色，非常契合日厂动作游戏研究笔记的气质。',
+      ratio: '60% 宣纸青瓷 · 30% 墨青结构 · 10% 朱印点缀'
+    },
+    'obsidian-aurora': {
+      desc: '<strong>D · 暮夜星云（深色模式探索 · Linear 风格）</strong>：深靛蓝 + 深松石青暗部星云弥散，卡片采用暗色磨砂玻璃 + 顶部 1px 微光描边，第三色「电光珊瑚金」锐利且护眼。',
+      ratio: '60% 曜石星云 · 30% 雾蓝玻璃 · 10% 珊瑚金'
+    }
+  };
+
+  // 渲染卡片
+  const grid = document.getElementById('cards-grid');
+  CARDS.forEach((c) => {
+    const a = document.createElement('a');
+    a.className = 'art';
+    a.href = 'javascript:void(0)';
+    a.innerHTML = `
+      <div class="art-body">
+        <div class="meta-top">${c.year} · <span class="meta-badge">${c.type}</span> · ${c.company}</div>
+        <div class="head">
+          <div class="title-text"><span class="title-hl">${c.title}</span></div>
+          <div class="hook">${c.hook}</div>
+        </div>
+        <div class="chiprow">${c.tags.map((t) => `<span class="chip">${t}</span>`).join('')}</div>
+      </div>`;
+    a.addEventListener('click', () => setView('article'));
+    grid.appendChild(a);
+  });
+
+  function setTheme(theme) {
+    document.body.dataset.theme = theme;
+    document.querySelectorAll('[data-set-theme]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.setTheme === theme));
+    });
+    const meta = THEME_META[theme];
+    document.getElementById('theme-desc').innerHTML = meta.desc;
+    document.getElementById('theme-ratio').textContent = meta.ratio;
+  }
+
+  function setView(view) {
+    document.getElementById('view-home').hidden = view !== 'home';
+    document.getElementById('view-article').hidden = view !== 'article';
+    document.querySelectorAll('[data-set-view]').forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.setView === view));
+    });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+
+  document.querySelectorAll('[data-set-theme]').forEach((b) => {
+    b.addEventListener('click', () => setTheme(b.dataset.setTheme));
+  });
+  document.querySelectorAll('[data-set-view]').forEach((b) => {
+    b.addEventListener('click', () => setView(b.dataset.setView));
+  });
+  document.getElementById('back-home').addEventListener('click', () => setView('home'));
+
+  const glowLevels = [
+    { key: 'normal', label: '氛围光：标准' },
+    { key: 'vivid', label: '氛围光：浓郁' },
+    { key: 'subtle', label: '氛围光：极淡' },
+    { key: 'off', label: '氛围光：关闭' }
+  ];
+  let glowIdx = 0;
+  document.getElementById('toggle-glow').addEventListener('click', (e) => {
+    glowIdx = (glowIdx + 1) % glowLevels.length;
+    document.body.dataset.glow = glowLevels[glowIdx].key;
+    e.currentTarget.textContent = glowLevels[glowIdx].label;
+  });
+
+  document.getElementById('toggle-restrained').addEventListener('click', (e) => {
+    const next = document.body.dataset.restrained !== 'true';
+    document.body.dataset.restrained = String(next);
+    e.currentTarget.setAttribute('aria-pressed', String(next));
+  });
+
+  // 演示侧栏点击切换高亮
+  document.querySelectorAll('.rail .tnode[href], .toc nav a').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const group = link.closest('.line, nav');
+      group.querySelectorAll('a').forEach((a) => a.classList.toggle('active', a === link));
+      if (link.getAttribute('href').startsWith('#y')) e.preventDefault();
+    });
+  });
+
+  setTheme('warm-mist');
+</script>
+</body>
+</html>
