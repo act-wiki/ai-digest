@@ -62,6 +62,104 @@ const repoUrl = resolveRepoUrl();
     })();
   </script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" />
+  <style is:inline data-astro-transition-persist="ambient-style">
+    /* 持久化氛围光与视图切换规则：ClientRouter 换页时不会卸载重建，避免光斑动画重置与 plus-lighter 闪白 */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+      contain: strict;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(72px);
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+    }
+    .ambient-orb.orb-1 {
+      width: 64vw;
+      height: 64vw;
+      max-width: 900px;
+      max-height: 900px;
+      top: -20vw;
+      left: -12vw;
+      background: var(--orb-1);
+      animation: ambient-drift-1 24s ease-in-out infinite alternate;
+    }
+    .ambient-orb.orb-2 {
+      width: 66vw;
+      height: 66vw;
+      max-width: 940px;
+      max-height: 940px;
+      top: 10vh;
+      right: -16vw;
+      background: var(--orb-2);
+      animation: ambient-drift-2 30s ease-in-out infinite alternate;
+    }
+    .ambient-orb.orb-3 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 700px;
+      max-height: 700px;
+      bottom: -18vw;
+      left: 24vw;
+      background: var(--orb-3);
+      animation: ambient-drift-3 36s ease-in-out infinite alternate;
+    }
+    .ambient-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: var(--grain-opacity, 0.03);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+    }
+    @keyframes ambient-drift-1 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(5vw, 4vh, 0) scale(1.07); }
+      100% { transform: translate3d(2vw, 8vh, 0) scale(0.97); }
+    }
+    @keyframes ambient-drift-2 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(-6vw, 5vh, 0) scale(1.09); }
+      100% { transform: translate3d(-3vw, -4vh, 0) scale(1.03); }
+    }
+    @keyframes ambient-drift-3 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(6vw, -5vh, 0) scale(1.1); }
+      100% { transform: translate3d(-5vw, -3vh, 0) scale(0.96); }
+    }
+    @keyframes vt-fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    ::view-transition-old(root) {
+      animation: none;
+      mix-blend-mode: normal;
+    }
+    ::view-transition-new(root) {
+      animation: vt-fade-in 0.16s ease-out both;
+      mix-blend-mode: normal;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-orb {
+        animation: none;
+      }
+      ::view-transition-new(root) {
+        animation: none;
+      }
+    }
+    @media print {
+      .ambient-bg,
+      .ambient-grain {
+        display: none !important;
+      }
+    }
+  </style>
   <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
   <ViewTransitions />
 </head>
@@ -177,10 +275,14 @@ const repoUrl = resolveRepoUrl();
       syncButton();
       document.addEventListener('astro:page-load', syncButton);
 
+      let switchTimer;
       document.addEventListener('click', (ev) => {
         const btn = ev.target instanceof Element ? ev.target.closest('#theme-toggle') : null;
         if (!btn) return;
         const next = getCurrent() === 'dark' ? 'light' : 'dark';
+        document.documentElement.classList.add('theme-switching');
+        clearTimeout(switchTimer);
+        switchTimer = setTimeout(() => document.documentElement.classList.remove('theme-switching'), 380);
         applyTheme(next);
         try {
           localStorage.setItem('theme', next);

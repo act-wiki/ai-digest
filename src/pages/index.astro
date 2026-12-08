@@ -12,7 +12,6 @@ const entries = (await getCollection('docs'))
     y: e.data.source?.year,
     source: e.data.source,
     wip: e.data.status === 'wip',
-    n: 'card-' + e.slug.replace(/[^a-zA-Z0-9_-]+/g, '-'),
     href: `/${e.slug}/`,
   }))
   .sort((a, b) => {
@@ -42,7 +41,7 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
         {years.map((year) => <a class="tnode" data-year={year} href={`#year-${year}`}><span class="dot"></span>{year}年（{yearCounts[year]}篇）</a>)}
       </div></aside>
       <main id="content"><div class="cards">
-        {entries.map((d, i) => <a class="art" href={d.href} style={`view-transition-name:${d.n}`} data-year={d.y} id={typeof d.y === 'number' && (i === 0 || entries[i - 1].y !== d.y) ? `year-${d.y}` : undefined}>
+        {entries.map((d, i) => <a class="art" href={d.href} data-year={d.y} id={typeof d.y === 'number' && (i === 0 || entries[i - 1].y !== d.y) ? `year-${d.y}` : undefined}>
           <div class="art-body">
             <div class="meta-top"><SourceMeta source={d.source} /></div>
             <div class="head">
@@ -72,7 +71,7 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
   });
 </script>
 
-<style is:global>
+<style>
   .hero {
     max-width: var(--content-width);
     margin: 0 auto 44px;
