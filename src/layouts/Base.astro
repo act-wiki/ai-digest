@@ -45,11 +45,51 @@ const repoUrl = resolveRepoUrl();
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{fullTitle}</title>
   <meta name="description" content={description ?? '从 GDC 演讲与开发者分享中，沉淀动作游戏设计的思考、方法与案例。'} />
+  <script is:inline>
+    (() => {
+      try {
+        const saved = localStorage.getItem('theme');
+        const theme =
+          saved === 'light' || saved === 'dark'
+            ? saved
+            : window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light';
+        document.documentElement.dataset.theme = theme;
+      } catch {
+        // 隐私模式下忽略 localStorage 访问异常
+      }
+    })();
+  </script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css" />
   <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
   <ViewTransitions />
 </head>
 <body style={`--content-width: ${contentWidth}`}>
+  <div class="ambient-bg" aria-hidden="true" transition:persist="ambient-bg">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+  <div class="ambient-grain" aria-hidden="true" transition:persist="ambient-grain"></div>
+
+  <button
+    class="theme-toggle"
+    id="theme-toggle"
+    type="button"
+    aria-label="切换浅色与深色主题"
+    title="切换浅色（晨雾暖纸）/ 深色（暮夜星云）"
+    transition:persist="theme-toggle"
+  >
+    <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+    </svg>
+    <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+    </svg>
+  </button>
+
   <div class="page">
     <slot />
 
@@ -65,11 +105,15 @@ const repoUrl = resolveRepoUrl();
 
   <script>
     // ViewTransitions 在 pushState 前就会把新文档写入 DOM；
-    // 将相对资源路径按目标地址 e.to 归一化，避免跨目录层级切换时图片或脚本相对路径错位。
+    // 1) 将相对资源路径按目标地址 e.to 归一化，避免跨目录层级切换时图片或脚本相对路径错位；
+    // 2) 将当前主题（light/dark）同步到新文档根节点，避免切页瞬间闪烁。
     document.addEventListener('astro:before-swap', (e) => {
       const to = e.to;
       const doc = e.newDocument;
-      if (!to || !doc) return;
+      if (!doc) return;
+      const curTheme = document.documentElement.dataset.theme;
+      if (curTheme) doc.documentElement.dataset.theme = curTheme;
+      if (!to) return;
       const isRelative = (val) =>
         Boolean(val) && !val.startsWith('#') && !val.startsWith('//') && !/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(val);
       const toSitePath = (val) => {
@@ -115,6 +159,47 @@ const repoUrl = resolveRepoUrl();
     setRepoLinks();
     document.addEventListener('astro:page-load', setRepoLinks);
 
+    // 浅色（方案 A）/ 深色（方案 D）主题切换：默认跟随系统，手动切换后写入 localStorage
+    (() => {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const getCurrent = () =>
+        document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      const applyTheme = (theme) => {
+        document.documentElement.dataset.theme = theme;
+        const btn = document.getElementById('theme-toggle');
+        if (btn) {
+          btn.setAttribute('aria-pressed', String(theme === 'dark'));
+          btn.setAttribute('aria-label', theme === 'dark' ? '切换到浅色主题（晨雾暖纸）' : '切换到深色主题（暮夜星云）');
+        }
+      };
+
+      const syncButton = () => applyTheme(getCurrent());
+      syncButton();
+      document.addEventListener('astro:page-load', syncButton);
+
+      document.addEventListener('click', (ev) => {
+        const btn = ev.target instanceof Element ? ev.target.closest('#theme-toggle') : null;
+        if (!btn) return;
+        const next = getCurrent() === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try {
+          localStorage.setItem('theme', next);
+        } catch {
+          // ignore
+        }
+      });
+
+      mq.addEventListener('change', (ev) => {
+        try {
+          const saved = localStorage.getItem('theme');
+          if (saved === 'light' || saved === 'dark') return;
+        } catch {
+          // ignore
+        }
+        applyTheme(ev.matches ? 'dark' : 'light');
+      });
+    })();
+
     // 访问次数：等待不蒜子异步填充后再显示，避免加载失败时留下空计数
     (() => {
       const wrap = document.getElementById('visit-count');
@@ -134,7 +219,60 @@ const repoUrl = resolveRepoUrl();
 
 <style>
   .page {
+    position: relative;
+    z-index: 1;
     padding: 44px 24px 40px;
+  }
+  .theme-toggle {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 40;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--r-pill);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--toggle-border);
+    background: var(--toggle-bg);
+    backdrop-filter: blur(16px) saturate(145%);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    color: var(--primary);
+    box-shadow: var(--shadow-card), var(--surface-highlight);
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.25s ease;
+  }
+  .theme-toggle:hover {
+    transform: translateY(-1px);
+    border-color: var(--surface-border-hover);
+    color: var(--accent);
+  }
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .theme-toggle .icon-sun {
+    display: none;
+  }
+  :global(:root[data-theme='dark']) .theme-toggle .icon-sun {
+    display: block;
+  }
+  :global(:root[data-theme='dark']) .theme-toggle .icon-moon {
+    display: none;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .theme-toggle .icon-sun {
+      display: block;
+    }
+    :global(:root:not([data-theme='light'])) .theme-toggle .icon-moon {
+      display: none;
+    }
+  }
+  @media print {
+    .theme-toggle {
+      display: none !important;
+    }
   }
   .site-footer {
     margin-top: 56px;
@@ -154,7 +292,7 @@ const repoUrl = resolveRepoUrl();
   .site-footer a {
     color: var(--primary);
     text-decoration: none;
-    border-bottom: 1px solid rgba(38, 38, 79, 0.25);
+    border-bottom: 1px solid var(--link-underline);
   }
   .site-footer a:hover {
     color: var(--accent);
