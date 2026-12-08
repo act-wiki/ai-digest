@@ -1,0 +1,1 @@
+import{b as o}from"./scrollspy.CFgD9sxc.js";let e;function t(){e?.(),e=o(".toc nav")}document.addEventListener("astro:page-load",t);document.addEventListener("astro:before-swap",()=>{e?.(),e=void 0});
