@@ -142,13 +142,23 @@ const repoUrl = resolveRepoUrl();
       mix-blend-mode: normal;
     }
     ::view-transition-new(root) {
-      animation: vt-fade-in 0.16s ease-out both;
+      animation: vt-fade-in 0.22s ease-out both;
       mix-blend-mode: normal;
+    }
+    ::view-transition-group(article-hero) {
+      animation-duration: 0.34s;
+      animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    ::view-transition-old(article-hero),
+    ::view-transition-new(article-hero) {
+      mix-blend-mode: normal;
+      overflow: clip;
     }
     @media (prefers-reduced-motion: reduce) {
       .ambient-orb {
         animation: none;
       }
+      ::view-transition-group(article-hero),
       ::view-transition-new(root) {
         animation: none;
       }
@@ -202,15 +212,40 @@ const repoUrl = resolveRepoUrl();
   </div>
 
   <script>
+    // 仅给当前点击/返回的那 1 张主角卡片动态赋予 view-transition-name，
+    // 保留「卡片 ↔ 文章封面」主角形变动画，避免首页 70 张卡片同时生成独立快照层引发闪烁。
+    document.addEventListener('astro:before-preparation', (e) => {
+      document.querySelectorAll<HTMLElement>('a.art[data-slug]').forEach((el) => {
+        el.style.viewTransitionName = '';
+      });
+      let card = e.sourceElement instanceof Element ? e.sourceElement.closest<HTMLElement>('a.art[data-slug]') : null;
+      if (!card && e.to) {
+        const targetPath = e.to.pathname.replace(/\/+$/, '');
+        card =
+          Array.from(document.querySelectorAll<HTMLAnchorElement>('a.art[data-slug]')).find(
+            (a) => new URL(a.href).pathname.replace(/\/+$/, '') === targetPath
+          ) ?? null;
+      }
+      if (card) card.style.viewTransitionName = 'article-hero';
+    });
+
     // ViewTransitions 在 pushState 前就会把新文档写入 DOM；
     // 1) 将相对资源路径按目标地址 e.to 归一化，避免跨目录层级切换时图片或脚本相对路径错位；
-    // 2) 将当前主题（light/dark）同步到新文档根节点，避免切页瞬间闪烁。
+    // 2) 将当前主题（light/dark）同步到新文档根节点，避免切页瞬间闪烁；
+    // 3) 从文章页返回首页时，为对应 slug 的卡片挂上 article-hero 以触发反向主角过渡。
     document.addEventListener('astro:before-swap', (e) => {
       const to = e.to;
       const doc = e.newDocument;
       if (!doc) return;
       const curTheme = document.documentElement.dataset.theme;
       if (curTheme) doc.documentElement.dataset.theme = curTheme;
+      const fromSlug = document.querySelector('[data-article-slug]')?.getAttribute('data-article-slug');
+      if (fromSlug) {
+        const backCard = Array.from(doc.querySelectorAll<HTMLElement>('a.art[data-slug]')).find(
+          (el) => el.getAttribute('data-slug') === fromSlug
+        );
+        if (backCard) backCard.style.viewTransitionName = 'article-hero';
+      }
       if (!to) return;
       const isRelative = (val) =>
         Boolean(val) && !val.startsWith('#') && !val.startsWith('//') && !/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(val);

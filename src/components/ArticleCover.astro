@@ -7,11 +7,12 @@ interface Props {
   wip?: boolean;
   tags?: { label: string; icon?: string }[];
   source?: CollectionEntry<'docs'>['data']['source'];
+  slug?: string;
 }
-const { title, description, wip = false, tags = [], source } = Astro.props;
+const { title, description, wip = false, tags = [], source, slug } = Astro.props;
 ---
 
-<header class="hero">
+<header class="hero" data-article-slug={slug} style="view-transition-name: article-hero">
   <div class="meta-top"><SourceMeta source={source} /></div>
   <h1>
     {wip && <span class="wip-badge">🚧 施工中</span>}

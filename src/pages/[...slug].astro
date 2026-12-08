@@ -31,6 +31,7 @@ const tocItems = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
           wip={d.status === 'wip'}
           tags={tags}
           source={d.source}
+          slug={entry.slug}
         />
         <Hook insight={d.article.insight} />
         <InfoCard source={d.source} references={d.references} />
