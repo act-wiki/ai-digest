@@ -209,9 +209,9 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
     overflow: hidden;
     text-decoration: none;
     color: var(--ink);
+    /* 卡片数量多，不再逐张使用 backdrop-filter：快速滚动时 GPU 来不及重算背景模糊会露出白色残影；
+       背景光斑本身已高度模糊，半透明底色即可透出氛围。 */
     background: var(--surface);
-    backdrop-filter: blur(var(--surface-blur)) saturate(145%);
-    -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(145%);
     border: 1px solid var(--surface-border);
     cursor: pointer;
     box-shadow: var(--shadow-card), var(--surface-highlight);
@@ -225,6 +225,10 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
     background: var(--surface-hover);
     border-color: var(--surface-border-hover);
     box-shadow: var(--shadow-card-hover), var(--surface-highlight);
+  }
+  /* 滚动期间屏蔽 hover：鼠标停在右侧时，掠过指针的卡片不会被逐张抬起、提亮而留下白色拖影 */
+  :global(:root.is-scrolling) .art {
+    pointer-events: none;
   }
   .art-body {
     position: relative;

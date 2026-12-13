@@ -121,8 +121,6 @@ a {
 /* H3 与其正文在构建时组成完整卡片，兼容段落、列表、表格与图片。 */
 .prose .article-point {
   background: var(--surface);
-  backdrop-filter: blur(var(--surface-blur)) saturate(140%);
-  -webkit-backdrop-filter: blur(var(--surface-blur)) saturate(140%);
   border: 1px solid var(--surface-border);
   border-radius: var(--r-card);
   padding: 14px 18px;
