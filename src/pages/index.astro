@@ -60,14 +60,18 @@ const categories = ARTICLE_CATEGORIES
 
     <div class="layout">
       <aside class="rail" aria-label="导览轴">
-        <div class="mode-toggle" data-mode="time" role="tablist" aria-label="切换排列方式">
-          <span class="thumb" aria-hidden="true"></span>
-          <button type="button" data-set-mode="time" class="active" role="tab" aria-selected="true">按时间</button>
-          <button type="button" data-set-mode="category" role="tab" aria-selected="false">按分类</button>
+        <div class="rail-head">
+          <div class="mode-toggle" data-mode="time" role="tablist" aria-label="切换排列方式">
+            <span class="thumb" aria-hidden="true"></span>
+            <button type="button" data-set-mode="time" class="active" role="tab" aria-selected="true">按时间</button>
+            <button type="button" data-set-mode="category" role="tab" aria-selected="false">按分类</button>
+          </div>
         </div>
-        <div class="line" id="rail" data-total={entries.length}>
-          <div class="tnode total">合计{entries.length}篇</div>
-          {years.map((year) => <a class="tnode" data-year={year} href={`#year-${year}`}><span class="dot"></span>{year}年（{yearCounts[year]}篇）</a>)}
+        <div class="rail-scroll">
+          <div class="line" id="rail" data-total={entries.length}>
+            <div class="tnode total">合计{entries.length}篇</div>
+            {years.map((year) => <a class="tnode" data-year={year} href={`#year-${year}`}><span class="dot"></span>{year}年（{yearCounts[year]}篇）</a>)}
+          </div>
         </div>
       </aside>
       <main id="content">
@@ -385,8 +389,18 @@ const categories = ARTICLE_CATEGORIES
 
   .mobile-toggle-wrap {
     display: none;
+    position: sticky;
+    top: 12px;
+    z-index: 30;
     max-width: var(--content-width);
     margin: 0 auto 18px;
+    padding: 8px 12px;
+    border-radius: var(--r-pill);
+    background: var(--toggle-bg);
+    backdrop-filter: blur(16px) saturate(145%);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    border: 1px solid var(--toggle-border);
+    box-shadow: var(--shadow-card);
     align-items: center;
     justify-content: space-between;
     gap: 12px;
@@ -395,6 +409,7 @@ const categories = ARTICLE_CATEGORIES
     font-size: 13px;
     color: var(--muted);
     font-variant-numeric: tabular-nums;
+    padding-left: 4px;
   }
 
   .layout {
@@ -405,18 +420,30 @@ const categories = ARTICLE_CATEGORIES
   .rail {
     grid-column: 1;
     justify-self: end;
-    /* 固定宽度 + 左侧留白，防止高亮切换或圆点光晕放大时整条导览轴左右位移/裁切 */
+    /* 固定宽度；外层 flex 垂直拆分，顶部切换按钮永远置顶，仅下方导览列表独立滚动 */
     width: 194px;
-    padding: 0 28px 0 14px;
     position: sticky;
     top: 40px;
     max-height: calc(100vh - 80px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    contain: layout style;
+  }
+  .rail-head {
+    flex-shrink: 0;
+    padding: 0 28px 14px 14px;
+  }
+  .rail-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
-    contain: layout style;
+    /* 保留左侧 14px 留白，防止高亮圆点放大与光晕被滚动容器裁切 */
+    padding: 4px 28px 10px 14px;
   }
-  .rail::-webkit-scrollbar {
+  .rail-scroll::-webkit-scrollbar {
     display: none;
   }
   @media (max-width: 860px) {
@@ -437,7 +464,6 @@ const categories = ARTICLE_CATEGORIES
     display: grid;
     grid-template-columns: 1fr 1fr;
     padding: 3px;
-    margin-bottom: 16px;
     border-radius: var(--r-pill);
     background: var(--seg-bg);
     border: 1px solid var(--seg-border);
