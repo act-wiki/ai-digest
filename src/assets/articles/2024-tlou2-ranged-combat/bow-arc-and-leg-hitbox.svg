@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 436" width="880" height="436" role="img" aria-label="最后生还者第二部弓箭弹道重构与腿部硬直碰撞箱拆分对比">
+  <defs>
+    <marker id="arrow-coral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1f7a5c"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#252b54"/>
+    </marker>
+  </defs>
+
+  <!-- Card Background -->
+  <rect x="4" y="4" width="872" height="428" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" fill="#252b54">远程手感两项关键改造：弓箭延迟重力弹道与腿部硬直区拆分</text>
+  <text x="28" y="54" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#5d6070">当严格物理模拟或传统解剖碰撞与玩家瞄准直觉冲突时，优先修正弹道模型与碰撞分组</text>
+  <line x1="28" y1="65" x2="852" y2="65" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- LEFT PANEL: Bow & Arrow Overhaul -->
+  <rect x="24" y="76" width="460" height="340" rx="10" fill="#ffffff" stroke="#dfd9cc" stroke-width="1.4"/>
+  <text x="40" y="100" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">1. 弓箭重构：初始零重力直飞 + 重力渐变 + 球体检测</text>
+
+  <!-- Diagram viewport -->
+  <rect x="40" y="114" width="428" height="222" rx="8" fill="#fcfbf8" stroke="#ece7dd" stroke-width="1"/>
+
+  <!-- Ground line -->
+  <line x1="54" y1="306" x2="454" y2="306" stroke="#d5cfc3" stroke-width="1.4"/>
+  <!-- Distance markers -->
+  <line x1="222" y1="301" x2="222" y2="311" stroke="#8c877c" stroke-width="1.2"/>
+  <text x="222" y="325" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" fill="#5d6070">近距（&lt; 5m）</text>
+  <line x1="430" y1="301" x2="430" y2="311" stroke="#8c877c" stroke-width="1.2"/>
+  <text x="430" y="325" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" fill="#5d6070">中远距（~10m+）</text>
+
+  <!-- Shooter / Bow -->
+  <rect x="52" y="216" width="36" height="90" rx="6" fill="#252b54"/>
+  <text x="70" y="264" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#ffffff">射手</text>
+  <!-- Bow arc glyph -->
+  <path d="M 90 216 Q 102 232 90 248" fill="none" stroke="#252b54" stroke-width="2"/>
+
+  <!-- Close Target (<5m) -->
+  <rect x="208" y="212" width="28" height="94" rx="5" fill="#eef2fa" stroke="#252b54" stroke-width="1.4"/>
+  <circle cx="222" cy="232" r="7" fill="none" stroke="#1f7a5c" stroke-width="1.5"/>
+  <text x="222" y="272" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">近距</text>
+  <text x="222" y="287" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">目标</text>
+
+  <!-- Far Target (~10m+) -->
+  <rect x="416" y="220" width="28" height="86" rx="5" fill="#eef2fa" stroke="#252b54" stroke-width="1.4"/>
+  <text x="430" y="268" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">远距</text>
+  <text x="430" y="283" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">目标</text>
+
+  <!-- OLD TLOU1 Trajectory: High parabolic arc overshooting close target -->
+  <path d="M 94 232 Q 222 108 412 236" fill="none" stroke="#e44b3c" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-coral)"/>
+  <rect x="122" y="122" width="224" height="38" rx="6" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.1"/>
+  <text x="234" y="138" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="700" fill="#e44b3c">旧方案（TLOU1）：榴弹式恒定抛物线</text>
+  <text x="234" y="154" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" fill="#b43225">&lt;5m 越顶射飞 ✕ · 零厚度射线擦边判空</text>
+
+  <!-- NEW Part II Trajectory: Straight 0-gravity initial frames -> gravity blend -->
+  <!-- Straight 0-g zone -->
+  <line x1="94" y1="232" x2="262" y2="232" stroke="#1f7a5c" stroke-width="2.8"/>
+  <!-- Gravity blend curve -->
+  <path d="M 262 232 Q 344 232 412 256" fill="none" stroke="#1f7a5c" stroke-width="2.8" marker-end="url(#arrow-green)"/>
+
+  <!-- 0-gravity segment divider -->
+  <line x1="262" y1="214" x2="262" y2="248" stroke="#1f7a5c" stroke-width="1.3" stroke-dasharray="3,2"/>
+
+  <!-- Sphere cast circle visualization along arrow -->
+  <circle cx="316" cy="236" r="11" fill="#1f7a5c" fill-opacity="0.18" stroke="#1f7a5c" stroke-width="1.5"/>
+  <circle cx="316" cy="236" r="2.5" fill="#1f7a5c"/>
+
+  <!-- Callouts cleanly placed below trajectories -->
+  <rect x="98" y="252" width="104" height="38" rx="5" fill="#eef6f2" stroke="#1f7a5c" stroke-width="1"/>
+  <text x="150" y="268" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="700" fill="#1f7a5c">初始数帧 0 重力</text>
+  <text x="150" y="284" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" fill="#1f7a5c">沿准星直飞 ✓</text>
+
+  <rect x="246" y="260" width="162" height="38" rx="5" fill="#eef6f2" stroke="#1f7a5c" stroke-width="1"/>
+  <text x="327" y="276" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="700" fill="#1f7a5c">随后混入重力下坠</text>
+  <text x="327" y="292" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" fill="#1f7a5c">+ 球体检测（Sphere Cast）</text>
+
+  <!-- Left panel bottom summary -->
+  <rect x="40" y="346" width="428" height="58" rx="7" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1"/>
+  <text x="52" y="367" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">核心收益：</text>
+  <text x="52" y="387" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">沿准星发射消除近距越顶，保留远距下坠感，球体检测减少擦边判空</text>
+
+  <!-- RIGHT PANEL: Leg Stun Hitbox Split -->
+  <rect x="502" y="76" width="354" height="340" rx="10" fill="#ffffff" stroke="#dfd9cc" stroke-width="1.4"/>
+  <text x="518" y="100" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">2. 腿部硬直碰撞箱：拆分大腿胶囊体</text>
+
+  <!-- Before Column -->
+  <rect x="518" y="114" width="148" height="222" rx="8" fill="#fcfbf8" stroke="#ece7dd" stroke-width="1"/>
+  <text x="592" y="133" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">改造前（单一胶囊）</text>
+
+  <!-- Torso (Before) -->
+  <rect x="568" y="144" width="48" height="30" rx="6" fill="#eef2fa" stroke="#252b54" stroke-width="1.3"/>
+  <text x="592" y="163" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" fill="#252b54">躯干</text>
+
+  <!-- Single Thigh Capsule (Before) -->
+  <rect x="576" y="178" width="32" height="62" rx="14" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.6"/>
+  <text x="592" y="206" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" font-weight="700" fill="#b43225">单一</text>
+  <text x="592" y="220" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" font-weight="700" fill="#b43225">大腿</text>
+
+  <!-- Lower Leg Capsule (Before) -->
+  <rect x="578" y="244" width="28" height="52" rx="12" fill="#eef6f2" stroke="#1f7a5c" stroke-width="1.4"/>
+  <text x="592" y="274" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" font-weight="700" fill="#1f7a5c">小腿</text>
+
+  <!-- Aim crosshair on Knee (Before) hitting lower end of thigh -->
+  <circle cx="592" cy="236" r="10" fill="none" stroke="#e44b3c" stroke-width="1.8"/>
+  <line x1="578" y1="236" x2="606" y2="236" stroke="#e44b3c" stroke-width="1.5"/>
+  <line x1="592" y1="222" x2="592" y2="250" stroke="#e44b3c" stroke-width="1.5"/>
+  <text x="546" y="240" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" font-weight="700" fill="#e44b3c">瞄膝盖</text>
+
+  <rect x="526" y="304" width="132" height="24" rx="4" fill="#fff1ed" stroke="#e44b3c" stroke-width="1"/>
+  <text x="592" y="320" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" font-weight="700" fill="#e44b3c">打中大腿 → 无硬直 ✕</text>
+
+  <!-- Center Arrow -->
+  <line x1="670" y1="224" x2="686" y2="224" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+
+  <!-- After Column -->
+  <rect x="692" y="114" width="148" height="222" rx="8" fill="#fcfbf8" stroke="#ece7dd" stroke-width="1"/>
+  <text x="766" y="133" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#1f7a5c">改造后（拆分判定）</text>
+
+  <!-- Torso (After) -->
+  <rect x="742" y="144" width="48" height="30" rx="6" fill="#eef2fa" stroke="#252b54" stroke-width="1.3"/>
+  <text x="766" y="163" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" fill="#252b54">躯干</text>
+
+  <!-- Upper Thigh -> Core Body -->
+  <rect x="750" y="178" width="32" height="30" rx="10" fill="#eef2fa" stroke="#252b54" stroke-width="1.5"/>
+  <text x="766" y="197" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="9.5" font-weight="700" fill="#252b54">上段</text>
+
+  <!-- Split dashed line -->
+  <line x1="734" y1="211" x2="798" y2="211" stroke="#252b54" stroke-width="1.2" stroke-dasharray="3,2"/>
+
+  <!-- Lower Thigh -> Lower Leg Stun Zone -->
+  <rect x="750" y="214" width="32" height="28" rx="10" fill="#eef6f2" stroke="#1f7a5c" stroke-width="1.6"/>
+  <text x="766" y="232" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="9.5" font-weight="700" fill="#1f7a5c">下段</text>
+
+  <!-- Lower Leg Capsule (After) -->
+  <rect x="752" y="246" width="28" height="50" rx="12" fill="#eef6f2" stroke="#1f7a5c" stroke-width="1.6"/>
+  <text x="766" y="275" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" font-weight="700" fill="#1f7a5c">小腿</text>
+
+  <!-- Side bracket labels -->
+  <text x="814" y="186" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="9.5" fill="#252b54">归入躯干</text>
+  <text x="814" y="254" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="9.5" font-weight="700" fill="#1f7a5c">归入硬直</text>
+
+  <!-- Aim crosshair on Knee (After) -->
+  <circle cx="766" cy="236" r="10" fill="none" stroke="#1f7a5c" stroke-width="1.8"/>
+  <line x1="752" y1="236" x2="780" y2="236" stroke="#1f7a5c" stroke-width="1.5"/>
+  <line x1="766" y1="222" x2="766" y2="250" stroke="#1f7a5c" stroke-width="1.5"/>
+  <text x="720" y="240" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" font-weight="700" fill="#1f7a5c">瞄膝盖</text>
+
+  <rect x="700" y="304" width="132" height="24" rx="4" fill="#eef6f2" stroke="#1f7a5c" stroke-width="1"/>
+  <text x="766" y="320" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" font-weight="700" fill="#1f7a5c">稳定触发腿部硬直 ✓</text>
+
+  <!-- Right panel bottom summary -->
+  <rect x="518" y="346" width="322" height="58" rx="7" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1"/>
+  <text x="530" y="367" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">试玩发现与修正：</text>
+  <text x="530" y="387" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">玩家打腿天然瞄膝盖，将大腿拆为上（躯干）下（硬直）</text>
+</svg>

@@ -2,7 +2,7 @@
 
 [返回收录待办](scan-todo.md)
 
-更新日期：2026-09-20。共 70 篇完成文章：原有 53 篇，本轮新增 17 篇；另有 3 项未成文主题仅留在[待办](scan-todo.md)，不计入本归档。历史正文没有在本轮重新核实，新增笔记在各文中说明资料范围。工作室分组仅用于查找，同公司别名统一；达到 3 篇的公司归入专属目录，其余会议文章放在 `gdc`、`cedec` 目录。
+更新日期：2026-12-20。共 77 篇完成文章：2026-09-20 基线 70 篇，2026-12-20 新增 7 篇（并新建 `naughty-dog/` 专属目录迁入 2 篇旧文）；资料不足的主题仅留在[待办](scan-todo.md)，不计入本归档。历史正文没有在本轮重新核实，新增笔记在各文中说明资料范围。工作室分组仅用于查找，同公司别名统一；达到 3 篇的公司归入专属目录，其余会议文章放在 `gdc`、`cedec` 目录。
 
 这里也保留早期较宽范围的历史文章，方便去重；是否继续扩展同类主题，仍以当前 [收录范围](EXTRACTION.md) 为准。本轮不删除这些正文。
 
@@ -78,6 +78,7 @@
 - [x] 2016 · [无国界动作游戏：为世界打造白金品质的游戏](../src/content/docs/platinumgames/2016-boundless-act.mdx)
 - [x] 2017 · [白金动作动画：从动作表现到可玩性](../src/content/docs/platinumgames/2017-action-animation.mdx)
 - [x] 2018 · [《尼尔：机械纪元》制作谈：不靠谱开发者的欢乐时光](../src/content/docs/platinumgames/2018-nier-automata.mdx)
+- [x] 2026 · [《忍者龙剑传 4》的「不隐忍」动作战斗：以体验定义概念，动手前先在脑中跑通循环](../src/content/docs/platinumgames/2026-ninja-gaiden-4-combat.mdx)
 
 ## Santa Monica Studio
 
@@ -142,8 +143,10 @@
 
 ## Naughty Dog
 
-- [x] 2010 · [《神秘海域》：用动画分层兼顾操作与自然动作](../src/content/docs/gdc/2010-uncharted-animation-player-control.mdx)
-- [x] 2014 · [《最后生还者》艾莉：让玩家愿意依赖伙伴](../src/content/docs/gdc/2014-last-of-us-ellie-buddy-ai.mdx)
+- [x] 2010 · [《神秘海域》：用动画分层兼顾操作与自然动作](../src/content/docs/naughty-dog/2010-uncharted-animation-player-control.mdx)
+- [x] 2014 · [《最后生还者》艾莉：让玩家愿意依赖伙伴](../src/content/docs/naughty-dog/2014-last-of-us-ellie-buddy-ai.mdx)
+- [x] 2021 · [《最后生还者 第二部》的近战 AI：让肉搏拥有与枪战同等的分量与复杂度](../src/content/docs/naughty-dog/2021-tlou2-melee-ai.mdx)
+- [x] 2024 · [《最后生还者 第二部》的远程战斗打磨：「准星即真理」与玩家意图优先](../src/content/docs/naughty-dog/2024-tlou2-ranged-combat.mdx)
 
 ## Vlambeer
 
@@ -160,7 +163,20 @@
 
 ## id Software
 
+- [x] 2018 · [《DOOM》的前推式战斗：用资源循环与攻击令牌逼出侵略性](../src/content/docs/gdc/2018-doom-push-forward-combat.mdx)
 - [x] 2020 · [《毁灭战士：永恒》：移动能力变强后，整个战斗都要跟着改](../src/content/docs/other/2020-doom-eternal-combat.mdx)
+
+## Motion Twin
+
+- [x] 2019 · [《死亡细胞》：用「善意作弊」与快速重生把硬核死亡变成乐趣](../src/content/docs/gdc/2019-dead-cells-feel.mdx)
+
+## thatgamecompany
+
+- [x] 2014 · [《50 个游戏镜头错误》：让镜头退居幕后、不与玩家抢控制权的核心原则](../src/content/docs/gdc/2014-camera-mistakes.mdx)
+
+## Ubisoft Montreal
+
+- [x] 2016 · [《荣耀战魂》Motion Matching：用连续动捕检索替代状态机迷宫](../src/content/docs/gdc/2016-for-honor-motion-matching.mdx)
 
 ## NeoBards Entertainment
 

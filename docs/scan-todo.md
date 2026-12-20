@@ -1,8 +1,8 @@
 # 动作游戏设计分享：收录待办
 
-更新：2026-09-20。按**工作室 → 游戏 → 设计问题**组织，不追求会议讲题全集。
+更新：2026-12-20。按**工作室 → 游戏 → 设计问题**组织，不追求会议讲题全集。
 
-本轮按用户勾选的 7 项与另列的 13 项整理，共 20 项：17 项已写成笔记，3 项资料不足仅保留在待办。此前 53 篇及本轮完成项统一见[已收录归档](scan-archive.md)。归档不代表本轮重新核实了历史正文。收录范围遵循 [EXTRACTION.md](EXTRACTION.md)。
+2026-12-20 轮扫描 10 项 P1 候选：7 项资料充实已完成正文与示意图并移入[已收录归档](scan-archive.md)（共 77 篇，Naughty Dog 满 4 篇独立建目录）；3 项资料不足（其中 2 项实为 GDC 2027 未举办场次，1 项为 GDC 2025 付费墙场次）保留在下文待补区。此前 70 篇及本轮完成项统一见[已收录归档](scan-archive.md)。收录范围遵循 [EXTRACTION.md](EXTRACTION.md)。
 
 ## 如何使用
 
@@ -32,6 +32,12 @@ Dreamscaper 本轮未勾选，继续留在候选区。后续可先补齐下方�
 - [ ] **Grenge · CEDEC 2020 · 川辺兼嗣** — [《Kick-Flight》：单指操控与自动镜头如何支撑空中对战](https://cedec.cesa.or.jp/2020/session/detail/s5e838039bf2c5.html)：已核实 CEDEC 2020 的讲题、讲者与 CEDiL 入口。官方概要明确涉及操作失误辅助、自动动态镜头和三维方向提示；[CEDiL 资料页](https://cedil.cesa.or.jp/cedil_sessions/view/2307.html)列出 MP4，获取需登录，本次未取得录像正文。
 - [ ] **Santa Monica Studio · GDC 2012 · Chris O’Neill、Bruno Velazquez** — [《战神 III》：把泰坦做成可玩的活体关卡](https://www.gdcvault.com/play/1015524/The-Titans-Creating-Living-Breathing)：讲题与年份已由 GDC Vault 和官方录像说明交叉确认。[官方 YouTube 录像](https://www.youtube.com/watch?v=X9AVP2aqtFw)的 2018 年是上传时间，演讲举办于 2012 年。尚缺可核读的完整讲义或字幕，待补移动表面、角色接触与关卡交互的具体案例。
 
+### 2026-12-20 扫描：资料不足待补（3 项）
+
+- [ ] **Insomniac Games · GDC 2027（纠错：原误记 2026）· Solomon Sliwinski** — `Feral Framing: Building Gameplay Camera Systems For 'Marvel's Wolverine'`（[GDC 官方议程入口](https://schedule.gdconf.com)）：核对确认该讲题排期在 **GDC Festival of Gaming 2027（2027 年 3 月 1–4 日）**，当前尚未举办，无录像、讲义或会后报道。待 2027 年 3 月会后补齐具体镜头架构、碰撞/遮挡与实战参数。
+- [ ] **Pearl Abyss · GDC 2027（纠错：原误记 2026）· Sungbin Doo、Sujong Yu** — ['Crimson Desert': Designing Open-World Combat Around an Empowered Player](https://schedule.gdconf.com/session/crimson-desert-designing-open-world-combat-around-an-empowered-player/943187)：核对确认该讲题排期在 **GDC Festival of Gaming 2027（2027 年 3 月 1–4 日）**，当前仅有官方简短摘要，尚未举办。待会后补齐开放世界普通敌与 Boss 分工、可复用战斗系统的具体实现与取舍。
+- [ ] **Ubisoft Montpellier · GDC 2025 · Rémi Boutin** — `'Prince of Persia: The Lost Crown': Making a Modern Metroidvania Both Challenging and Accessible`（[GDC Vault 2025 目录](https://www.gdcvault.com/gdc2025) / [Thumbsticks 现场报道](https://thumbsticks.com/accessibility-by-design-how-ubisoft-made-prince-of-persia-the-lost-crown/)）：已核实讲题、日期（2025-03-19）与无障碍设计流程、Memory Shards（受云存档体积限制设上限）及辅助选项，但 GDC Vault 录像与讲义付费受限，公开报道缺乏战斗/Boss 难度曲线、弹反与闪避帧窗口的具体数值与失败迭代案例，待取得完整讲义或公开录像后再建文。
+
 ## 本轮来源纠错与整理范围
 
 - 《The Art of Screenshake》是 INDIGO Classes 2013 分享，不是 GDC；文章注明仅据讲座报道选取案例。
@@ -53,7 +59,6 @@ Dreamscaper 本轮未勾选，继续留在候选区。后续可先补齐下方�
 | Bungie / Halo 3 | [Design in Detail: Halo 3 狙击枪射击间隔 0.5→0.7 秒（2010 GDC）](https://www.gdcvault.com/play/1012211/) | 核对讲题与数值上下文，不能直接沿用旧清单的 0.5→0.7 秒结论。 |
 | Monolith / F.E.A.R. | [Three States and a Plan: F.E.A.R. GOAP（2006 GDC）](https://gdcvault.com/play/1013459/) | 核实演讲年份和 GOAP 原始资料，重点找战术表现而非算法概论。 |
 | Monolith / Middle-earth | [Helping Players Hate Their Nemesis（2018 GDC）](https://gdcvault.com/play/1025150/) | 确认系统如何实际改变战斗对手；只涉及叙事记忆则暂缓。 |
-| Naughty Dog / The Last of Us Part II | [How Naughty Dog Defined Melee Attacks in The Last of Us Part II（2021 GDC）](https://www.gamedeveloper.com/design/how-naughty-dog-defined-melee-attacks-and-behaviors-in-i-the-last-of-us-part-ii-i-) | 现入口是媒体报道；找原演讲，核实近战命中与敌人反应规则。 |
 | UFC 2009 / 工作室待核 | [UFC 2009 物理与动画（2010 GDC）](https://www.gdcvault.com/play/1012871/) | 核实动画与物理分别负责什么，不能沿用“全物理受击”的旧概括。 |
 | Ubisoft / The Lost Crown | [Prince of Persia 3C 移动端（2026 GDC）](https://schedule.gdconf.com/session/ux-mobile-porting-challenges-from-3cs-to-accessibility-prince-of-persia-the-lost-crown-case-study/915038) | 核实移动端讲题及讲者，重点是角色、镜头、控制适配而非泛 UX。 |
 | 独立开发 / 通用手感 | [Juice It or Lose It（2012 GDC Europe）](https://www.gdcvault.com/play/1016487/) | 核实会议归属和原始视频；只提取操作反馈，避免与 Game Feel 重复。 |
@@ -103,3 +108,6 @@ site:cedil.cesa.or.jp "ゲーム名" "カメラ"
 - [ ] 《旷野之息》野外关卡与《神秘海域》动画：补完整演讲的段落定位；当前分别限定为现场记录和报道前半。GAME Watch 明示部分任天堂幻灯片因要求已撤下，不把这些图片重新入库。
 - [ ] 《屏幕震动的艺术》：本轮新增核读公开项目镜像（含后续 GMX 转换），尚未获取可核读的完整视频字幕。以后对照录像确认演示版本、最终叙事步骤和爆炸伤害差异，不把镜像自动视作台上原版。
 - [ ] 《寂静岭 f》：当前为主讲人公开的演讲节选，补完整录像后再扩展具体敌人、武器与窗口案例；不从节选推测内部参数。
+- [ ] 《50 个游戏镜头错误》（2014 GDC）：当前收录了已核实的核心镜头原则与《风之旅人》案例，后续对照官方 YouTube 完整录像（`watch?v=C7307qRmlMI`）补齐其余编号错误与画面对照。
+- [ ] 《最后生还者 第二部》近战 AI（2021 GDC）与远程战斗（2024 GDC）：当前未公开具体帧数/射线长度/缓存帧数常量，后续如取得完整录像字幕或讲义再补精确参数。
+- [ ] 《忍者龙剑传 4》（CEDEC 2026 & 九州 Black 版）：当前依据 4Gamer / GameBusiness / Gamer / PlatinumGames 官方 note 追答整理，如后续 CEDiL 公开完整讲义 PDF 可核补原图与细节。

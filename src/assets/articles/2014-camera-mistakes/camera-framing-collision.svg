@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-label="构图取景与地形碰撞示意图：左侧对比三分法原地旋转错误与静止侧移移动回中方案，右侧对比沙丘缓坡宽容与悬崖前瞻、硬墙球体碰撞与预测须避障">
+  <defs>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2b7a5b"/>
+    </marker>
+    <style>
+      text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Outer Paper Card -->
+  <rect x="10" y="10" width="860" height="420" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="34" y="44" font-size="18" font-weight="700" fill="#252b54">构图取景与地形碰撞：平移不原地转、区分坡面与硬墙</text>
+  <text x="34" y="66" font-size="12" fill="#5d6070">《风之旅人》（Journey）动态镜头空间策略示意（依据 GDC 2014 公开分享整理）</text>
+
+  <!-- LEFT PANEL: Framing & Rule of Thirds -->
+  <rect x="30" y="84" width="402" height="328" rx="10" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.2"/>
+  <rect x="30" y="84" width="402" height="34" rx="10" fill="#eef2fa"/>
+  <rect x="30" y="106" width="402" height="12" fill="#eef2fa"/>
+  <text x="46" y="106" font-size="13.5" font-weight="700" fill="#252b54">A. 三分法构图：静止侧移 vs 移动回中</text>
+
+  <!-- Left Top: Bad Approach -->
+  <rect x="44" y="130" width="374" height="126" rx="8" fill="#fff1ed" stroke="#f0c5bc" stroke-width="1"/>
+  <text x="56" y="149" font-size="12" font-weight="700" fill="#c9382a">× 错误：原地甩头构图 &amp; 奔跑时角色偏离中心</text>
+
+  <!-- Top-down pivot schematic -->
+  <g transform="translate(66, 160)">
+    <rect x="0" y="0" width="150" height="66" rx="6" fill="#ffffff" stroke="#f0c5bc" stroke-width="1"/>
+    <!-- Camera icon at bottom -->
+    <rect x="64" y="45" width="22" height="13" rx="3" fill="#252b54"/>
+    <circle cx="75" cy="51.5" r="3" fill="#fcfbf8"/>
+    <!-- Pivot arc -->
+    <path d="M 46 38 A 30 30 0 0 1 104 38" fill="none" stroke="#e44b3c" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-coral)"/>
+    <text x="75" y="25" font-size="10.5" font-weight="700" fill="#e44b3c" text-anchor="middle">原地旋转镜头</text>
+    <text x="75" y="13" font-size="10" fill="#5d6070" text-anchor="middle">俯视</text>
+  </g>
+
+  <!-- Screen frame off-center schematic -->
+  <g transform="translate(232, 160)">
+    <rect x="0" y="0" width="172" height="66" rx="6" fill="#ffffff" stroke="#f0c5bc" stroke-width="1"/>
+    <!-- Screen center dashed line -->
+    <line x1="86" y1="4" x2="86" y2="62" stroke="#b8bcc9" stroke-width="1" stroke-dasharray="3 3"/>
+    <!-- Off-center avatar -->
+    <circle cx="48" cy="40" r="8" fill="#e44b3c"/>
+    <path d="M 48 30 L 48 14" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arrow-coral)"/>
+    <text x="128" y="28" font-size="10.5" font-weight="700" fill="#c9382a" text-anchor="middle">奔跑仍偏左</text>
+    <text x="128" y="45" font-size="10" fill="#5d6070" text-anchor="middle">摇杆推上难对准中心</text>
+  </g>
+  <text x="56" y="245" font-size="11" fill="#5d6070">后果：原地旋转易诱发眩晕；移动偏心打乱摇杆方向参照。</text>
+
+  <!-- Left Bottom: Good Approach -->
+  <rect x="44" y="268" width="374" height="132" rx="8" fill="#eef6f2" stroke="#badec9" stroke-width="1"/>
+  <text x="56" y="287" font-size="12" font-weight="700" fill="#2b7a5b">✓ 解法：横向平移入三分线，移动即平滑回中</text>
+
+  <!-- Idle state -->
+  <g transform="translate(56, 298)">
+    <rect x="0" y="0" width="144" height="74" rx="6" fill="#ffffff" stroke="#badec9" stroke-width="1"/>
+    <line x1="48" y1="4" x2="48" y2="70" stroke="#badec9" stroke-width="1" stroke-dasharray="3 2"/>
+    <line x1="96" y1="4" x2="96" y2="70" stroke="#badec9" stroke-width="1" stroke-dasharray="3 2"/>
+    <circle cx="48" cy="46" r="7.5" fill="#252b54"/>
+    <path d="M 68 58 L 94 58" stroke="#2b7a5b" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+    <text x="98" y="24" font-size="10.5" font-weight="700" fill="#252b54" text-anchor="middle">静止驻足</text>
+    <text x="98" y="40" font-size="9.5" fill="#5d6070" text-anchor="middle">镜头侧向平移</text>
+    <text x="98" y="52" font-size="9.5" fill="#2b7a5b" text-anchor="middle">留出风景构图</text>
+  </g>
+
+  <!-- Transition arrow -->
+  <path d="M 206 335 L 254 335" stroke="#2b7a5b" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="230" y="325" font-size="10" font-weight="700" fill="#2b7a5b" text-anchor="middle">推摇杆</text>
+  <text x="230" y="352" font-size="9.5" fill="#5d6070" text-anchor="middle">平滑插值</text>
+
+  <!-- Moving state -->
+  <g transform="translate(262, 298)">
+    <rect x="0" y="0" width="144" height="74" rx="6" fill="#ffffff" stroke="#badec9" stroke-width="1"/>
+    <line x1="72" y1="4" x2="72" y2="70" stroke="#2b7a5b" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <circle cx="72" cy="48" r="7.5" fill="#252b54"/>
+    <path d="M 72 38 L 72 20" stroke="#2b7a5b" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+    <text x="72" y="15" font-size="10.5" font-weight="700" fill="#252b54" text-anchor="middle">奔跑回中（1/2线）</text>
+    <text x="112" y="54" font-size="9.5" fill="#5d6070" text-anchor="middle">锚定前进</text>
+    <text x="112" y="66" font-size="9.5" fill="#5d6070" text-anchor="middle">方向参照</text>
+  </g>
+  <text x="56" y="389" font-size="11" fill="#5d6070">策略：静止赏景用三分法；一旦移动优先保证操作方向清晰。</text>
+
+  <!-- RIGHT PANEL: Terrain Slopes & Occlusion vs Collision -->
+  <rect x="448" y="84" width="402" height="328" rx="10" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.2"/>
+  <rect x="448" y="84" width="402" height="34" rx="10" fill="#eef2fa"/>
+  <rect x="448" y="106" width="402" height="12" fill="#eef2fa"/>
+  <text x="464" y="106" font-size="13.5" font-weight="700" fill="#252b54">B. 沙丘缓坡宽容 vs 硬墙球体碰撞 + 预测须</text>
+
+  <!-- Right Top: Sand Dune & Cliff Look-Ahead -->
+  <rect x="462" y="130" width="374" height="126" rx="8" fill="#f5f2eb" stroke="#dfd7c6" stroke-width="1"/>
+  <text x="474" y="149" font-size="12" font-weight="700" fill="#252b54">1. 平缓沙丘容忍与悬崖地形前瞻（侧视）</text>
+
+  <!-- Terrain visual -->
+  <g transform="translate(474, 158)">
+    <rect x="0" y="0" width="350" height="70" rx="6" fill="#ffffff" stroke="#e4dfd5" stroke-width="1"/>
+    <!-- Smooth sand dune into cliff drop -->
+    <path d="M 8 58 Q 68 34, 130 42 T 222 36 L 240 36 L 246 66 L 342 66" fill="#f5f2eb" stroke="#9d8f75" stroke-width="2"/>
+    <!-- Camera smoothly gliding above dune -->
+    <rect x="46" y="22" width="18" height="11" rx="2.5" fill="#252b54"/>
+    <path d="M 66 27 Q 108 18, 152 24" fill="none" stroke="#2b7a5b" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+    <text x="108" y="15" font-size="10" font-weight="700" fill="#2b7a5b" text-anchor="middle">缓坡平滑滑过（不硬弹）</text>
+    <!-- Avatar near cliff edge -->
+    <circle cx="218" cy="27" r="6" fill="#252b54"/>
+    <!-- Cliff camera tilted downward -->
+    <g transform="translate(178, 14) rotate(26)">
+      <rect x="0" y="0" width="16" height="10" rx="2" fill="#e44b3c"/>
+    </g>
+    <!-- Look-ahead probe rays -->
+    <line x1="224" y1="28" x2="264" y2="62" stroke="#e44b3c" stroke-width="1.4" stroke-dasharray="3 2" marker-end="url(#arrow-coral)"/>
+    <line x1="224" y1="28" x2="294" y2="62" stroke="#e44b3c" stroke-width="1.2" stroke-dasharray="3 2"/>
+    <text x="296" y="23" font-size="10.5" font-weight="700" fill="#c9382a" text-anchor="middle">悬崖前瞻探测</text>
+    <text x="296" y="38" font-size="9.5" fill="#5d6070" text-anchor="middle">俯角下压成俯瞰</text>
+    <text x="296" y="51" font-size="9.5" fill="#5d6070" text-anchor="middle">揭示下方落脚点</text>
+  </g>
+  <text x="474" y="245" font-size="11" fill="#5d6070">区分缓坡与硬墙，避免在沙丘起伏处抽搐或在崖边穿地。</text>
+
+  <!-- Right Bottom: Whiskers & Spherecast vs Thin Pillar -->
+  <rect x="462" y="268" width="374" height="132" rx="8" fill="#eef2fa" stroke="#c7d2ea" stroke-width="1"/>
+  <text x="474" y="287" font-size="12" font-weight="700" fill="#252b54">2. 预测须射线 + 硬墙球体防穿墙（俯视）</text>
+
+  <g transform="translate(474, 297)">
+    <rect x="0" y="0" width="350" height="76" rx="6" fill="#ffffff" stroke="#c7d2ea" stroke-width="1"/>
+    <!-- Solid Wall on top-left -->
+    <rect x="14" y="8" width="116" height="16" rx="3" fill="#252b54"/>
+    <text x="72" y="19.5" font-size="9.5" font-weight="700" fill="#ffffff" text-anchor="middle">实心硬墙（物理碰撞）</text>
+
+    <!-- Camera with Spherecast -->
+    <circle cx="84" cy="45" r="14" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <rect x="76" y="40" width="16" height="10" rx="2" fill="#252b54"/>
+    <!-- Push-out arrow from wall -->
+    <line x1="84" y1="24" x2="84" y2="31" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arrow-coral)"/>
+    <text x="40" y="65" font-size="9.5" font-weight="700" fill="#c9382a" text-anchor="middle">Spherecast 推离</text>
+
+    <!-- Whiskers fanning ahead from camera -->
+    <line x1="92" y1="45" x2="178" y2="28" stroke="#2b7a5b" stroke-width="1.5" stroke-dasharray="4 2" marker-end="url(#arrow-green)"/>
+    <line x1="92" y1="45" x2="178" y2="62" stroke="#2b7a5b" stroke-width="1.5" stroke-dasharray="4 2" marker-end="url(#arrow-green)"/>
+    <text x="150" y="19" font-size="9.5" font-weight="700" fill="#2b7a5b" text-anchor="middle">预测须 Whiskers</text>
+    <text x="150" y="71" font-size="9" fill="#5d6070" text-anchor="middle">遇障碍提前侧滑绕开</text>
+
+    <!-- Sightline raycast through thin pillar to Avatar -->
+    <line x1="94" y1="45" x2="294" y2="45" stroke="#252b54" stroke-width="1.3" stroke-dasharray="5 3"/>
+    <!-- Thin Pillar -->
+    <circle cx="212" cy="45" r="7" fill="#d9dfe8" stroke="#5d6070" stroke-width="1.5"/>
+    <text x="212" y="29" font-size="9.5" font-weight="700" fill="#252b54" text-anchor="middle">细柱（遮挡）</text>
+    <text x="212" y="68" font-size="9" fill="#5d6070" text-anchor="middle">淡化/容忍，不猛拉</text>
+
+    <!-- Avatar -->
+    <circle cx="304" cy="45" r="8" fill="#252b54"/>
+    <text x="304" y="66" font-size="9.5" font-weight="700" fill="#252b54" text-anchor="middle">角色</text>
+  </g>
+  <text x="474" y="389" font-size="11" fill="#5d6070">分离「视线遮挡」与「实体碰撞」，减少镜头突然贴脸缩放。</text>
+</svg>

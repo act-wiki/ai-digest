@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-label="DOOM 2016 恶魔 AI 攻击令牌池与抢占机制示意图">
+  <defs>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e6b52"/>
+    </marker>
+  </defs>
+
+  <!-- Warm paper card background -->
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="36" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">《DOOM》(2016) 恶魔 AI 攻击令牌池与抢占机制</text>
+  <text x="440" y="57" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">用中央令牌限制同屏齐射，同时借「冷却」与「抢占」确保近身前排始终具备致命压迫感</text>
+
+  <!-- LEFT COLUMN: Central Token Pool -->
+  <rect x="26" y="76" width="232" height="260" rx="10" fill="#eef2fa" stroke="#252b54" stroke-width="1.5"/>
+  <rect x="26" y="76" width="232" height="40" rx="10" fill="#252b54"/>
+  <rect x="26" y="104" width="232" height="12" fill="#252b54"/>
+  <text x="142" y="101" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#fcfbf8">中央攻击令牌池</text>
+
+  <rect x="42" y="130" width="200" height="46" rx="7" fill="#fcfbf8" stroke="#c9d3eb" stroke-width="1.2"/>
+  <text x="142" y="150" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">近战令牌（Melee）</text>
+  <text x="142" y="167" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">限制贴身扑击的并发人数</text>
+
+  <rect x="42" y="186" width="200" height="46" rx="7" fill="#fcfbf8" stroke="#c9d3eb" stroke-width="1.2"/>
+  <text x="142" y="206" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">远程令牌（Ranged）</text>
+  <text x="142" y="223" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">防止火球与弹道铺满全场</text>
+
+  <rect x="42" y="242" width="200" height="46" rx="7" fill="#fcfbf8" stroke="#c9d3eb" stroke-width="1.2"/>
+  <text x="142" y="262" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">蓄力令牌（Charged）</text>
+  <text x="142" y="279" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">错峰释放高伤害重击预警</text>
+
+  <text x="142" y="310" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.8" font-weight="700" fill="#252b54">高难度扩容令牌上限，而非只堆血量</text>
+  <text x="142" y="325" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">（具体池容量与冷却时长因难度而异）</text>
+
+  <!-- MIDDLE COLUMN: Lifecycle & Stealing -->
+  <!-- Step 1: Acquire & Attack -->
+  <rect x="298" y="76" width="256" height="72" rx="9" fill="#eef6f2" stroke="#2e6b52" stroke-width="1.5"/>
+  <text x="426" y="100" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#2e6b52">1. 申请令牌并发动攻击</text>
+  <text x="426" y="120" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.2" fill="#252b54">恶魔从池中领牌 → 执行明晰预兆与出招</text>
+  <text x="426" y="137" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">持续火力触发踉跄/失衡时会提前打断</text>
+
+  <!-- Step 2: Release & Cooldown -->
+  <rect x="298" y="168" width="256" height="68" rx="9" fill="#f5f2eb" stroke="#c8c2b4" stroke-width="1.4"/>
+  <text x="426" y="192" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#252b54">2. 释放令牌进入冷却（Cooldown）</text>
+  <text x="426" y="211" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.2" fill="#5d6070">出招完毕交回令牌，短暂锁定不可秒抢</text>
+  <text x="426" y="227" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">避免同一恶魔或同屏火力无缝连发</text>
+
+  <!-- Step 3: Token Stealing -->
+  <rect x="298" y="254" width="256" height="82" rx="9" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.6"/>
+  <text x="426" y="278" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#e44b3c">⚡ 令牌抢占（Token Stealing）</text>
+  <text x="426" y="298" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.2" fill="#252b54">近距 / 高威胁恶魔可直接从远处</text>
+  <text x="426" y="315" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.2" fill="#252b54">或站位受阻的恶魔手中强行夺牌</text>
+  <text x="426" y="330" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#5d6070">防止眼前恶魔「发呆干等」穿帮</text>
+
+  <!-- Arrows between Left and Middle -->
+  <line x1="258" y1="112" x2="292" y2="112" stroke="#2e6b52" stroke-width="2" marker-end="url(#arrow-sage)"/>
+  <text x="275" y="104" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#2e6b52">发放</text>
+
+  <line x1="426" y1="148" x2="426" y2="162" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-indigo)"/>
+
+  <line x1="298" y1="202" x2="264" y2="202" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+  <text x="281" y="194" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">回池</text>
+
+  <!-- RIGHT COLUMN: Battlefield Roles -->
+  <rect x="594" y="76" width="260" height="260" rx="10" fill="#f5f2eb" stroke="#ddd6c9" stroke-width="1.4"/>
+  <rect x="594" y="76" width="260" height="40" rx="10" fill="#e6e0d4"/>
+  <rect x="594" y="104" width="260" height="12" fill="#e6e0d4"/>
+  <text x="724" y="101" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">战场恶魔实时行为分层</text>
+
+  <!-- Demon Card 1 -->
+  <rect x="610" y="128" width="228" height="58" rx="8" fill="#eef6f2" stroke="#2e6b52" stroke-width="1.3"/>
+  <text x="724" y="150" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.2" font-weight="700" fill="#2e6b52">持牌进攻者（错峰出招）</text>
+  <text x="724" y="169" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.8" fill="#5d6070">预判走位发射清晰弹道，惩罚站桩</text>
+
+  <!-- Demon Card 2 -->
+  <rect x="610" y="198" width="228" height="58" rx="8" fill="#fcfbf8" stroke="#9aa3b8" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="724" y="220" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.2" font-weight="700" fill="#252b54">无令牌恶魔（侧翼包抄）</text>
+  <text x="724" y="239" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.8" fill="#5d6070">不干站着：改走位、追近、维持尸潮感</text>
+
+  <!-- Demon Card 3 -->
+  <rect x="610" y="268" width="228" height="58" rx="8" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.4"/>
+  <text x="724" y="290" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.2" font-weight="700" fill="#e44b3c">前排高优先恶魔（立刻夺牌）</text>
+  <text x="724" y="309" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.8" fill="#5d6070">贴近玩家时直接抢牌，维持正面危急感</text>
+
+  <!-- Arrows between Middle and Right -->
+  <line x1="554" y1="112" x2="604" y2="152" stroke="#2e6b52" stroke-width="1.8" marker-end="url(#arrow-sage)"/>
+  <line x1="604" y1="297" x2="560" y2="297" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arrow-coral)"/>
+  <text x="576" y="288" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.2" font-weight="700" fill="#e44b3c">触发</text>
+
+  <!-- BOTTOM GUARDRAIL BAR -->
+  <rect x="26" y="354" width="404" height="64" rx="9" fill="#fff1ed" stroke="#f2c6bc" stroke-width="1.3"/>
+  <text x="42" y="378" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#e44b3c">对照实验：关闭令牌池（Tokens Off）</text>
+  <text x="42" y="400" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.2" fill="#5d6070">所有恶魔同步攻击 → 瞬间沦为无法靠身法化解的弹幕地狱</text>
+
+  <rect x="450" y="354" width="404" height="64" rx="9" fill="#eef2fa" stroke="#c9d3eb" stroke-width="1.3"/>
+  <text x="466" y="378" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">联动保护：壮烈击杀期间的 AI 暂停</text>
+  <text x="466" y="400" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.2" fill="#5d6070">处决演出中禁止其他恶魔发起新攻击，保障玩家贴脸回血收益</text>
+</svg>

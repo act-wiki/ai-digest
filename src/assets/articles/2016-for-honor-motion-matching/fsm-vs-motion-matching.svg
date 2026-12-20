@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" role="img" aria-label="传统状态机与混合树方案对比 Motion Matching 架构示意图：左侧展示切片动画与意大利面条式状态连线的维护困境，右侧展示保留 5 到 10 分钟连续原始动捕、叠加声明式玩法标签并由运行时特征搜索驱动的新范式">
+  <defs>
+    <marker id="mm-arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#252b54"/>
+    </marker>
+    <marker id="mm-arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="mm-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2b7a5b"/>
+    </marker>
+    <style>
+      text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Outer Paper Card -->
+  <rect x="10" y="10" width="860" height="410" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="34" y="44" font-size="18" font-weight="700" fill="#252b54">动画架构范式转移：传统 FSM / 混合树 vs Motion Matching</text>
+  <text x="34" y="66" font-size="12" fill="#5d6070">从「手工切碎动画并编织状态转换图」转向「保留连续动捕 + 声明式标签 + 运行时最近邻检索」</text>
+
+  <!-- LEFT PANEL: Traditional FSM + Blend Trees -->
+  <rect x="30" y="84" width="398" height="320" rx="10" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.2"/>
+  <rect x="30" y="84" width="398" height="34" rx="10" fill="#fff1ed"/>
+  <rect x="30" y="106" width="398" height="12" fill="#fff1ed"/>
+  <text x="46" y="106" font-size="13.5" font-weight="700" fill="#c9382a">传统方案：FSM 状态机 + 参数混合树</text>
+
+  <!-- Fragmented Clips -->
+  <rect x="46" y="130" width="366" height="46" rx="7" fill="#f5f2eb" stroke="#e0d8c8" stroke-width="1"/>
+  <text x="56" y="147" font-size="10.5" font-weight="700" fill="#252b54">原始动捕被切碎为大量微片段（Micro-Clips）：</text>
+  <g font-size="9.5" fill="#5d6070">
+    <rect x="56" y="153" width="52" height="17" rx="3" fill="#ffffff" stroke="#d4cbb8"/>
+    <text x="82" y="165" text-anchor="middle">起跑</text>
+    <rect x="114" y="153" width="58" height="17" rx="3" fill="#ffffff" stroke="#d4cbb8"/>
+    <text x="143" y="165" text-anchor="middle">45° 转向</text>
+    <rect x="178" y="153" width="58" height="17" rx="3" fill="#ffffff" stroke="#d4cbb8"/>
+    <text x="207" y="165" text-anchor="middle">90° 转向</text>
+    <rect x="242" y="153" width="60" height="17" rx="3" fill="#ffffff" stroke="#d4cbb8"/>
+    <text x="272" y="165" text-anchor="middle">180° 折返</text>
+    <rect x="308" y="153" width="94" height="17" rx="3" fill="#ffffff" stroke="#d4cbb8"/>
+    <text x="355" y="165" text-anchor="middle">急停 / 侧步...</text>
+  </g>
+
+  <!-- Spaghetti State Machine Diagram -->
+  <g transform="translate(46, 188)">
+    <rect x="0" y="0" width="366" height="118" rx="7" fill="#fcfbf8" stroke="#f0c5bc" stroke-width="1"/>
+    <!-- Tangled transition lines -->
+    <path d="M 74 30 L 154 30" stroke="#e44b3c" stroke-width="1.2" marker-end="url(#mm-arr-coral)"/>
+    <path d="M 214 30 L 292 30" stroke="#e44b3c" stroke-width="1.2" marker-end="url(#mm-arr-coral)"/>
+    <path d="M 74 88 L 154 88" stroke="#e44b3c" stroke-width="1.2" marker-end="url(#mm-arr-coral)"/>
+    <path d="M 214 88 L 292 88" stroke="#e44b3c" stroke-width="1.2" marker-end="url(#mm-arr-coral)"/>
+    <path d="M 48 44 L 48 72" stroke="#e44b3c" stroke-width="1.2" marker-end="url(#mm-arr-coral)"/>
+    <path d="M 184 44 L 184 72" stroke="#e44b3c" stroke-width="1.2" marker-end="url(#mm-arr-coral)"/>
+    <path d="M 320 44 L 320 72" stroke="#e44b3c" stroke-width="1.2" marker-end="url(#mm-arr-coral)"/>
+    <!-- Crossing diagonals -->
+    <path d="M 72 42 L 156 76" stroke="#c9382a" stroke-width="1.1" stroke-dasharray="3 2"/>
+    <path d="M 156 42 L 72 76" stroke="#c9382a" stroke-width="1.1" stroke-dasharray="3 2"/>
+    <path d="M 212 42 L 294 76" stroke="#c9382a" stroke-width="1.1" stroke-dasharray="3 2"/>
+    <path d="M 294 42 L 212 76" stroke="#c9382a" stroke-width="1.1" stroke-dasharray="3 2"/>
+    <path d="M 74 22 Q 184 2, 294 22" fill="none" stroke="#e44b3c" stroke-width="1.1" stroke-dasharray="4 2"/>
+    <path d="M 74 96 Q 184 114, 294 96" fill="none" stroke="#e44b3c" stroke-width="1.1" stroke-dasharray="4 2"/>
+
+    <!-- Nodes -->
+    <rect x="18" y="18" width="56" height="24" rx="5" fill="#ffffff" stroke="#252b54" stroke-width="1.2"/>
+    <text x="46" y="34" font-size="10.5" font-weight="700" fill="#252b54" text-anchor="middle">Idle</text>
+
+    <rect x="156" y="18" width="56" height="24" rx="5" fill="#ffffff" stroke="#252b54" stroke-width="1.2"/>
+    <text x="184" y="34" font-size="10.5" font-weight="700" fill="#252b54" text-anchor="middle">Start</text>
+
+    <rect x="294" y="18" width="56" height="24" rx="5" fill="#ffffff" stroke="#252b54" stroke-width="1.2"/>
+    <text x="322" y="34" font-size="10.5" font-weight="700" fill="#252b54" text-anchor="middle">Run</text>
+
+    <rect x="18" y="74" width="56" height="24" rx="5" fill="#ffffff" stroke="#252b54" stroke-width="1.2"/>
+    <text x="46" y="90" font-size="10.5" font-weight="700" fill="#252b54" text-anchor="middle">Stop</text>
+
+    <rect x="156" y="74" width="56" height="24" rx="5" fill="#ffffff" stroke="#252b54" stroke-width="1.2"/>
+    <text x="184" y="90" font-size="10.5" font-weight="700" fill="#252b54" text-anchor="middle">Turn</text>
+
+    <rect x="294" y="74" width="56" height="24" rx="5" fill="#ffffff" stroke="#252b54" stroke-width="1.2"/>
+    <text x="322" y="90" font-size="10.5" font-weight="700" fill="#252b54" text-anchor="middle">Strafe</text>
+
+    <rect x="108" y="49" width="150" height="20" rx="4" fill="#fff1ed" stroke="#e44b3c" stroke-width="1"/>
+    <text x="183" y="63" font-size="10" font-weight="700" fill="#c9382a" text-anchor="middle">意大利面条式状态转换网</text>
+  </g>
+
+  <!-- Left Bottom Pain Points -->
+  <rect x="46" y="316" width="366" height="76" rx="7" fill="#fff1ed" stroke="#f0c5bc" stroke-width="1"/>
+  <text x="58" y="335" font-size="11" fill="#c9382a">× 动画师深陷手工剪辑、条件连线与混合树维护</text>
+  <text x="58" y="356" font-size="11" fill="#c9382a">× 参数混合易引发滑步、脚步打结与僵硬转向</text>
+  <text x="58" y="377" font-size="11" fill="#c9382a">× 动作种类每增加一维，状态转换边呈组合级膨胀</text>
+
+  <!-- RIGHT PANEL: Motion Matching -->
+  <rect x="444" y="84" width="406" height="320" rx="10" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.2"/>
+  <rect x="444" y="84" width="406" height="34" rx="10" fill="#eef6f2"/>
+  <rect x="444" y="106" width="406" height="12" fill="#eef6f2"/>
+  <text x="460" y="106" font-size="13.5" font-weight="700" fill="#2b7a5b">新范式：Motion Matching（声明式数据驱动）</text>
+
+  <!-- Continuous Raw Mocap Strip -->
+  <rect x="460" y="130" width="374" height="50" rx="7" fill="#eef2fa" stroke="#c7d2ea" stroke-width="1"/>
+  <text x="472" y="148" font-size="11" font-weight="700" fill="#252b54">5–10 分钟连续原始动捕长镜头（保持自然重心与步态）</text>
+  <!-- Continuous timeline wave -->
+  <rect x="472" y="156" width="350" height="16" rx="4" fill="#ffffff" stroke="#b9c6e2" stroke-width="1"/>
+  <path d="M 476 164 Q 492 158, 508 164 T 540 164 T 572 164 T 604 164 T 636 164 T 668 164 T 700 164 T 732 164 T 764 164 T 796 164 T 818 164" fill="none" stroke="#252b54" stroke-width="1.5"/>
+  <!-- Selected frame highlight -->
+  <rect x="614" y="156" width="12" height="16" fill="#e44b3c" fill-opacity="0.8"/>
+
+  <line x1="647" y1="180" x2="647" y2="196" stroke="#252b54" stroke-width="1.8" marker-end="url(#mm-arr-indigo)"/>
+
+  <!-- Declarative Gameplay Markup Layer -->
+  <rect x="460" y="200" width="374" height="48" rx="7" fill="#f5f2eb" stroke="#dfd7c6" stroke-width="1"/>
+  <text x="472" y="218" font-size="11" font-weight="700" fill="#252b54">叠加轻量声明式玩法标签（Markup）：</text>
+  <g font-size="10" font-weight="700" fill="#252b54">
+    <rect x="472" y="224" width="76" height="18" rx="9" fill="#ffffff" stroke="#c7d2ea"/>
+    <text x="510" y="237" text-anchor="middle">防御架势</text>
+    <rect x="556" y="224" width="76" height="18" rx="9" fill="#ffffff" stroke="#c7d2ea"/>
+    <text x="594" y="237" text-anchor="middle">锁定状态</text>
+    <rect x="640" y="224" width="84" height="18" rx="9" fill="#ffffff" stroke="#c7d2ea"/>
+    <text x="682" y="237" text-anchor="middle">攻击/受击</text>
+    <rect x="732" y="224" width="90" height="18" rx="9" fill="#ffffff" stroke="#c7d2ea"/>
+    <text x="777" y="237" text-anchor="middle">武器与英雄</text>
+  </g>
+
+  <line x1="647" y1="248" x2="647" y2="264" stroke="#252b54" stroke-width="1.8" marker-end="url(#mm-arr-indigo)"/>
+
+  <!-- Runtime Search Box -->
+  <rect x="460" y="268" width="374" height="38" rx="7" fill="#252b54"/>
+  <text x="647" y="286" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">运行时最近邻特征检索（姿态 + 未来轨迹 → 最低代价帧）</text>
+  <text x="647" y="300" font-size="9.5" fill="#d5dcf2" text-anchor="middle">用工程化的贪心近邻检索替代复杂的连续数学优化</text>
+
+  <!-- Right Bottom Benefits & Trade-offs -->
+  <rect x="460" y="316" width="374" height="76" rx="7" fill="#eef6f2" stroke="#badec9" stroke-width="1"/>
+  <text x="472" y="335" font-size="11" fill="#2b7a5b">✓ 免去手工制作 45°/90°/180° 转向切片与过渡图</text>
+  <text x="472" y="356" font-size="11" fill="#2b7a5b">✓ 完整保留动捕重心转移，近战步法自然且响应灵敏</text>
+  <text x="472" y="377" font-size="11" fill="#5d6070">△ 代价转移：依赖高质量连续动捕、权重调优与更大内存</text>
+</svg>
