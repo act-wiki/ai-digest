@@ -1,0 +1,128 @@
+---
+import { ARTICLE_CATEGORY_MAP } from '../lib/content-schema.mjs';
+
+interface Props {
+  category?: string;
+  tags?: { label: string; icon?: string }[];
+  size?: 'sm' | 'md';
+}
+
+const { category, tags = [], size = 'sm' } = Astro.props;
+const catIcon = category ? ARTICLE_CATEGORY_MAP[category]?.icon : undefined;
+const hasContent = Boolean(category || tags.length > 0);
+---
+
+{hasContent && (
+  <div class:list={['tax-row', `tax-${size}`]}>
+    {category && (
+      <span class="tax-cat">
+        {catIcon && <span class="tax-icon" aria-hidden="true">{catIcon}</span>}
+        <span>{category}</span>
+      </span>
+    )}
+    {category && tags.length > 0 && <span class="tax-sep" aria-hidden="true"></span>}
+    {tags.length > 0 && (
+      <span class="tax-tags">
+        {tags.map((t) => (
+          <span class="tax-tag">
+            {t.icon && <span class="tax-icon" aria-hidden="true">{t.icon}</span>}
+            <span>{t.label}</span>
+          </span>
+        ))}
+      </span>
+    )}
+  </div>
+)}
+
+<style>
+  .tax-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 0;
+  }
+  .tax-sm {
+    margin-top: 12px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  .tax-md {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  /* 独立主分类：柔和墨染实底 + 小方圆角 + 稳重字重，不额外引入刺眼强调色 */
+  .tax-cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    border-radius: 6px;
+    background: var(--cat-bg);
+    color: var(--cat-ink);
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    line-height: 1.35;
+  }
+  .tax-sm .tax-cat {
+    font-size: 11px;
+    padding: 3px 8px;
+  }
+  .tax-md .tax-cat {
+    font-size: 12px;
+    padding: 4px 10px;
+  }
+
+  /* 分类与标签间的极细竖线标尺 */
+  .tax-sep {
+    width: 1px;
+    height: 11px;
+    background: var(--line);
+    flex-shrink: 0;
+  }
+  .tax-md .tax-sep {
+    height: 13px;
+  }
+
+  /* 轻量属性标签：透底 + 极细描边 + 全圆角胶囊，退后半步衬托主分类 */
+  .tax-tags {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+  }
+  .tax-sm .tax-tags {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  .tax-md .tax-tags {
+    flex-wrap: wrap;
+  }
+  .tax-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    border-radius: var(--r-pill);
+    background: transparent;
+    border: 1px solid var(--tag-border);
+    color: var(--muted);
+    font-weight: 400;
+    line-height: 1.35;
+  }
+  .tax-sm .tax-tag {
+    font-size: 11px;
+    padding: 2px 8px;
+  }
+  .tax-md .tax-tag {
+    font-size: 12px;
+    padding: 3px 10px;
+  }
+
+  .tax-icon {
+    font-size: 0.95em;
+    line-height: 1;
+  }
+</style>

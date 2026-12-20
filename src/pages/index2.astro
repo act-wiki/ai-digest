@@ -1,11 +1,15 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { ARTICLE_CATEGORY_MAP } from '../lib/content-schema.mjs';
 
 const entries = (await getCollection('docs'))
   .filter((e) => e.id !== 'index.mdx' && !e.id.endsWith('/index.mdx'))
   .map((e) => {
     const d = e.data;
+    const cat = d.article.category;
+    const catMeta = cat ? ARTICLE_CATEGORY_MAP[cat] : undefined;
+    const category = cat ? `${catMeta?.icon ? catMeta.icon + ' ' : ''}${cat}` : '';
     const tags = (d.article.tags ?? [])
       .map((t) => `${t.icon ? t.icon + ' ' : ''}${t.label}`)
       .join(' / ');
@@ -14,6 +18,7 @@ const entries = (await getCollection('docs'))
       .join(' / ');
     return {
       title: d.article.title,
+      category,
       insight: d.article.insight ?? d.description ?? '',
       tags,
       author,
@@ -43,7 +48,8 @@ const entries = (await getCollection('docs'))
           <tr><th>中文标题</th><td><span class="title-hl">{e.title}</span></td></tr>
           <tr><th>作者</th><td>{e.author}</td></tr>
           <tr><th>内容简介</th><td>{e.insight}</td></tr>
-          <tr><th>标签</th><td>{e.tags}</td></tr>
+          <tr><th>分类</th><td>{e.category}</td></tr>
+          <tr><th>标签</th><td>{e.tags || '—'}</td></tr>
           <tr><th>原文标题</th><td>{e.sourceTitle}</td></tr>
           <tr><th>原链接</th><td>{e.url ? <a href={e.url} target="_blank" rel="noopener">{e.url}</a> : ''}</td></tr>
           <tr><th>知识库总结</th><td><a data-kb-link href={e.kbPath}>{e.kbPath}</a></td></tr>

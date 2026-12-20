@@ -25,7 +25,10 @@
   --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   --surface-blur: 18px;
 
-  /* —— 标签 / 引用 / 链接 / 章节徽章 —— */
+  /* —— 标签 / 分类 / 引用 / 链接 / 章节徽章 —— */
+  --cat-bg: rgba(37, 43, 84, 0.09);
+  --cat-ink: var(--primary);
+  --tag-border: rgba(37, 43, 84, 0.14);
   --chip-bg: rgba(37, 43, 84, 0.055);
   --chip-border: rgba(37, 43, 84, 0.09);
   --chip-ink: #4f5368;
@@ -102,6 +105,9 @@
   --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
   --surface-blur: 22px;
 
+  --cat-bg: rgba(216, 225, 255, 0.13);
+  --cat-ink: var(--primary);
+  --tag-border: rgba(226, 234, 255, 0.16);
   --chip-bg: rgba(226, 234, 255, 0.065);
   --chip-border: rgba(226, 234, 255, 0.11);
   --chip-ink: #b2bbd1;
@@ -161,6 +167,9 @@
     --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
     --surface-blur: 22px;
 
+    --cat-bg: rgba(216, 225, 255, 0.13);
+    --cat-ink: var(--primary);
+    --tag-border: rgba(226, 234, 255, 0.16);
     --chip-bg: rgba(226, 234, 255, 0.065);
     --chip-border: rgba(226, 234, 255, 0.11);
     --chip-ink: #b2bbd1;

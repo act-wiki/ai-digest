@@ -5,9 +5,9 @@ export const ARTICLE_CATEGORIES = [
   { name: '战斗系统', icon: '⚔️' },
   { name: '游戏 AI', icon: '🤖' },
   { name: '动画手感', icon: '💥' },
-  { name: '镜头视觉', icon: '🎥' },
-  { name: '关卡引导', icon: '🗺️' },
-  { name: '设计方法', icon: '🧭' },
+  { name: '美学表现', icon: '🎨' },
+  { name: '关卡设计', icon: '🗺️' },
+  { name: '设计理论', icon: '🧭' },
 ];
 
 export const ARTICLE_CATEGORY_NAMES = ARTICLE_CATEGORIES.map((c) => c.name);

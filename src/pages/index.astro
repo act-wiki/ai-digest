@@ -2,7 +2,8 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SourceMeta from '../components/SourceMeta.astro';
-import { ARTICLE_CATEGORIES, ARTICLE_CATEGORY_MAP } from '../lib/content-schema.mjs';
+import TaxonomyRow from '../components/TaxonomyRow.astro';
+import { ARTICLE_CATEGORIES } from '../lib/content-schema.mjs';
 
 const entries = (await getCollection('docs'))
   .filter((e) => e.id !== 'index.mdx' && !e.id.endsWith('/index.mdx'))
@@ -45,7 +46,7 @@ const categories = ARTICLE_CATEGORIES
   <div class="wrap">
     <header class="hero">
       <h1><span class="title-hl">动作游戏设计知识库.AI驱动</span></h1>
-      <p class="sub">本站是由AI驱动整理的动作游戏设计知识库：把 GDC、CEDEC、Game AI Pro 等专业分享提炼成带「一句话结论」与精简标签的速览笔记，覆盖战斗、AI、动画、镜头与关卡等主题。每篇都附原始出处与参考链接，左侧支持在「按时间」与「按分类」之间一键切换排布。AI 整理未必全对，但足够高效，希望对读者有所帮助。</p>
+      <p class="sub">本站是由AI驱动整理的动作游戏设计知识库：把 GDC、CEDEC、Game AI Pro 等专业分享提炼成带「一句话结论」与精简标签的速览笔记，覆盖战斗、AI、动画、美学、关卡与理论等主题。每篇都附原始出处与参考链接，左侧支持在「按时间」与「按分类」之间一键切换排布。AI 整理未必全对，但足够高效，希望对读者有所帮助。</p>
     </header>
 
     <div class="mobile-toggle-wrap">
@@ -86,10 +87,7 @@ const categories = ARTICLE_CATEGORIES
                 <div class="title">{d.wip && <span class="wip-badge">🚧 施工中</span>}<span class="title-text"><span class="title-hl">{d.t}</span></span></div>
                 <div class="hook">{d.h}</div>
               </div>
-              <div class="chiprow">
-                {d.c && <span class="chip">{ARTICLE_CATEGORY_MAP[d.c]?.icon ? `${ARTICLE_CATEGORY_MAP[d.c].icon} ` : ''}{d.c}</span>}
-                {d.g.map((g) => <span class="chip">{g.icon ? `${g.icon} ` : ''}{g.label}</span>)}
-              </div>
+              <TaxonomyRow category={d.c} tags={d.g} size="sm" />
             </div>
           </a>)}
         </div>
@@ -704,23 +702,6 @@ const categories = ARTICLE_CATEGORIES
     min-height: 0;
     -webkit-mask-image: linear-gradient(#000 58%, transparent);
     mask-image: linear-gradient(#000 58%, transparent);
-  }
-  .art .chiprow {
-    display: flex;
-    flex-wrap: nowrap;
-    gap: 5px;
-    margin-top: 12px;
-    overflow: hidden;
-  }
-  .art .chip {
-    font-size: 11px;
-    padding: 3px 9px;
-    border-radius: var(--r-pill);
-    background: var(--chip-bg);
-    border: 1px solid var(--chip-border);
-    color: var(--chip-ink);
-    flex-shrink: 0;
-    white-space: nowrap;
   }
 
   @media (prefers-reduced-motion: reduce) {
