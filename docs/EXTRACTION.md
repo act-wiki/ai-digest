@@ -28,9 +28,9 @@
 
 `###` 标题及其后续段落、列表、表格和图片会统一呈现为一张观点卡片，到下一个同级或更高级标题、分隔线或独立引用块结束。正文按内容需要选择段落或列表，无需为背景连续而强行改成列表。
 
-不再在正文中另设 `## 总结` 章节或书写 `*图：本文示意...*` 说明文字，改为由页面模板统一渲染：
-1. **全文总览 SVG**：存放于 `src/assets/articles/<slug>/diagram.svg`，页面模板自动渲染在信息卡片（`.info`）之后、正文（`.prose`）之前；
-2. **一句话总结**：写入 frontmatter `article.summary`，页面模板渲染为独立暖色卡片（`.article-summary`），位于正文（`.prose`）之后、`generation` 之前。
+不再在正文中另设 `## 总结` 章节或书写 `*图：本文示意...*` 说明文字，改为由页面模板在正文（`.prose`）之后、`generation` 之前统一渲染 `#summary-recap` 区块，并在右侧目录自动追加「一句话总结&一图流回顾」入口：
+1. **一句话总结**：写入 frontmatter `article.summary`，渲染为独立暖色卡片（`.article-summary`）；
+2. **一图流总览 SVG**：存放于 `src/assets/articles/<slug>/diagram.svg`，紧跟在一句话总结下方渲染（`.article-overview`）。
 
 若未来在明确批准下需要可操作的检查问题，使用以下纯 Markdown 格式，页面会自动呈现暖色自查卡片与逐项方框。方框为阅读标记，不表示可交互或已完成。
 

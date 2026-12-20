@@ -35,7 +35,7 @@
 | `status` | `done` \| `wip` | ✅ | 兼容 `wip`；新收录仅发布 `done` |
 | `article.title` | string | ✅ | 中文标题（如 `街霸 5 的美术设计思路`） |
 | `article.insight` | string | 推荐 | **一级信息 Hook**：一句话结论 |
-| `article.summary` | string | 推荐 | **文末一句话总结**：渲染为独立 `.article-summary` 卡片（位于正文 `.prose` 后、`generation` 前） |
+| `article.summary` | string | 推荐 | **文末一句话总结**：与总览图一同渲染在 `.prose` 后、`generation` 前的 `#summary-recap` 区块，并自动加入目录项「一句话总结&一图流回顾」 |
 | `article.tags` | object[] | 推荐 | `[{ label, icon? }]`，推荐 2~3 个，最多 3 个标签；`icon` 为可选 emoji |
 | `source.title` | string | | 原标题（演讲标题 / 文章标题） |
 | `source.author` | string | | 作者 / 分享人 |
@@ -65,7 +65,7 @@
 
 以下规则来自 GPT-6 Astra 曾犯过的错误，任何新模型动笔前必须逐条遵守：
 
-1. **格式是硬约束，不是建议**：正文用 `## 分节 + ### 小节 + - **加粗**: 细节`，不在正文中另立 `## 总结` 章节，也不写 `*图：本文示意...*` 图注。全文知识总览 SVG 统一放 `src/assets/articles/<slug>/diagram.svg`（页面模板自动渲染在信息卡片 `.info` 后、正文 `.prose` 前）；一句话总结写入 frontmatter `article.summary`（页面模板渲染为独立 `.article-summary` 块，位于 `.prose` 后、`generation` 前）。动笔前先读 ≥3 篇已收录标杆文章逐条对齐；禁止用段落式散文、表格式或清单式替代要点式结构。
+1. **格式是硬约束，不是建议**：正文用 `## 分节 + ### 小节 + - **加粗**: 细节`，不在正文中另立 `## 总结` 章节，也不写 `*图：本文示意...*` 图注。一句话总结写入 frontmatter `article.summary`，全文一图流总览 SVG 统一放 `src/assets/articles/<slug>/diagram.svg`；页面模板将两者合并渲染在 `.prose` 后、`generation` 前的 `#summary-recap` 区块（先一句话总结、后总览 SVG），并在右侧目录自动追加「一句话总结&一图流回顾」。动笔前先读 ≥3 篇已收录标杆文章逐条对齐；禁止用段落式散文、表格式或清单式替代要点式结构。
 2. **不得自行发明约定**：新增结尾样式、正文标记（如「设计自查」「本文归纳」）、frontmatter 字段、目录分类，必须先提给主对话/用户，获批后**全局一致**落地，禁止只改一部分。
 3. **信息密度不降级**：保留失败方案、具体条件、实现步骤、代价与反例；宁可长，不可略（历史教训：曾把复杂分享压成三个小节、漏掉细节）。
 4. **收录边界**：只收与动作设计直接相关的内容（战斗、关卡、动画、AI、手感、可读性等）；持续集成、背景美术、引擎技术等过泛主题不收录。

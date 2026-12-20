@@ -32,7 +32,11 @@ const summary = d.article.summary;
 const tags = d.article.tags ?? [];
 const slugLeaf = entry.slug.split('/').pop() ?? '';
 const overviewDiagram = diagramBySlug.get(slugLeaf);
-const tocItems = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+const hasRecap = Boolean(summary || overviewDiagram);
+const tocItems = [
+  ...headings.filter((h) => h.depth >= 2 && h.depth <= 3),
+  ...(hasRecap ? [{ depth: 2, slug: 'summary-recap', text: '一句话总结&一图流回顾' }] : []),
+];
 ---
 
 <Base title={title} description={d.description}>
@@ -50,25 +54,29 @@ const tocItems = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
         />
         <Hook insight={d.article.insight} />
         <InfoCard source={d.source} references={d.references} />
-        {overviewDiagram && (
-          <div class="article-overview">
-            <img
-              src={overviewDiagram.src}
-              width={overviewDiagram.width}
-              height={overviewDiagram.height}
-              alt={`${title} — 全文知识总览`}
-              loading="eager"
-              decoding="async"
-            />
-          </div>
-        )}
         <div class="prose">
           <Content />
         </div>
-        {summary && (
-          <div class="article-summary">
-            <p>✦ 一句话总结：{summary}</p>
-          </div>
+        {hasRecap && (
+          <section id="summary-recap" class="article-recap" aria-label="一句话总结与一图流回顾">
+            {summary && (
+              <div class="article-summary">
+                <p>✦ 一句话总结：{summary}</p>
+              </div>
+            )}
+            {overviewDiagram && (
+              <div class="article-overview">
+                <img
+                  src={overviewDiagram.src}
+                  width={overviewDiagram.width}
+                  height={overviewDiagram.height}
+                  alt={`${title} — 一图流回顾`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            )}
+          </section>
         )}
         {d.generation && (
           <p class="generation"><em>{d.generation}</em></p>
@@ -104,19 +112,11 @@ const tocItems = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 </script>
 
 <style>
-  .article-overview {
-    margin: 18px 0 0;
-  }
-  .article-overview img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--r-card);
-    border: 1px solid var(--surface-border);
-    box-shadow: var(--shadow-card);
+  .article-recap {
+    margin: 28px 0 0;
+    scroll-margin-top: 32px;
   }
   .article-summary {
-    margin: 24px 0 0;
     padding: 16px 20px;
     border-radius: var(--r-card);
     background: var(--quote-bg);
@@ -127,6 +127,17 @@ const tocItems = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
   }
   .article-summary p {
     margin: 0;
+  }
+  .article-overview {
+    margin: 14px 0 0;
+  }
+  .article-overview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-card);
+    border: 1px solid var(--surface-border);
+    box-shadow: var(--shadow-card);
   }
   .generation {
     margin: 24px 0 0;
