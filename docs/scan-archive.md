@@ -2,7 +2,7 @@
 
 [返回收录待办](scan-todo.md)
 
-更新日期：2026-12-20。共 77 篇完成文章：2026-09-20 基线 70 篇，2026-12-20 新增 7 篇（并新建 `naughty-dog/` 专属目录迁入 2 篇旧文）；资料不足的主题仅留在[待办](scan-todo.md)，不计入本归档。历史正文没有在本轮重新核实，新增笔记在各文中说明资料范围。工作室分组仅用于查找，同公司别名统一；达到 3 篇的公司归入专属目录，其余会议文章放在 `gdc`、`cedec` 目录。
+更新日期：2026-12-20。共 86 篇完成文章：2026-09-20 基线 70 篇，2026-12-20 累计新增 16 篇（首轮 7 篇并新建 `naughty-dog/` 专属目录迁入 2 篇旧文；次轮补齐 9 篇 P1 经典与近期分享，均配一图流总览 SVG）；资料不足的主题仅留在[待办](scan-todo.md)，不计入本归档。历史正文没有在本轮重新核实，新增笔记在各文中说明资料范围。工作室分组仅用于查找，同公司别名统一；达到 3 篇的公司归入专属目录，其余会议文章放在 `gdc`、`cedec` 目录。
 
 这里也保留早期较宽范围的历史文章，方便去重；是否继续扩展同类主题，仍以当前 [收录范围](EXTRACTION.md) 为准。本轮不删除这些正文。
 
@@ -21,6 +21,7 @@
 - [x] 2018 · [《怪物猎人：世界》事后剖析：通过原型与迭代进行概念设计](../src/content/docs/capcom/2018-monster-hunter-world.mdx)
 - [x] 2018 · [从场景与怪物的制作工程解读《怪物猎人：世界》的游戏设计](../src/content/docs/cedec/tokuda-mhw-design.mdx)
 - [x] 2019 · [《鬼泣5》：打造一款出类拔萃的动作游戏](../src/content/docs/capcom/2019-dmc5.mdx)
+- [x] 2024 · [《街头霸王 6》拟人化 CPU：用「战术 · 作战 · 执行能力」拆解人类对战行为](../src/content/docs/capcom/2024-sf6-cpu-ai.mdx)
 - [x] 2025 · [《怪物猎人》从世界到荒野：让动作更流畅，也更容易理解](../src/content/docs/capcom/2025-monster-hunter-action-evolution.mdx)
 - [x] 2025 · [《街霸6》「虚拟劲敌」：模仿玩家失误、自然成长的 AI 对手](../src/content/docs/capcom/2025-sf6-ai.mdx)
 
@@ -72,6 +73,7 @@
 - [x] 2017 · [《塞尔达传说 旷野之息》：打破系列惯例](../src/content/docs/nintendo/2017-zelda-botw.mdx)
 - [x] 2017 · [《旷野之息》：让绕路成为玩家自己的选择](../src/content/docs/nintendo/2017-botw-field-guidance.mdx)
 - [x] 2024 · [《王国之泪》：物理交互与声音反馈](../src/content/docs/nintendo/2024-totk-physics-sound.mdx)
+- [x] 2024 · [《超级马力欧兄弟 惊奇》：用 2,000 张便签与徽章重燃 2D 横版惊喜](../src/content/docs/nintendo/2024-mario-wonder-2d.mdx)
 
 ## PlatinumGames
 
@@ -86,6 +88,7 @@
 - [x] 2019 · [《战神》阿特柔斯：接住玩家动作的伙伴 AI](../src/content/docs/santa-monica/2019-gow-atreus-companion.mdx)
 - [x] 2019 · [《战神》：为新视角而进化的战斗系统](../src/content/docs/santa-monica/2019-gow-combat.mdx)
 - [x] 2019 · [《战神》：为更有人性的奎托斯重塑动作](../src/content/docs/santa-monica/2019-gow-animation-reinvention.mdx)
+- [x] 2019 · [《战神（2018）》：利维坦之斧如何重构越肩视角下的近远程战斗循环](../src/content/docs/santa-monica/2019-gow-leviathan-axe.mdx)
 - [x] 2019 · [重新定义《战神》](../src/content/docs/santa-monica/2019-gow-reboot.mdx)
 - [x] 2023 · [《战神：诸神黄昏》：为续作准备 AI 系统](../src/content/docs/santa-monica/2023-gow-ai.mdx)
 - [x] 2023 · [《战神：诸神黄昏》：战斗无障碍——降门槛而不损深度](../src/content/docs/santa-monica/2023-gowr-accessibility.mdx)
@@ -181,3 +184,24 @@
 ## NeoBards Entertainment
 
 - [x] 2026 · [《寂静岭 f》：没有枪械，怎样保留恐怖战斗的紧张感](../src/content/docs/gdc/2026-silent-hill-f-melee.mdx)
+
+## Afterburner Studios
+
+- [x] 2022 · [《Dreamscaper》：3 人独立小团队如何做出高质感动作战斗](../src/content/docs/gdc/2022-dreamscaper-combat.mdx)
+
+## Bungie
+
+- [x] 2008 · [《光环 3》AI Objectives：用声明式任务树指挥大规模战场](../src/content/docs/gdc/2008-halo3-ai-objectives.mdx)
+- [x] 2010 · [《光环 3》狙击枪 0.5→0.7 秒：数值平衡里的「强度旋钮」与「节奏旋钮」](../src/content/docs/gdc/2010-halo3-sniper-tuning.mdx)
+
+## grapefrukt & Kloonigames
+
+- [x] 2012 · [《Juice It or Lose It》：给极简原型逐层注入「多汁」操作反馈](../src/content/docs/gdc/2012-juice-it-or-lose-it.mdx)
+
+## Monolith Productions
+
+- [x] 2006 · [《F.E.A.R.》：三状态与实时规划，如何造出「极聪明」的战术小队 AI](../src/content/docs/gdc/2006-fear-goap-ai.mdx)
+
+## Untame
+
+- [x] 2015 · [《回卷》：2D 横版动作游戏镜头的理论与实践](../src/content/docs/gdc/2015-scroll-back-2d-cameras.mdx)

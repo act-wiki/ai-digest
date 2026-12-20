@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《超级马力欧兄弟 惊奇》：重塑 2D 横版惊喜的创意漏斗与系统扩展</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">无早期死线的全员便签发散 + 有前兆的「大变化」筛选 + 徽章动词与零压力异步社交</text>
+
+    <!-- Left Panel: Wonder Ideas Funnel -->
+    <rect x="30" y="78" width="430" height="270" rx="11" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="30" y="78" width="430" height="30" rx="11" fill="#e44b3c"/>
+    <rect x="30" y="96" width="430" height="12" fill="#e44b3c"/>
+    <text x="46" y="98" font-size="12" font-weight="700" fill="#ffffff">惊奇创意漏斗：如何从 2,000 张便签筛出不割裂的「大变化」</text>
+
+    <!-- Funnel Stage 1 -->
+    <rect x="48" y="120" width="394" height="54" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="62" y="140" font-size="12" font-weight="700" fill="#e44b3c">1. 开放原型期：约 2,000 个全员便签脑洞</text>
+    <text x="62" y="160" font-size="10.5" fill="#252b54">前期不锁死排期、老兵与新人齐发散 → 诞生「会蠕动的水管」锚定大变化</text>
+
+    <line x1="245" y1="176" x2="245" y2="192" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+    <!-- Funnel Stage 2 -->
+    <rect x="64" y="196" width="362" height="66" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="78" y="216" font-size="12" font-weight="700" fill="#252b54">2. 两条硬筛选标尺（防止为了怪而怪）</text>
+    <text x="78" y="235" font-size="10.5" fill="#252b54">• <tspan font-weight="700">一句话说清</tspan>：概念纯粹、上手即懂无需复杂规则说明</text>
+    <text x="78" y="252" font-size="10.5" fill="#252b54">• <tspan font-weight="700">前置铺垫呼应</tspan>：前半关埋下敌人/环境线索，巨变不生硬</text>
+
+    <line x1="245" y1="264" x2="245" y2="280" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+    <!-- Funnel Stage 3 -->
+    <rect x="82" y="284" width="326" height="50" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="96" y="304" font-size="11.5" font-weight="700" fill="#2e6b52">3. 淘汰创意再回收：保留好玩的核</text>
+    <text x="96" y="322" font-size="10.5" fill="#252b54">砍掉违和的「真人比例马力欧」，救下近藤浩治口技做成隐藏徽章</text>
+
+    <!-- Right Panel: Two System Extensions -->
+    <rect x="476" y="78" width="374" height="270" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="476" y="78" width="374" height="30" rx="11" fill="#252b54"/>
+    <rect x="476" y="96" width="374" height="12" fill="#252b54"/>
+    <text x="492" y="98" font-size="12" font-weight="700" fill="#ffffff">双翼扩展：手感自定义 + 零压力异步陪伴</text>
+
+    <!-- Extension 1: Badges -->
+    <rect x="492" y="122" width="342" height="100" rx="8" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="506" y="143" font-size="12" font-weight="700" fill="#252b54">徽章系统（Badges）：可插拔的 2D 动作动词</text>
+    <text x="506" y="163" font-size="10.5" fill="#252b54">• 动作类（滑翔帽/爬墙/藤蔓）：打破 2D 固化跳跃节奏</text>
+    <text x="506" y="182" font-size="10.5" fill="#252b54">• 辅助类（防坠坑/吸币）：不弹降难度提示的体面兜底</text>
+    <text x="506" y="201" font-size="10.5" fill="#5d6070">• 达人/彩蛋类（如人声拟音）：兼顾高玩挑战与趣味重玩</text>
+
+    <!-- Extension 2: Async Online -->
+    <rect x="492" y="234" width="342" height="100" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="506" y="255" font-size="12" font-weight="700" fill="#2e6b52">异步联机：实时幻影 + 立牌复活</text>
+    <text x="506" y="275" font-size="10.5" fill="#252b54">• 同屏看到全球玩家半透明幻影，无物理互踩与抢屏压力</text>
+    <text x="506" y="294" font-size="10.5" fill="#252b54">• 失误变幽灵可碰幻影或险要处的「立牌」原地复活</text>
+    <text x="506" y="313" font-size="10.5" fill="#5d6070">• 把单人跑图变成互留善意、一起探秘的轻社交体验</text>
+
+    <!-- Bottom Summary Strip -->
+    <rect x="30" y="364" width="820" height="62" rx="10" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="48" y="387" font-size="12" font-weight="700" fill="#252b54">经典 IP 焕新的底层方法论</text>
+    <text x="48" y="408" font-size="11" fill="#252b54">• 先靠「无死线发散」打破系列惯性，再用「前兆铺垫」把疯狂变化织回关卡逻辑，最后用可选徽章与零摩擦联机照顾全谱系玩家</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>
