@@ -1,103 +1,107 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440">
   <defs>
-    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#252b54"/>
-    </marker>
-    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#e44b3c"/>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
     </marker>
   </defs>
 
-  <!-- Background Plate -->
-  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+  <!-- Outer Plate -->
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
 
   <!-- Header -->
-  <text x="32" y="38" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">AI 系统架构迁移：从 Lua 脚本到自研行为树（提速 3 倍以上）</text>
-  <text x="32" y="57" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">借换系统同步重构绕弯逻辑，以更快、更易调试的新管线支撑续作三类新需求</text>
-  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+  <text x="28" y="36" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="700" fill="#252b54">《战神：诸神黄昏》AI 重构：从 Lua 迁至自研行为树与续作三大支柱</text>
+  <text x="28" y="56" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">底层 Runtime 更慢却整体提速 &gt;3 倍（耗时 &lt; 1/3）：核心收益来自工程与设计联合可视化重构清除了历史绕弯逻辑</text>
+  <line x1="28" y1="66" x2="852" y2="66" stroke="#e4dfd5" stroke-width="1"/>
 
-  <!-- LEFT TOP: Old System (Lua) -->
-  <rect x="28" y="82" width="516" height="128" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.3"/>
-  <rect x="44" y="94" width="112" height="24" rx="5" fill="#e44b3c"/>
-  <text x="100" y="110" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">2018 旧系统：Lua</text>
-  <text x="168" y="111" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">核心痛点：性能瓶颈（换 Lua runtime 也无法根治）</text>
+  <!-- LEFT TOP: Old Lua System -->
+  <rect x="24" y="78" width="520" height="104" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.3"/>
+  <rect x="38" y="89" width="122" height="22" rx="5" fill="#e44b3c"/>
+  <text x="99" y="104" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">2018 旧系统：Lua</text>
+  <text x="172" y="104" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">性能是首要导火索 · 单换 Lua Runtime 治标不治本</text>
 
-  <!-- Pain point tags -->
-  <rect x="44" y="128" width="96" height="24" rx="5" fill="#ffffff" stroke="#f2c6be" stroke-width="1"/>
-  <text x="92" y="144" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">稳定性不足</text>
-  <rect x="150" y="128" width="96" height="24" rx="5" fill="#ffffff" stroke="#f2c6be" stroke-width="1"/>
-  <text x="198" y="144" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">调试困难</text>
-  <rect x="256" y="128" width="116" height="24" rx="5" fill="#ffffff" stroke="#f2c6be" stroke-width="1"/>
-  <text x="314" y="144" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">文件组织混乱</text>
-  <rect x="382" y="128" width="146" height="24" rx="5" fill="#ffffff" stroke="#e44b3c" stroke-width="1"/>
-  <text x="455" y="144" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">逻辑绕来绕去（主因）</text>
+  <!-- 4 Pain Points -->
+  <rect x="38" y="120" width="94" height="24" rx="5" fill="#ffffff" stroke="#f2c6be" stroke-width="1"/>
+  <text x="85" y="136" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">性能瓶颈</text>
 
-  <!-- Old Execution Time Bar -->
-  <text x="44" y="176" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">AI 运行耗时</text>
-  <rect x="126" y="162" width="340" height="20" rx="5" fill="#e44b3c" fill-opacity="0.85"/>
-  <text x="296" y="176" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">100% 基准耗时</text>
-  <text x="44" y="199" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">说明：即使单步解释执行效率高，历史累积的冗余绕弯逻辑仍拖垮整体表现</text>
+  <rect x="142" y="120" width="94" height="24" rx="5" fill="#ffffff" stroke="#f2c6be" stroke-width="1"/>
+  <text x="189" y="136" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">稳定性不足</text>
 
-  <!-- Migration Arrow Banner -->
-  <line x1="286" y1="210" x2="286" y2="242" stroke="#252b54" stroke-width="2" marker-end="url(#arr-dark)"/>
-  <rect x="108" y="216" width="356" height="22" rx="11" fill="#252b54"/>
-  <text x="286" y="231" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">工程 + 设计团队联合可视化迁移（借机整体重构）</text>
+  <rect x="246" y="120" width="94" height="24" rx="5" fill="#ffffff" stroke="#f2c6be" stroke-width="1"/>
+  <text x="293" y="136" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">调试困难</text>
 
-  <!-- LEFT BOTTOM: New System (Behavior Tree + Visual Scripting) -->
-  <rect x="28" y="246" width="516" height="150" rx="10" fill="#eef6f2" stroke="#c5dfd1" stroke-width="1.3"/>
-  <rect x="44" y="258" width="166" height="24" rx="5" fill="#252b54"/>
-  <text x="127" y="274" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">续作新系统：自研行为树</text>
-  <text x="222" y="275" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">可视化脚本 + 清晰树状逻辑</text>
+  <rect x="350" y="120" width="180" height="24" rx="5" fill="#ffffff" stroke="#e44b3c" stroke-width="1.2"/>
+  <text x="440" y="136" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#e44b3c">文件混乱 · 胶水逻辑绕弯</text>
 
-  <!-- Mini Behavior Tree Graphic -->
-  <rect x="44" y="294" width="174" height="86" rx="8" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.1"/>
-  <rect x="103" y="302" width="56" height="18" rx="4" fill="#252b54"/>
-  <text x="131" y="315" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#ffffff">Root</text>
-  <line x1="131" y1="320" x2="90" y2="334" stroke="#252b54" stroke-width="1.2"/>
-  <line x1="131" y1="320" x2="172" y2="334" stroke="#252b54" stroke-width="1.2"/>
-  <rect x="58" y="334" width="64" height="18" rx="4" fill="#eef2fa" stroke="#252b54" stroke-width="1"/>
-  <text x="90" y="347" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#252b54">选择/序列</text>
-  <rect x="140" y="334" width="64" height="18" rx="4" fill="#eef2fa" stroke="#252b54" stroke-width="1"/>
-  <text x="172" y="347" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#252b54">条件分支</text>
-  <line x1="90" y1="352" x2="72" y2="362" stroke="#5d6070" stroke-width="1"/>
-  <line x1="90" y1="352" x2="108" y2="362" stroke="#5d6070" stroke-width="1"/>
-  <circle cx="72" cy="367" r="5" fill="#e44b3c"/>
-  <circle cx="108" cy="367" r="5" fill="#252b54"/>
-  <line x1="172" y1="352" x2="172" y2="362" stroke="#5d6070" stroke-width="1"/>
-  <circle cx="172" cy="367" r="5" fill="#252b54"/>
+  <text x="38" y="167" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">诊断：真正拖垮帧率的是历史补丁叠出的冗余逻辑与结构退化，而非解释器单步快慢</text>
 
-  <!-- New Execution Time Bar & Key Takeaway -->
-  <text x="234" y="309" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">重构后运行耗时</text>
-  <rect x="234" y="317" width="292" height="20" rx="5" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
-  <rect x="234" y="317" width="96" height="20" rx="5" fill="#252b54"/>
-  <text x="282" y="331" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">≤ 1/3 耗时</text>
-  <text x="424" y="331" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#e44b3c">快 3 倍以上</text>
-  <text x="234" y="356" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• 自研 runtime 效率虽比 Lua 低很多倍</text>
-  <text x="234" y="374" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• 省下的不是解释开销，而是重构砍掉的冗余逻辑</text>
+  <!-- Migration Arrow & Banner -->
+  <line x1="284" y1="182" x2="284" y2="219" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
+  <rect x="74" y="190" width="420" height="22" rx="11" fill="#252b54"/>
+  <text x="284" y="205" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">工程 + 设计联合「可视化迁移」· 借切换彻底重构（非语言平替）</text>
+
+  <!-- LEFT BOTTOM: New Custom BT / Visual Scripting -->
+  <rect x="24" y="222" width="520" height="202" rx="10" fill="#eef6f2" stroke="#c5dfd1" stroke-width="1.3"/>
+  <rect x="38" y="233" width="176" height="22" rx="5" fill="#2e6b52"/>
+  <text x="126" y="248" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">续作新系统：自研行为树</text>
+  <text x="226" y="248" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">可视化节点图 + 模块化决策结构</text>
+
+  <!-- Counter-intuitive Performance Breakdown Box -->
+  <rect x="38" y="264" width="492" height="108" rx="8" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.1"/>
+  <text x="52" y="283" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">反直觉性能账本：为何更慢的底层 Runtime 反而跑快 3 倍以上？</text>
+
+  <!-- Row 1: Raw VM -->
+  <text x="52" y="307" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">底层 Runtime 单步</text>
+  <rect x="164" y="295" width="144" height="16" rx="4" fill="#fff1ed" stroke="#e44b3c" stroke-width="1"/>
+  <text x="236" y="307" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" font-weight="700" fill="#e44b3c">开销更高 ↑</text>
+  <text x="320" y="307" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#e44b3c">执行效率比 Lua 低很多倍</text>
+
+  <!-- Row 2: Tangled Logic -->
+  <text x="52" y="332" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">绕弯 / 冗余逻辑量</text>
+  <rect x="164" y="320" width="54" height="16" rx="4" fill="#2e6b52"/>
+  <text x="191" y="332" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">锐减 ↓↓</text>
+  <text x="230" y="332" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#2e6b52">联合重构直接砍掉胶水与无效分支（主因）</text>
+
+  <!-- Row 3: Net AI Frame Time -->
+  <text x="52" y="357" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">净 AI 运行耗时</text>
+  <rect x="164" y="345" width="216" height="16" rx="4" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1"/>
+  <rect x="164" y="345" width="70" height="16" rx="4" fill="#252b54"/>
+  <text x="199" y="357" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" font-weight="700" fill="#ffffff">&lt; 1/3</text>
+  <text x="392" y="357" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">整体提速 &gt; 3 倍</text>
+
+  <!-- Sister Talk Toolchain Context Box -->
+  <rect x="38" y="380" width="492" height="34" rx="6" fill="#ffffff" stroke="#c5dfd1" stroke-width="1"/>
+  <text x="50" y="394" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" font-weight="700" fill="#5d6070">背景注记 · 同届圣莫尼卡姊妹演讲（Sam Sternklar, Visual Scripting）：</text>
+  <text x="50" y="408" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#252b54">事件驱动减轮询 · 命令延迟执行（Command Deferral）保稳定 · LiveLink 联机断点与热推调试</text>
 
   <!-- Connector Arrow Left -> Right -->
-  <line x1="544" y1="321" x2="574" y2="321" stroke="#252b54" stroke-width="2" marker-end="url(#arr-dark)"/>
+  <line x1="544" y1="323" x2="572" y2="323" stroke="#252b54" stroke-width="2" marker-end="url(#arr-p)"/>
 
-  <!-- RIGHT PANEL: Sequel's 3 New Demands -->
-  <rect x="578" y="82" width="274" height="314" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
-  <text x="596" y="106" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">撑起续作三大 AI 新需求</text>
-  <text x="596" y="123" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">任务量远超 2018：更多、更活、更立体</text>
+  <!-- RIGHT HALF: 3 Sequel Pillars -->
+  <rect x="578" y="78" width="278" height="346" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
+  <rect x="578" y="78" width="278" height="44" rx="10" fill="#252b54"/>
+  <rect x="578" y="108" width="278" height="14" fill="#252b54"/>
+  <text x="594" y="98" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#ffffff">撑起续作三大 AI 支柱</text>
+  <text x="594" y="114" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#d6d9e6">任务量远超 2018：更多 · 更活 · 更立体</text>
 
-  <!-- Demand 1 -->
-  <rect x="594" y="138" width="242" height="72" rx="8" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.1"/>
-  <text x="610" y="159" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">1. 更丰富的世界与规模</text>
-  <text x="610" y="179" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">更多敌人种类、更多同伴协作</text>
-  <text x="610" y="197" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">更多场景角色与野生动物</text>
+  <!-- Pillar 1 -->
+  <rect x="592" y="134" width="250" height="74" rx="8" fill="#eef2fa" stroke="#b9c3df" stroke-width="1.1"/>
+  <text x="606" y="154" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">1. 实体规模与多样性扩展</text>
+  <text x="606" y="174" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">• 更多敌人种类与复合战斗组合</text>
+  <text x="606" y="193" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">• 更多同伴协作 + NPC / 野生动物</text>
 
-  <!-- Demand 2 -->
-  <rect x="594" y="222" width="242" height="72" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.1"/>
-  <text x="610" y="243" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#e44b3c">2. 环境感知（Awareness）</text>
-  <text x="610" y="263" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">新架构让 AI 具备更强的环境感知</text>
-  <text x="610" y="281" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">实时知晓身边正在发生的变化</text>
+  <!-- Pillar 2 -->
+  <rect x="592" y="218" width="250" height="74" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.1"/>
+  <text x="606" y="238" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">2. 环境感知（Awareness）</text>
+  <text x="606" y="258" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">• 实时感知战局与周遭环境变化</text>
+  <text x="606" y="277" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">• 敌人、同伴与生态行为自然连贯</text>
 
-  <!-- Demand 3 -->
-  <rect x="594" y="306" width="242" height="74" rx="8" fill="#eef6f2" stroke="#c5dfd1" stroke-width="1.1"/>
-  <text x="610" y="327" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">3. 垂直战斗空间</text>
-  <text x="610" y="347" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">支持增强移动（Enhanced Movement）</text>
-  <text x="610" y="365" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">在高低错落的立体战场灵活作战</text>
+  <!-- Pillar 3 -->
+  <rect x="592" y="302" width="250" height="74" rx="8" fill="#eef6f2" stroke="#c5dfd1" stroke-width="1.1"/>
+  <text x="606" y="322" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#2e6b52">3. 垂直战场 × 增强移动</text>
+  <text x="606" y="342" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">• 适配高低错落的立体战斗空间</text>
+  <text x="606" y="361" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">• Enhanced Movement 流畅跨高低差</text>
+
+  <!-- Bottom Synthesis Pill -->
+  <rect x="592" y="386" width="250" height="28" rx="6" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1"/>
+  <text x="717" y="404" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">→ 汇入高侵略性、高鲜活度续作战斗</text>
 </svg>

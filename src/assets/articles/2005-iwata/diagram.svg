@@ -1,99 +1,98 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img" aria-label="岩田聪《玩家之心》示意图：三层身份同心圆与任天堂扩大游戏人口路线对比">
-  <defs>
-    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
-    </marker>
-    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
-    </marker>
-    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7d8396"/>
-    </marker>
-    <style>
-      text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
-    </style>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 436" width="880" height="436" role="img" aria-label="岩田聪 2005 GDC 玩家之心示意图：左侧三层身份同心圆与 HAL 早期历练，右侧二十年不变的四大铁律与任天堂打破门槛三支柱">
+  <!-- Outer Paper Plate -->
+  <rect x="4" y="4" width="872" height="428" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
 
-  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Header -->
+    <text x="28" y="36" font-size="17.5" font-weight="700" fill="#252b54">岩田聪 2005 GDC《玩家之心》：四大不变铁律与任天堂破壁三支柱</text>
+    <text x="28" y="56" font-size="11.5" fill="#5d6070">警惕算力军备竞赛与「只为彼此做游戏」的隐忧，用玩家之心守住核心法则、扩大游戏人口</text>
+    <line x1="28" y1="66" x2="852" y2="66" stroke="#e4dfd5" stroke-width="1"/>
 
-  <!-- Header -->
-  <text x="440" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#252b54">《玩家之心》：以「好玩」为原点，反向扩大游戏人口</text>
-  <text x="440" y="59" text-anchor="middle" font-size="12" fill="#5d6070">名片上是社长、脑子里是开发者、心里永远是玩家——技术与商业决策都服务于让更多人玩到乐趣</text>
+    <!-- LEFT PANEL: Concentric Identity + HAL Origin -->
+    <rect x="24" y="76" width="322" height="340" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
+    <text x="185" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#252b54">三层身份同心圆与 HAL 原点</text>
 
-  <!-- Left Panel: Concentric Identity -->
-  <rect x="24" y="78" width="330" height="316" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.4"/>
-  <rect x="38" y="90" width="302" height="28" rx="6" fill="#eef2fa"/>
-  <text x="189" y="109" text-anchor="middle" font-size="12.5" font-weight="700" fill="#252b54">岩田聪的三层身份定位</text>
+    <!-- Concentric Circles -->
+    <circle cx="185" cy="204" r="96" fill="#eef2fa" stroke="#9aa7cc" stroke-width="1.5"/>
+    <text x="185" y="128" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">名片上：任天堂社长</text>
 
-  <!-- Outer circle: President -->
-  <circle cx="189" cy="248" r="118" fill="#f5f2eb" stroke="#d6d1c4" stroke-width="1.5"/>
-  <text x="189" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#5d6070">名片上：社长（经营与战略）</text>
+    <circle cx="185" cy="212" r="66" fill="#f5f2eb" stroke="#c8bfa8" stroke-width="1.4"/>
+    <text x="185" y="166" text-anchor="middle" font-size="11" font-weight="700" fill="#5d6070">脑子里：游戏开发者</text>
 
-  <!-- Middle circle: Developer -->
-  <circle cx="189" cy="264" r="84" fill="#eef2fa" stroke="#8a96c0" stroke-width="1.5"/>
-  <text x="189" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#252b54">脑子里：开发者</text>
-  <text x="189" y="222" text-anchor="middle" font-size="10.5" fill="#5d6070">敬畏前人技术遗产，服务体验</text>
+    <circle cx="185" cy="222" r="36" fill="#e44b3c"/>
+    <text x="185" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">心里永远</text>
+    <text x="185" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">是玩家</text>
 
-  <!-- Inner circle: Gamer -->
-  <circle cx="189" cy="284" r="48" fill="#fff1ed" stroke="#e44b3c" stroke-width="2"/>
-  <text x="189" y="280" text-anchor="middle" font-size="14" font-weight="700" fill="#e44b3c">心里：玩家</text>
-  <text x="189" y="300" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">核心是「好玩」</text>
+    <!-- HAL Origin Card -->
+    <rect x="38" y="314" width="294" height="90" rx="8" fill="#f5f2eb" stroke="#dfd7c6" stroke-width="1.1"/>
+    <text x="50" y="334" font-size="11.5" font-weight="700" fill="#252b54">早期原点（HAL 第 5 号全职员工）</text>
+    <text x="50" y="354" font-size="10.5" fill="#252b54">• HP-65 纯数字棒球：乐趣不靠画面规格</text>
+    <text x="50" y="373" font-size="10.5" fill="#252b54">• 《NES Pinball》救火：艺术也须直面工期</text>
+    <text x="50" y="392" font-size="10.5" fill="#5d6070">• 《大乱斗》首测大笑：比销量更珍贵的时刻</text>
 
-  <text x="189" y="382" text-anchor="middle" font-size="11" fill="#5d6070">玩家为乐趣买单，不为技术指标数字付费</text>
+    <!-- RIGHT TOP PANEL: 4 Constants -->
+    <rect x="362" y="76" width="494" height="110" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
+    <rect x="362" y="76" width="494" height="28" rx="10" fill="#eef2fa"/>
+    <rect x="362" y="92" width="494" height="12" fill="#eef2fa"/>
+    <text x="378" y="95" font-size="12.5" font-weight="700" fill="#252b54">一、行业二十年永远不变的 4 大铁律（The Constants）</text>
 
-  <!-- Right Panel: Industry vs Nintendo Strategy -->
-  <rect x="372" y="78" width="484" height="316" rx="12" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.4"/>
-  <rect x="386" y="90" width="456" height="28" rx="6" fill="#252b54"/>
-  <text x="614" y="109" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fcfbf8">两条发展方向对比：收缩重度 vs 扩大游戏人口</text>
+    <!-- 4 Constant Cards -->
+    <rect x="374" y="112" width="112" height="64" rx="7" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="430" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#e44b3c">1. 情绪响应</text>
+    <text x="430" y="148" text-anchor="middle" font-size="10" fill="#5d6070">欢笑、惊喜与</text>
+    <text x="430" y="164" text-anchor="middle" font-size="10" fill="#252b54">核心成就感</text>
 
-  <!-- Top Track: Shrinking Industry -->
-  <rect x="388" y="132" width="452" height="92" rx="10" fill="#f5f2eb" stroke="#ddd6c9" stroke-width="1.2"/>
-  <text x="404" y="153" font-size="12" font-weight="700" fill="#5d6070">当时业界惯性（向重度玩家收缩）</text>
+    <rect x="494" y="112" width="112" height="64" rx="7" fill="#eef2fa" stroke="#c8d1e8"/>
+    <text x="550" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">2. 挑战与回报</text>
+    <text x="550" y="148" text-anchor="middle" font-size="10" fill="#5d6070">顾及不同群体</text>
+    <text x="550" y="164" text-anchor="middle" font-size="10" fill="#252b54">耐挫门槛差异</text>
 
-  <rect x="404" y="164" width="126" height="46" rx="7" fill="#ffffff" stroke="#c8c2b4" stroke-width="1.1"/>
-  <text x="467" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#5d6070">追赶技术指标</text>
-  <text x="467" y="201" text-anchor="middle" font-size="10.5" fill="#7d8396">多边形数量 / 炫技</text>
+    <rect x="614" y="112" width="112" height="64" rx="7" fill="#eef6f2" stroke="#bedbc9"/>
+    <text x="670" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#2e6b52">3. 颠覆性创意</text>
+    <text x="670" y="148" text-anchor="middle" font-size="10" fill="#5d6070">重新定义游戏</text>
+    <text x="670" y="164" text-anchor="middle" font-size="10" fill="#252b54">还能是什么</text>
 
-  <line x1="530" y1="187" x2="556" y2="187" stroke="#7d8396" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+    <rect x="734" y="112" width="112" height="64" rx="7" fill="#f5f2eb" stroke="#dfd7c6"/>
+    <text x="790" y="130" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">4. 软件驱硬件</text>
+    <text x="790" y="148" text-anchor="middle" font-size="10" fill="#5d6070">不可替代体验</text>
+    <text x="790" y="164" text-anchor="middle" font-size="10" fill="#252b54">拉动硬件普及</text>
 
-  <rect x="562" y="164" width="124" height="46" rx="7" fill="#ffffff" stroke="#c8c2b4" stroke-width="1.1"/>
-  <text x="624" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#5d6070">门槛持续升高</text>
-  <text x="624" y="201" text-anchor="middle" font-size="10.5" fill="#7d8396">服务既有核心圈层</text>
+    <!-- RIGHT BOTTOM PANEL: 3 Barrier-Breaking Pillars -->
+    <rect x="362" y="198" width="494" height="218" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
+    <rect x="362" y="198" width="494" height="28" rx="10" fill="#eef6f2"/>
+    <rect x="362" y="214" width="494" height="12" fill="#eef6f2"/>
+    <text x="378" y="217" font-size="12.5" font-weight="700" fill="#252b54">二、破壁实践：跳出算力内卷的三条路径</text>
 
-  <line x1="686" y1="187" x2="712" y2="187" stroke="#7d8396" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+    <!-- Industry Warning Bar -->
+    <rect x="374" y="234" width="470" height="26" rx="6" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="609" y="251" text-anchor="middle" font-size="10.5" font-weight="700" fill="#c9382a">行业隐忧：预算膨胀 + 依赖老 IP，只给老玩家做「更大更快更强」而落下大众</text>
 
-  <rect x="718" y="164" width="108" height="46" rx="7" fill="#ebe7de" stroke="#c8c2b4" stroke-width="1.1"/>
-  <text x="772" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#5d6070">受众变窄</text>
-  <text x="772" y="201" text-anchor="middle" font-size="10.5" fill="#7d8396">新手难以入门</text>
+    <!-- Pillar 1 -->
+    <rect x="374" y="268" width="150" height="104" rx="8" fill="#eef6f2" stroke="#bedbc9"/>
+    <text x="449" y="287" text-anchor="middle" font-size="11.2" font-weight="700" fill="#2e6b52">支柱 1 · 非游戏形态</text>
+    <text x="384" y="307" font-size="10.2" fill="#252b54">• Nintendogs 触控羁绊</text>
+    <text x="384" y="325" font-size="10.2" fill="#252b54">• Electroplankton：</text>
+    <text x="384" y="341" font-size="10" fill="#5d6070">  和谐而非肾上腺素</text>
+    <text x="384" y="360" font-size="10.2" fill="#252b54">• 动森节奏规避延迟</text>
 
-  <!-- Bottom Track: Nintendo Expanding Audience -->
-  <rect x="388" y="238" width="452" height="142" rx="10" fill="#ffffff" stroke="#e44b3c" stroke-width="1.5"/>
-  <text x="404" y="259" font-size="12.5" font-weight="700" fill="#e44b3c">任天堂反向路径（把玩家的队伍做「大」）</text>
+    <!-- Pillar 2 -->
+    <rect x="534" y="268" width="150" height="104" rx="8" fill="#eef2fa" stroke="#c8d1e8"/>
+    <text x="609" y="287" text-anchor="middle" font-size="11.2" font-weight="700" fill="#252b54">支柱 2 · 零摩擦 Wi-Fi</text>
+    <text x="544" y="307" font-size="10.2" fill="#252b54">• NDS 联机完全免费</text>
+    <text x="544" y="325" font-size="10.2" fill="#252b54">• 统一 API 如局域网</text>
+    <text x="544" y="343" font-size="10.2" fill="#252b54">• 免填 SSID 与 WEP</text>
+    <text x="544" y="361" font-size="10" fill="#5d6070">• 同时拆技术与付费墙</text>
 
-  <!-- Two parallel input boxes -->
-  <rect x="404" y="272" width="144" height="44" rx="7" fill="#eef6f2" stroke="#2e6b52" stroke-width="1.2"/>
-  <text x="476" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2e6b52">降低入门门槛</text>
-  <text x="476" y="307" text-anchor="middle" font-size="10.5" fill="#5d6070">更易上手 · 更便宜 · 更短</text>
+    <!-- Pillar 3 -->
+    <rect x="694" y="268" width="150" height="104" rx="8" fill="#f5f2eb" stroke="#dfd7c6"/>
+    <text x="769" y="287" text-anchor="middle" font-size="11.2" font-weight="700" fill="#252b54">支柱 3 · Revolution</text>
+    <text x="704" y="307" font-size="10.2" fill="#252b54">• 向下兼容 GameCube</text>
+    <text x="704" y="325" font-size="10.2" fill="#252b54">• 出厂即内置 Wi-Fi</text>
+    <text x="704" y="343" font-size="10.2" fill="#252b54">• 熟悉可控开发门槛</text>
+    <text x="704" y="361" font-size="10" fill="#e44b3c" font-weight="700">• 最佳创意胜非大预算</text>
 
-  <rect x="404" y="324" width="144" height="44" rx="7" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.2"/>
-  <text x="476" y="343" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e44b3c">引入「新输入」</text>
-  <text x="476" y="359" text-anchor="middle" font-size="10.5" fill="#5d6070">贴身设备 · 触控 · 可互动</text>
-
-  <!-- Merge arrows -->
-  <path d="M 548 294 L 566 294 L 566 320 L 580 320" fill="none" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-navy)"/>
-  <path d="M 548 346 L 566 346 L 566 320 L 580 320" fill="none" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-accent)"/>
-
-  <!-- Middle box -->
-  <rect x="586" y="284" width="114" height="72" rx="8" fill="#eef2fa" stroke="#252b54" stroke-width="1.4"/>
-  <text x="643" y="309" text-anchor="middle" font-size="12" font-weight="700" fill="#252b54">技术服务体验</text>
-  <text x="643" y="328" text-anchor="middle" font-size="10.5" fill="#5d6070">用好技术遗产</text>
-  <text x="643" y="344" text-anchor="middle" font-size="10.5" fill="#5d6070">不以炫技为目的</text>
-
-  <line x1="700" y1="320" x2="722" y2="320" stroke="#e44b3c" stroke-width="2" marker-end="url(#arr-accent)"/>
-
-  <!-- Result box -->
-  <rect x="728" y="284" width="98" height="72" rx="8" fill="#252b54"/>
-  <text x="777" y="309" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fcfbf8">意外新受众</text>
-  <text x="777" y="328" text-anchor="middle" font-size="10.5" fill="#d9e0f5">从未玩过游戏</text>
-  <text x="777" y="344" text-anchor="middle" font-size="10.5" fill="#ff9e8e">也能玩得懂</text>
+    <!-- Bottom Conclusion Bar -->
+    <rect x="374" y="381" width="470" height="26" rx="6" fill="#252b54"/>
+    <text x="609" y="398" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">尾声《黄昏公主》预告印证：「扩大游戏人口」与「服务核心玩家」并不对立</text>
+  </g>
 </svg>

@@ -1,94 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img" aria-label="《塞尔达传说 旷野之息》打破系列惯例与三力三角架构示意图">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-label="塞尔达传说旷野之息物理与化学双引擎三条铁律及三力三角革新架构示意图">
   <defs>
-    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#252b54"/>
     </marker>
-    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    <marker id="arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#e44b3c"/>
     </marker>
-    <style>
-      text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
-    </style>
   </defs>
 
-  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+  <!-- Outer Paper Plate -->
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
 
-  <!-- Header -->
-  <text x="440" y="37" text-anchor="middle" font-size="18" font-weight="700" fill="#252b54">《旷野之息》打破 25 年系列惯例：三力三角支撑「持续冒险的新鲜感」</text>
-  <text x="440" y="58" text-anchor="middle" font-size="12" fill="#5d6070">惯例是方便玩家的捷径，也是窒息好奇心的牢笼——把一致的世界规则交给玩家，让自由自然成立</text>
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Header -->
+    <text x="28" y="36" font-size="17.5" font-weight="700" fill="#252b54">《旷野之息》打破 30 年系列惯例：物理 × 化学双引擎与三力三角</text>
+    <text x="28" y="56" font-size="11.5" fill="#5d6070">回归 1986 初代「主动冒险」原点，用三条化学铁律防组合爆炸，以易于说谎的风格化统一大世界</text>
+    <line x1="28" y1="66" x2="852" y2="66" stroke="#e4dfd5" stroke-width="1"/>
 
-  <!-- Left Column: Breaking Conventions -->
-  <rect x="24" y="78" width="286" height="316" rx="12" fill="#f5f2eb" stroke="#ddd6c9" stroke-width="1.3"/>
-  <rect x="38" y="90" width="258" height="28" rx="6" fill="#252b54"/>
-  <text x="167" y="109" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fcfbf8">打破的系列惯例 → 新的设计原则</text>
+    <!-- LEFT PANEL: Physics x Chemistry Engine -->
+    <rect x="24" y="76" width="444" height="344" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
+    <rect x="24" y="76" width="444" height="30" rx="10" fill="#eef2fa"/>
+    <rect x="24" y="94" width="444" height="12" fill="#eef2fa"/>
+    <text x="40" y="96" font-size="13" font-weight="700" fill="#252b54">一、物理 × 化学双引擎：「乘法式玩法」底层规则</text>
 
-  <!-- Shift 1 -->
-  <rect x="38" y="132" width="258" height="72" rx="8" fill="#ffffff" stroke="#d6d1c4" stroke-width="1.1"/>
-  <text x="52" y="154" font-size="11" fill="#7d8396">旧：强制推进顺序与区域锁定</text>
-  <text x="52" y="174" font-size="12" font-weight="700" fill="#e44b3c">→ 初始台地出发可前往任何方向</text>
-  <text x="52" y="192" font-size="10.5" fill="#5d6070">物理与化学规则全图保持一致</text>
+    <!-- Dual Engine Boxes -->
+    <rect x="38" y="116" width="194" height="48" rx="8" fill="#eef2fa" stroke="#c8d1e8"/>
+    <text x="135" y="135" text-anchor="middle" font-size="11.5" font-weight="700" fill="#252b54">物理引擎（改良 Havok）</text>
+    <text x="135" y="153" text-anchor="middle" font-size="10.2" fill="#5d6070">运动 · 重力 · 刚体 · 碰撞</text>
 
-  <!-- Shift 2 -->
-  <rect x="38" y="216" width="258" height="72" rx="8" fill="#ffffff" stroke="#d6d1c4" stroke-width="1.1"/>
-  <text x="52" y="238" font-size="11" fill="#7d8396">旧：任务清单驱动推进</text>
-  <text x="52" y="258" font-size="12" font-weight="700" fill="#252b54">→ 「好奇驱动」代替「任务驱动」</text>
-  <text x="52" y="276" font-size="10.5" fill="#5d6070">远方的山、塔、烟火勾人「想去看看」</text>
+    <text x="246" y="145" text-anchor="middle" font-size="15" font-weight="700" fill="#e44b3c">×</text>
 
-  <!-- Shift 3 -->
-  <rect x="38" y="300" width="258" height="80" rx="8" fill="#ffffff" stroke="#d6d1c4" stroke-width="1.1"/>
-  <text x="52" y="322" font-size="11" fill="#7d8396">旧：写死单一解法谜题 + 弹窗教程</text>
-  <text x="52" y="342" font-size="12" font-weight="700" fill="#2e6b52">→ 一致世界规则 + 环境隐性引导</text>
-  <text x="52" y="361" font-size="10.5" fill="#5d6070">靠风向、地形、可交互物自己试出结论</text>
+    <rect x="260" y="116" width="194" height="48" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="357" y="135" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e44b3c">化学引擎（自研规则层）</text>
+    <text x="357" y="153" text-anchor="middle" font-size="10.2" fill="#5d6070">元素（火水冰电风）× 材质</text>
 
-  <!-- Right Panel: Triforce Architecture -->
-  <rect x="328" y="78" width="528" height="316" rx="12" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.4"/>
+    <!-- 3 Iron Rules -->
+    <rect x="38" y="174" width="416" height="124" rx="8" fill="#fcfbf8" stroke="#e4dfd5"/>
+    <text x="50" y="194" font-size="11.5" font-weight="700" fill="#252b54">化学引擎 3 条极简铁律（防止大世界组合爆炸）</text>
 
-  <!-- Central Triforce Emblem -->
-  <!-- Top Triangle: Power (美学与规模) -->
-  <polygon points="592,102 544,184 640,184" fill="#eef6f2" stroke="#2e6b52" stroke-width="2"/>
-  <text x="592" y="154" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e6b52">力量三角</text>
-  <text x="592" y="172" text-anchor="middle" font-size="10.5" fill="#252b54">美学统一</text>
+    <rect x="50" y="204" width="392" height="25" rx="5" fill="#eef6f2" stroke="#bedbc9"/>
+    <text x="60" y="221" font-size="10.6" fill="#252b54"><tspan font-weight="700" fill="#2e6b52">规则 1 · 元素 → 材质：</tspan>火烧木/烤肉、雷电击中金属触发导电</text>
 
-  <!-- Bottom-Left Triangle: Courage (玩法革新) -->
-  <polygon points="544,184 496,266 592,266" fill="#fff1ed" stroke="#e44b3c" stroke-width="2"/>
-  <text x="544" y="236" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e44b3c">勇气三角</text>
-  <text x="544" y="254" text-anchor="middle" font-size="10.5" fill="#252b54">玩法革新</text>
+    <rect x="50" y="234" width="392" height="25" rx="5" fill="#eef2fa" stroke="#c8d1e8"/>
+    <text x="60" y="251" font-size="10.6" fill="#252b54"><tspan font-weight="700" fill="#252b54">规则 2 · 元素 ↔ 元素：</tspan>水灭火、风助火生上升气流、电入水传导</text>
 
-  <!-- Bottom-Right Triangle: Wisdom (想法落地) -->
-  <polygon points="640,184 592,266 688,266" fill="#ffffff" stroke="#252b54" stroke-width="2"/>
-  <text x="640" y="236" text-anchor="middle" font-size="12.5" font-weight="700" fill="#252b54">智慧三角</text>
-  <text x="640" y="254" text-anchor="middle" font-size="10.5" fill="#5d6070">想法落地</text>
+    <rect x="50" y="264" width="392" height="25" rx="5" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="60" y="281" font-size="10.6" fill="#252b54"><tspan font-weight="700" fill="#e44b3c">规则 3 · 材质 ✕ 材质：</tspan>禁止直连，必经元素中介解耦</text>
 
-  <!-- Center Inverted Triangle label -->
-  <text x="592" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#252b54">冒险乐趣</text>
+    <!-- Emergent Chain Example -->
+    <rect x="38" y="308" width="416" height="64" rx="8" fill="#f5f2eb" stroke="#dfd7c6"/>
+    <text x="50" y="326" font-size="11" font-weight="700" fill="#252b54">连锁涌现示例（「聪明的谎言」贴合玩家直觉）</text>
 
-  <!-- Detail Card: Power (Top-Right) -->
-  <line x1="628" y1="142" x2="664" y2="142" stroke="#2e6b52" stroke-width="1.6"/>
-  <rect x="668" y="96" width="174" height="86" rx="8" fill="#ffffff" stroke="#2e6b52" stroke-width="1.3"/>
-  <text x="755" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#2e6b52">美学与规模统一</text>
-  <text x="680" y="137" font-size="10.8" fill="#252b54">• 风格化渲染控住大世界</text>
-  <text x="689" y="153" font-size="10.8" fill="#252b54">性能开销</text>
-  <text x="680" y="171" font-size="10.8" fill="#5d6070">• 风、草、雾让地形「呼吸」</text>
+    <rect x="48" y="336" width="84" height="26" rx="5" fill="#ffffff" stroke="#f2c6be"/>
+    <text x="90" y="353" text-anchor="middle" font-size="10.2" font-weight="700" fill="#e44b3c">火点燃干草</text>
+    <line x1="132" y1="349" x2="149" y2="349" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arrow-coral)"/>
 
-  <!-- Detail Card: Courage (Bottom-Left) -->
-  <rect x="344" y="284" width="240" height="94" rx="8" fill="#ffffff" stroke="#e44b3c" stroke-width="1.4"/>
-  <text x="464" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#e44b3c">勇气三角｜玩法革新</text>
-  <text x="358" y="326" font-size="11" fill="#252b54">• 取消强制顺序与锁区，全图自由探索</text>
-  <text x="358" y="346" font-size="11" fill="#252b54">• 物理与化学规则全图一致</text>
-  <text x="358" y="366" font-size="11" fill="#5d6070">• 远山、高塔、烟火触发好奇心前往</text>
-  <line x1="496" y1="266" x2="464" y2="284" stroke="#e44b3c" stroke-width="1.5"/>
+    <rect x="153" y="336" width="86" height="26" rx="5" fill="#ffffff" stroke="#c8d1e8"/>
+    <text x="196" y="353" text-anchor="middle" font-size="10.2" font-weight="700" fill="#252b54">风助火蔓延</text>
+    <line x1="239" y1="349" x2="256" y2="349" stroke="#252b54" stroke-width="1.6" marker-end="url(#arrow-navy)"/>
 
-  <!-- Detail Card: Wisdom (Bottom-Right) -->
-  <rect x="600" y="284" width="242" height="94" rx="8" fill="#ffffff" stroke="#252b54" stroke-width="1.4"/>
-  <text x="721" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#252b54">智慧三角｜想法落地</text>
-  <text x="614" y="326" font-size="11" fill="#252b54">• 万物可点燃、导电、漂浮、冻结</text>
-  <text x="614" y="346" font-size="11" fill="#252b54">• 多种能力互相组合出开放解法</text>
-  <text x="614" y="366" font-size="11" fill="#5d6070">• 引导藏在环境里，无弹窗自己试</text>
-  <line x1="688" y1="266" x2="721" y2="284" stroke="#252b54" stroke-width="1.5"/>
+    <rect x="260" y="336" width="86" height="26" rx="5" fill="#ffffff" stroke="#c8d1e8"/>
+    <text x="303" y="353" text-anchor="middle" font-size="10.2" font-weight="700" fill="#252b54">生上升气流</text>
+    <line x1="346" y1="349" x2="363" y2="349" stroke="#252b54" stroke-width="1.6" marker-end="url(#arrow-navy)"/>
 
-  <!-- Left annotation next to Top Triangle -->
-  <rect x="344" y="112" width="166" height="62" rx="8" fill="#fcfbf8" stroke="#c9d3eb" stroke-width="1.2"/>
-  <text x="427" y="135" text-anchor="middle" font-size="11.5" font-weight="700" fill="#252b54">核心设计目标</text>
-  <text x="427" y="156" text-anchor="middle" font-size="11" fill="#5d6070">把「持续冒险的新鲜感」</text>
-  <text x="427" y="170" text-anchor="middle" font-size="11" fill="#5d6070">放在第一位</text>
+    <rect x="367" y="336" width="78" height="26" rx="5" fill="#2e6b52"/>
+    <text x="406" y="353" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">滑翔伞升空</text>
+
+    <!-- QA Trade-off Strip -->
+    <rect x="38" y="382" width="416" height="28" rx="6" fill="#252b54"/>
+    <text x="246" y="400" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">涌现代价：火花燎原、巨石滚至终局 → 倒逼面向底层规则的系统级 QA</text>
+
+    <!-- RIGHT PANEL: Triforce 3 Pillars -->
+    <rect x="484" y="76" width="372" height="344" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
+    <rect x="484" y="76" width="372" height="30" rx="10" fill="#f5f2eb"/>
+    <rect x="484" y="94" width="372" height="12" fill="#f5f2eb"/>
+    <text x="500" y="96" font-size="13" font-weight="700" fill="#252b54">二、GDC 2017 三力三角：玩法 × 技术 × 美术</text>
+
+    <!-- Courage Card -->
+    <rect x="498" y="116" width="344" height="92" rx="8" fill="#eef6f2" stroke="#bedbc9"/>
+    <rect x="510" y="125" width="144" height="22" rx="11" fill="#2e6b52"/>
+    <text x="582" y="140" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">勇气三角 · 说出的勇气</text>
+    <text x="830" y="140" text-anchor="end" font-size="10.5" fill="#5d6070">藤林秀麿 · 游戏设计</text>
+    <text x="510" y="164" font-size="10.6" fill="#252b54">• 打破 30 年被动线性、道具锁与不可攀爬空气墙</text>
+    <text x="510" y="182" font-size="10.6" fill="#252b54">• 8-bit 2D 原型低成本验证乘法玩法（火箭/砍树搭桥）</text>
+    <text x="510" y="199" font-size="10.4" fill="#5d6070">• 万物皆可攀爬，取消迷宫顺序，早期即可直奔终局</text>
+
+    <!-- Wisdom Card -->
+    <rect x="498" y="218" width="344" height="90" rx="8" fill="#eef2fa" stroke="#c8d1e8"/>
+    <rect x="510" y="227" width="144" height="22" rx="11" fill="#252b54"/>
+    <text x="582" y="242" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">智慧三角 · 实现的智慧</text>
+    <text x="830" y="242" text-anchor="end" font-size="10.5" fill="#5d6070">堂田卓宏 · 技术架构</text>
+    <text x="510" y="266" font-size="10.6" fill="#252b54">• 物理 × 化学双引擎替代一次性脚本「加法式」堆料</text>
+    <text x="510" y="284" font-size="10.6" fill="#252b54">• 「聪明的谎言」：不追 100% 拟真，让直觉点子成立</text>
+    <text x="510" y="301" font-size="10.4" fill="#5d6070">• 全图规则一致，持续催生「我真是天才」的顿悟</text>
+
+    <!-- Power Card -->
+    <rect x="498" y="318" width="344" height="92" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <rect x="510" y="327" width="144" height="22" rx="11" fill="#e44b3c"/>
+    <text x="582" y="342" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">力量三角 · 呈现的力量</text>
+    <text x="830" y="342" text-anchor="end" font-size="10.5" fill="#5d6070">滝沢智 · 美术方向</text>
+    <text x="510" y="366" font-size="10.6" fill="#252b54">• 极端废案破壁：UFO 入侵 / 电吉他与机车现代林克</text>
+    <text x="510" y="384" font-size="10.6" fill="#252b54">• 弃纯写实，取经《风之杖 HD》定调「易于说谎」画风</text>
+    <text x="510" y="401" font-size="10.4" fill="#5d6070">• 汲取日本绳文陶器美学，让希卡远古科技扎根奇幻</text>
+  </g>
 </svg>
