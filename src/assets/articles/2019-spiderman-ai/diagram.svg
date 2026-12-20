@@ -35,7 +35,7 @@
 
   <!-- Inner Ring (high priority, max 6) -->
   <circle cx="242" cy="242" r="66" fill="#fff1ed" fill-opacity="0.72" stroke="#e44b3c" stroke-width="1.5"/>
-  <rect x="176" y="182" width="132" height="20" rx="5" fill="#ffffff" fill-opacity="0.9" stroke="#f2c6be" stroke-width="1"/>
+  <rect x="166" y="182" width="152" height="20" rx="5" fill="#ffffff" fill-opacity="0.9" stroke="#f2c6be" stroke-width="1"/>
   <text x="242" y="196" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e44b3c">内圈高优先区（最多 6 人）</text>
 
   <!-- Spider-Man at Center -->

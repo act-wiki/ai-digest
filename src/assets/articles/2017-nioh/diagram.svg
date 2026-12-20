@@ -58,8 +58,8 @@
 
   <!-- Center Principle Badge / Left Box: Accept & Reframe -->
   <rect x="28" y="250" width="398" height="148" rx="10" fill="#eef6f2" stroke="#c3dfd0" stroke-width="1.2"/>
-  <rect x="42" y="262" width="184" height="24" rx="12" fill="#2d7a58"/>
-  <text x="134" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">✓ 采纳并重构（保意图、改体验）</text>
+  <rect x="42" y="262" width="206" height="24" rx="12" fill="#2d7a58"/>
+  <text x="145" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">✓ 采纳并重构（保意图、改体验）</text>
 
   <rect x="42" y="298" width="152" height="44" rx="8" fill="#ffffff" stroke="#f2c6be"/>
   <text x="118" y="317" text-anchor="middle" font-size="12" font-weight="700" fill="#e44b3c">武器耐久度</text>
@@ -76,8 +76,8 @@
 
   <!-- Right Box: Reject & Hold Line -->
   <rect x="454" y="250" width="398" height="148" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
-  <rect x="468" y="262" width="194" height="24" rx="12" fill="#e44b3c"/>
-  <text x="565" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">✕ 明确拒绝（不对核心群妥协）</text>
+  <rect x="468" y="262" width="206" height="24" rx="12" fill="#e44b3c"/>
+  <text x="571" y="278" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">✕ 明确拒绝（不对核心群妥协）</text>
 
   <rect x="468" y="298" width="178" height="52" rx="8" fill="#ffffff" stroke="#f2c6be"/>
   <text x="557" y="317" text-anchor="middle" font-size="12" font-weight="700" fill="#e44b3c">拒绝做成开放世界</text>
