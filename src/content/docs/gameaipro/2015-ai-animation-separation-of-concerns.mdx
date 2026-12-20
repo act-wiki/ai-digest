@@ -4,12 +4,10 @@ article:
   title: AI 与动画的关注点分离（SoC）架构：消灭「隐形第三状态机」与耦合噩梦
   insight: 把玩法决策和动画混合树塞进同一套状态机，迟早会在项目后期引爆牵一发动全身的维护灾难——抽出一层隔离的「动画控制器 + 动画行为」执行层，用发后即忘的指令与共享句柄解耦，才能同时换来动画自由重构、独立自动化测试与无感动画 LOD。
   summary: 通过把物理参数换算下沉进动画图、在玩法层与底层动画系统之间插入「动画控制器（双轨队列合并与交叉淡出）+ 动画行为（Start/Execute/Stop/Postprocess）+ 动画图视图」，并以指令/共享句柄通信，彻底解除 AI 决策与动画资产的双向耦合。
-  category: 动画与手感
+  category: 动画手感
   tags:
     - label: 动画架构
       icon: 🧩
-    - label: 决策架构
-      icon: 🧠
 source:
   title: "Separation of Concerns Architecture for AI and Animation"
   author: Bobby Anguelov

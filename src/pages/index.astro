@@ -52,7 +52,7 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
               <div class="hook">{d.h}</div>
             </div>
             <div class="chiprow">
-              {d.c && <span class="chip chip-cat">{ARTICLE_CATEGORY_MAP[d.c]?.icon ? `${ARTICLE_CATEGORY_MAP[d.c].icon} ` : ''}{d.c}</span>}
+              {d.c && <span class="chip">{ARTICLE_CATEGORY_MAP[d.c]?.icon ? `${ARTICLE_CATEGORY_MAP[d.c].icon} ` : ''}{d.c}</span>}
               {d.g.map((g) => <span class="chip">{g.icon ? `${g.icon} ` : ''}{g.label}</span>)}
             </div>
           </div>
@@ -316,11 +316,5 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
     color: var(--chip-ink);
     flex-shrink: 0;
     white-space: nowrap;
-  }
-  .art .chip.chip-cat {
-    background: var(--quote-bg);
-    border-color: var(--quote-border);
-    color: var(--quote-ink);
-    font-weight: 500;
   }
 </style>
