@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《漫威蜘蛛侠》32m/s 高速穿梭：分块串流与内存压缩分层</text>
+  <text x="32" y="58" font-size="12" fill="#5d6070">破解「大地图 × 32m/s 高速移动 × 单张蓝光碟容量」三重矛盾的定制工程方案</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Left Panel: Spatial Zone Streaming Grid -->
+  <rect x="32" y="82" width="430" height="316" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.4"/>
+  <text x="48" y="106" font-size="13.5" font-weight="700" fill="#252b54">矩形 Zone 分块 + 圆形相交 + 正前方 3 块直线预载</text>
+
+  <!-- 5x4 Grid of Zones: x from 58, width 74; y from 124, height 54 -->
+  <!-- Row 0 (y=124) -->
+  <rect x="58" y="124" width="74" height="54" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1"/>
+  <rect x="132" y="124" width="74" height="54" fill="#eef2fa" stroke="#9aa4c4" stroke-width="1"/>
+  <rect x="206" y="124" width="74" height="54" fill="#eef2fa" stroke="#9aa4c4" stroke-width="1"/>
+  <rect x="280" y="124" width="74" height="54" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.6"/>
+  <rect x="354" y="124" width="74" height="54" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1"/>
+
+  <!-- Row 1 (y=178) -->
+  <rect x="58" y="178" width="74" height="54" fill="#eef2fa" stroke="#9aa4c4" stroke-width="1"/>
+  <rect x="132" y="178" width="74" height="54" fill="#eef2fa" stroke="#252b54" stroke-width="1.5"/>
+  <rect x="206" y="178" width="74" height="54" fill="#eef2fa" stroke="#9aa4c4" stroke-width="1"/>
+  <rect x="280" y="178" width="74" height="54" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.6"/>
+  <rect x="354" y="178" width="74" height="54" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1"/>
+
+  <!-- Row 2 (y=232) -->
+  <rect x="58" y="232" width="74" height="54" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1"/>
+  <rect x="132" y="232" width="74" height="54" fill="#eef2fa" stroke="#9aa4c4" stroke-width="1"/>
+  <rect x="206" y="232" width="74" height="54" fill="#eef2fa" stroke="#9aa4c4" stroke-width="1"/>
+  <rect x="280" y="232" width="74" height="54" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.6"/>
+  <rect x="354" y="232" width="74" height="54" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1"/>
+
+  <!-- Row 3 (y=286) -->
+  <rect x="58" y="286" width="74" height="54" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1"/>
+  <rect x="132" y="286" width="74" height="54" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1"/>
+  <rect x="206" y="286" width="74" height="54" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1"/>
+  <rect x="280" y="286" width="74" height="54" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1"/>
+  <rect x="354" y="286" width="74" height="54" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1"/>
+
+  <!-- Labels inside highlighted cells -->
+  <text x="317" y="155" text-anchor="middle" font-size="11" font-weight="700" fill="#e44b3c">预载 1</text>
+  <text x="317" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#e44b3c">预载 2</text>
+  <text x="317" y="263" text-anchor="middle" font-size="11" font-weight="700" fill="#e44b3c">预载 3</text>
+  <text x="391" y="202" text-anchor="middle" font-size="10.5" fill="#5d6070">3D</text>
+  <text x="391" y="217" text-anchor="middle" font-size="10.5" fill="#5d6070">Imposter</text>
+
+  <!-- Circular Intersection Detection Range -->
+  <circle cx="169" cy="205" r="88" fill="none" stroke="#252b54" stroke-width="1.6" stroke-dasharray="6,4"/>
+
+  <!-- Spider-Man & Velocity Arrow -->
+  <circle cx="169" cy="205" r="14" fill="#e44b3c"/>
+  <text x="169" y="209" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">玩家</text>
+  <line x1="185" y1="205" x2="274" y2="205" stroke="#e44b3c" stroke-width="2.4" marker-end="url(#arr-a)"/>
+  <rect x="195" y="182" width="70" height="18" rx="4" fill="#ffffff" stroke="#f2c6be" stroke-width="1"/>
+  <text x="230" y="195" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e44b3c">~32m/s 直线</text>
+
+  <!-- Legend below Grid -->
+  <rect x="58" y="352" width="12" height="12" rx="2" fill="#eef2fa" stroke="#9aa4c4"/>
+  <text x="76" y="362" font-size="10.5" fill="#5d6070">圆形加载区（每移 1 块读入约 5 块）</text>
+  <rect x="276" y="352" width="12" height="12" rx="2" fill="#fff1ed" stroke="#e44b3c"/>
+  <text x="294" y="362" font-size="10.5" fill="#e44b3c" font-weight="700">前方 3 块预载</text>
+  <text x="58" y="384" font-size="11" fill="#252b54">转向约需 1 秒，足够异步加载系统重新规划预载目标</text>
+
+  <!-- Right Panel: 3 Stacked Engineering Optimization Cards -->
+  <!-- Card 1: Delayed Loading -->
+  <rect x="478" y="82" width="370" height="94" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.3"/>
+  <text x="494" y="105" font-size="13.5" font-weight="700" fill="#e44b3c">① Delayed Loading：借运动模糊省带宽</text>
+  <text x="494" y="126" font-size="11.5" fill="#252b54">· 高速穿梭：贴图只载入 mip 3/4 低层级</text>
+  <text x="494" y="145" font-size="11.5" fill="#5d6070">· 空中疾驰：街边店铺内部模型延后加载</text>
+  <text x="494" y="164" font-size="11.5" fill="#252b54" font-weight="700">· 停下观察：再补载完整 mip 0 与室内细节</text>
+
+  <!-- Card 2: Rooftop Hibernate -->
+  <rect x="478" y="188" width="370" height="98" rx="10" fill="#eef6f2" stroke="#b7d9c8" stroke-width="1.3"/>
+  <text x="494" y="211" font-size="13.5" font-weight="700" fill="#252b54">② 屋顶装饰 Hibernate：10 倍内存压缩</text>
+  <text x="494" y="232" font-size="11.5" fill="#5d6070">约 60 万个水塔/烟囱以 16 位区块偏移精简存储</text>
+  <rect x="494" y="242" width="338" height="32" rx="6" fill="#ffffff" stroke="#b7d9c8" stroke-width="1"/>
+  <text x="663" y="262" text-anchor="middle" font-size="12" font-weight="700" fill="#252b54">384 B → 40 B / 个 ｜ 总内存 230.4 MB → 24 MB</text>
+
+  <!-- Card 3: Disk & Lighting -->
+  <rect x="478" y="298" width="370" height="100" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.3"/>
+  <text x="494" y="321" font-size="13.5" font-weight="700" fill="#252b54">③ 磁盘瘦身：反转空间换时间</text>
+  <text x="494" y="342" font-size="11.5" fill="#5d6070">· 聪明冗余：&gt;4MB、冗余 &gt;400、可延后文件不再重复存</text>
+  <text x="494" y="361" font-size="11.5" fill="#5d6070">· 索引改增量存储（74,+1,+1）+ LZ4 体积再省约 20%</text>
+  <text x="494" y="380" font-size="11.5" fill="#252b54">· 环境反射改实时异步 + 缓存，省去约 8GB 离线探针</text>
+</svg>

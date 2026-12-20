@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《神秘海域》动画分层架构：兼顾即时操作、自然连续与内存预算</text>
+  <text x="32" y="58" font-size="12" fill="#5d6070">不靠穷举全量全身动画，而是自底向上组合四层职责，既能随时响应操作又能按层排错</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Left Column: 4 Stacked Layers (Bottom to Top Synthesis) -->
+  <!-- Layer 4 (Top): IK -->
+  <rect x="32" y="84" width="516" height="66" rx="10" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.5"/>
+  <rect x="44" y="96" width="52" height="22" rx="5" fill="#e44b3c"/>
+  <text x="70" y="111" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">第 4 层</text>
+  <text x="108" y="112" font-size="13.5" font-weight="700" fill="#e44b3c">IK 逆运动学 · 回答「身体如何接触此刻环境」</text>
+  <text x="44" y="136" font-size="11.5" fill="#5d6070">下肢 IK 根据碎石与高差调整腿脚贴地；手部从武器目标位置反推关节姿态</text>
+
+  <!-- Up arrow 3 -> 4 -->
+  <line x1="290" y1="166" x2="290" y2="154" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-a)"/>
+
+  <!-- Layer 3: Additive Animation -->
+  <rect x="32" y="168" width="516" height="66" rx="10" fill="#eef6f2" stroke="#b7d9c8" stroke-width="1.4"/>
+  <rect x="44" y="180" width="52" height="22" rx="5" fill="#2a7a59"/>
+  <text x="70" y="195" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">第 3 层</text>
+  <text x="108" y="196" font-size="13.5" font-weight="700" fill="#252b54">Additive 叠加动画 · 修饰同一行为的细小变化</text>
+  <text x="44" y="220" font-size="11.5" fill="#5d6070">保留基础运动，在跑步循环上随机叠加抬肩等小动作，消除长期循环的重复感</text>
+
+  <!-- Up arrow 2 -> 3 -->
+  <line x1="290" y1="250" x2="290" y2="238" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
+
+  <!-- Layer 2: 12 Partial Sets -->
+  <rect x="32" y="252" width="516" height="66" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.4"/>
+  <rect x="44" y="264" width="52" height="22" rx="5" fill="#252b54"/>
+  <text x="70" y="279" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">第 2 层</text>
+  <text x="108" y="280" font-size="13.5" font-weight="700" fill="#252b54">12 个局部集合（Partial Sets）· 局部姿态覆盖</text>
+  <text x="44" y="304" font-size="11.5" fill="#5d6070">手臂、腿部、表情按情境局部替换（如跑动持枪、换武器、贴墙），保留其余有效动作</text>
+
+  <!-- Up arrow 1 -> 2 -->
+  <line x1="290" y1="334" x2="290" y2="322" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
+
+  <!-- Layer 1 (Bottom): Base Animation + Blending -->
+  <rect x="32" y="336" width="516" height="64" rx="10" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1.4"/>
+  <rect x="44" y="348" width="52" height="22" rx="5" fill="#5d6070"/>
+  <text x="70" y="363" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">第 1 层</text>
+  <text x="108" y="364" font-size="13.5" font-weight="700" fill="#252b54">基础全身动画 + 动作混合 · 回答「角色在做什么」</text>
+  <text x="44" y="387" font-size="11.5" fill="#5d6070">负责根部移动、攀挂与掩体；静止切换到移动用动作混合改善旧作的生硬突变</text>
+
+  <!-- Right Panel: Diagnostics & Resource Management -->
+  <!-- Card 1: Troubleshooting by Layer -->
+  <rect x="568" y="84" width="280" height="190" rx="12" fill="#ffffff" stroke="#252b54" stroke-width="1.4"/>
+  <text x="584" y="108" font-size="13.5" font-weight="700" fill="#252b54">遇到「不自然」：按层定责排错</text>
+  <line x1="584" y1="118" x2="832" y2="118" stroke="#e4dfd5" stroke-width="1"/>
+
+  <text x="584" y="140" font-size="11.5" fill="#252b54" font-weight="700">· 根部未及时移动 → 控制器响应问题</text>
+  <text x="584" y="162" font-size="11.5" fill="#252b54" font-weight="700">· 手脚生硬跳变 → 动作混合过渡问题</text>
+  <text x="584" y="184" font-size="11.5" fill="#252b54" font-weight="700">· 跑步循环显僵硬 → 缺少叠加细节修饰</text>
+  <text x="584" y="206" font-size="11.5" fill="#e44b3c" font-weight="700">· 踩空或握枪错位 → 检查 IK 接触约束</text>
+
+  <rect x="584" y="220" width="248" height="42" rx="7" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1"/>
+  <text x="594" y="238" font-size="11" fill="#5d6070">先区分「行为变了（局部覆盖）」还是</text>
+  <text x="594" y="254" font-size="11" fill="#5d6070">「同一行为有细节变化（叠加修饰）」</text>
+
+  <!-- Card 2: Scene Memory & Animator Empowerment -->
+  <rect x="568" y="286" width="280" height="114" rx="12" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.4"/>
+  <text x="584" y="310" font-size="13.5" font-weight="700" fill="#252b54">情境配置与按场景控内存</text>
+  <line x1="584" y1="320" x2="832" y2="320" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="584" y="340" font-size="11.5" fill="#5d6070">· 动画师直接配置潜行 / 普通 / 全速奔跑</text>
+  <text x="584" y="360" font-size="11.5" fill="#5d6070">· 按当前章节玩法排除不需要的武器集合</text>
+  <text x="584" y="380" font-size="11.5" fill="#252b54" font-weight="700">· 程序与动画共同对齐表现与内存约束</text>
+</svg>

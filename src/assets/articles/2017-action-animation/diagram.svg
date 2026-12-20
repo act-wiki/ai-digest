@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Outer plate -->
+  <rect x="4" y="4" width="872" height="422" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="34" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">白金动作动画：敌人动画驱动的「紧张 → 释放」循环</text>
+  <text x="440" y="54" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">山口孝明（CEDEC 2017）· 动画同时负责告知危险、提供应对节奏、兑现命中回报</text>
+
+  <!-- Top Loop Box -->
+  <rect x="28" y="68" width="824" height="114" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.4"/>
+  <text x="440" y="88" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">一次短战斗循环中的动画三职责</text>
+
+  <!-- Stage 1 -->
+  <rect x="42" y="100" width="176" height="68" rx="8" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="130" y="120" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">1. 待机（基础）</text>
+  <text x="130" y="139" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">保持中性姿势</text>
+  <text x="130" y="156" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">为预警留变化空间</text>
+
+  <line x1="218" y1="134" x2="244" y2="134" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+  <!-- Stage 2 -->
+  <rect x="248" y="100" width="176" height="68" rx="8" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.4"/>
+  <text x="336" y="120" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#e44b3c">2. 攻击（紧张）</text>
+  <text x="336" y="139" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">清晰告知危险信号</text>
+  <text x="336" y="156" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">提供可处理的节奏</text>
+
+  <line x1="424" y1="134" x2="450" y2="134" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+  <!-- Stage 3 -->
+  <rect x="454" y="100" width="176" height="68" rx="8" fill="#f5f2eb" stroke="#b5a892" stroke-width="1.2"/>
+  <text x="542" y="120" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">3. 回避与反击</text>
+  <text x="542" y="139" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">玩家观察并按键回避</text>
+  <text x="542" y="156" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">抓住空隙反击命中</text>
+
+  <line x1="630" y1="134" x2="656" y2="134" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+  <!-- Stage 4 -->
+  <rect x="660" y="100" width="178" height="68" rx="8" fill="#eef6f2" stroke="#2d7a5e" stroke-width="1.4"/>
+  <text x="749" y="120" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#2d7a5e">4. 受击（释放）</text>
+  <text x="749" y="139" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">按招式匹配身体反馈</text>
+  <text x="749" y="156" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">形成「我能赢」预期</text>
+
+  <!-- Bottom Left: Idle Posture Comparison -->
+  <rect x="28" y="196" width="404" height="162" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.4"/>
+  <text x="230" y="219" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">案例对照一：巨型蟹状敌人的待机与预警</text>
+
+  <!-- Bad idle -->
+  <rect x="42" y="232" width="376" height="46" rx="7" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <rect x="52" y="244" width="42" height="22" rx="4" fill="#e44b3c"/>
+  <text x="73" y="259" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">反例</text>
+  <text x="104" y="251" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">平时就把钳子高举（单独显得凶猛）</text>
+  <text x="104" y="268" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">提前消耗动作对比，真正挥击时变化幅度不足</text>
+
+  <!-- Good idle -->
+  <rect x="42" y="286" width="376" height="46" rx="7" fill="#eef6f2" stroke="#c5ddd2" stroke-width="1.2"/>
+  <rect x="52" y="298" width="42" height="22" rx="4" fill="#2d7a5e"/>
+  <text x="73" y="313" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">采用</text>
+  <text x="104" y="305" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">平静待机 → 攻击时抬钳 → 挥下</text>
+  <text x="104" y="322" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">让抬钳发生在攻击中，衬托清晰危险差异</text>
+
+  <text x="230" y="349" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">结论：待机设计也是预警设计，须为下一次威胁留出对比</text>
+
+  <!-- Bottom Right: Jump Attack & Hit Reaction -->
+  <rect x="448" y="196" width="404" height="162" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.4"/>
+  <text x="650" y="219" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">案例对照二：跳跃攻击节奏与受击回报</text>
+
+  <!-- Jump attack -->
+  <rect x="462" y="232" width="376" height="54" rx="7" fill="#f5f2eb" stroke="#dfd7c8" stroke-width="1.2"/>
+  <text x="474" y="250" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">跳跃攻击：演出蓄力 vs 实机回避</text>
+  <text x="474" y="267" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">原版「升空 → 空中停顿 → 落下」有蓄力感却难回避；</text>
+  <text x="474" y="281" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">调整升降时间关系后更易处理——<tspan font-weight="700" fill="#e44b3c">可玩性决定版本</tspan></text>
+
+  <!-- Hit reaction -->
+  <rect x="462" y="294" width="376" height="54" rx="7" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="474" y="312" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">受击动作：不只改血量数字</text>
+  <text x="474" y="329" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">按主角具体招式匹配敌人受击姿态、方向与节奏</text>
+  <text x="474" y="343" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">（《猎天使魔女 2》演示受击动作量约为前作 3.5 倍）</text>
+
+  <!-- Bottom Iteration Workflow Strip -->
+  <rect x="28" y="370" width="824" height="42" rx="8" fill="#252b54"/>
+  <text x="440" y="395" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#ffffff">
+    <tspan font-weight="700" fill="#fff1ed">快速迭代工作流：</tspan>临时模型 + 临时动画（做得快 / 不成噪声 / 具游戏功能）→ 动画师与程序员直接实机验证 → 总监认可后再换正式模型精修
+  </text>
+</svg>

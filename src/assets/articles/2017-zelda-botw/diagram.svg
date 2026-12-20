@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img" aria-label="《塞尔达传说 旷野之息》打破系列惯例与三力三角架构示意图">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+    <style>
+      text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    </style>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="37" text-anchor="middle" font-size="18" font-weight="700" fill="#252b54">《旷野之息》打破 25 年系列惯例：三力三角支撑「持续冒险的新鲜感」</text>
+  <text x="440" y="58" text-anchor="middle" font-size="12" fill="#5d6070">惯例是方便玩家的捷径，也是窒息好奇心的牢笼——把一致的世界规则交给玩家，让自由自然成立</text>
+
+  <!-- Left Column: Breaking Conventions -->
+  <rect x="24" y="78" width="286" height="316" rx="12" fill="#f5f2eb" stroke="#ddd6c9" stroke-width="1.3"/>
+  <rect x="38" y="90" width="258" height="28" rx="6" fill="#252b54"/>
+  <text x="167" y="109" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fcfbf8">打破的系列惯例 → 新的设计原则</text>
+
+  <!-- Shift 1 -->
+  <rect x="38" y="132" width="258" height="72" rx="8" fill="#ffffff" stroke="#d6d1c4" stroke-width="1.1"/>
+  <text x="52" y="154" font-size="11" fill="#7d8396">旧：强制推进顺序与区域锁定</text>
+  <text x="52" y="174" font-size="12" font-weight="700" fill="#e44b3c">→ 初始台地出发可前往任何方向</text>
+  <text x="52" y="192" font-size="10.5" fill="#5d6070">物理与化学规则全图保持一致</text>
+
+  <!-- Shift 2 -->
+  <rect x="38" y="216" width="258" height="72" rx="8" fill="#ffffff" stroke="#d6d1c4" stroke-width="1.1"/>
+  <text x="52" y="238" font-size="11" fill="#7d8396">旧：任务清单驱动推进</text>
+  <text x="52" y="258" font-size="12" font-weight="700" fill="#252b54">→ 「好奇驱动」代替「任务驱动」</text>
+  <text x="52" y="276" font-size="10.5" fill="#5d6070">远方的山、塔、烟火勾人「想去看看」</text>
+
+  <!-- Shift 3 -->
+  <rect x="38" y="300" width="258" height="80" rx="8" fill="#ffffff" stroke="#d6d1c4" stroke-width="1.1"/>
+  <text x="52" y="322" font-size="11" fill="#7d8396">旧：写死单一解法谜题 + 弹窗教程</text>
+  <text x="52" y="342" font-size="12" font-weight="700" fill="#2e6b52">→ 一致世界规则 + 环境隐性引导</text>
+  <text x="52" y="361" font-size="10.5" fill="#5d6070">靠风向、地形、可交互物自己试出结论</text>
+
+  <!-- Right Panel: Triforce Architecture -->
+  <rect x="328" y="78" width="528" height="316" rx="12" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.4"/>
+
+  <!-- Central Triforce Emblem -->
+  <!-- Top Triangle: Power (美学与规模) -->
+  <polygon points="592,102 544,184 640,184" fill="#eef6f2" stroke="#2e6b52" stroke-width="2"/>
+  <text x="592" y="154" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e6b52">力量三角</text>
+  <text x="592" y="172" text-anchor="middle" font-size="10.5" fill="#252b54">美学统一</text>
+
+  <!-- Bottom-Left Triangle: Courage (玩法革新) -->
+  <polygon points="544,184 496,266 592,266" fill="#fff1ed" stroke="#e44b3c" stroke-width="2"/>
+  <text x="544" y="236" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e44b3c">勇气三角</text>
+  <text x="544" y="254" text-anchor="middle" font-size="10.5" fill="#252b54">玩法革新</text>
+
+  <!-- Bottom-Right Triangle: Wisdom (想法落地) -->
+  <polygon points="640,184 592,266 688,266" fill="#ffffff" stroke="#252b54" stroke-width="2"/>
+  <text x="640" y="236" text-anchor="middle" font-size="12.5" font-weight="700" fill="#252b54">智慧三角</text>
+  <text x="640" y="254" text-anchor="middle" font-size="10.5" fill="#5d6070">想法落地</text>
+
+  <!-- Center Inverted Triangle label -->
+  <text x="592" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#252b54">冒险乐趣</text>
+
+  <!-- Detail Card: Power (Top-Right) -->
+  <line x1="628" y1="142" x2="664" y2="142" stroke="#2e6b52" stroke-width="1.6"/>
+  <rect x="668" y="96" width="174" height="86" rx="8" fill="#ffffff" stroke="#2e6b52" stroke-width="1.3"/>
+  <text x="755" y="117" text-anchor="middle" font-size="12" font-weight="700" fill="#2e6b52">美学与规模统一</text>
+  <text x="680" y="137" font-size="10.8" fill="#252b54">• 风格化渲染控住大世界</text>
+  <text x="689" y="153" font-size="10.8" fill="#252b54">性能开销</text>
+  <text x="680" y="171" font-size="10.8" fill="#5d6070">• 风、草、雾让地形「呼吸」</text>
+
+  <!-- Detail Card: Courage (Bottom-Left) -->
+  <rect x="344" y="284" width="240" height="94" rx="8" fill="#ffffff" stroke="#e44b3c" stroke-width="1.4"/>
+  <text x="464" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#e44b3c">勇气三角｜玩法革新</text>
+  <text x="358" y="326" font-size="11" fill="#252b54">• 取消强制顺序与锁区，全图自由探索</text>
+  <text x="358" y="346" font-size="11" fill="#252b54">• 物理与化学规则全图一致</text>
+  <text x="358" y="366" font-size="11" fill="#5d6070">• 远山、高塔、烟火触发好奇心前往</text>
+  <line x1="496" y1="266" x2="464" y2="284" stroke="#e44b3c" stroke-width="1.5"/>
+
+  <!-- Detail Card: Wisdom (Bottom-Right) -->
+  <rect x="600" y="284" width="242" height="94" rx="8" fill="#ffffff" stroke="#252b54" stroke-width="1.4"/>
+  <text x="721" y="305" text-anchor="middle" font-size="12" font-weight="700" fill="#252b54">智慧三角｜想法落地</text>
+  <text x="614" y="326" font-size="11" fill="#252b54">• 万物可点燃、导电、漂浮、冻结</text>
+  <text x="614" y="346" font-size="11" fill="#252b54">• 多种能力互相组合出开放解法</text>
+  <text x="614" y="366" font-size="11" fill="#5d6070">• 引导藏在环境里，无弹窗自己试</text>
+  <line x1="688" y1="266" x2="721" y2="284" stroke="#252b54" stroke-width="1.5"/>
+
+  <!-- Left annotation next to Top Triangle -->
+  <rect x="344" y="112" width="166" height="62" rx="8" fill="#fcfbf8" stroke="#c9d3eb" stroke-width="1.2"/>
+  <text x="427" y="135" text-anchor="middle" font-size="11.5" font-weight="700" fill="#252b54">核心设计目标</text>
+  <text x="427" y="156" text-anchor="middle" font-size="11" fill="#5d6070">把「持续冒险的新鲜感」</text>
+  <text x="427" y="170" text-anchor="middle" font-size="11" fill="#5d6070">放在第一位</text>
+</svg>

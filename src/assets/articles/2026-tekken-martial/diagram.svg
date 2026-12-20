@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="422" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="40" font-size="18" font-weight="700" fill="#252b54">《铁拳》中国武术「元素分解」攻击动画重构流程</text>
+    <text x="32" y="61" font-size="12" fill="#5d6070">不盲目临摹外部结果：先理解真实发力「原因」，拆成 5 个基础单元做结构诊断，再重组原创招式并夸张演出</text>
+
+    <!-- Step 1: Real Martial Arts (Understand Cause) -->
+    <rect x="30" y="80" width="184" height="274" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="80" width="184" height="32" rx="12" fill="#252b54"/>
+    <rect x="30" y="100" width="184" height="12" fill="#252b54"/>
+    <text x="122" y="101" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">1. 武术实演·懂原因</text>
+
+    <rect x="44" y="124" width="156" height="84" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="54" y="144" font-size="11.5" font-weight="700" fill="#252b54">解剖与生物力学</text>
+    <text x="54" y="164" font-size="11" fill="#252b54">• 重心控制</text>
+    <text x="54" y="182" font-size="11" fill="#252b54">• 关节联动</text>
+    <text x="54" y="200" font-size="11" fill="#252b54">• 力量传导</text>
+
+    <rect x="44" y="218" width="156" height="68" rx="8" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="54" y="238" font-size="11.5" font-weight="700" fill="#252b54">跨门派审美指针</text>
+    <text x="54" y="257" font-size="11" fill="#252b54">• 功能美（削去赘余）</text>
+    <text x="54" y="275" font-size="11" fill="#5d6070">• 外连味（余韵架势）</text>
+
+    <rect x="44" y="296" width="156" height="46" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="122" y="315" font-size="10.5" font-weight="700" fill="#e44b3c" text-anchor="middle">只仿结果无法原创</text>
+    <text x="122" y="331" font-size="10" fill="#5d6070" text-anchor="middle">须理解内在美丑原因</text>
+
+    <line x1="218" y1="216" x2="234" y2="216" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+    <!-- Step 2: Element Decomposition (5 Units) -->
+    <rect x="242" y="80" width="184" height="274" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="242" y="80" width="184" height="32" rx="12" fill="#e44b3c"/>
+    <rect x="242" y="100" width="184" height="12" fill="#e44b3c"/>
+    <text x="334" y="101" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">2. 元素分解·5 单元</text>
+
+    <text x="334" y="132" font-size="11" fill="#5d6070" text-anchor="middle">逐帧结构化记录潜意识选择</text>
+
+    <rect x="258" y="144" width="152" height="32" rx="7" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="334" y="164" font-size="12" font-weight="700" fill="#252b54" text-anchor="middle">① 起始姿态</text>
+
+    <rect x="258" y="184" width="152" height="32" rx="7" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="334" y="204" font-size="12" font-weight="700" fill="#252b54" text-anchor="middle">② 发力部位</text>
+
+    <rect x="258" y="224" width="152" height="32" rx="7" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="334" y="244" font-size="12" font-weight="700" fill="#252b54" text-anchor="middle">③ 攻击轨迹</text>
+
+    <rect x="258" y="264" width="152" height="32" rx="7" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="334" y="284" font-size="12" font-weight="700" fill="#252b54" text-anchor="middle">④ 目标区域</text>
+
+    <rect x="258" y="304" width="152" height="32" rx="7" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="334" y="324" font-size="12" font-weight="700" fill="#e44b3c" text-anchor="middle">⑤ 收势衔接</text>
+
+    <line x1="430" y1="216" x2="446" y2="216" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+    <!-- Step 3: Structure Comparison & Imbalance Diagnosis -->
+    <rect x="454" y="80" width="190" height="274" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="454" y="80" width="190" height="32" rx="12" fill="#252b54"/>
+    <rect x="454" y="100" width="190" height="12" fill="#252b54"/>
+    <text x="549" y="101" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">3. 结构比对·查失衡</text>
+
+    <text x="549" y="132" font-size="11" fill="#5d6070" text-anchor="middle">统计部位、方向与打击范围</text>
+
+    <!-- Visual Diagnosis Bars -->
+    <rect x="468" y="146" width="162" height="124" rx="8" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="480" y="166" font-size="11" font-weight="700" fill="#e44b3c">上段：过度集中</text>
+    <rect x="480" y="172" width="136" height="14" rx="4" fill="#e44b3c"/>
+
+    <text x="480" y="206" font-size="11" font-weight="700" fill="#252b54">中段：重复冗余</text>
+    <rect x="480" y="212" width="96" height="14" rx="4" fill="#252b54"/>
+
+    <text x="480" y="246" font-size="11" font-weight="700" fill="#5d6070">下段：明显缺失</text>
+    <rect x="480" y="252" width="136" height="14" rx="4" fill="#ffffff" stroke="#5d6070" stroke-dasharray="3,2"/>
+    <rect x="480" y="252" width="20" height="14" rx="4" fill="#5d6070"/>
+
+    <rect x="468" y="282" width="162" height="58" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="480" y="302" font-size="11" font-weight="700" fill="#252b54">一眼定位问题</text>
+    <text x="480" y="320" font-size="10.5" fill="#5d6070">局部替换元素、提出新构想</text>
+    <text x="480" y="334" font-size="10.5" fill="#5d6070">而非整套盲改</text>
+
+    <line x1="648" y1="216" x2="664" y2="216" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+    <!-- Step 4: Recombine & Stylize -->
+    <rect x="672" y="80" width="178" height="274" rx="12" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="672" y="80" width="178" height="32" rx="12" fill="#e44b3c"/>
+    <rect x="672" y="100" width="178" height="12" fill="#e44b3c"/>
+    <text x="761" y="101" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">4. 重组原创·再夸张</text>
+
+    <rect x="686" y="124" width="150" height="72" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="696" y="144" font-size="11.5" font-weight="700" fill="#252b54">流畅连续攻击</text>
+    <text x="696" y="163" font-size="10.5" fill="#252b54">上一招收势 → 下一招起手</text>
+    <text x="696" y="181" font-size="10.5" fill="#5d6070">无参考视频也能自构连招</text>
+
+    <rect x="686" y="206" width="150" height="68" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="696" y="226" font-size="11.5" font-weight="700" fill="#252b54">1v1 / 1v多 走位应对</text>
+    <text x="696" y="245" font-size="10.5" fill="#252b54">身位、朝向与打击范围</text>
+    <text x="696" y="263" font-size="10.5" fill="#5d6070">随对手数量自然变化</text>
+
+    <rect x="686" y="284" width="150" height="58" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="696" y="304" font-size="11.5" font-weight="700" fill="#e44b3c">服务节奏与性格</text>
+    <text x="696" y="322" font-size="10.5" fill="#252b54">在真实身体控制基础上</text>
+    <text x="696" y="336" font-size="10.5" fill="#5d6070">做有说服力的夸张演出</text>
+
+    <!-- Bottom Summary Strip -->
+    <rect x="30" y="368" width="820" height="40" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+    <text x="440" y="393" font-size="12" font-weight="700" fill="#252b54" text-anchor="middle">核心立场：不靠镜头变形与超能力堆叠，先把身体控制与元素连接做扎实，夸张演出才既流畅又可信</text>
+  </g>
+</svg>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2d7a58"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="4" y="4" width="872" height="422" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-size="18" font-weight="700" fill="#252b54">《地平线》机器 AI：寻路约束、Motion Table 与近战修正</text>
+  <text x="28" y="56" font-size="12" fill="#5d6070">让导航、避障与近战决策提前服从身体与动画能力，最后只用 Animation Warping 处理剩余偏差</text>
+  <line x1="28" y1="68" x2="852" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Top Row: Navigation & Body Constraints Pipeline -->
+  <text x="28" y="90" font-size="13" font-weight="700" fill="#252b54">一、开放世界移动管线（尊重长条形身体与体型）</text>
+
+  <rect x="28" y="100" width="252" height="76" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="42" y="121" font-size="12" font-weight="700" fill="#252b54">1. 带语义的导航网格</text>
+  <text x="42" y="140" font-size="11" fill="#5d6070">• 运行时生成与多套网格</text>
+  <text x="42" y="157" font-size="11" fill="#5d6070">• 标记潜行/危险/可破坏，按行为调代价</text>
+
+  <line x1="280" y1="138" x2="306" y2="138" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+  <rect x="312" y="100" width="256" height="76" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="326" y="121" font-size="12" font-weight="700" fill="#252b54">2. 矩形速度障碍法避障</text>
+  <text x="326" y="140" font-size="11" fill="#5d6070">• 细长机器不用圆近似，改用矩形障碍</text>
+  <text x="326" y="157" font-size="11" fill="#5d6070">• 仅算碰撞时间最短的最多 5 个障碍</text>
+
+  <line x1="568" y1="138" x2="594" y2="138" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+  <rect x="600" y="100" width="252" height="76" rx="10" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.2"/>
+  <text x="614" y="121" font-size="12" font-weight="700" fill="#252b54">3. 贝塞尔曲线平滑</text>
+  <text x="614" y="140" font-size="11" fill="#5d6070">• 按角色大小调整弯道急缓并查边界</text>
+  <text x="614" y="157" font-size="10" fill="#b63a2e">遗留曲率约束问题；回旋线未赶上本作</text>
+
+  <!-- Lower Left: Motion Table for Stopping -->
+  <text x="28" y="202" font-size="13" font-weight="700" fill="#252b54">二、Motion Table（动作表）解决停步打架</text>
+  <rect x="28" y="212" width="396" height="196" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+
+  <!-- Without Motion Table -->
+  <rect x="42" y="224" width="368" height="68" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+  <text x="54" y="242" font-size="11" font-weight="700" fill="#e44b3c">✕ 无动作表：AI 目标与停步动画打架</text>
+  <line x1="58" y1="268" x2="296" y2="268" stroke="#5d6070" stroke-width="2"/>
+  <line x1="296" y1="268" x2="366" y2="268" stroke="#e44b3c" stroke-width="2.2" stroke-dasharray="4 3" marker-end="url(#arrow-accent)"/>
+  <circle cx="296" cy="268" r="5" fill="#252b54"/>
+  <text x="296" y="258" text-anchor="middle" font-size="10" font-weight="600" fill="#252b54">终点</text>
+  <text x="172" y="284" text-anchor="middle" font-size="10" fill="#b63a2e">到终点才硬停 → 滑步</text>
+  <text x="336" y="284" text-anchor="middle" font-size="10" fill="#b63a2e">播完迈步 → 走过头</text>
+
+  <!-- With Motion Table -->
+  <rect x="42" y="302" width="368" height="94" rx="8" fill="#eef6f2" stroke="#c3dfd0"/>
+  <text x="54" y="320" font-size="11" font-weight="700" fill="#2d7a58">✓ 有 Motion Table：采样混合树，提前预测落点</text>
+  <line x1="58" y1="350" x2="206" y2="350" stroke="#252b54" stroke-width="2"/>
+  <line x1="206" y1="350" x2="320" y2="350" stroke="#2d7a58" stroke-width="3" marker-end="url(#arrow-green)"/>
+  <circle cx="206" cy="350" r="5" fill="#2d7a58"/>
+  <circle cx="324" cy="350" r="5" fill="#252b54"/>
+  <text x="206" y="339" text-anchor="middle" font-size="10" font-weight="700" fill="#2d7a58">提前触发停步</text>
+  <text x="324" y="339" text-anchor="middle" font-size="10" font-weight="600" fill="#252b54">自然落点</text>
+  <text x="264" y="368" text-anchor="middle" font-size="10" fill="#2d7a58">查表预知位移与时长</text>
+  <text x="54" y="387" font-size="10" fill="#5d6070">表中存储：根骨骼变换 · 动画时长 · 触发器与事件</text>
+
+  <!-- Lower Right: 3-Stage Melee + Animation Warping -->
+  <text x="442" y="202" font-size="13" font-weight="700" fill="#252b54">三、近战三阶段查询与有限 Animation Warping</text>
+  <rect x="442" y="212" width="410" height="196" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+
+  <!-- 3 Melee Stages -->
+  <rect x="458" y="228" width="110" height="44" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+  <text x="513" y="247" text-anchor="middle" font-size="12" font-weight="700" fill="#252b54">1. 触发攻击</text>
+  <text x="513" y="263" text-anchor="middle" font-size="10" fill="#5d6070">选招前查表</text>
+
+  <line x1="568" y1="250" x2="588" y2="250" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+  <rect x="594" y="228" width="110" height="44" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+  <text x="649" y="247" text-anchor="middle" font-size="12" font-weight="700" fill="#252b54">2. 起手阶段</text>
+  <text x="649" y="263" text-anchor="middle" font-size="10" fill="#5d6070">核对位移性质</text>
+
+  <line x1="704" y1="250" x2="724" y2="250" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+  <rect x="730" y="228" width="106" height="44" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+  <text x="783" y="247" text-anchor="middle" font-size="12" font-weight="700" fill="#e44b3c">3. 正式攻击</text>
+  <text x="783" y="263" text-anchor="middle" font-size="10" fill="#b63a2e">执行全身动画</text>
+
+  <!-- Motion Table bar spanning all 3 stages -->
+  <rect x="458" y="284" width="378" height="34" rx="6" fill="#252b54"/>
+  <text x="647" y="305" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">Motion Table 贯穿三阶段：先减少错误选招</text>
+
+  <line x1="647" y1="318" x2="647" y2="336" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-accent)"/>
+
+  <!-- Animation Warping Box -->
+  <rect x="458" y="342" width="378" height="54" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+  <text x="472" y="362" font-size="12" font-weight="700" fill="#e44b3c">Animation Warping（动画位移修正）：只处理剩余偏差</text>
+  <text x="472" y="381" font-size="10" fill="#5d6070">微调根骨骼变换贴近移动目标；若不先查表选招，修正就会变成滑行或追踪过度</text>
+</svg>

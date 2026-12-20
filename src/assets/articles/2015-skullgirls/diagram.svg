@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Outer plate -->
+  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">《骷髅女孩》手绘 2D 动画制作流程：「先可玩，再打磨」</text>
+  <text x="32" y="58" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">不用骨骼驱动、每一帧人工手绘——为平衡作画味与成本，在简单动画阶段即交策划进游戏验证</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- TOP PIPELINE PANEL -->
+  <rect x="28" y="82" width="824" height="196" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="28" y="82" width="824" height="28" rx="10" fill="#eef2fa"/>
+  <rect x="28" y="98" width="824" height="12" fill="#eef2fa"/>
+  <text x="44" y="101" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">七步手绘动画管线：早期对齐总帧数与可玩性，为美术留出充足打磨时间</text>
+
+  <!-- Step 1 -->
+  <rect x="44" y="132" width="90" height="58" rx="8" fill="#eef2fa" stroke="#b9c3df" stroke-width="1.2"/>
+  <text x="89" y="154" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">1. 头脑风暴</text>
+  <text x="89" y="174" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">构思动作创意</text>
+
+  <line x1="136" y1="161" x2="152" y2="161" stroke="#252b54" stroke-width="1.6" marker-end="url(#arr-p)"/>
+
+  <!-- Step 2 -->
+  <rect x="155" y="132" width="112" height="58" rx="8" fill="#eef2fa" stroke="#b9c3df" stroke-width="1.2"/>
+  <text x="211" y="152" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">2. 快速草图</text>
+  <text x="211" y="168" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#e44b3c">按弱/中/强攻击</text>
+  <text x="211" y="182" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">定总体帧数并对齐</text>
+
+  <line x1="269" y1="161" x2="285" y2="161" stroke="#252b54" stroke-width="1.6" marker-end="url(#arr-p)"/>
+
+  <!-- Step 3 -->
+  <rect x="288" y="132" width="98" height="58" rx="8" fill="#eef2fa" stroke="#b9c3df" stroke-width="1.2"/>
+  <text x="337" y="154" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">3. 基础动画</text>
+  <text x="337" y="174" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">简单草稿动画</text>
+
+  <line x1="388" y1="161" x2="404" y2="161" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-a)"/>
+
+  <!-- Step 4: PLAYABLE MILESTONE (Accent) -->
+  <rect x="407" y="124" width="128" height="74" rx="9" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.8"/>
+  <text x="471" y="146" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#e44b3c">4. 交策划进游戏</text>
+  <text x="471" y="165" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">达到「可玩状态」</text>
+  <text x="471" y="184" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">早期即测手感与需求</text>
+
+  <line x1="537" y1="161" x2="553" y2="161" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-a)"/>
+
+  <!-- Step 5: Feedback Iteration -->
+  <rect x="556" y="132" width="94" height="58" rx="8" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="603" y="154" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">5. 反馈迭代</text>
+  <text x="603" y="174" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">按试玩反馈精修</text>
+
+  <!-- Feedback Loop Arrow from Step 5 back to Step 3 -->
+  <path d="M 603,190 L 603,222 L 337,222 L 337,194" fill="none" stroke="#e44b3c" stroke-width="1.6" stroke-dasharray="5,3" marker-end="url(#arr-a)"/>
+  <rect x="406" y="211" width="134" height="20" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <text x="473" y="225" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" font-weight="700" fill="#e44b3c">玩法验证循环 · 留足打磨时间</text>
+
+  <line x1="652" y1="161" x2="668" y2="161" stroke="#252b54" stroke-width="1.6" marker-end="url(#arr-p)"/>
+
+  <!-- Step 6: Clean-up -->
+  <rect x="671" y="132" width="76" height="58" rx="8" fill="#eef6f2" stroke="#9ac4b0" stroke-width="1.2"/>
+  <text x="709" y="154" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">6. 清稿</text>
+  <text x="709" y="174" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">精描线稿</text>
+
+  <line x1="749" y1="161" x2="762" y2="161" stroke="#252b54" stroke-width="1.6" marker-end="url(#arr-p)"/>
+
+  <!-- Step 7: Color & Final -->
+  <rect x="765" y="132" width="72" height="58" rx="8" fill="#252b54"/>
+  <text x="801" y="154" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">7. 上色</text>
+  <text x="801" y="174" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#eef2fa">最终定稿</text>
+
+  <!-- Pipeline footnote -->
+  <text x="44" y="262" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070"><tspan font-weight="700" fill="#252b54">成本权衡：</tspan>放弃骨骼驱动，换来手绘「作画味」与表达自由度；代价是人工成本高，因此先锁定帧数与玩法，再做清稿上色。</text>
+
+  <!-- BOTTOM PANEL: 3 Core Principles of Live Hand-Drawn Animation -->
+  <rect x="28" y="292" width="824" height="106" rx="10" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.2"/>
+  <text x="44" y="313" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">现场手绘演示可见的三大作画要领（每一帧精打细算）</text>
+
+  <rect x="44" y="324" width="254" height="62" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.1"/>
+  <text x="58" y="344" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">① 突出关键帧</text>
+  <text x="58" y="362" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">帧数有限，把力气花在关键姿势上</text>
+  <text x="58" y="378" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">确保高速战斗中每个动作「读得懂」</text>
+
+  <rect x="312" y="324" width="256" height="62" rx="7" fill="#ffffff" stroke="#f2c6be" stroke-width="1.1"/>
+  <text x="326" y="344" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#e44b3c">② 动势强化</text>
+  <text x="326" y="362" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">用残影与一帧 Overshoot 夸张表现</text>
+  <text x="326" y="378" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">让出拳和击打拥有远超帧数的力量感</text>
+
+  <rect x="582" y="324" width="256" height="62" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.1"/>
+  <text x="596" y="344" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">③ 打破骨骼限制</text>
+  <text x="596" y="362" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">为动态效果画出「不可能」的姿势</text>
+  <text x="596" y="378" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">动画目的是创造运动，而非静态完美画</text>
+</svg>

@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-label="《王国之泪》部件级物理动力链、声音体素传播与滚动打滑判定修正示意图">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e6b52"/>
+    </marker>
+    <style>
+      text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    </style>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#252b54">《王国之泪》：物理决定发生什么，声音把结果解释给玩家</text>
+  <text x="440" y="57" text-anchor="middle" font-size="12" fill="#5d6070">不预写「整台机器」的行为与整段录音，而是把运动与发声下沉到刚体部件与接触规则</text>
+
+  <!-- TOP-LEFT: Physics Component Chain -->
+  <rect x="24" y="72" width="408" height="184" rx="12" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.4"/>
+  <rect x="38" y="84" width="262" height="24" rx="5" fill="#252b54"/>
+  <text x="169" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fcfbf8">A. 物理部件动力链（车轮拆成 3 个刚体）</text>
+
+  <rect x="38" y="118" width="76" height="54" rx="7" fill="#ffffff" stroke="#252b54" stroke-width="1.3"/>
+  <text x="76" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="#252b54">马达</text>
+  <text x="76" y="159" text-anchor="middle" font-size="10" fill="#5d6070">输出转矩</text>
+
+  <line x1="114" y1="145" x2="132" y2="145" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+
+  <rect x="138" y="118" width="66" height="54" rx="7" fill="#ffffff" stroke="#252b54" stroke-width="1.3"/>
+  <text x="171" y="141" text-anchor="middle" font-size="12" font-weight="700" fill="#252b54">轴</text>
+  <text x="171" y="159" text-anchor="middle" font-size="10" fill="#5d6070">传递动力</text>
+
+  <line x1="204" y1="145" x2="222" y2="145" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+
+  <rect x="228" y="118" width="96" height="54" rx="7" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.4"/>
+  <text x="276" y="139" text-anchor="middle" font-size="12" font-weight="700" fill="#e44b3c">轮子 + 悬挂</text>
+  <text x="276" y="156" text-anchor="middle" font-size="9.8" fill="#252b54">受限相对运动</text>
+  <text x="276" y="168" text-anchor="middle" font-size="9.5" fill="#5d6070">保证持续接地</text>
+
+  <line x1="324" y1="145" x2="342" y2="145" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-accent)"/>
+
+  <rect x="348" y="118" width="70" height="54" rx="7" fill="#252b54"/>
+  <text x="383" y="141" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fcfbf8">轮地摩擦</text>
+  <text x="383" y="159" text-anchor="middle" font-size="10" fill="#ff9e8e">产生推进</text>
+
+  <!-- Physics details note -->
+  <rect x="38" y="182" width="380" height="62" rx="8" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.1"/>
+  <text x="50" y="201" font-size="10.8" fill="#252b54">• <tspan font-weight="700">动画驱动进入物理系统</tspan>：齿轮、门等可相互施加影响，非无限质量。</text>
+  <text x="50" y="219" font-size="10.8" fill="#252b54">• <tspan font-weight="700">便携锅斜坡关节</tspan>：底层属性稳定，玩家可复用作悬挂或机械臂。</text>
+  <text x="50" y="236" font-size="10.5" fill="#5d6070">• 木板外观与质量一并调至符合手感预期；水阻力按运动方向投影面积算。</text>
+
+  <!-- TOP-RIGHT: Sound Component & Voxel Propagation -->
+  <rect x="448" y="72" width="408" height="184" rx="12" fill="#eef6f2" stroke="#b9dec9" stroke-width="1.4"/>
+  <rect x="462" y="84" width="268" height="24" rx="5" fill="#2e6b52"/>
+  <text x="596" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fcfbf8">B. 声音部件合成与体素寻路空间传播</text>
+
+  <rect x="462" y="118" width="114" height="54" rx="7" fill="#ffffff" stroke="#2e6b52" stroke-width="1.3"/>
+  <text x="519" y="139" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2e6b52">读取刚体属性</text>
+  <text x="519" y="156" text-anchor="middle" font-size="10" fill="#5d6070">尺寸 · 形状 · 材质</text>
+  <text x="519" y="168" text-anchor="middle" font-size="9.5" fill="#5d6070">与实际运动状态</text>
+
+  <line x1="576" y1="145" x2="594" y2="145" stroke="#2e6b52" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <rect x="600" y="118" width="116" height="54" rx="7" fill="#ffffff" stroke="#2e6b52" stroke-width="1.3"/>
+  <text x="658" y="139" text-anchor="middle" font-size="11.5" font-weight="700" fill="#252b54">合成部件声音</text>
+  <text x="658" y="155" text-anchor="middle" font-size="9.8" fill="#5d6070">轮滚+车体吱嘎+链条</text>
+  <text x="658" y="168" text-anchor="middle" font-size="9.5" fill="#5d6070">轮胎+木材+出入水</text>
+
+  <line x1="716" y1="145" x2="734" y2="145" stroke="#2e6b52" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <rect x="740" y="118" width="102" height="54" rx="7" fill="#2e6b52"/>
+  <text x="791" y="139" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fcfbf8">体素寻路传播</text>
+  <text x="791" y="156" text-anchor="middle" font-size="9.8" fill="#d9f0e4">响应遮挡与门开关</text>
+  <text x="791" y="168" text-anchor="middle" font-size="9.5" fill="#d9f0e4">区分墙后/门口/空地</text>
+
+  <!-- Sound details note -->
+  <rect x="462" y="182" width="380" height="62" rx="8" fill="#ffffff" stroke="#b9dec9" stroke-width="1.1"/>
+  <text x="474" y="201" font-size="10.8" fill="#252b54">• <tspan font-weight="700">未知装置自动发声</tspan>：马车、桨船均由部件声叠加，不套整段录音。</text>
+  <text x="474" y="219" font-size="10.8" fill="#252b54">• <tspan font-weight="700">路径与监听分工</tspan>：路径查询朝向林克，声音监听位置按镜头计算。</text>
+  <text x="474" y="236" font-size="10.5" fill="#5d6070">• 不必为每个装置与房间单独写播放逻辑，听感自然成为观察世界的线索。</text>
+
+  <!-- BOTTOM PANEL: Rolling vs Slipping Fix -->
+  <rect x="24" y="270" width="832" height="150" rx="12" fill="#f5f2eb" stroke="#ddd6c9" stroke-width="1.4"/>
+  <rect x="38" y="282" width="352" height="24" rx="5" fill="#e44b3c"/>
+  <text x="214" y="298" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">C. 官方补充案例：为什么车轮在转却不该播滚动声</text>
+
+  <!-- Old Logic -->
+  <rect x="38" y="316" width="290" height="90" rx="9" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.3"/>
+  <text x="52" y="337" font-size="12" font-weight="700" fill="#e44b3c">× 初版判定：仅看「角速度 &gt; 0」</text>
+  <text x="52" y="357" font-size="11" fill="#252b54">轮胎原地空转时也满足角速度 &gt; 0，</text>
+  <text x="52" y="375" font-size="11" fill="#252b54">导致画面在打滑，声音却像正常前进。</text>
+  <text x="52" y="395" font-size="10.5" fill="#c9382a">问题：上坡停住时无法判断是损坏还是动力不足。</text>
+
+  <line x1="328" y1="361" x2="362" y2="361" stroke="#252b54" stroke-width="2" marker-end="url(#arr-navy)"/>
+  <text x="345" y="351" text-anchor="middle" font-size="10.5" font-weight="700" fill="#252b54">修正</text>
+
+  <!-- New Logic Decision Box -->
+  <rect x="368" y="326" width="150" height="70" rx="9" fill="#252b54"/>
+  <text x="443" y="354" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fcfbf8">先检查接触点</text>
+  <text x="443" y="375" text-anchor="middle" font-size="11.5" fill="#ff9e8e">是否发生滑动？</text>
+
+  <!-- Split to Slip vs Roll -->
+  <path d="M 518 346 L 542 346 L 542 334 L 560 334" fill="none" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-accent)"/>
+  <path d="M 518 376 L 542 376 L 542 388 L 560 388" fill="none" stroke="#2e6b52" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <!-- Slip Outcome -->
+  <rect x="566" y="314" width="276" height="42" rx="7" fill="#ffffff" stroke="#e44b3c" stroke-width="1.3"/>
+  <text x="578" y="332" font-size="11.5" font-weight="700" fill="#e44b3c">是（存在滑动）→ 播放打滑声</text>
+  <text x="578" y="349" font-size="10.5" fill="#5d6070">听觉直接诊断：轮子仍在工作，只是没推进</text>
+
+  <!-- Roll Outcome -->
+  <rect x="566" y="366" width="276" height="42" rx="7" fill="#ffffff" stroke="#2e6b52" stroke-width="1.3"/>
+  <text x="578" y="384" font-size="11.5" font-weight="700" fill="#2e6b52">否（移动且无滑动）→ 归为滚动声</text>
+  <text x="578" y="401" font-size="10.5" fill="#5d6070">同一规则通用覆盖轮胎、车轮、圆木与苹果</text>
+</svg>

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" role="img" aria-label="《旷野之息》三角形地形三条路径与视线遮挡改版对比示意图">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e6b52"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7d8396"/>
+    </marker>
+    <style>
+      text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    </style>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="422" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#252b54">《旷野之息》野外引导：三角形地形组织选择与视线遮挡改版</text>
+  <text x="440" y="57" text-anchor="middle" font-size="12" fill="#5d6070">用大/中/小三角形控制可见度与三条路径，把「一直看见塔」的直线赶路改造成远近目标交替的连续发现</text>
+
+  <!-- LEFT PANEL: Triangle Terrain -->
+  <rect x="24" y="74" width="406" height="332" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.4"/>
+  <rect x="24" y="74" width="406" height="34" rx="10" fill="#eef2fa"/>
+  <rect x="24" y="96" width="406" height="12" fill="#eef2fa"/>
+  <text x="40" y="96" font-size="13.5" font-weight="700" fill="#252b54">A. 三角形地形：同一障碍同时承担路径选择与发现顺序</text>
+
+  <!-- Spatial diagram of triangles -->
+  <rect x="38" y="120" width="378" height="178" rx="8" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.1"/>
+
+  <!-- Large Triangle (distant landmark) -->
+  <polygon points="186,258 310,136 404,258" fill="#eef2fa" stroke="#8a96c0" stroke-width="1.5"/>
+  <text x="314" y="158" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">大三角形</text>
+  <text x="314" y="173" text-anchor="middle" font-size="10" fill="#5d6070">远方地标 / 大方向</text>
+
+  <!-- Tower behind medium mountain -->
+  <rect x="278" y="168" width="8" height="44" fill="#e44b3c"/>
+  <polygon points="274,168 282,158 290,168" fill="#e44b3c"/>
+  <text x="260" y="163" text-anchor="end" font-size="10" font-weight="700" fill="#e44b3c">后方目标</text>
+
+  <!-- Medium Triangle (occluder) -->
+  <polygon points="116,258 214,174 312,258" fill="#f5f2eb" stroke="#252b54" stroke-width="1.8"/>
+  <text x="214" y="216" text-anchor="middle" font-size="11.5" font-weight="700" fill="#252b54">中三角形山体</text>
+  <text x="214" y="232" text-anchor="middle" font-size="10" fill="#5d6070">遮挡路线与后方景物</text>
+
+  <!-- Small Triangle (local terrain) -->
+  <polygon points="62,258 92,232 122,258" fill="#eef6f2" stroke="#2e6b52" stroke-width="1.4"/>
+  <text x="92" y="274" text-anchor="middle" font-size="10" font-weight="700" fill="#2e6b52">小三角形</text>
+  <text x="92" y="287" text-anchor="middle" font-size="9.5" fill="#5d6070">转向/镜头/跳跃</text>
+
+  <!-- Ground line -->
+  <line x1="48" y1="258" x2="408" y2="258" stroke="#c8c2b4" stroke-width="1.4"/>
+
+  <!-- Player dot -->
+  <circle cx="62" cy="248" r="6" fill="#e44b3c"/>
+  <text x="62" y="234" text-anchor="middle" font-size="10" font-weight="700" fill="#e44b3c">玩家</text>
+
+  <!-- Route 1: Climb up -->
+  <path d="M 70 244 Q 134 198, 206 170" fill="none" stroke="#e44b3c" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-accent)"/>
+  <text x="128" y="182" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e44b3c">① 向上攀登</text>
+  <text x="128" y="196" text-anchor="middle" font-size="9.5" fill="#5d6070">目标从山顶渐露</text>
+
+  <!-- Route 2 & 3: Go around left/right -->
+  <path d="M 118 258 Q 214 292, 316 254" fill="none" stroke="#2e6b52" stroke-width="1.8" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
+  <text x="236" y="287" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2e6b52">②③ 向左 / 向右绕行（目标从侧面进入视野）</text>
+
+  <!-- Bottom summary cards inside Left Panel -->
+  <rect x="38" y="308" width="378" height="84" rx="8" fill="#f5f2eb" stroke="#ddd6c9" stroke-width="1"/>
+  <text x="52" y="328" font-size="11.5" font-weight="700" fill="#252b54">为何用近似圆锥的山体（而非逐条脚本化）：</text>
+  <text x="52" y="347" font-size="11" fill="#5d6070">• 开放世界可从任意方向进入，圆锥地形保证各方向都能遇到</text>
+  <text x="62" y="364" font-size="11" fill="#5d6070">「大地标 + 近处遮挡」的组合，让绕行与登高皆有发现。</text>
+  <text x="52" y="382" font-size="11" fill="#5d6070">• 另配合方形（突然显露惊喜）与梯形（遮挡+顶部可达暗示）。</text>
+
+  <!-- RIGHT PANEL: Before vs After Occlusion Revision -->
+  <rect x="448" y="74" width="408" height="332" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.4"/>
+  <rect x="448" y="74" width="408" height="34" rx="10" fill="#eef2fa"/>
+  <rect x="448" y="96" width="408" height="12" fill="#eef2fa"/>
+  <text x="464" y="96" font-size="13.5" font-weight="700" fill="#252b54">B. 路线改版：从「一直看见塔」到「连续发现」</text>
+
+  <!-- Before Box -->
+  <rect x="462" y="120" width="380" height="104" rx="9" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <text x="476" y="140" font-size="12" font-weight="700" fill="#e44b3c">旧路线（无遮挡）：一直看到远塔 → 直线赶路</text>
+
+  <circle cx="496" cy="186" r="7" fill="#252b54"/>
+  <text x="496" y="206" text-anchor="middle" font-size="10.5" fill="#252b54">玩家</text>
+
+  <line x1="510" y1="186" x2="778" y2="186" stroke="#e44b3c" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-accent)"/>
+  <text x="644" y="176" text-anchor="middle" font-size="10.5" fill="#c9382a">全程无遮挡视线（缺少左右移动与镜头操作）</text>
+
+  <rect x="794" y="156" width="12" height="40" fill="#252b54"/>
+  <polygon points="789,156 800,145 811,156" fill="#252b54"/>
+  <text x="800" y="210" text-anchor="middle" font-size="10.5" font-weight="700" fill="#252b54">远塔</text>
+
+  <!-- After Box -->
+  <rect x="462" y="236" width="380" height="156" rx="9" fill="#eef6f2" stroke="#b9dec9" stroke-width="1.3"/>
+  <text x="476" y="256" font-size="12" font-weight="700" fill="#2e6b52">改版后（分层遮挡）：远期目标与近处诱因交替占据注意力</text>
+
+  <!-- Step 1: Rock occludes -->
+  <rect x="474" y="270" width="84" height="72" rx="7" fill="#ffffff" stroke="#b9dec9" stroke-width="1.1"/>
+  <text x="516" y="290" text-anchor="middle" font-size="11.5" font-weight="700" fill="#252b54">1. 岩石遮挡</text>
+  <text x="516" y="308" text-anchor="middle" font-size="10" fill="#5d6070">先挡住远景</text>
+  <text x="516" y="324" text-anchor="middle" font-size="10" fill="#5d6070">促使转向绕行</text>
+
+  <line x1="558" y1="306" x2="578" y2="306" stroke="#2e6b52" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <!-- Step 2: Building + Wagon -->
+  <rect x="584" y="270" width="124" height="72" rx="7" fill="#ffffff" stroke="#2e6b52" stroke-width="1.4"/>
+  <text x="646" y="290" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2e6b52">2. 建筑 + 近处马车</text>
+  <text x="646" y="308" text-anchor="middle" font-size="10" fill="#252b54">前进后先看见建筑</text>
+  <text x="646" y="324" text-anchor="middle" font-size="10" fill="#5d6070">马车诱发局部物品探索</text>
+
+  <line x1="708" y1="306" x2="728" y2="306" stroke="#2e6b52" stroke-width="1.8" marker-end="url(#arr-green)"/>
+
+  <!-- Step 3: Tower reappears -->
+  <rect x="734" y="270" width="96" height="72" rx="7" fill="#252b54"/>
+  <text x="782" y="290" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fcfbf8">3. 再现远塔</text>
+  <text x="782" y="308" text-anchor="middle" font-size="10" fill="#d9e0f5">从建筑后方</text>
+  <text x="782" y="324" text-anchor="middle" font-size="10" fill="#ff9e8e">重新确认目标</text>
+
+  <text x="652" y="366" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">让输入（调镜头、转向、跳跃）服务于观察与发现</text>
+  <text x="652" y="382" text-anchor="middle" font-size="10.5" fill="#5d6070">绕路变成「我探索过」的主动选择，而非被迫赶路</text>
+</svg>

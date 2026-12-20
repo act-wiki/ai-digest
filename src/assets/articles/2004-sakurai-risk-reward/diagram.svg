@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2d7a58"/>
+    </marker>
+    <pattern id="risk-hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#e44b3c" stroke-width="1.5" stroke-opacity="0.22"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-size="18" font-weight="700" fill="#252b54">《太空侵略者》中的「风险区」与攻略走位</text>
+  <text x="28" y="56" font-size="12" fill="#5d6070">游戏性 = 风险与回报：敌弹落在敌人移动方向的斜后方，攻略的本质是用最小风险换取最大回报</text>
+  <line x1="28" y1="68" x2="852" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Left Panel: Chasing Enemy (Bad) -->
+  <rect x="28" y="82" width="400" height="232" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <rect x="42" y="94" width="166" height="24" rx="12" fill="#e44b3c"/>
+  <text x="125" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">✕ 追着敌人打（闯入风险区）</text>
+
+  <!-- Arena Box Left -->
+  <rect x="44" y="128" width="368" height="146" rx="8" fill="#ffffff" stroke="#f2c6be" stroke-width="1"/>
+
+  <!-- Risk Zone Polygon (behind/below enemy moving right) -->
+  <polygon points="222,166 130,264 252,264 282,166" fill="url(#risk-hatch)" stroke="#e44b3c" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="195" y="214" text-anchor="middle" font-size="11" font-weight="700" fill="#e44b3c">风险区域</text>
+  <text x="195" y="229" text-anchor="middle" font-size="10" fill="#b63a2e">敌人移动斜后方</text>
+
+  <!-- Enemy (Space Invader block) moving right -->
+  <rect x="250" y="144" width="54" height="22" rx="4" fill="#252b54"/>
+  <rect x="262" y="150" width="6" height="6" fill="#fcfbf8"/>
+  <rect x="286" y="150" width="6" height="6" fill="#fcfbf8"/>
+  <text x="277" y="140" text-anchor="middle" font-size="11" font-weight="600" fill="#252b54">敌人</text>
+  <line x1="312" y1="155" x2="368" y2="155" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <text x="342" y="146" text-anchor="middle" font-size="10" fill="#5d6070">移动方向</text>
+
+  <!-- Enemy shots falling in trail -->
+  <line x1="230" y1="176" x2="230" y2="200" stroke="#e44b3c" stroke-width="2" stroke-dasharray="3 2"/>
+  <line x1="186" y1="234" x2="186" y2="256" stroke="#e44b3c" stroke-width="2" stroke-dasharray="3 2"/>
+
+  <!-- Player Turret chasing from left inside risk zone -->
+  <path d="M 162 264 L 162 252 L 174 252 L 174 244 L 182 244 L 182 252 L 194 252 L 194 264 Z" fill="#e44b3c"/>
+  <line x1="112" y1="256" x2="154" y2="256" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-accent)"/>
+  <text x="86" y="260" text-anchor="middle" font-size="10" font-weight="600" fill="#e44b3c">追击移动</text>
+
+  <!-- Missed player shot -->
+  <line x1="178" y1="240" x2="178" y2="154" stroke="#5d6070" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#arrow-navy)"/>
+  <text x="148" y="164" text-anchor="middle" font-size="10" fill="#5d6070">炮弹落空</text>
+
+  <text x="228" y="298" text-anchor="middle" font-size="12" fill="#252b54">玩家踏入斜后方风险区，且敌人已右移，容易打不中</text>
+
+  <!-- Right Panel: Letting Enemy Chase You (Strategy) -->
+  <rect x="452" y="82" width="400" height="232" rx="10" fill="#eef6f2" stroke="#c3dfd0" stroke-width="1.2"/>
+  <rect x="466" y="94" width="212" height="24" rx="12" fill="#2d7a58"/>
+  <text x="572" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">✓ 让敌人追着自己打（攻略走位）</text>
+
+  <!-- Arena Box Right -->
+  <rect x="468" y="128" width="368" height="146" rx="8" fill="#ffffff" stroke="#c3dfd0" stroke-width="1"/>
+
+  <!-- Risk Zone Polygon left behind enemy -->
+  <polygon points="560,166 490,264 596,264 620,166" fill="url(#risk-hatch)" stroke="#e44b3c" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="550" y="218" text-anchor="middle" font-size="11" font-weight="700" fill="#e44b3c">风险区域</text>
+  <text x="550" y="233" text-anchor="middle" font-size="10" fill="#b63a2e">留在玩家身后</text>
+
+  <!-- Enemy moving right -->
+  <rect x="588" y="144" width="54" height="22" rx="4" fill="#252b54"/>
+  <rect x="600" y="150" width="6" height="6" fill="#fcfbf8"/>
+  <rect x="624" y="150" width="6" height="6" fill="#fcfbf8"/>
+  <text x="615" y="140" text-anchor="middle" font-size="11" font-weight="600" fill="#252b54">敌人</text>
+  <line x1="650" y1="155" x2="716" y2="155" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <text x="684" y="146" text-anchor="middle" font-size="10" fill="#5d6070">朝炮台移动</text>
+
+  <!-- Player Turret ahead of enemy, safely outside risk zone -->
+  <path d="M 706 264 L 706 252 L 718 252 L 718 244 L 726 244 L 726 252 L 738 252 L 738 264 Z" fill="#2d7a58"/>
+  <line x1="744" y1="256" x2="796" y2="256" stroke="#2d7a58" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="774" y="246" text-anchor="middle" font-size="10" font-weight="600" fill="#2d7a58">领先撤步</text>
+
+  <!-- Intercepting shot -->
+  <line x1="722" y1="240" x2="722" y2="168" stroke="#2d7a58" stroke-width="2.2" marker-end="url(#arrow-green)"/>
+  <circle cx="722" cy="155" r="9" fill="#eef6f2" stroke="#2d7a58" stroke-width="2"/>
+  <text x="774" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#2d7a58">提前截击命中</text>
+
+  <text x="652" y="298" text-anchor="middle" font-size="12" fill="#252b54">避开斜后方风险区，炮台中心到边缘的距离构成精妙平衡</text>
+
+  <!-- Bottom Strip: Three Risk-Reward States -->
+  <rect x="28" y="328" width="262" height="72" rx="8" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1"/>
+  <text x="42" y="350" font-size="13" font-weight="700" fill="#252b54">1. 远离敌人：无风险，无回报</text>
+  <text x="42" y="370" font-size="11" fill="#5d6070">怎么开炮都打不中，没有威胁</text>
+  <text x="42" y="387" font-size="11" fill="#5d6070">也没有张力，游戏趣味消失</text>
+
+  <rect x="309" y="328" width="262" height="72" rx="8" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="323" y="350" font-size="13" font-weight="700" fill="#252b54">2. 攻略走位：小风险换大回报</text>
+  <text x="323" y="370" font-size="11" fill="#5d6070">读懂风险区位置并绕开它完成击破</text>
+  <text x="323" y="387" font-size="11" fill="#5d6070">——这正是「攻略」的核心乐趣</text>
+
+  <rect x="590" y="328" width="262" height="72" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <text x="604" y="350" font-size="13" font-weight="700" fill="#e44b3c">3. 名古屋打法：双极值重合</text>
+  <text x="604" y="370" font-size="11" fill="#5d6070">敌人压到最底线瞬间触发短暂无敌</text>
+  <text x="604" y="387" font-size="11" fill="#5d6070">虽是 BUG，却让风险与回报同时到顶</text>
+</svg>

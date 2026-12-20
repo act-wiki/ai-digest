@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-size="18" font-weight="700" fill="#252b54">Steve Swink 游戏手感三层理论与六要素映射</text>
+  <text x="28" y="56" font-size="12" fill="#5d6070">在模拟空间中对虚拟物体的实时操控，再以润色增强交互感——三者交集构成完整游戏手感</text>
+  <line x1="28" y1="68" x2="852" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Left Area: Venn Diagram -->
+  <rect x="28" y="82" width="420" height="318" rx="10" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.2"/>
+  <text x="44" y="106" font-size="13" font-weight="700" fill="#252b54">三层重合韦恩图（不同游戏的落点）</text>
+
+  <!-- Top Circle: 实时操控 -->
+  <circle cx="238" cy="188" r="78" fill="#eef2fa" fill-opacity="0.78" stroke="#252b54" stroke-width="1.8"/>
+  <text x="238" y="148" text-anchor="middle" font-size="14" font-weight="700" fill="#252b54">实时操控</text>
+  <text x="238" y="165" text-anchor="middle" font-size="10" fill="#5d6070">输入 + 响应</text>
+
+  <!-- Bottom-Left Circle: 模拟空间 -->
+  <circle cx="182" cy="274" r="78" fill="#eef6f2" fill-opacity="0.78" stroke="#2d7a58" stroke-width="1.8"/>
+  <text x="148" y="286" text-anchor="middle" font-size="14" font-weight="700" fill="#2d7a58">模拟空间</text>
+  <text x="148" y="303" text-anchor="middle" font-size="10" fill="#5d6070">上下文 + 隐喻</text>
+
+  <!-- Bottom-Right Circle: 润色 -->
+  <circle cx="294" cy="274" r="78" fill="#fff1ed" fill-opacity="0.78" stroke="#e44b3c" stroke-width="1.8"/>
+  <text x="328" y="286" text-anchor="middle" font-size="14" font-weight="700" fill="#e44b3c">润色</text>
+  <text x="328" y="303" text-anchor="middle" font-size="10" fill="#5d6070">润色 + 规则</text>
+
+  <!-- Center Intersection Badge -->
+  <circle cx="238" cy="242" r="32" fill="#252b54"/>
+  <text x="238" y="238" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">完整</text>
+  <text x="238" y="254" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">游戏手感</text>
+
+  <!-- Example Markers -->
+  <!-- Mario 64 pointing to center -->
+  <rect x="42" y="128" width="110" height="36" rx="6" fill="#252b54"/>
+  <text x="97" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">《马力欧 64》</text>
+  <text x="97" y="158" text-anchor="middle" font-size="10" fill="#d6d9e6">三者重合中心</text>
+  <line x1="148" y1="164" x2="210" y2="220" stroke="#252b54" stroke-width="1.3" stroke-dasharray="3 2"/>
+
+  <!-- StarCraft: 模拟空间 + 润色 (not 实时操控) -->
+  <circle cx="238" cy="316" r="4" fill="#252b54"/>
+  <rect x="44" y="358" width="176" height="32" rx="6" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1"/>
+  <text x="132" y="378" text-anchor="middle" font-size="10" fill="#252b54">《星际争霸》：点完即止，非实时操控</text>
+  <line x1="186" y1="358" x2="234" y2="320" stroke="#5d6070" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+  <!-- Civ 6: 几乎只靠润色 -->
+  <circle cx="348" cy="316" r="4" fill="#e44b3c"/>
+  <rect x="242" y="358" width="194" height="32" rx="6" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <text x="339" y="378" text-anchor="middle" font-size="10" fill="#b63a2e">《文明 6》：几乎只用润色赋重量感</text>
+  <line x1="348" y1="358" x2="348" y2="322" stroke="#e44b3c" stroke-width="1.2" stroke-dasharray="3 2"/>
+
+  <!-- Right Area: 3 Layers to 6 Elements & Build Order -->
+  <text x="468" y="102" font-size="13" font-weight="700" fill="#252b54">三层拆解为六要素与搭建顺序</text>
+
+  <!-- Layer 1 Card -->
+  <rect x="468" y="114" width="384" height="84" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="480" y="124" width="24" height="24" rx="12" fill="#252b54"/>
+  <text x="492" y="140" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1</text>
+  <text x="514" y="141" font-size="14" font-weight="700" fill="#252b54">第一层：实时操控（玩家与游戏的界面）</text>
+  <rect x="480" y="156" width="174" height="32" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="567" y="176" text-anchor="middle" font-size="11" fill="#252b54"><tspan font-weight="700">输入</tspan>：触感、自然映射、灵敏度</text>
+  <rect x="664" y="156" width="176" height="32" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="752" y="176" text-anchor="middle" font-size="11" fill="#252b54"><tspan font-weight="700">响应</tspan>：跨时间 / 组合 / 状态</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="660" y1="198" x2="660" y2="213" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+  <!-- Layer 2 Card -->
+  <rect x="468" y="216" width="384" height="84" rx="10" fill="#eef6f2" stroke="#c3dfd0" stroke-width="1.2"/>
+  <rect x="480" y="226" width="24" height="24" rx="12" fill="#2d7a58"/>
+  <text x="492" y="242" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2</text>
+  <text x="514" y="243" font-size="14" font-weight="700" fill="#2d7a58">第二层：模拟空间（让运动有意义的土壤）</text>
+  <rect x="480" y="258" width="174" height="32" rx="6" fill="#ffffff" stroke="#c3dfd0"/>
+  <text x="567" y="278" text-anchor="middle" font-size="11" fill="#252b54"><tspan font-weight="700">上下文</tspan>：空间约束、标准单位</text>
+  <rect x="664" y="258" width="176" height="32" rx="6" fill="#ffffff" stroke="#c3dfd0"/>
+  <text x="752" y="278" text-anchor="middle" font-size="11" fill="#252b54"><tspan font-weight="700">隐喻</tspan>：熟悉运动模型与情感</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="660" y1="300" x2="660" y2="315" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+  <!-- Layer 3 Card -->
+  <rect x="468" y="318" width="384" height="82" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <rect x="480" y="328" width="24" height="24" rx="12" fill="#e44b3c"/>
+  <text x="492" y="344" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3</text>
+  <text x="514" y="345" font-size="14" font-weight="700" fill="#e44b3c">第三层：润色（物理涂层与长期检验）</text>
+  <rect x="480" y="358" width="174" height="32" rx="6" fill="#ffffff" stroke="#f2c6be"/>
+  <text x="567" y="378" text-anchor="middle" font-size="11" fill="#252b54"><tspan font-weight="700">润色</tspan>：动画、音效、震动粒子</text>
+  <rect x="664" y="358" width="176" height="32" rx="6" fill="#ffffff" stroke="#f2c6be"/>
+  <text x="752" y="378" text-anchor="middle" font-size="11" fill="#252b54"><tspan font-weight="700">规则</tspan>：长周期目标检验可持续性</text>
+</svg>

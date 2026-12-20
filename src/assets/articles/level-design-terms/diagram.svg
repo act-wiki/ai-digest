@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5d6070"/>
+    </marker>
+  </defs>
+
+  <!-- Outer plate -->
+  <rect x="4" y="4" width="872" height="422" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">海外关卡设计高频术语：空间引导、限制与节奏曲线</text>
+  <text x="32" y="58" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">左侧为 Level Diagram（关卡空间引导与遭遇布局），右侧为节奏曲线（Intensity Graph）与卡点 / 可供性机制</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- LEFT PANEL: Spatial Level Diagram -->
+  <rect x="28" y="82" width="466" height="326" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="28" y="82" width="466" height="32" rx="10" fill="#eef2fa"/>
+  <rect x="28" y="102" width="466" height="12" fill="#eef2fa"/>
+  <text x="44" y="103" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#252b54">空间引导与遭遇结构（Level Diagram 示意）</text>
+
+  <!-- Map Zones inside Left Panel (x: 42..480, y: 124..394) -->
+  <!-- Distant Landmark (Top Right) -->
+  <polygon points="416,134 434,174 398,174" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.8"/>
+  <circle cx="416" cy="134" r="4" fill="#e44b3c"/>
+  <text x="416" y="190" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">Landmark 主地标</text>
+  <text x="416" y="204" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">远处可见、定方位</text>
+
+  <!-- Secondary POI (Bottom Right detour) -->
+  <rect x="370" y="330" width="96" height="44" rx="8" fill="#eef6f2" stroke="#8eb8a4" stroke-width="1.4"/>
+  <text x="418" y="349" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">次级 POI</text>
+  <text x="418" y="365" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">途中自愿绕路探索</text>
+
+  <!-- Encounter Arena (Center) -->
+  <rect x="196" y="206" width="154" height="114" rx="12" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1.4" stroke-dasharray="5,3"/>
+  <text x="273" y="224" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">Encounter 遭遇区</text>
+
+  <!-- Cover blocks inside arena -->
+  <rect x="236" y="246" width="32" height="14" rx="3" fill="#252b54"/>
+  <rect x="288" y="274" width="34" height="14" rx="3" fill="#252b54"/>
+  <text x="252" y="274" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">Cover 掩体</text>
+
+  <!-- Enemy marker -->
+  <circle cx="312" cy="246" r="7" fill="#e44b3c"/>
+  <text x="312" y="250" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9" font-weight="700" fill="#ffffff">敌</text>
+
+  <!-- Choke Point (Narrow bottleneck entering arena) -->
+  <rect x="176" y="242" width="22" height="10" rx="2" fill="#5d6070"/>
+  <rect x="176" y="276" width="22" height="10" rx="2" fill="#5d6070"/>
+  <text x="150" y="302" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#252b54">Choke Point</text>
+  <text x="150" y="315" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">咽喉点（窄口）</text>
+
+  <!-- Vantage Point (Top Left elevated overlook) -->
+  <rect x="180" y="132" width="132" height="44" rx="8" fill="#eef2fa" stroke="#252b54" stroke-width="1.3"/>
+  <text x="246" y="151" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">Vantage Point</text>
+  <text x="246" y="167" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">高处俯瞰布局再行动</text>
+  <!-- Sightlines from Vantage Point -->
+  <line x1="246" y1="176" x2="226" y2="210" stroke="#252b54" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="258" y1="176" x2="305" y2="235" stroke="#252b54" stroke-width="1" stroke-dasharray="3,3"/>
+
+  <!-- Start Point (Bottom Left) -->
+  <circle cx="72" cy="348" r="18" fill="#252b54"/>
+  <text x="72" y="352" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">起点</text>
+
+  <!-- Jagged Right-Angle Path (Bad Flow, faint reference) -->
+  <polyline points="72,330 72,264 176,264" fill="none" stroke="#c8c5bc" stroke-width="1.4" stroke-dasharray="4,4"/>
+  <text x="108" y="254" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#8b8880">直角拐弯视野窄</text>
+
+  <!-- Smooth Curved Critical Path (Flow) -->
+  <path d="M 88,338 C 118,305 128,266 186,264 C 242,262 292,298 344,274 C 378,258 394,232 406,212" fill="none" stroke="#e44b3c" stroke-width="2.8" marker-end="url(#arr-a)"/>
+
+  <!-- Breadcrumbs dots along curve -->
+  <circle cx="106" cy="316" r="3.5" fill="#f5a623" stroke="#252b54" stroke-width="0.9"/>
+  <circle cx="128" cy="291" r="3.5" fill="#f5a623" stroke="#252b54" stroke-width="0.9"/>
+  <circle cx="152" cy="272" r="3.5" fill="#f5a623" stroke="#252b54" stroke-width="0.9"/>
+  <text x="150" y="382" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#e44b3c">Critical Path + Breadcrumbs</text>
+  <text x="150" y="396" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">缓曲线提升 Flow 流畅度，沿途置引导物</text>
+
+  <!-- Optional Detour dashed arrow to secondary POI -->
+  <path d="M 332,292 C 350,312 360,324 372,334" fill="none" stroke="#5d6070" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-m)"/>
+
+  <!-- Valve / Gate marker on path exit -->
+  <rect x="345" y="256" width="12" height="28" rx="3" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.4"/>
+  <text x="415" y="268" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#252b54">Gating 卡点</text>
+  <text x="415" y="282" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">控制推进节奏</text>
+
+  <!-- RIGHT TOP PANEL: Intensity Graph + Beat Chart -->
+  <rect x="510" y="82" width="342" height="156" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="510" y="82" width="342" height="30" rx="10" fill="#eef2fa"/>
+  <rect x="510" y="100" width="342" height="12" fill="#eef2fa"/>
+  <text x="526" y="102" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#252b54">Intensity Graph（强度曲线）+ Beat Chart</text>
+
+  <!-- Axes -->
+  <line x1="538" y1="202" x2="834" y2="202" stroke="#5d6070" stroke-width="1.2" marker-end="url(#arr-m)"/>
+  <line x1="538" y1="202" x2="538" y2="124" stroke="#5d6070" stroke-width="1.2" marker-end="url(#arr-m)"/>
+  <text x="526" y="134" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">强</text>
+  <text x="526" y="147" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">度</text>
+
+  <!-- Beat Chart columns (background bands) -->
+  <rect x="544" y="128" width="66" height="72" fill="#f5f2eb" opacity="0.7"/>
+  <rect x="614" y="128" width="66" height="72" fill="#fff1ed" opacity="0.65"/>
+  <rect x="684" y="128" width="66" height="72" fill="#eef6f2" opacity="0.75"/>
+  <rect x="754" y="128" width="68" height="72" fill="#fff1ed" opacity="0.85"/>
+
+  <!-- Intensity Curve -->
+  <path d="M 546,190 C 570,185 592,174 614,162 C 632,152 652,146 672,158 C 694,172 714,186 738,178 C 762,168 784,132 806,134 L 820,162" fill="none" stroke="#e44b3c" stroke-width="2.5"/>
+  <circle cx="652" cy="151" r="4" fill="#e44b3c"/>
+  <circle cx="802" cy="134" r="4.5" fill="#e44b3c"/>
+
+  <!-- Beat Labels -->
+  <text x="577" y="217" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#252b54">Beat 1</text>
+  <text x="577" y="230" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">引入与学习</text>
+
+  <text x="647" y="217" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#252b54">Beat 2</text>
+  <text x="647" y="230" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">小高潮遭遇</text>
+
+  <text x="717" y="217" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#252b54">Beat 3</text>
+  <text x="717" y="230" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">休整与探索</text>
+
+  <text x="788" y="217" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#e44b3c">Beat 4</text>
+  <text x="788" y="230" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">关卡高潮</text>
+
+  <!-- RIGHT BOTTOM PANEL: Gating Types & Affordance -->
+  <rect x="510" y="250" width="342" height="158" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="510" y="250" width="342" height="30" rx="10" fill="#f5f2eb"/>
+  <rect x="510" y="268" width="342" height="12" fill="#f5f2eb"/>
+  <text x="526" y="270" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#252b54">三类 Gating（限制）与 Affordance（可供性）</text>
+
+  <!-- 3 Gating Pills -->
+  <rect x="524" y="290" width="98" height="54" rx="7" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.1"/>
+  <text x="573" y="308" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">Hard Gate</text>
+  <text x="573" y="324" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">硬门槛 · 完全阻挡</text>
+  <text x="573" y="337" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">如锁与钥匙/悬崖</text>
+
+  <rect x="632" y="290" width="98" height="54" rx="7" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.1"/>
+  <text x="681" y="308" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">Soft Gate</text>
+  <text x="681" y="324" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">软门槛 · 减速控节奏</text>
+  <text x="681" y="337" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">重门/长梯/技能门槛</text>
+
+  <rect x="740" y="290" width="98" height="54" rx="7" fill="#eef6f2" stroke="#b9d6c7" stroke-width="1.1"/>
+  <text x="789" y="308" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">Valve</text>
+  <text x="789" y="324" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">单向阀 · 不可回头</text>
+  <text x="789" y="337" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">高台跳下/崩塌之桥</text>
+
+  <!-- Affordance Formula Bar -->
+  <rect x="524" y="354" width="314" height="44" rx="7" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1"/>
+  <text x="536" y="372" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">Signifier（能指：色/形/动/声）→ Affordance（可供性）</text>
+  <text x="536" y="389" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">正向：门把＝可开、楼梯＝可上 ｜ 负向：钉板封门＝此路不通</text>
+</svg>

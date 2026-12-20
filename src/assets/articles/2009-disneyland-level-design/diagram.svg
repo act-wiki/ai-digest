@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-size="18" font-weight="700" fill="#252b54">迪士尼乐园的空间引导、危险预告与体验节奏</text>
+  <text x="28" y="56" font-size="12" fill="#5d6070">从体验地图出发：用 Weenie 地标牵引视线，用主路/支路组织探索，在排队区预告危险，在主街完成恢复与重定位</text>
+  <line x1="28" y1="68" x2="852" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Main Journey Flow (4 Spatial Stages) -->
+  <!-- Stage 1: Main Street -->
+  <rect x="28" y="88" width="184" height="202" rx="10" fill="#eef6f2" stroke="#c3dfd0" stroke-width="1.2"/>
+  <rect x="40" y="99" width="160" height="24" rx="12" fill="#2d7a58"/>
+  <text x="120" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1. 主街 · 恢复与定位</text>
+  <!-- Mini visual: street corridor looking toward distant castle -->
+  <rect x="42" y="132" width="156" height="62" rx="6" fill="#ffffff" stroke="#c3dfd0"/>
+  <polygon points="88,188 152,188 134,142 106,142" fill="#eef6f2"/>
+  <path d="M 110 148 L 120 136 L 130 148 Z" fill="#252b54"/>
+  <line x1="120" y1="184" x2="120" y2="152" stroke="#e44b3c" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#arrow-accent)"/>
+  <text x="120" y="191" text-anchor="middle" font-size="9" fill="#5d6070">远望尽头城堡（Weenie）</text>
+  <text x="42" y="214" font-size="11" fill="#252b54">• 轻松声音与小活动</text>
+  <text x="42" y="233" font-size="11" fill="#252b54">• 可休息位置与探索角落</text>
+  <text x="42" y="252" font-size="11" fill="#252b54">• 确认方向、资源与安全感</text>
+  <text x="42" y="274" font-size="10" fill="#5d6070">并非每段路都要高刺激</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="212" y1="189" x2="236" y2="189" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+  <!-- Stage 2: Hub & Paths -->
+  <rect x="242" y="88" width="184" height="202" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="254" y="99" width="160" height="24" rx="12" fill="#252b54"/>
+  <text x="334" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2. 枢纽 · 地标与路径</text>
+  <!-- Mini visual: hub branching into main lit road + side alley -->
+  <rect x="256" y="132" width="156" height="62" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+  <circle cx="294" cy="164" r="10" fill="#252b54"/>
+  <text x="294" y="167" text-anchor="middle" font-size="9" fill="#ffffff">枢纽</text>
+  <path d="M 304 164 L 392 164" stroke="#252b54" stroke-width="3" marker-end="url(#arrow-navy)"/>
+  <path d="M 302 158 Q 344 136 382 146" fill="none" stroke="#5d6070" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <path d="M 302 170 Q 340 190 382 180" fill="none" stroke="#5d6070" stroke-width="1.4" stroke-dasharray="3 2"/>
+  <text x="358" y="159" text-anchor="middle" font-size="9" font-weight="600" fill="#252b54">亮处主路</text>
+  <text x="358" y="187" text-anchor="middle" font-size="9" fill="#5d6070">支路与小巷</text>
+  <text x="256" y="214" font-size="11" fill="#252b54">• 接近城堡后展开新地标</text>
+  <text x="256" y="233" font-size="11" fill="#252b54">• 高差、转向与折返重看目标</text>
+  <text x="256" y="252" font-size="11" fill="#252b54">• 眯眼检查：亮处留出主路</text>
+  <text x="256" y="274" font-size="10" fill="#5d6070">支路提供探索感与路线层次</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="426" y1="189" x2="450" y2="189" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+  <!-- Stage 3: Queue / Foreshadowing -->
+  <rect x="456" y="88" width="184" height="202" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <rect x="468" y="99" width="160" height="24" rx="12" fill="#e44b3c"/>
+  <text x="548" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3. 排队区 · 危险预告</text>
+  <!-- Mini visual: winding queue with warning signs -->
+  <rect x="470" y="132" width="156" height="62" rx="6" fill="#ffffff" stroke="#f2c6be"/>
+  <path d="M 484 182 L 516 182 L 516 146 L 552 146 L 552 182 L 588 182 L 588 156 L 610 156" fill="none" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+  <polygon points="534,158 524,175 544,175" fill="#e44b3c"/>
+  <text x="534" y="172" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">!</text>
+  <polygon points="570,146 560,163 580,163" fill="#e44b3c"/>
+  <text x="570" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">!</text>
+  <text x="470" y="214" font-size="11" fill="#252b54">• 蛇形柱、骷髅与危险标记</text>
+  <text x="470" y="233" font-size="11" fill="#252b54">• 预告可能性，但不说完答案</text>
+  <text x="470" y="252" font-size="11" fill="#252b54">• 谜题/机关/说明融进等待</text>
+  <text x="470" y="274" font-size="10" fill="#b63a2e">进入前的观察已属于战斗体验</text>
+
+  <!-- Arrow 3 -> 4 -->
+  <line x1="640" y1="189" x2="664" y2="189" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-accent)"/>
+
+  <!-- Stage 4: Attraction / Action Encounter -->
+  <rect x="670" y="88" width="182" height="202" rx="10" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="682" y="99" width="158" height="24" rx="12" fill="#252b54"/>
+  <text x="761" y="115" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">4. 项目 · 兑现期待</text>
+  <!-- Mini visual: tension burst -->
+  <rect x="684" y="132" width="154" height="62" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+  <path d="M 696 178 Q 724 174 740 156 T 778 144 T 824 176" fill="none" stroke="#e44b3c" stroke-width="2.4"/>
+  <circle cx="776" cy="144" r="5" fill="#e44b3c"/>
+  <text x="776" y="166" text-anchor="middle" font-size="10" font-weight="700" fill="#e44b3c">高潮兑现 / 反转</text>
+  <text x="684" y="214" font-size="11" fill="#252b54">• 兑现或改变排队期预期</text>
+  <text x="684" y="233" font-size="11" fill="#252b54">• 有背景铺垫，惊讶才成立</text>
+  <text x="684" y="252" font-size="11" fill="#252b54">• 出口保持醒目，衔接下段</text>
+  <text x="684" y="274" font-size="10" fill="#5d6070">战后回到恢复空间再循环</text>
+
+  <!-- Return loop arrow from Stage 4 back to Stage 1 -->
+  <path d="M 761 290 L 761 312 L 120 312 L 120 296" fill="none" stroke="#2d7a58" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#arrow-navy)"/>
+  <rect x="336" y="301" width="208" height="20" rx="10" fill="#fcfbf8"/>
+  <text x="440" y="315" text-anchor="middle" font-size="11" font-weight="600" fill="#2d7a58">段落结束 → 回到主街式恢复空间循环</text>
+
+  <!-- Bottom Strip: Four-layer Mapping -->
+  <rect x="28" y="332" width="824" height="68" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="44" y="354" font-size="12" font-weight="700" fill="#252b54">先有体验、后有空间：乐园与游戏的四层对应</text>
+
+  <rect x="44" y="364" width="180" height="26" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="134" y="381" text-anchor="middle" font-size="11" fill="#252b54"><tspan font-weight="700">乐园</tspan> → 游戏</text>
+
+  <line x1="224" y1="377" x2="246" y2="377" stroke="#5d6070" stroke-width="1.5" marker-end="url(#arrow-navy)"/>
+
+  <rect x="252" y="364" width="180" height="26" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="342" y="381" text-anchor="middle" font-size="11" fill="#252b54"><tspan font-weight="700">主题区</tspan> → 世界</text>
+
+  <line x1="432" y1="377" x2="454" y2="377" stroke="#5d6070" stroke-width="1.5" marker-end="url(#arrow-navy)"/>
+
+  <rect x="460" y="364" width="180" height="26" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="550" y="381" text-anchor="middle" font-size="11" fill="#252b54"><tspan font-weight="700">游乐项目</tspan> → 关卡</text>
+
+  <line x1="640" y1="377" x2="662" y2="377" stroke="#5d6070" stroke-width="1.5" marker-end="url(#arrow-navy)"/>
+
+  <rect x="668" y="364" width="168" height="26" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="752" y="381" text-anchor="middle" font-size="11" fill="#252b54"><tspan font-weight="700">具体体验</tspan> → 局部段落</text>
+</svg>

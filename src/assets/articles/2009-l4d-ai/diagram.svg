@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-size="18" font-weight="700" fill="#252b54">《求生之路》AI Director：情绪曲线四阶段与动态调度</text>
+  <text x="28" y="56" font-size="12" fill="#5d6070">AI 不当固定对手，而当现场导演：实时监视玩家状态，制造「低谷 → 爬升 → 高潮 → 释放」的戏剧节拍</text>
+  <line x1="28" y1="68" x2="852" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Chart Panel -->
+  <rect x="28" y="82" width="824" height="222" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+
+  <!-- Phase Background Bands -->
+  <rect x="74" y="96" width="160" height="176" fill="#eef6f2" fill-opacity="0.65"/>
+  <rect x="234" y="96" width="190" height="176" fill="#eef2fa" fill-opacity="0.65"/>
+  <rect x="424" y="96" width="160" height="176" fill="#fff1ed" fill-opacity="0.8"/>
+  <rect x="584" y="96" width="248" height="176" fill="#eef6f2" fill-opacity="0.5"/>
+
+  <!-- Axes -->
+  <line x1="74" y1="272" x2="836" y2="272" stroke="#252b54" stroke-width="1.6" marker-end="url(#arrow-navy)"/>
+  <line x1="74" y1="272" x2="74" y2="96" stroke="#252b54" stroke-width="1.6" marker-end="url(#arrow-navy)"/>
+  <text x="52" y="186" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54" transform="rotate(-90 52 186)">情绪紧张度 / 压力</text>
+  <text x="802" y="292" text-anchor="middle" font-size="11" fill="#5d6070">推进时间 / 路程</text>
+
+  <!-- Monotonous flat baseline (dashed) -->
+  <line x1="74" y1="194" x2="828" y2="194" stroke="#9aa0b4" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="744" y="188" text-anchor="middle" font-size="10" fill="#5d6070">单调平线（无起伏、易背板）</text>
+
+  <!-- Dynamic Director Curve -->
+  <path d="M 78 242 C 130 246, 182 246, 234 236 C 288 225, 344 186, 424 140 C 466 116, 514 114, 548 136 C 588 162, 610 236, 676 244 C 734 250, 774 226, 822 172"
+        fill="none" stroke="#e44b3c" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Key Points on Curve -->
+  <circle cx="154" cy="244" r="5" fill="#2d7a58"/>
+  <circle cx="332" cy="196" r="5" fill="#252b54"/>
+  <circle cx="496" cy="120" r="6" fill="#e44b3c"/>
+  <circle cx="676" cy="244" r="5" fill="#2d7a58"/>
+
+  <!-- Phase Labels Top -->
+  <rect x="108" y="102" width="92" height="22" rx="11" fill="#2d7a58"/>
+  <text x="154" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1. 低谷蓄力</text>
+  <text x="154" y="142" text-anchor="middle" font-size="11" fill="#252b54">安静、舔伤口</text>
+  <text x="154" y="158" text-anchor="middle" font-size="11" fill="#5d6070">搜刮物资恢复</text>
+
+  <rect x="283" y="102" width="92" height="22" rx="11" fill="#252b54"/>
+  <text x="329" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">2. 爬升加压</text>
+  <text x="329" y="142" text-anchor="middle" font-size="11" fill="#252b54">零星尸潮逼近</text>
+  <text x="329" y="158" text-anchor="middle" font-size="11" fill="#5d6070">特殊感染者登场</text>
+
+  <rect x="444" y="140" width="118" height="44" rx="8" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+  <text x="503" y="158" text-anchor="middle" font-size="12" font-weight="700" fill="#e44b3c">3. 高潮 Crescendo</text>
+  <text x="503" y="174" text-anchor="middle" font-size="10" fill="#5d6070">大尸潮 / 固定高潮事件</text>
+
+  <rect x="634" y="102" width="118" height="22" rx="11" fill="#2d7a58"/>
+  <text x="693" y="117" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">4. 释放与喘息</text>
+  <text x="693" y="142" text-anchor="middle" font-size="11" fill="#252b54">事件结束后松手</text>
+  <text x="693" y="158" text-anchor="middle" font-size="11" fill="#5d6070">没有低谷的高潮毫无意义</text>
+
+  <text x="794" y="156" text-anchor="middle" font-size="10" font-weight="600" fill="#e44b3c">下一轮爬升 ↗</text>
+
+  <!-- Bottom Strip: Director Loop -->
+  <rect x="28" y="318" width="256" height="82" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="42" y="339" font-size="13" font-weight="700" fill="#252b54">实时监视玩家状态</text>
+  <text x="42" y="359" font-size="11" fill="#5d6070">• 血量、位置、前进速度</text>
+  <text x="42" y="377" font-size="11" fill="#5d6070">• 最近一次战斗的激烈程度</text>
+  <text x="42" y="393" font-size="10" fill="#252b54">评估队伍当前压力大小</text>
+
+  <line x1="284" y1="359" x2="306" y2="359" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+  <rect x="312" y="318" width="256" height="82" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <text x="326" y="339" font-size="13" font-weight="700" fill="#e44b3c">临场导演决策（为戏剧服务）</text>
+  <text x="326" y="359" font-size="11" fill="#5d6070">• 目标不是杀死玩家，而是制造体验</text>
+  <text x="326" y="377" font-size="11" fill="#5d6070">• 决定此刻该「加压」还是「松手」</text>
+  <text x="326" y="393" font-size="10" fill="#b63a2e">允许在视野外迷雾中埋伏与生成</text>
+
+  <line x1="568" y1="359" x2="590" y2="359" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-accent)"/>
+
+  <rect x="596" y="318" width="256" height="82" rx="10" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.2"/>
+  <text x="610" y="339" font-size="13" font-weight="700" fill="#252b54">可重玩性：剧本同，戏不同</text>
+  <text x="610" y="359" font-size="11" fill="#5d6070">• 固定关卡：刷点写死，背板即过</text>
+  <text x="610" y="377" font-size="11" fill="#5d6070">• 导演关卡：在哪来、何时来、来多少</text>
+  <text x="610" y="393" font-size="10" fill="#252b54">全由导演临场调度，每局略有不同</text>
+</svg>

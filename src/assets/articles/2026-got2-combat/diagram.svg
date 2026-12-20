@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Background Plate -->
+  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">近战范式演进：取消「架势克兵种」，让每把武器自成体系</text>
+  <text x="32" y="57" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">从《对马岛之魂》的克制解题框架，转向《羊蹄山之魂》的「还权于玩家」自由风格库</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- TOP BEFORE / AFTER COMPARISON -->
+  <!-- Left: Old Framework -->
+  <rect x="28" y="82" width="388" height="114" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <rect x="44" y="94" width="168" height="24" rx="5" fill="#e44b3c"/>
+  <text x="128" y="110" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">前作《对马岛之魂》框架</text>
+  <text x="224" y="110" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">系统规定解法</text>
+
+  <!-- Old Flow Pills -->
+  <rect x="44" y="128" width="96" height="28" rx="6" fill="#ffffff" stroke="#f2c6be" stroke-width="1.1"/>
+  <text x="92" y="146" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">识别敌人类型</text>
+  <line x1="140" y1="142" x2="162" y2="142" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arr-a)"/>
+  <rect x="166" y="128" width="108" height="28" rx="6" fill="#ffffff" stroke="#e44b3c" stroke-width="1.2"/>
+  <text x="220" y="146" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">切换对应架势</text>
+  <line x1="274" y1="142" x2="296" y2="142" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arr-a)"/>
+  <rect x="300" y="128" width="100" height="28" rx="6" fill="#ffffff" stroke="#f2c6be" stroke-width="1.1"/>
+  <text x="350" y="146" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">高效破防</text>
+
+  <text x="44" y="180" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">局限：「敌人类型 → 架势」的强制对应会打断判断与操作节奏</text>
+
+  <!-- Center Transition Arrow -->
+  <line x1="416" y1="139" x2="458" y2="139" stroke="#252b54" stroke-width="2.2" marker-end="url(#arr-p)"/>
+  <text x="438" y="126" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">推翻</text>
+
+  <!-- Right: New Framework -->
+  <rect x="464" y="82" width="388" height="114" rx="10" fill="#eef6f2" stroke="#c5dfd1" stroke-width="1.3"/>
+  <rect x="480" y="94" width="168" height="24" rx="5" fill="#252b54"/>
+  <text x="564" y="110" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">新作《羊蹄山之魂》框架</text>
+  <text x="660" y="110" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">还权于玩家</text>
+
+  <!-- New Flow Pills -->
+  <rect x="480" y="128" width="114" height="28" rx="6" fill="#ffffff" stroke="#252b54" stroke-width="1.2"/>
+  <text x="537" y="146" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">按喜好自选武器</text>
+  <line x1="594" y1="142" x2="616" y2="142" stroke="#252b54" stroke-width="1.6" marker-end="url(#arr-p)"/>
+  <rect x="620" y="128" width="104" height="28" rx="6" fill="#ffffff" stroke="#252b54" stroke-width="1.2"/>
+  <text x="672" y="146" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">独立动作节奏</text>
+  <line x1="724" y1="142" x2="746" y2="142" stroke="#252b54" stroke-width="1.6" marker-end="url(#arr-p)"/>
+  <rect x="750" y="128" width="86" height="28" rx="6" fill="#252b54"/>
+  <text x="793" y="146" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">自然顺滑</text>
+
+  <text x="480" y="180" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">核心承诺：没有「剪刀石头布」，始终只专精一把武器也不吃亏</text>
+
+  <!-- BOTTOM PANEL: Atsu's Mobile Arsenal Spectrum -->
+  <rect x="28" y="210" width="824" height="186" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="46" y="234" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">Atsu 的「移动武器库」：武器即完整战斗体系（风格选项，而非克制工具）</text>
+
+  <!-- Range / Engagement Axis -->
+  <line x1="56" y1="256" x2="824" y2="256" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
+  <text x="56" y="250" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#e44b3c">贴身快节奏</text>
+  <text x="440" y="250" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">交战距离与节奏光谱（先立核心手感，再扩武器与敌人）</text>
+  <text x="812" y="250" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">远程压制破局</text>
+
+  <!-- 5 Weapon Cards (width 148, gap 12: 44, 204, 364, 524, 684 -> ends at 832) -->
+  <!-- 1. Tanto -->
+  <rect x="44" y="272" width="148" height="106" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <circle cx="118" cy="256" r="5" fill="#e44b3c"/>
+  <text x="118" y="294" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#e44b3c">短刀 Tanto</text>
+  <text x="118" y="314" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">贴身连击</text>
+  <text x="118" y="335" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">快节奏</text>
+  <text x="118" y="352" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">高风险高回报</text>
+
+  <!-- 2. Katana -->
+  <rect x="204" y="272" width="148" height="106" rx="8" fill="#eef2fa" stroke="#252b54" stroke-width="1.4"/>
+  <circle cx="278" cy="256" r="5" fill="#252b54"/>
+  <text x="278" y="294" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#252b54">刀 Katana</text>
+  <text x="278" y="314" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">攻守均衡基准</text>
+  <text x="278" y="335" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">节奏最接近</text>
+  <text x="278" y="352" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">前作经典手感</text>
+
+  <!-- 3. Kusarigama -->
+  <rect x="364" y="272" width="148" height="106" rx="8" fill="#eef6f2" stroke="#c5dfd1" stroke-width="1.2"/>
+  <circle cx="438" cy="256" r="5" fill="#252b54"/>
+  <text x="438" y="294" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">锁镰 Kusarigama</text>
+  <text x="438" y="314" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">中距离牵制</text>
+  <text x="438" y="335" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">范围控制</text>
+  <text x="438" y="352" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">掌控中距空间</text>
+
+  <!-- 4. Spear -->
+  <rect x="524" y="272" width="148" height="106" rx="8" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <circle cx="598" cy="256" r="5" fill="#252b54"/>
+  <text x="598" y="294" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#252b54">长枪 Spear</text>
+  <text x="598" y="314" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">长距离突刺</text>
+  <text x="598" y="335" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">强调先手优势</text>
+  <text x="598" y="352" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">拉开交战空间</text>
+
+  <!-- 5. Matchlock & Bow -->
+  <rect x="684" y="272" width="148" height="106" rx="8" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.2"/>
+  <circle cx="758" cy="256" r="5" fill="#5d6070"/>
+  <text x="758" y="294" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#252b54">火绳枪 &amp; 弓</text>
+  <text x="758" y="314" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">远程武器</text>
+  <text x="758" y="335" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">负责先手压制</text>
+  <text x="758" y="352" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">远距离破局</text>
+</svg>

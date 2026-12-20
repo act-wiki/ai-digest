@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="40" font-size="18" font-weight="700" fill="#252b54">《鬼泣 5》动作游戏设计：成就感闭环与情感逆向工程</text>
+    <text x="32" y="61" font-size="12" fill="#5d6070">动作游戏 30 多年未变的核心乐趣是「克服困难挑战后的成就感」，配合情感节点节奏将体验推向顶点</text>
+
+    <!-- Left Zone: 4-Step Achievement Loop -->
+    <rect x="30" y="78" width="510" height="316" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="78" width="510" height="32" rx="12" fill="#252b54"/>
+    <rect x="30" y="98" width="510" height="12" fill="#252b54"/>
+    <text x="46" y="99" font-size="12.5" font-weight="700" fill="#ffffff">动作部分：让玩家从挑战中获得成就感的四环机制</text>
+
+    <!-- Node 1: Top-Left -->
+    <rect x="48" y="126" width="214" height="106" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+    <text x="62" y="148" font-size="12.5" font-weight="700" fill="#252b54">1. 找到获胜的秘诀</text>
+    <text x="62" y="169" font-size="11.5" fill="#252b54">• 观察敌人行为、平衡风险回报</text>
+    <text x="62" y="188" font-size="11.5" fill="#5d6070">• 让玩家觉得是「自己发现的」</text>
+    <text x="62" y="207" font-size="11.5" fill="#252b54">• 跨文化可懂的怪物威胁外形</text>
+
+    <!-- Node 2: Top-Right -->
+    <rect x="308" y="126" width="214" height="106" rx="10" fill="#eef6f2" stroke="#c8dfd3" stroke-width="1.2"/>
+    <text x="322" y="148" font-size="12.5" font-weight="700" fill="#252b54">2. 练习技巧（操作 + 判断）</text>
+    <text x="322" y="169" font-size="11.5" fill="#252b54">• 直接反馈操作 + 渐进关卡</text>
+    <text x="322" y="188" font-size="11.5" fill="#5d6070">• 成功不能是二元的（非0即1）</text>
+    <text x="322" y="207" font-size="11.5" fill="#252b54">• 感到自己在一点点变强</text>
+
+    <!-- Node 3: Bottom-Right -->
+    <rect x="308" y="268" width="214" height="108" rx="10" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.2"/>
+    <text x="322" y="290" font-size="12.5" font-weight="700" fill="#252b54">3. 不让玩家放弃</text>
+    <text x="322" y="311" font-size="11.5" fill="#252b54">• 制造悬念：复活与难度平衡</text>
+    <text x="322" y="330" font-size="11.5" fill="#5d6070">• 设剧情中断点持续吸引</text>
+    <text x="322" y="349" font-size="11.5" fill="#252b54">• 画面冲击力让玩家觉得「值得」</text>
+
+    <!-- Node 4: Bottom-Left (Core) -->
+    <rect x="48" y="268" width="214" height="108" rx="10" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.5"/>
+    <text x="62" y="290" font-size="12.5" font-weight="700" fill="#e44b3c">4. 克服困难 → 成就感</text>
+    <text x="62" y="313" font-size="11.5" fill="#252b54">• 动作游戏最核心的乐趣来源</text>
+    <text x="62" y="333" font-size="11.5" fill="#5d6070">• 既不轻松获胜，也不轻松失败</text>
+    <text x="62" y="353" font-size="11.5" font-weight="700" fill="#e44b3c">→ 驱动迎接下一个更高挑战</text>
+
+    <!-- Loop Arrows -->
+    <line x1="266" y1="179" x2="300" y2="179" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+    <line x1="415" y1="236" x2="415" y2="260" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+    <line x1="304" y1="322" x2="270" y2="322" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-red)"/>
+    <line x1="155" y1="264" x2="155" y2="240" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+    <!-- Right Zone: Reverse Engineering Emotion & Full Power Timing -->
+    <rect x="558" y="78" width="292" height="316" rx="12" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="558" y="78" width="292" height="32" rx="12" fill="#e44b3c"/>
+    <rect x="558" y="98" width="292" height="12" fill="#e44b3c"/>
+    <text x="574" y="99" font-size="12.5" font-weight="700" fill="#ffffff">情感的逆向工程与节奏节点</text>
+
+    <!-- Formula -->
+    <rect x="574" y="124" width="260" height="72" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="586" y="144" font-size="12" font-weight="700" fill="#252b54">先定清晰目标，再拆解情感再现</text>
+    <rect x="586" y="156" width="96" height="26" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+    <text x="634" y="173" font-size="11.5" font-weight="700" fill="#252b54" text-anchor="middle">触发要素</text>
+    <text x="694" y="173" font-size="13" font-weight="700" fill="#e44b3c" text-anchor="middle">+</text>
+    <rect x="706" y="156" width="114" height="26" rx="6" fill="#ffffff" stroke="#f2c6be"/>
+    <text x="763" y="173" font-size="11.5" font-weight="700" fill="#e44b3c" text-anchor="middle">放大要素</text>
+
+    <!-- Curve Comparison -->
+    <text x="574" y="220" font-size="12" font-weight="700" fill="#252b54">Full Power 节点摆放对比</text>
+    <rect x="574" y="230" width="260" height="146" rx="8" fill="#f5f2eb" stroke="#e4dfd5"/>
+
+    <!-- Axes -->
+    <line x1="594" y1="344" x2="818" y2="344" stroke="#5d6070" stroke-width="1.2"/>
+    <line x1="594" y1="248" x2="594" y2="344" stroke="#5d6070" stroke-width="1.2"/>
+    <text x="598" y="362" font-size="10.5" fill="#5d6070">开局</text>
+    <text x="704" y="362" font-size="10.5" fill="#5d6070" text-anchor="middle">中途</text>
+    <text x="814" y="362" font-size="10.5" fill="#e44b3c" font-weight="700" text-anchor="end">结尾</text>
+
+    <!-- Typical curve (peak in middle) -->
+    <path d="M 596 332 Q 660 310, 704 268 T 812 312" fill="none" stroke="#5d6070" stroke-width="2" stroke-dasharray="5,4"/>
+    <circle cx="704" cy="268" r="4" fill="#5d6070"/>
+    <text x="704" y="258" font-size="10.5" fill="#5d6070" text-anchor="middle">常规：中途 Full Power</text>
+
+    <!-- DMC5 curve (frustration -> awakening at ending) -->
+    <path d="M 596 324 C 638 340, 686 338, 728 312 C 762 290, 788 268, 810 256" fill="none" stroke="#e44b3c" stroke-width="2.6"/>
+    <circle cx="810" cy="256" r="5" fill="#e44b3c"/>
+    <text x="650" y="330" font-size="10.5" fill="#252b54" text-anchor="middle">三位主角挫折</text>
+    <text x="774" y="284" font-size="10.5" font-weight="700" fill="#e44b3c" text-anchor="middle">觉醒</text>
+    <text x="818" y="247" font-size="10.5" font-weight="700" fill="#e44b3c" text-anchor="end">DMC5 结尾</text>
+  </g>
+</svg>

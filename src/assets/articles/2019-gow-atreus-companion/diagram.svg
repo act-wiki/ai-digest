@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2d7a5e"/>
+    </marker>
+  </defs>
+
+  <!-- Outer plate -->
+  <rect x="4" y="4" width="872" height="422" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="34" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">《战神》阿特柔斯伙伴 AI：接住动作的协作闭环与三类介入</text>
+  <text x="440" y="54" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">Hayato Yoshidome（GDC 2019）· 四项前提：支持玩家、不妨碍、总有帮助、无需照看（不会死亡）</text>
+
+  <!-- Top Loop Container -->
+  <rect x="28" y="68" width="824" height="202" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.4"/>
+  <text x="440" y="88" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">核心协作闭环：先进入视野 → 再接住玩家动作 → 尊重受击层级 → 交还下一步机会</text>
+
+  <!-- Step 1: Player Action & Visibility -->
+  <rect x="40" y="100" width="154" height="156" rx="8" fill="#eef2fa" stroke="#252b54" stroke-width="1.3"/>
+  <text x="117" y="121" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">1. 玩家先手与可见性</text>
+  <line x1="54" y1="130" x2="180" y2="130" stroke="#d6d9e6"/>
+  <text x="52" y="150" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• 奎托斯制造敌方状态</text>
+  <text x="52" y="170" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• 站位向目标后方移动</text>
+  <text x="52" y="190" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• 弓当近战配鲜明姿势</text>
+  <text x="52" y="210" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">• 视锥边缘 / 近敌瞬移</text>
+  <text x="62" y="226" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">修正位置，保障入画</text>
+
+  <line x1="194" y1="178" x2="214" y2="178" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+  <!-- Step 2: Contextual Follow-up Mapping -->
+  <rect x="218" y="100" width="268" height="156" rx="8" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.4"/>
+  <text x="352" y="121" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#e44b3c">2. 接住玩家动作（5 种状态接续）</text>
+  <line x1="230" y1="130" x2="474" y2="130" stroke="#f2c6be"/>
+
+  <text x="230" y="149" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54"><tspan font-weight="700">被挑空</tspan> → 射击（继续空中连招）</text>
+  <text x="230" y="170" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54"><tspan font-weight="700">倒地</tspan>　 → 近身追打（利用已有破绽）</text>
+  <text x="230" y="191" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54"><tspan font-weight="700">防御中</tspan> → 绊击（替玩家打开防守）</text>
+  <text x="230" y="212" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54"><tspan font-weight="700">正攻击</tspan> → 抓住敌人（干预当前威胁）</text>
+  <text x="230" y="233" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54"><tspan font-weight="700">被钉住</tspan> → 维持压制（延长有利状态）</text>
+
+  <line x1="486" y1="178" x2="506" y2="178" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+  <!-- Step 3: Hit Reaction Hierarchy -->
+  <rect x="510" y="100" width="156" height="156" rx="8" fill="#f5f2eb" stroke="#b5a892" stroke-width="1.3"/>
+  <text x="588" y="121" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">3. 受击层级保护</text>
+  <line x1="524" y1="130" x2="652" y2="130" stroke="#dfd7c8"/>
+  <text x="522" y="150" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• 不覆盖玩家刚打出的</text>
+  <text x="532" y="166" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">击飞等强受击好结果</text>
+  <text x="522" y="188" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• 保留攻击势头</text>
+  <text x="522" y="208" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• 谨慎用扰乱局面招式</text>
+  <text x="522" y="228" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">• 尊重受击反应排序</text>
+
+  <line x1="666" y1="178" x2="686" y2="178" stroke="#2d7a5e" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <!-- Step 4: Hand back next opportunity -->
+  <rect x="690" y="100" width="150" height="156" rx="8" fill="#eef6f2" stroke="#2d7a5e" stroke-width="1.4"/>
+  <text x="765" y="121" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#2d7a5e">4. 交还下一步机会</text>
+  <line x1="704" y1="130" x2="826" y2="130" stroke="#c5ddd2"/>
+  <text x="702" y="150" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• 结果易于归因于协作</text>
+  <text x="702" y="170" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• 适度提高敌血，避免</text>
+  <text x="712" y="186" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">未及配合就结束</text>
+  <text x="702" y="208" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• 提供更快击败途径</text>
+  <text x="702" y="228" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#2d7a5e">• 保留玩家后续选择</text>
+
+  <!-- Bottom 3 Intervention Pillars -->
+  <!-- Pillar 1: Direct command -->
+  <rect x="28" y="284" width="264" height="128" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.4"/>
+  <text x="160" y="306" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">介入 ① 专用按键：直接命令</text>
+  <text x="42" y="328" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• 瞄准射向准星 / 非瞄准自动选目标</text>
+  <text x="42" y="348" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• 符文箭首要职责：引仇恨、积眩晕</text>
+  <text x="42" y="368" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">• 伤害、状态、延连招与露背面居其次</text>
+  <text x="42" y="388" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">• 用射速与箭数约束，绝不让按键失灵</text>
+
+  <!-- Pillar 2: Autonomous follow-up -->
+  <rect x="308" y="284" width="264" height="128" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.4"/>
+  <text x="440" y="306" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#e44b3c">介入 ② 自主跟进：分析动作</text>
+  <text x="322" y="328" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• 淘汰「开战发起者」：需全程参与</text>
+  <text x="322" y="348" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• 淘汰「攻/防切换」：免分走注意力</text>
+  <text x="322" y="368" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">• 自主行为模仿有帮助的真人队友</text>
+  <text x="322" y="388" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">• 与直接命令分工，共同构成存在感</text>
+
+  <!-- Pillar 3: Defensive / Helpful behavior -->
+  <rect x="588" y="284" width="264" height="128" rx="10" fill="#eef6f2" stroke="#c5ddd2" stroke-width="1.4"/>
+  <text x="720" y="306" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#2d7a5e">介入 ③ 危急支援：有益行为</text>
+  <text x="602" y="328" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• 玩家防守或遇险时的辅助保护</text>
+  <text x="602" y="348" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• 含危险提示、屏外威胁保护与复活</text>
+  <text x="602" y="368" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">• 「危险计量」：遇险升、恢复进攻降</text>
+  <text x="602" y="388" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">• 据此判断何时应主动出手解围</text>
+</svg>

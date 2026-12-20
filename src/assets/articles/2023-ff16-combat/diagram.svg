@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="422" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《最终幻想 16》动作手感机制：宽判定窗口与取消优先级时间轴</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">用「饰品支援兜底 + 技术介入加冕 + 清晰可取消帧序列」覆盖从系列老玩家到重度动作玩家的全谱系</text>
+
+    <!-- Top Half: Two Cards Side by Side -->
+    <!-- Card 1: Assist vs Skill Spectrum -->
+    <rect x="30" y="74" width="446" height="148" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="74" width="446" height="30" rx="12" fill="#252b54"/>
+    <rect x="30" y="92" width="446" height="12" fill="#252b54"/>
+    <text x="46" y="94" font-size="12.5" font-weight="700" fill="#ffffff">门槛低、天花板高（不设难度选项、不惩罚未用技巧）</text>
+
+    <rect x="44" y="114" width="198" height="96" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="56" y="134" font-size="12" font-weight="700" fill="#252b54">低门槛兜底：可切换饰品</text>
+    <text x="56" y="153" font-size="11" fill="#252b54">• 自动缓慢（减速仍需手按闪避）</text>
+    <text x="56" y="171" font-size="11" fill="#252b54">• 自动治疗剂（恰当时机不浪费）</text>
+    <text x="56" y="189" font-size="11" fill="#252b54">• 自动攻击（优先华丽非最高伤）</text>
+
+    <line x1="246" y1="162" x2="262" y2="162" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+    <rect x="266" y="114" width="196" height="96" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="278" y="134" font-size="12" font-weight="700" fill="#e44b3c">高天花板：技术介入加冕</text>
+    <text x="278" y="153" font-size="11" fill="#252b54">• 精准闪避（低：减速+反击）</text>
+    <text x="278" y="171" font-size="11" fill="#252b54">• 魔法爆裂（中：追加破平衡）</text>
+    <text x="278" y="189" font-size="11" fill="#252b54">• 招架（高：弹开停顿攻守易位）</text>
+
+    <!-- Card 2: Parry Window Comparison -->
+    <rect x="492" y="74" width="358" height="148" rx="12" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="492" y="74" width="358" height="30" rx="12" fill="#e44b3c"/>
+    <rect x="492" y="92" width="358" height="12" fill="#e44b3c"/>
+    <text x="508" y="94" font-size="12.5" font-weight="700" fill="#ffffff">把「针孔」做大：招架成立判定放宽约 3 倍</text>
+
+    <text x="510" y="128" font-size="11.5" font-weight="700" fill="#5d6070">过去硬核作品（1 帧 ≈ 1/60 秒）</text>
+    <rect x="510" y="136" width="318" height="20" rx="5" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <rect x="510" y="136" width="76" height="20" rx="5" fill="#5d6070"/>
+    <text x="594" y="150" font-size="11" font-weight="700" fill="#5d6070">4 帧</text>
+
+    <text x="510" y="178" font-size="11.5" font-weight="700" fill="#e44b3c">《最终幻想 16》招架判定</text>
+    <rect x="510" y="186" width="318" height="22" rx="5" fill="#fff1ed" stroke="#f2c6be"/>
+    <rect x="510" y="186" width="246" height="22" rx="5" fill="#e44b3c"/>
+    <text x="633" y="201" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">13 帧（约为过去的 3 倍）</text>
+    <text x="826" y="201" font-size="10.5" fill="#e44b3c" font-weight="700" text-anchor="end">增加成功兴奋点</text>
+
+    <!-- Bottom Half: 190-Frame Thrust Cancel Priority Timeline -->
+    <rect x="30" y="236" width="820" height="172" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="236" width="820" height="30" rx="12" fill="#252b54"/>
+    <rect x="30" y="254" width="820" height="12" fill="#252b54"/>
+    <text x="46" y="256" font-size="12.5" font-weight="700" fill="#ffffff">角色连接感：按动作类别开放取消时机（以「突刺」全长 190 帧为例）</text>
+
+    <!-- Frame Scale Axis -->
+    <line x1="60" y1="292" x2="820" y2="292" stroke="#252b54" stroke-width="1.5"/>
+    <!-- Key Frame Ticks (non-linear clear visual scale showing early precision + tail to 190) -->
+    <!-- 0f at x=60, 28f at x=250, 38f at x=380, 48f at x=510, 190f at x=810 -->
+    <line x1="60" y1="286" x2="60" y2="392" stroke="#252b54" stroke-width="1.2" stroke-dasharray="3,3"/>
+    <text x="60" y="282" font-size="11" font-weight="700" fill="#252b54" text-anchor="middle">0 帧</text>
+
+    <line x1="250" y1="286" x2="250" y2="392" stroke="#e44b3c" stroke-width="1.4" stroke-dasharray="3,3"/>
+    <text x="250" y="282" font-size="11" font-weight="700" fill="#e44b3c" text-anchor="middle">28 帧</text>
+
+    <line x1="390" y1="286" x2="390" y2="392" stroke="#252b54" stroke-width="1.2" stroke-dasharray="3,3"/>
+    <text x="390" y="282" font-size="11" font-weight="700" fill="#252b54" text-anchor="middle">38 帧（+10）</text>
+
+    <line x1="530" y1="286" x2="530" y2="392" stroke="#5d6070" stroke-width="1.2" stroke-dasharray="3,3"/>
+    <text x="530" y="282" font-size="11" font-weight="700" fill="#5d6070" text-anchor="middle">48 帧</text>
+
+    <line x1="810" y1="286" x2="810" y2="392" stroke="#5d6070" stroke-width="1.2" stroke-dasharray="3,3"/>
+    <text x="810" y="282" font-size="11" font-weight="700" fill="#5d6070" text-anchor="middle">190 帧（结束）</text>
+
+    <!-- Locked Zone 0-28f -->
+    <rect x="62" y="302" width="186" height="84" rx="8" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="155" y="328" font-size="12" font-weight="700" fill="#5d6070" text-anchor="middle">不可操作硬直期</text>
+    <text x="155" y="348" font-size="11" fill="#252b54" text-anchor="middle">先定停顿时间，再摆姿势</text>
+    <text x="155" y="366" font-size="10.5" fill="#5d6070" text-anchor="middle">突刺后重心大幅下倾，一眼读懂</text>
+
+    <!-- Track 1: Dodge / Jump / Eikon (28f+) -->
+    <rect x="252" y="302" width="556" height="24" rx="5" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.2"/>
+    <text x="264" y="318" font-size="11.5" font-weight="700" fill="#e44b3c">最优先开放（28 帧起）：闪避 / 跳跃 / 召唤兽动作</text>
+
+    <!-- Track 2: Attack / Magic (38f+) -->
+    <rect x="392" y="332" width="416" height="24" rx="5" fill="#eef2fa" stroke="#252b54" stroke-width="1.1"/>
+    <text x="404" y="348" font-size="11.5" font-weight="700" fill="#252b54">次优先开放（38 帧起）：攻击 / 魔法</text>
+
+    <!-- Track 3: Movement (48f+) -->
+    <rect x="532" y="362" width="276" height="24" rx="5" fill="#eef6f2" stroke="#c8dfd3" stroke-width="1.1"/>
+    <text x="544" y="378" font-size="11.5" font-weight="700" fill="#5d6070">最晚开放（48 帧起）：普通移动</text>
+  </g>
+</svg>

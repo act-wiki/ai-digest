@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-label="《屏幕震动的艺术》30步可回退原型的四层动作反馈职责拆解示意图">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e6b52"/>
+    </marker>
+    <style>
+      text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    </style>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#252b54">《屏幕震动的艺术》：30 步可回退原型的分层反馈职责</text>
+  <text x="440" y="57" text-anchor="middle" font-size="12" fill="#5d6070">手感并非由单一「震屏强度」参数决定——通过同一原型逐项开关对照，拆清每层改动各自回答的问题</text>
+
+  <!-- LAYER 1: Rhythm & Rules -->
+  <rect x="24" y="72" width="832" height="74" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.3"/>
+  <rect x="36" y="84" width="164" height="50" rx="7" fill="#252b54"/>
+  <text x="118" y="105" text-anchor="middle" font-size="12" font-weight="700" fill="#fcfbf8">1. 先调「发生了什么」</text>
+  <text x="118" y="123" text-anchor="middle" font-size="10" fill="#d9e0f5">节奏、规则与时间关系</text>
+
+  <rect x="214" y="84" width="194" height="50" rx="7" fill="#ffffff" stroke="#c9d3eb" stroke-width="1.1"/>
+  <text x="311" y="104" text-anchor="middle" font-size="11.5" font-weight="700" fill="#252b54">击杀节奏与时间缩短</text>
+  <text x="311" y="123" text-anchor="middle" font-size="10.5" fill="#5d6070">敌人血量 20 → 3 · 提高射速</text>
+
+  <rect x="420" y="84" width="204" height="50" rx="7" fill="#ffffff" stroke="#c9d3eb" stroke-width="1.1"/>
+  <text x="522" y="104" text-anchor="middle" font-size="11.5" font-weight="700" fill="#252b54">子弹速度与可见性</text>
+  <text x="522" y="123" text-anchor="middle" font-size="10.5" fill="#5d6070">基础水平弹速 3 → 12 · 放大子弹</text>
+
+  <rect x="636" y="84" width="206" height="50" rx="7" fill="#ffffff" stroke="#c9d3eb" stroke-width="1.1"/>
+  <text x="739" y="104" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e44b3c">输出与战场压力同步上升</text>
+  <text x="739" y="123" text-anchor="middle" font-size="10.5" fill="#5d6070">加散布/多发 + 更多更快敌人</text>
+
+  <!-- LAYER 2: Multi-Object Hit Feedback -->
+  <rect x="24" y="156" width="832" height="84" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.3"/>
+  <rect x="36" y="170" width="164" height="56" rx="7" fill="#e44b3c"/>
+  <text x="118" y="193" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2. 命中与身体反应</text>
+  <text x="118" y="213" text-anchor="middle" font-size="10" fill="#ffe1dc">多对象分工 + 相对运动</text>
+
+  <rect x="214" y="168" width="192" height="60" rx="7" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+  <text x="310" y="187" text-anchor="middle" font-size="11.5" font-weight="700" fill="#252b54">开火与武器重量感</text>
+  <text x="310" y="204" text-anchor="middle" font-size="10.2" fill="#5d6070">枪口表现告知已开火与朝向</text>
+  <text x="310" y="220" text-anchor="middle" font-size="10" fill="#e44b3c">武器垂直延迟 + 后移回弹</text>
+
+  <line x1="406" y1="198" x2="424" y2="198" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-accent)"/>
+
+  <rect x="430" y="168" width="198" height="60" rx="7" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+  <text x="529" y="187" text-anchor="middle" font-size="11.5" font-weight="700" fill="#252b54">命中接触与时间停顿</text>
+  <text x="529" y="204" text-anchor="middle" font-size="10.2" fill="#5d6070">碰撞特效 + 切换受击姿势</text>
+  <text x="529" y="220" text-anchor="middle" font-size="10" fill="#e44b3c">加入 20ms 停顿突出命中瞬间</text>
+
+  <line x1="628" y1="198" x2="646" y2="198" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-accent)"/>
+
+  <rect x="652" y="168" width="190" height="60" rx="7" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+  <text x="747" y="187" text-anchor="middle" font-size="11.5" font-weight="700" fill="#252b54">空间击退位移</text>
+  <text x="747" y="204" text-anchor="middle" font-size="10.2" fill="#5d6070">检查后方位置可用后再推开</text>
+  <text x="747" y="220" text-anchor="middle" font-size="10" fill="#5d6070">确认冲击真实改变了身体</text>
+
+  <!-- LAYER 3: Camera Three Things -->
+  <rect x="24" y="250" width="832" height="78" rx="10" fill="#eef6f2" stroke="#b9dec9" stroke-width="1.3"/>
+  <rect x="36" y="262" width="164" height="54" rx="7" fill="#2e6b52"/>
+  <text x="118" y="284" text-anchor="middle" font-size="12" font-weight="700" fill="#fcfbf8">3. 镜头三件事分开</text>
+  <text x="118" y="303" text-anchor="middle" font-size="10" fill="#d9f0e4">先保战场可追踪，再叠震动</text>
+
+  <rect x="214" y="262" width="154" height="54" rx="7" fill="#ffffff" stroke="#b9dec9" stroke-width="1.2"/>
+  <text x="291" y="283" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2e6b52">① 平滑跟随</text>
+  <text x="291" y="303" text-anchor="middle" font-size="10" fill="#5d6070">稳定追踪角色基础运动</text>
+
+  <text x="380" y="294" text-anchor="middle" font-size="14" font-weight="700" fill="#2e6b52">+</text>
+
+  <rect x="392" y="262" width="184" height="54" rx="7" fill="#ffffff" stroke="#b9dec9" stroke-width="1.2"/>
+  <text x="484" y="283" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2e6b52">② 预留视野</text>
+  <text x="484" y="303" text-anchor="middle" font-size="10" fill="#5d6070">按角色朝向与垂直运动偏移</text>
+
+  <line x1="576" y1="289" x2="604" y2="289" stroke="#2e6b52" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="590" y="279" text-anchor="middle" font-size="9.5" font-weight="700" fill="#2e6b52">叠加</text>
+
+  <rect x="610" y="262" width="232" height="54" rx="7" fill="#ffffff" stroke="#e44b3c" stroke-width="1.3"/>
+  <text x="726" y="283" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e44b3c">③ 震动与方向性后坐力共存</text>
+  <text x="726" y="303" text-anchor="middle" font-size="10" fill="#5d6070">衰减随机晃动(冲击) + 反向位移(射击方向)</text>
+
+  <!-- LAYER 4: Persistence & Meaning -->
+  <rect x="24" y="338" width="832" height="82" rx="10" fill="#f5f2eb" stroke="#ddd6c9" stroke-width="1.3"/>
+  <rect x="36" y="350" width="164" height="58" rx="7" fill="#465285"/>
+  <text x="118" y="374" text-anchor="middle" font-size="12" font-weight="700" fill="#fcfbf8">4. 残留与行为意义</text>
+  <text x="118" y="394" text-anchor="middle" font-size="10" fill="#d9e0f5">结果积累与最终落点</text>
+
+  <rect x="214" y="350" width="356" height="58" rx="7" fill="#ffffff" stroke="#d6d1c4" stroke-width="1.2"/>
+  <text x="228" y="372" font-size="11.5" font-weight="700" fill="#252b54">场景痕迹残留（避免目标立刻消失切断反馈）</text>
+  <text x="228" y="393" font-size="10.5" fill="#5d6070">弹壳、尸体与死亡约 1/3 概率额外爆炸/烟雾，把战斗变化留在空间里</text>
+
+  <line x1="570" y1="379" x2="598" y2="379" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+
+  <rect x="604" y="350" width="238" height="58" rx="7" fill="#252b54"/>
+  <text x="723" y="372" text-anchor="middle" font-size="12" font-weight="700" fill="#fcfbf8">最后回到「行动的意义」</text>
+  <text x="723" y="393" text-anchor="middle" font-size="10.2" fill="#ff9e8e">反馈能放大冲击，却不能独自回答动机</text>
+</svg>

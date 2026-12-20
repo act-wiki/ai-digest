@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-label="DOTA2 25 种状态效果的要素乘方式分类与通用规则交互示意图">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <style>
+      text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    </style>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#252b54">DOTA2 状态机制设计：「要素 × 方式」四类图谱与通用规则层</text>
+  <text x="440" y="57" text-anchor="middle" font-size="12" fill="#5d6070">先拆清可作用的动态操作与静态属性要素，再用统一的状态规则允许它们互相碰撞、涌现对抗</text>
+
+  <!-- TOP LAYER: Two Element Dimensions -->
+  <rect x="24" y="72" width="394" height="52" rx="9" fill="#eef2fa" stroke="#252b54" stroke-width="1.4"/>
+  <text x="221" y="93" text-anchor="middle" font-size="12.5" font-weight="700" fill="#252b54">要素一：玩家动态操作输入</text>
+  <text x="221" y="113" text-anchor="middle" font-size="11" fill="#5d6070">移动指令 · 普通攻击 · 主动技能 · 物品使用 · 被动技能</text>
+
+  <circle cx="440" cy="98" r="15" fill="#e44b3c"/>
+  <text x="440" y="103" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">×</text>
+
+  <rect x="462" y="72" width="394" height="52" rx="9" fill="#eef6f2" stroke="#2e6b52" stroke-width="1.4"/>
+  <text x="659" y="93" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2e6b52">要素二：角色静态属性与规则</text>
+  <text x="659" y="113" text-anchor="middle" font-size="11" fill="#5d6070">移动/转身速度 · 攻击命中 · 视野/碰撞 · 物理/技能免疫</text>
+
+  <!-- MIDDLE LAYER: 4 Status Categories -->
+  <!-- Card 1: Single Dimension -->
+  <rect x="24" y="140" width="199" height="176" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.4"/>
+  <rect x="24" y="140" width="199" height="30" rx="9" fill="#252b54"/>
+  <rect x="24" y="158" width="199" height="12" fill="#252b54"/>
+  <text x="123.5" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#fcfbf8">1. 单维度限制类</text>
+
+  <text x="36" y="190" font-size="11" fill="#252b54"><tspan font-weight="700">缠绕</tspan>：禁移动与位移道具</text>
+  <text x="36" y="212" font-size="11" fill="#252b54"><tspan font-weight="700">沉默</tspan>：禁技能、断持续施法</text>
+  <text x="36" y="234" font-size="11" fill="#252b54"><tspan font-weight="700">缴械</tspan>：禁普攻（常不可驱散）</text>
+  <text x="36" y="256" font-size="11" fill="#252b54"><tspan font-weight="700">锁闭</tspan>：禁物品（稀缺高贵）</text>
+  <text x="36" y="278" font-size="11" fill="#252b54"><tspan font-weight="700">破坏</tspan>：禁用被动技能</text>
+  <text x="123.5" y="304" text-anchor="middle" font-size="10" fill="#5d6070">精准锁定单一输入维度</text>
+
+  <!-- Card 2: Composite -->
+  <rect x="235" y="140" width="199" height="176" rx="10" fill="#ffffff" stroke="#f2c6be" stroke-width="1.4"/>
+  <rect x="235" y="140" width="199" height="30" rx="9" fill="#e44b3c"/>
+  <rect x="235" y="158" width="199" height="12" fill="#e44b3c"/>
+  <text x="334.5" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2. 复合效果类</text>
+
+  <text x="247" y="190" font-size="11" fill="#252b54"><tspan font-weight="700">眩晕</tspan>：全禁主动操作+打断</text>
+  <text x="247" y="212" font-size="11" fill="#252b54"><tspan font-weight="700">吹风</tspan>：禁操作+空中无敌/弱驱</text>
+  <text x="247" y="234" font-size="11" fill="#252b54"><tspan font-weight="700">睡眠</tspan>：禁操作、受击可转移</text>
+  <text x="247" y="256" font-size="11" fill="#252b54"><tspan font-weight="700">隐藏/驱逐</tspan>：带无敌的眩晕</text>
+  <text x="247" y="278" font-size="11" fill="#252b54"><tspan font-weight="700">妖术</tspan>：禁攻/技/物，留慢移</text>
+  <text x="334.5" y="304" text-anchor="middle" font-size="10" fill="#c9382a">多限制叠加或附带无敌/驱散</text>
+
+  <!-- Card 3: Forced Actions -->
+  <rect x="446" y="140" width="199" height="176" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.4"/>
+  <rect x="446" y="140" width="199" height="30" rx="9" fill="#465285"/>
+  <rect x="446" y="158" width="199" height="12" fill="#465285"/>
+  <text x="545.5" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#fcfbf8">3. 强制行为类</text>
+
+  <text x="458" y="194" font-size="11" fill="#252b54"><tspan font-weight="700">嘲讽</tspan>：强制攻击指定目标</text>
+  <text x="466" y="211" font-size="10" fill="#5d6070">（斧王跳吼→刃甲→反击体系）</text>
+  <text x="458" y="238" font-size="11" fill="#252b54"><tspan font-weight="700">恐惧</tspan>：强制向固定方向移动</text>
+  <text x="466" y="255" font-size="10" fill="#5d6070">（常朝基地，无法其他操作）</text>
+  <text x="458" y="280" font-size="11" fill="#252b54"><tspan font-weight="700">强制移动</tspan>：拉、勾、无视地形吸</text>
+  <text x="545.5" y="304" text-anchor="middle" font-size="10" fill="#5d6070">直接接管并改写目标行动</text>
+
+  <!-- Card 4: Attributes & Immunity -->
+  <rect x="657" y="140" width="199" height="176" rx="10" fill="#ffffff" stroke="#b9dec9" stroke-width="1.4"/>
+  <rect x="657" y="140" width="199" height="30" rx="9" fill="#2e6b52"/>
+  <rect x="657" y="158" width="199" height="12" fill="#2e6b52"/>
+  <text x="756.5" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#fcfbf8">4. 基础属性与免疫类</text>
+
+  <text x="669" y="190" font-size="11" fill="#252b54"><tspan font-weight="700">移动变形</tspan>：减速 / 闪现 / 相位</text>
+  <text x="669" y="212" font-size="11" fill="#252b54"><tspan font-weight="700">空间阻挡</tspan>：陷阱 / 束缚 / 屏障</text>
+  <text x="669" y="234" font-size="11" fill="#252b54"><tspan font-weight="700">视野/命中</tspan>：隐形 / 雾 / 致盲</text>
+  <text x="669" y="256" font-size="11" fill="#252b54"><tspan font-weight="700">免疫反转</tspan>：无敌 / 减益免疫</text>
+  <text x="669" y="278" font-size="11" fill="#252b54"><tspan font-weight="700">虚灵/攻免</tspan>：免物理换增魔伤</text>
+  <text x="756.5" y="304" text-anchor="middle" font-size="10" fill="#2e6b52">改变属性与克制关系，具强意象</text>
+
+  <!-- BOTTOM LAYER: Universal Interaction Rules -->
+  <rect x="24" y="330" width="832" height="92" rx="11" fill="#f5f2eb" stroke="#ddd6c9" stroke-width="1.4"/>
+  <text x="440" y="352" text-anchor="middle" font-size="12.5" font-weight="700" fill="#252b54">通用规则交互层（让 25 种状态互相作用，碰撞出对抗与涌现）</text>
+
+  <rect x="38" y="362" width="192" height="48" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.1"/>
+  <text x="134" y="381" text-anchor="middle" font-size="11.5" font-weight="700" fill="#252b54">时长叠加策略</text>
+  <text x="134" y="399" text-anchor="middle" font-size="10" fill="#5d6070">取和 / 后覆盖前 / 独立计时</text>
+
+  <rect x="242" y="362" width="192" height="48" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.1"/>
+  <text x="338" y="381" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2e6b52">驱散层级（提前结束）</text>
+  <text x="338" y="399" text-anchor="middle" font-size="10" fill="#5d6070">强驱散 / 弱驱散（光环不可驱）</text>
+
+  <rect x="446" y="362" width="192" height="48" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.1"/>
+  <text x="542" y="381" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e44b3c">状态抗性（加速流逝）</text>
+  <text x="542" y="399" text-anchor="middle" font-size="10" fill="#5d6070">按比例缩短大部分负面时长</text>
+
+  <rect x="650" y="362" width="192" height="48" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.1"/>
+  <text x="746" y="381" text-anchor="middle" font-size="11.5" font-weight="700" fill="#252b54">操作边界与反制</text>
+  <text x="746" y="399" text-anchor="middle" font-size="10" fill="#5d6070">指令缓存 · 转向时间 · 破控技能</text>
+</svg>

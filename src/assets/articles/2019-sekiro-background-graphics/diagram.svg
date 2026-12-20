@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Outer plate -->
+  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">《只狼》背景图形制作：可用性与美术的「两立」及立体维度新课题</text>
+  <text x="32" y="58" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">上：GD（关卡设计）与 VA（视觉艺术）双视角如何互相约束、彼此成就 ｜ 下：钩绳带来的移动维度扩张</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- TOP SECTION: Usability vs Art Mutual Constraint -->
+  <!-- Left Card: Level Design / Usability -->
+  <rect x="32" y="84" width="290" height="170" rx="10" fill="#eef2fa" stroke="#b9c3df" stroke-width="1.4"/>
+  <rect x="32" y="84" width="290" height="32" rx="10" fill="#252b54"/>
+  <rect x="32" y="104" width="290" height="12" fill="#252b54"/>
+  <text x="177" y="105" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#ffffff">GD 关卡设计视角（可用性）</text>
+
+  <rect x="48" y="128" width="258" height="34" rx="6" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="177" y="149" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">第一眼可读性：清楚、不迷路、不挫败</text>
+
+  <rect x="48" y="168" width="258" height="34" rx="6" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="177" y="189" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">背景即关卡一环：引导路线、界定行动范围</text>
+
+  <rect x="48" y="208" width="258" height="34" rx="6" fill="#eef6f2" stroke="#9ac4b0" stroke-width="1"/>
+  <text x="177" y="229" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">目标：无压力战斗 + 舒适探索体验</text>
+
+  <!-- Center Mutual Constraint Bridge -->
+  <rect x="356" y="104" width="168" height="130" rx="12" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.6"/>
+  <text x="440" y="130" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#e44b3c">「两立」</text>
+  <text x="440" y="148" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">互相约束 · 非二选一</text>
+  <line x1="374" y1="158" x2="506" y2="158" stroke="#f2c6be" stroke-width="1"/>
+  <text x="440" y="178" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">可用性约束美术</text>
+  <text x="440" y="193" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">不能只顾画面好看</text>
+  <text x="440" y="213" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">美术反哺可读性</text>
+  <text x="440" y="228" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">赋予世界观说服力</text>
+
+  <!-- Bidirectional arrows left & right of center -->
+  <line x1="322" y1="146" x2="352" y2="146" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
+  <line x1="354" y1="194" x2="324" y2="194" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-a)"/>
+
+  <line x1="558" y1="146" x2="528" y2="146" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
+  <line x1="526" y1="194" x2="556" y2="194" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-a)"/>
+
+  <!-- Right Card: Visual Art / Graphics -->
+  <rect x="558" y="84" width="290" height="170" rx="10" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1.4"/>
+  <rect x="558" y="84" width="290" height="32" rx="10" fill="#252b54"/>
+  <rect x="558" y="104" width="290" height="12" fill="#252b54"/>
+  <text x="703" y="105" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#ffffff">VA 图形制作视角（美术与效率）</text>
+
+  <rect x="574" y="128" width="258" height="34" rx="6" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="703" y="149" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">艺术表现：画面精致、世界观有说服力</text>
+
+  <rect x="574" y="168" width="258" height="34" rx="6" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="703" y="189" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">核心方向：最优化与效率化（保品质控成本）</text>
+
+  <rect x="574" y="208" width="258" height="34" rx="6" fill="#eef2fa" stroke="#b9c3df" stroke-width="1"/>
+  <text x="703" y="229" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">落地手段：资产复用、流程精简、压缩周期</text>
+
+  <!-- BOTTOM SECTION: Shift from Dark Souls to Sekiro (Verticality) -->
+  <rect x="32" y="270" width="816" height="128" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="32" y="270" width="816" height="28" rx="10" fill="#eef2fa"/>
+  <rect x="32" y="286" width="816" height="12" fill="#eef2fa"/>
+  <text x="48" y="289" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">与过往作品《黑暗之魂》的较大差异：动作维度扩张带来的双重新课题</text>
+
+  <!-- Mini diagram 1: Dark Souls (Horizontal) -->
+  <rect x="48" y="308" width="212" height="78" rx="8" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.1"/>
+  <text x="154" y="326" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#5d6070">《黑暗之魂》系列</text>
+  <!-- Ground line + horizontal arrow -->
+  <line x1="70" y1="364" x2="238" y2="364" stroke="#8b8880" stroke-width="2"/>
+  <line x1="88" y1="354" x2="216" y2="354" stroke="#252b54" stroke-width="2" marker-end="url(#arr-p)"/>
+  <text x="154" y="346" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">以常规地面探索与移动为主</text>
+
+  <!-- Transition arrow -->
+  <line x1="266" y1="347" x2="298" y2="347" stroke="#e44b3c" stroke-width="2.2" marker-end="url(#arr-a)"/>
+
+  <!-- Mini diagram 2: Sekiro (Vertical Grapple) -->
+  <rect x="304" y="308" width="234" height="78" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.3"/>
+  <text x="421" y="326" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">《只狼》：多样动作 + 钩绳垂直移动</text>
+  <!-- Stepped roof / cliff silhouette -->
+  <polyline points="322,374 374,374 374,352 442,352 442,334 520,334" fill="none" stroke="#252b54" stroke-width="2"/>
+  <!-- Grapple arc -->
+  <path d="M 342,368 Q 378,324 446,334" fill="none" stroke="#e44b3c" stroke-width="2" stroke-dasharray="4,2" marker-end="url(#arr-a)"/>
+  <circle cx="448" cy="334" r="4" fill="#e44b3c"/>
+  <text x="478" y="368" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#252b54">移动自由度大幅扩展</text>
+
+  <!-- Arrow to Dual New Challenges -->
+  <line x1="544" y1="347" x2="574" y2="347" stroke="#252b54" stroke-width="2.2" marker-end="url(#arr-p)"/>
+
+  <!-- Dual Challenges Box -->
+  <rect x="580" y="308" width="252" height="78" rx="8" fill="#eef6f2" stroke="#9ac4b0" stroke-width="1.2"/>
+  <text x="706" y="328" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">背景制作同时迎来双重新课题</text>
+  <text x="594" y="350" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">① 新关卡设计课题：立体移动下的引导可读</text>
+  <text x="594" y="370" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">② 新图形表现课题：高自由视角下保质提效</text>
+</svg>

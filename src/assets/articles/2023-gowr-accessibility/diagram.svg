@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440">
+  <!-- Background Plate -->
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="36" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">战斗无障碍设计矩阵：拆掉「无意障碍」，保留「故意挑战」</text>
+  <text x="32" y="55" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">评估维度：玩家价值 × 实现代价 × 设计意图冲突 —— 验证担忧，而非轻易否决功能</text>
+  <line x1="32" y1="65" x2="848" y2="65" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Top Contrast Banner -->
+  <rect x="28" y="76" width="388" height="44" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <text x="44" y="95" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#e44b3c">拆除：无意障碍（运动障碍者的非设计门槛）</text>
+  <text x="44" y="112" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">手柄按键全满 · 双摇杆并操 · 长时间操作疲劳</text>
+
+  <rect x="464" y="76" width="388" height="44" rx="8" fill="#eef6f2" stroke="#c5dfd1" stroke-width="1.2"/>
+  <text x="480" y="95" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">保留：故意障碍（核心战斗意图与深度）</text>
+  <text x="480" y="112" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">读招判断 · 攻防时机 · 招式选择权 · 完整 Boss 行为</text>
+
+  <text x="440" y="103" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">VS</text>
+
+  <!-- Column Headers -->
+  <rect x="28" y="132" width="236" height="28" rx="6" fill="#252b54"/>
+  <text x="146" y="150" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#ffffff">战斗机制与无意障碍</text>
+
+  <rect x="276" y="132" width="248" height="28" rx="6" fill="#e44b3c"/>
+  <text x="400" y="150" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#ffffff">✕ 冲突方案（损伤设计意图）</text>
+
+  <rect x="536" y="132" width="316" height="28" rx="6" fill="#252b54"/>
+  <text x="694" y="150" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#ffffff">✓ 最终方案（降门槛而不损深度）</text>
+
+  <!-- Row 1: Camera & Lock-on -->
+  <rect x="28" y="168" width="236" height="58" rx="8" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.1"/>
+  <text x="42" y="189" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">1. 摄像机与锁定</text>
+  <text x="42" y="207" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">一次仅能推单摇杆；瞄准脱锁</text>
+
+  <rect x="276" y="168" width="248" height="58" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.1"/>
+  <text x="290" y="189" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#e44b3c">✕ 仅限正向结果模型</text>
+  <text x="290" y="208" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">剥夺自由瞄准爆头/绊倒试验空间</text>
+
+  <rect x="536" y="168" width="316" height="58" rx="8" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="550" y="189" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">✓ 通用锁定 + 自动瞄准兴趣点 + 攻击转向</text>
+  <text x="550" y="208" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">击杀自动锁新目标、瞄准保锁、挥击即转身对敌</text>
+
+  <!-- Row 2: Stun Grabs -->
+  <rect x="28" y="234" width="236" height="58" rx="8" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.1"/>
+  <text x="42" y="255" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">2. 特技（Stun Grabs）</text>
+  <text x="42" y="273" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">R3/长按圆圈在手柄右半区</text>
+
+  <rect x="276" y="234" width="248" height="58" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.1"/>
+  <text x="290" y="255" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#e44b3c">✕ 靠近后自动释放特技</text>
+  <text x="290" y="274" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">伙伴易误触发，抹掉玩家释放选择</text>
+
+  <rect x="536" y="234" width="316" height="58" rx="8" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="550" y="255" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">✓ 摇杆意图触发（去掉额外按键）</text>
+  <text x="550" y="274" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">复用移动摇杆捕捉意图，保留探索与释放时机</text>
+
+  <!-- Row 3: Boss Checkpoints -->
+  <rect x="28" y="300" width="236" height="58" rx="8" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.1"/>
+  <text x="42" y="321" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">3. Boss 检查点</text>
+  <text x="42" y="339" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">血厚战长导致疲劳 + 丢进度双杀</text>
+
+  <rect x="276" y="300" width="248" height="58" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.1"/>
+  <text x="290" y="321" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#e44b3c">✕ 削弱 Boss 或藏进主菜单</text>
+  <text x="290" y="340" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">放主菜单感知度极低，玩家误以为开启</text>
+
+  <rect x="536" y="300" width="316" height="58" rx="8" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="550" y="321" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">✓ 移入无障碍菜单 + 每次死亡明确提示</text>
+  <text x="550" y="340" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">只拆「战斗时长」门槛，攻击行为与顺序不变</text>
+
+  <!-- Row 4: Dodge Assist -->
+  <rect x="28" y="366" width="236" height="58" rx="8" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.1"/>
+  <text x="42" y="387" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">4. 躲避辅助</text>
+  <text x="42" y="405" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">实时限时反应难，常过早闪避</text>
+
+  <rect x="276" y="366" width="248" height="58" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.1"/>
+  <text x="290" y="387" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#e44b3c">✕ 翻滚全程无敌</text>
+  <text x="290" y="406" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">破坏防御风险感，配伙伴等同白嫖输出</text>
+
+  <rect x="536" y="366" width="316" height="58" rx="8" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="550" y="387" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">✓ 回避与翻滚各微增少量无敌帧</text>
+  <text x="550" y="406" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">一帧之差定成败，仍需掌握时机、方向与防御</text>
+</svg>

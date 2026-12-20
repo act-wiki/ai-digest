@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Outer plate -->
+  <rect x="4" y="4" width="872" height="422" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="34" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">两个游戏类型的重构路径：魂系列 vs《仁王》</text>
+  <text x="440" y="54" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">从 PS3/360 世代日式类型危机出发，在关卡、叙事、手感与难度解法上的分化与重构</text>
+
+  <!-- Top context bar -->
+  <rect x="130" y="68" width="620" height="36" rx="8" fill="#f5f2eb" stroke="#dfd7c8" stroke-width="1.2"/>
+  <text x="440" y="91" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="600" fill="#252b54">共同起点：日式 RPG 高清化受挫 + 狭义日系动作游戏门槛过高、用户萎缩</text>
+
+  <!-- Diverging arrows -->
+  <path d="M 320 104 L 228 128" fill="none" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+  <path d="M 560 104 L 652 128" fill="none" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+  <!-- Left Card: Souls -->
+  <rect x="28" y="134" width="396" height="222" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.4"/>
+  <rect x="28" y="134" width="396" height="34" rx="10" fill="#252b54"/>
+  <rect x="28" y="154" width="396" height="14" fill="#252b54"/>
+  <text x="226" y="156" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">魂系列（《恶魔之魂》起）：重构「动作 RPG」</text>
+
+  <!-- Left Rows -->
+  <rect x="42" y="178" width="368" height="36" rx="6" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <rect x="48" y="185" width="44" height="22" rx="4" fill="#eef2fa"/>
+  <text x="70" y="200" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">关卡</text>
+  <text x="102" y="200" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#252b54">固定手工细节 + 全连通捷径 + 扎营重置</text>
+
+  <rect x="42" y="220" width="368" height="36" rx="6" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <rect x="48" y="227" width="44" height="22" rx="4" fill="#eef2fa"/>
+  <text x="70" y="242" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">叙事</text>
+  <text x="102" y="242" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#252b54">玩家行为（死亡/联网）+ 环境与道具文本</text>
+
+  <rect x="42" y="262" width="368" height="36" rx="6" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <rect x="48" y="269" width="44" height="22" rx="4" fill="#eef2fa"/>
+  <text x="70" y="284" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">手感</text>
+  <text x="102" y="284" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#252b54">以距离为核心 + 精力管理 + 彻底放弃连招</text>
+
+  <rect x="42" y="304" width="368" height="40" rx="6" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <rect x="48" y="313" width="44" height="22" rx="4" fill="#eef2fa"/>
+  <text x="70" y="328" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">难度</text>
+  <text x="102" y="321" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#252b54">敌人各有固定对策，实现「难得讲道理」</text>
+  <text x="102" y="337" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">隐患：「难」成为品牌，也形成用户增长负担</text>
+
+  <!-- Center bridge -->
+  <line x1="424" y1="245" x2="452" y2="245" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <rect x="422" y="218" width="36" height="19" rx="9" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <text x="440" y="231" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#e44b3c">借形</text>
+
+  <!-- Right Card: Nioh -->
+  <rect x="456" y="134" width="396" height="222" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.4"/>
+  <rect x="456" y="134" width="396" height="34" rx="10" fill="#e44b3c"/>
+  <rect x="456" y="154" width="396" height="14" fill="#e44b3c"/>
+  <text x="654" y="156" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">《仁王》：用魂的形式重构「日式动作游戏」</text>
+
+  <!-- Right Rows -->
+  <rect x="470" y="178" width="368" height="36" rx="6" fill="#ffffff" stroke="#f2c6be" stroke-width="1"/>
+  <rect x="476" y="185" width="44" height="22" rx="4" fill="#fff1ed"/>
+  <text x="498" y="200" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">关卡</text>
+  <text x="530" y="200" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#252b54">退居次要（主题单一、无制高点一览全貌）</text>
+
+  <rect x="470" y="220" width="368" height="36" rx="6" fill="#ffffff" stroke="#f2c6be" stroke-width="1"/>
+  <rect x="476" y="227" width="44" height="22" rx="4" fill="#fff1ed"/>
+  <text x="498" y="242" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">叙事</text>
+  <text x="530" y="242" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#252b54">回归传统过场 + 文本收集，避免模仿翻车</text>
+
+  <rect x="470" y="262" width="368" height="36" rx="6" fill="#ffffff" stroke="#f2c6be" stroke-width="1"/>
+  <rect x="476" y="269" width="44" height="22" rx="4" fill="#fff1ed"/>
+  <text x="498" y="284" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">手感</text>
+  <text x="530" y="284" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#252b54">补回连续技与必杀（五武器/三架势/残心）</text>
+
+  <rect x="470" y="304" width="368" height="40" rx="6" fill="#ffffff" stroke="#f2c6be" stroke-width="1"/>
+  <rect x="476" y="313" width="44" height="22" rx="4" fill="#fff1ed"/>
+  <text x="498" y="328" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">难度</text>
+  <text x="530" y="321" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#252b54">迟缓符、降攻符、血刀冢构建「策略空间」</text>
+  <text x="530" y="337" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">让玩家借道具自选难度，而非简单调数值门槛</text>
+
+  <!-- Bottom milestone strip -->
+  <rect x="28" y="370" width="824" height="42" rx="8" fill="#eef6f2" stroke="#c5ddd2" stroke-width="1.2"/>
+  <rect x="40" y="380" width="116" height="22" rx="4" fill="#252b54"/>
+  <text x="98" y="395" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">关键设计测试</text>
+  <text x="170" y="395" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#252b54">《仁王》2016 年 4 月 / 9 月两次公开测试（数十万玩家）→ 推翻早期高难大杂烩，把「难得讲道理」调对方向</text>
+</svg>

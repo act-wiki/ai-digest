@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Outer plate -->
+  <rect x="4" y="4" width="872" height="422" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">《怪物猎人：世界》以「怪物为轴心」的场景一体与狩猎双轮</text>
+  <text x="32" y="58" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">左：古代树森林的生态分层与无接缝战术联动 ｜ 右：冲击性 × 攻略性驱动反复狩猎 ｜ 下：四大场景一体定位</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- TOP LEFT: Ancient Forest Ecological Layering -->
+  <rect x="28" y="82" width="440" height="232" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="28" y="82" width="440" height="30" rx="10" fill="#eef6f2"/>
+  <rect x="28" y="100" width="440" height="12" fill="#eef6f2"/>
+  <text x="44" y="102" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#252b54">古代树森林：新手村的生态分层（无接缝高密度）</text>
+
+  <!-- Layer 1: Outer Meadow -->
+  <rect x="44" y="124" width="122" height="132" rx="9" fill="#eef6f2" stroke="#8eb8a4" stroke-width="1.3"/>
+  <text x="105" y="144" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">外围 · 开阔草地</text>
+  <rect x="56" y="156" width="98" height="42" rx="6" fill="#ffffff" stroke="#b9d6c7" stroke-width="1"/>
+  <text x="105" y="174" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">草食龙</text>
+  <text x="105" y="190" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">无攻击性 · 安全引入</text>
+  <text x="105" y="218" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">可刺激赶往邻区</text>
+  <text x="105" y="233" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">引诱大型怪物</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="168" y1="188" x2="188" y2="188" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
+
+  <!-- Layer 2: Forest Entry -->
+  <rect x="192" y="124" width="126" height="132" rx="9" fill="#eef2fa" stroke="#a6b2d4" stroke-width="1.3"/>
+  <text x="255" y="144" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">林间 · 肉食猎区</text>
+  <rect x="204" y="156" width="102" height="36" rx="6" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="255" y="172" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">贼龙</text>
+  <text x="255" y="186" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">踏入森林即遇肉食种</text>
+  <rect x="204" y="200" width="102" height="44" rx="6" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.1"/>
+  <text x="255" y="218" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">蛮颚龙</text>
+  <text x="255" y="234" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">新手第一个难关</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="320" y1="188" x2="340" y2="188" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-a)"/>
+
+  <!-- Layer 3: Center Apex -->
+  <rect x="344" y="124" width="110" height="132" rx="9" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.5"/>
+  <text x="399" y="144" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">中央 · 顶端栖息</text>
+  <rect x="354" y="160" width="90" height="56" rx="6" fill="#ffffff" stroke="#f2c6be" stroke-width="1.1"/>
+  <text x="399" y="183" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#e44b3c">雄火龙</text>
+  <text x="399" y="202" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">食物链顶端</text>
+  <text x="399" y="236" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">3+ 大型怪同场</text>
+
+  <!-- Bottom environmental mechanics strip inside Left Panel -->
+  <rect x="44" y="266" width="410" height="36" rx="7" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1"/>
+  <text x="249" y="288" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#252b54"><tspan font-weight="700">嵌套机关与无接缝：</tspan>麻痹气体蛙 / 冲怪水坝 / 躲视线引陷阱 / 移动恢复</text>
+
+  <!-- TOP RIGHT: Impact x Strategy Dual Engine -->
+  <rect x="486" y="82" width="366" height="232" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="486" y="82" width="366" height="30" rx="10" fill="#eef2fa"/>
+  <rect x="486" y="100" width="366" height="12" fill="#eef2fa"/>
+  <text x="502" y="102" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#252b54">怪物设计双轮：和同一只怪打数次也不腻</text>
+
+  <!-- Impact Card -->
+  <rect x="502" y="124" width="160" height="120" rx="9" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.3"/>
+  <text x="582" y="145" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#e44b3c">① 冲击性</text>
+  <line x1="518" y1="154" x2="646" y2="154" stroke="#f2c6be" stroke-width="1"/>
+  <text x="514" y="173" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">· 举起巨石 / 反常识飞扑</text>
+  <text x="514" y="192" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">· 制造「这怪怎么打」惊叹</text>
+  <text x="514" y="211" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">· 适度压力→打倒感动加倍</text>
+  <text x="514" y="231" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">需策划主动有意识设计</text>
+
+  <!-- Strategy Card -->
+  <rect x="676" y="124" width="160" height="120" rx="9" fill="#eef2fa" stroke="#c3cbe3" stroke-width="1.3"/>
+  <text x="756" y="145" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">② 攻略性</text>
+  <line x1="692" y1="154" x2="820" y2="154" stroke="#c3cbe3" stroke-width="1"/>
+  <text x="688" y="173" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">· 留出多套行动选项</text>
+  <text x="688" y="192" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">· 例：不止格挡，向怪回避</text>
+  <text x="688" y="211" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">  反获攻击反打机会</text>
+  <text x="688" y="231" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">「原来可这样打」→ 耐玩</text>
+
+  <!-- Convergence bar -->
+  <path d="M 582,246 L 582,262 L 669,262 L 669,268" fill="none" stroke="#e44b3c" stroke-width="1.5"/>
+  <path d="M 756,246 L 756,262 L 669,262" fill="none" stroke="#252b54" stroke-width="1.5"/>
+  <rect x="502" y="268" width="334" height="34" rx="7" fill="#252b54"/>
+  <text x="669" y="289" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">尽早定型角色定位 + 及时确认成品 → 宽裕调平衡，反复狩猎不腻</text>
+
+  <!-- BOTTOM STRIP: 4 Maps Integration -->
+  <rect x="28" y="326" width="824" height="82" rx="10" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.2"/>
+  <text x="44" y="346" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">四大场景与怪物的一体构思对比（按地图难度与怪物强度反向调节场景阻力）</text>
+
+  <rect x="44" y="356" width="188" height="42" rx="6" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="56" y="373" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">古代树森林</text>
+  <text x="56" y="389" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">外浅内深生态分层 + 机关分解</text>
+
+  <rect x="246" y="356" width="188" height="42" rx="6" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="258" y="373" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">瘴气之谷</text>
+  <text x="258" y="389" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">古龙尸骸 / 鲸骨群集独特生态</text>
+
+  <rect x="448" y="356" width="188" height="42" rx="6" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="460" y="373" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">大蚁塚荒地</text>
+  <text x="460" y="389" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">兼顾开阔感，用水和泥限制行动</text>
+
+  <rect x="650" y="356" width="188" height="42" rx="6" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <text x="662" y="373" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">龙结晶之地</text>
+  <text x="662" y="389" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">怪物本身强悍，场景反做方便游玩</text>
+</svg>

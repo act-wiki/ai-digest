@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" role="img" aria-label="岩田聪《玩家之心》示意图：三层身份同心圆与任天堂扩大游戏人口路线对比">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7d8396"/>
+    </marker>
+    <style>
+      text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    </style>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="38" text-anchor="middle" font-size="18" font-weight="700" fill="#252b54">《玩家之心》：以「好玩」为原点，反向扩大游戏人口</text>
+  <text x="440" y="59" text-anchor="middle" font-size="12" fill="#5d6070">名片上是社长、脑子里是开发者、心里永远是玩家——技术与商业决策都服务于让更多人玩到乐趣</text>
+
+  <!-- Left Panel: Concentric Identity -->
+  <rect x="24" y="78" width="330" height="316" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.4"/>
+  <rect x="38" y="90" width="302" height="28" rx="6" fill="#eef2fa"/>
+  <text x="189" y="109" text-anchor="middle" font-size="12.5" font-weight="700" fill="#252b54">岩田聪的三层身份定位</text>
+
+  <!-- Outer circle: President -->
+  <circle cx="189" cy="248" r="118" fill="#f5f2eb" stroke="#d6d1c4" stroke-width="1.5"/>
+  <text x="189" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#5d6070">名片上：社长（经营与战略）</text>
+
+  <!-- Middle circle: Developer -->
+  <circle cx="189" cy="264" r="84" fill="#eef2fa" stroke="#8a96c0" stroke-width="1.5"/>
+  <text x="189" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#252b54">脑子里：开发者</text>
+  <text x="189" y="222" text-anchor="middle" font-size="10.5" fill="#5d6070">敬畏前人技术遗产，服务体验</text>
+
+  <!-- Inner circle: Gamer -->
+  <circle cx="189" cy="284" r="48" fill="#fff1ed" stroke="#e44b3c" stroke-width="2"/>
+  <text x="189" y="280" text-anchor="middle" font-size="14" font-weight="700" fill="#e44b3c">心里：玩家</text>
+  <text x="189" y="300" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">核心是「好玩」</text>
+
+  <text x="189" y="382" text-anchor="middle" font-size="11" fill="#5d6070">玩家为乐趣买单，不为技术指标数字付费</text>
+
+  <!-- Right Panel: Industry vs Nintendo Strategy -->
+  <rect x="372" y="78" width="484" height="316" rx="12" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.4"/>
+  <rect x="386" y="90" width="456" height="28" rx="6" fill="#252b54"/>
+  <text x="614" y="109" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fcfbf8">两条发展方向对比：收缩重度 vs 扩大游戏人口</text>
+
+  <!-- Top Track: Shrinking Industry -->
+  <rect x="388" y="132" width="452" height="92" rx="10" fill="#f5f2eb" stroke="#ddd6c9" stroke-width="1.2"/>
+  <text x="404" y="153" font-size="12" font-weight="700" fill="#5d6070">当时业界惯性（向重度玩家收缩）</text>
+
+  <rect x="404" y="164" width="126" height="46" rx="7" fill="#ffffff" stroke="#c8c2b4" stroke-width="1.1"/>
+  <text x="467" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#5d6070">追赶技术指标</text>
+  <text x="467" y="201" text-anchor="middle" font-size="10.5" fill="#7d8396">多边形数量 / 炫技</text>
+
+  <line x1="530" y1="187" x2="556" y2="187" stroke="#7d8396" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+
+  <rect x="562" y="164" width="124" height="46" rx="7" fill="#ffffff" stroke="#c8c2b4" stroke-width="1.1"/>
+  <text x="624" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#5d6070">门槛持续升高</text>
+  <text x="624" y="201" text-anchor="middle" font-size="10.5" fill="#7d8396">服务既有核心圈层</text>
+
+  <line x1="686" y1="187" x2="712" y2="187" stroke="#7d8396" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+
+  <rect x="718" y="164" width="108" height="46" rx="7" fill="#ebe7de" stroke="#c8c2b4" stroke-width="1.1"/>
+  <text x="772" y="184" text-anchor="middle" font-size="12" font-weight="700" fill="#5d6070">受众变窄</text>
+  <text x="772" y="201" text-anchor="middle" font-size="10.5" fill="#7d8396">新手难以入门</text>
+
+  <!-- Bottom Track: Nintendo Expanding Audience -->
+  <rect x="388" y="238" width="452" height="142" rx="10" fill="#ffffff" stroke="#e44b3c" stroke-width="1.5"/>
+  <text x="404" y="259" font-size="12.5" font-weight="700" fill="#e44b3c">任天堂反向路径（把玩家的队伍做「大」）</text>
+
+  <!-- Two parallel input boxes -->
+  <rect x="404" y="272" width="144" height="44" rx="7" fill="#eef6f2" stroke="#2e6b52" stroke-width="1.2"/>
+  <text x="476" y="291" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2e6b52">降低入门门槛</text>
+  <text x="476" y="307" text-anchor="middle" font-size="10.5" fill="#5d6070">更易上手 · 更便宜 · 更短</text>
+
+  <rect x="404" y="324" width="144" height="44" rx="7" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.2"/>
+  <text x="476" y="343" text-anchor="middle" font-size="11.5" font-weight="700" fill="#e44b3c">引入「新输入」</text>
+  <text x="476" y="359" text-anchor="middle" font-size="10.5" fill="#5d6070">贴身设备 · 触控 · 可互动</text>
+
+  <!-- Merge arrows -->
+  <path d="M 548 294 L 566 294 L 566 320 L 580 320" fill="none" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+  <path d="M 548 346 L 566 346 L 566 320 L 580 320" fill="none" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-accent)"/>
+
+  <!-- Middle box -->
+  <rect x="586" y="284" width="114" height="72" rx="8" fill="#eef2fa" stroke="#252b54" stroke-width="1.4"/>
+  <text x="643" y="309" text-anchor="middle" font-size="12" font-weight="700" fill="#252b54">技术服务体验</text>
+  <text x="643" y="328" text-anchor="middle" font-size="10.5" fill="#5d6070">用好技术遗产</text>
+  <text x="643" y="344" text-anchor="middle" font-size="10.5" fill="#5d6070">不以炫技为目的</text>
+
+  <line x1="700" y1="320" x2="722" y2="320" stroke="#e44b3c" stroke-width="2" marker-end="url(#arr-accent)"/>
+
+  <!-- Result box -->
+  <rect x="728" y="284" width="98" height="72" rx="8" fill="#252b54"/>
+  <text x="777" y="309" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fcfbf8">意外新受众</text>
+  <text x="777" y="328" text-anchor="middle" font-size="10.5" fill="#d9e0f5">从未玩过游戏</text>
+  <text x="777" y="344" text-anchor="middle" font-size="10.5" fill="#ff9e8e">也能玩得懂</text>
+</svg>

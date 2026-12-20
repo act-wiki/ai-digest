@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Outer plate -->
+  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="34" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">《毁灭战士：永恒》：玩家提速引发的战斗连锁重调</text>
+  <text x="440" y="54" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">赛车升级后赛道与对手必须同步改造：能力变化不是孤立数值，而是整套系统的再匹配</text>
+
+  <!-- Top trigger box -->
+  <rect x="190" y="68" width="500" height="50" rx="10" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.6"/>
+  <text x="440" y="89" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#e44b3c">系统起点：新增冲刺与肉钩，玩家机动性大幅提升</text>
+  <text x="440" y="108" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#252b54">直接后果：旧有敌人几乎碰不到玩家 → 失去需要练习和掌握的挑战</text>
+
+  <!-- Fan-out connectors -->
+  <path d="M 440 118 L 440 132 L 159 132 L 159 144" fill="none" stroke="#252b54" stroke-width="1.5" marker-end="url(#arrow-navy)"/>
+  <path d="M 440 118 L 440 144" fill="none" stroke="#252b54" stroke-width="1.5" marker-end="url(#arrow-navy)"/>
+  <path d="M 440 118 L 440 132 L 721 132 L 721 144" fill="none" stroke="#252b54" stroke-width="1.5" marker-end="url(#arrow-navy)"/>
+
+  <!-- Column 1: Enemy timing -->
+  <rect x="28" y="148" width="262" height="196" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.4"/>
+  <text x="159" y="172" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">1. 敌人响应与预兆</text>
+
+  <!-- Visual mini timeline inside Col 1 -->
+  <rect x="42" y="184" width="234" height="72" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="52" y="201" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">旧版（火球准备）</text>
+  <rect x="52" y="207" width="160" height="14" rx="3" fill="#d6d9e6"/>
+  <text x="132" y="218" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#252b54">较长表演前摇（玩家早已跑开）</text>
+
+  <text x="52" y="236" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600" fill="#e44b3c">新版（约翻倍提速）</text>
+  <rect x="52" y="241" width="78" height="10" rx="3" fill="#e44b3c"/>
+  <rect x="134" y="241" width="78" height="10" rx="3" fill="#252b54"/>
+  <text x="218" y="249" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#252b54">保留预兆</text>
+
+  <text x="44" y="276" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#252b54">• 提高 AI 响应，压缩部分表演幅度</text>
+  <text x="44" y="296" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#252b54">• 「更快」不等于取消攻击信号</text>
+  <text x="44" y="316" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#252b54">• 须检验「判断→起手→到达」全段</text>
+  <text x="44" y="334" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">注：非所有敌人前摇统一减半</text>
+
+  <!-- Column 2: Arena scale -->
+  <rect x="309" y="148" width="262" height="196" rx="10" fill="#f5f2eb" stroke="#dfd7c8" stroke-width="1.4"/>
+  <text x="440" y="172" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">2. 战斗场地尺度比例</text>
+
+  <!-- Visual scale bar inside Col 2 -->
+  <rect x="323" y="184" width="234" height="72" rx="7" fill="#ffffff" stroke="#dfd7c8" stroke-width="1"/>
+  <rect x="333" y="204" width="66" height="24" rx="4" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <text x="366" y="220" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="600" fill="#e44b3c">过小</text>
+
+  <rect x="405" y="200" width="70" height="32" rx="5" fill="#eef6f2" stroke="#2d7a5e" stroke-width="1.5"/>
+  <text x="440" y="220" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">合适比例</text>
+
+  <rect x="481" y="204" width="66" height="24" rx="4" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="514" y="220" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="600" fill="#5d6070">过大</text>
+
+  <text x="366" y="246" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#e44b3c">频繁撞墙</text>
+  <text x="440" y="246" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="600" fill="#252b54">展开 + 选线压力</text>
+  <text x="514" y="246" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">感觉移动慢</text>
+
+  <text x="325" y="276" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#252b54">• 沿用前作铸造厂会频繁撞墙</text>
+  <text x="325" y="296" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#252b54">• 并非越大越适合高速移动</text>
+  <text x="325" y="316" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#252b54">• 反复校准掩体间距、敌距与转向</text>
+
+  <!-- Column 3: Pacing & Learning -->
+  <rect x="590" y="148" width="262" height="196" rx="10" fill="#eef6f2" stroke="#c5ddd2" stroke-width="1.4"/>
+  <text x="721" y="172" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">3. 战间节奏与学习门槛</text>
+
+  <rect x="604" y="184" width="234" height="58" rx="7" fill="#ffffff" stroke="#c5ddd2" stroke-width="1"/>
+  <text x="614" y="202" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">战间过渡：打破走廊接竞技场</text>
+  <text x="614" y="220" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">赋予空间尺度与方向感（如巨型长矛</text>
+  <text x="614" y="235" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">入泰坦体内），但不每段堆满奇观</text>
+
+  <rect x="604" y="252" width="234" height="78" rx="7" fill="#ffffff" stroke="#c5ddd2" stroke-width="1"/>
+  <text x="614" y="270" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">降低门槛 ≠ 取消所有挫败</text>
+  <text x="614" y="288" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">• 教学与难度选择支持逐步熟练</text>
+  <text x="614" y="305" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">• 保留规则阻挡（如投篮遇封盖）</text>
+  <text x="614" y="322" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">• 让玩家理解、改进并收获回报</text>
+
+  <!-- Bottom checklist bar -->
+  <rect x="28" y="358" width="824" height="44" rx="8" fill="#ffffff" stroke="#252b54" stroke-width="1.2"/>
+  <rect x="38" y="369" width="124" height="22" rx="4" fill="#252b54"/>
+  <text x="100" y="384" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">机动性修改四检</text>
+  <text x="178" y="384" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#252b54">① 玩家能否脱离攻击范围　　② 敌人预兆是否仍清楚　　③ 空间能否展开技能　　④ 新手是否有练习机会</text>
+</svg>

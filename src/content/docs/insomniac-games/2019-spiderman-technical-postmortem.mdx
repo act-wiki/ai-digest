@@ -73,6 +73,10 @@ generation: 本文由 DeepSeek V4 Pro 于 2026/08/20 生成
 - **模型格式魔改**：顶点索引改存增量（74,75,76 → 74,+1,+1），数据重复更多，配合 LZ4 压缩后模型文件体积再省约 20%。
 - **屋顶装饰 Hibernate**：水塔、烟囱等约 60 万个实例用精简对象只存必要信息（位置存为区块中心偏移量，16 位即可），从 384B/个降到 40B/个，总内存 230.4MB → 24MB，玩家靠近时才切换为完整 GameObject。
 
+![《漫威蜘蛛侠》32m/s 高速穿梭下的 Zone 直线预载、Delayed Loading 与 Hibernate 内存压缩示意图](../../../assets/articles/2019-spiderman-technical-postmortem/diagram.svg)
+
+*图：本文示意——《漫威蜘蛛侠》结合矩形 Zone 直线预载、Delayed Loading、屋顶装饰 Hibernate 与磁盘瘦身应对高速穿梭与容量红线，依据正文整理，非开发者原图。*
+
 ## 渲染与光照：把城市装进内存
 
 ### 渲染

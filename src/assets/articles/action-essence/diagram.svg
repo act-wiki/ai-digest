@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430" role="img" aria-label="动作游戏的本质架构示意图：底层机制、奖惩导向微观循环与宏观内容递进">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e6b52"/>
+    </marker>
+    <style>
+      text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    </style>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="422" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#252b54">动作游戏的本质：以「奖惩导向」串联底层机制、微观循环与宏观体验</text>
+  <text x="440" y="57" text-anchor="middle" font-size="12" fill="#5d6070">核心逻辑「玩家控制角色播放动作」：让控制有趣的钥匙是设计考验场合、奖励正确操作、惩罚错误操作</text>
+
+  <!-- LEFT MAIN PANEL: Micro Loop + Mechanism Foundation -->
+  <rect x="24" y="74" width="546" height="332" rx="12" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.5"/>
+  <rect x="38" y="86" width="276" height="24" rx="5" fill="#252b54"/>
+  <text x="176" y="102" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fcfbf8">A. 微观循环：感知 → 认知 → 行动 → 奖惩</text>
+
+  <!-- Step 1: Perception -->
+  <rect x="38" y="122" width="152" height="86" rx="9" fill="#ffffff" stroke="#252b54" stroke-width="1.4"/>
+  <text x="114" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#252b54">1. 感知（获取信息）</text>
+  <text x="114" y="162" text-anchor="middle" font-size="10.5" fill="#5d6070">动作与画面清晰可判读</text>
+  <text x="114" y="179" text-anchor="middle" font-size="10.5" fill="#5d6070">位移与判定符合预期</text>
+  <text x="114" y="196" text-anchor="middle" font-size="10" fill="#2e6b52">例：弹反 / 防反 / GP</text>
+
+  <line x1="190" y1="165" x2="212" y2="165" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+
+  <!-- Step 2: Cognition -->
+  <rect x="218" y="122" width="156" height="86" rx="9" fill="#ffffff" stroke="#252b54" stroke-width="1.4"/>
+  <text x="296" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#252b54">2. 认知（破解考验）</text>
+  <text x="296" y="162" text-anchor="middle" font-size="10.5" fill="#5d6070">玩家决策规则与设计师一致</text>
+  <text x="296" y="179" text-anchor="middle" font-size="10.5" fill="#5d6070">结合敌我状态选最优解</text>
+  <text x="296" y="196" text-anchor="middle" font-size="10" fill="#2e6b52">例：抉择最优 / 量表计算</text>
+
+  <line x1="374" y1="165" x2="396" y2="165" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-navy)"/>
+
+  <!-- Step 3: Action -->
+  <rect x="402" y="122" width="152" height="86" rx="9" fill="#ffffff" stroke="#252b54" stroke-width="1.4"/>
+  <text x="478" y="143" text-anchor="middle" font-size="13" font-weight="700" fill="#252b54">3. 行动（执行操作）</text>
+  <text x="478" y="162" text-anchor="middle" font-size="10.5" fill="#5d6070">移动回避 / 精确站位进攻</text>
+  <text x="478" y="179" text-anchor="middle" font-size="10.5" fill="#5d6070">僵直窗口内连招 Combo</text>
+  <text x="478" y="196" text-anchor="middle" font-size="10" fill="#e44b3c">忌：左手画圆右手画框</text>
+
+  <!-- Arrow down from Action to Reward/Punish -->
+  <path d="M 478 208 L 478 250 L 426 250" fill="none" stroke="#e44b3c" stroke-width="2" marker-end="url(#arr-accent)"/>
+
+  <!-- Step 4: Reward & Punishment Bar -->
+  <rect x="148" y="224" width="272" height="58" rx="9" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.6"/>
+  <text x="284" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="#e44b3c">4. 奖惩导向（结果清晰自然）</text>
+  <text x="284" y="266" text-anchor="middle" font-size="10.8" fill="#252b54">正确给奖励（僵直/连招/控制）· 错误给惩罚（扣血）</text>
+
+  <!-- Loop back to Perception -->
+  <path d="M 148 250 L 114 250 L 114 214" fill="none" stroke="#e44b3c" stroke-width="2" marker-end="url(#arr-accent)"/>
+  <text x="74" y="247" text-anchor="middle" font-size="10" font-weight="700" fill="#e44b3c">下一帧</text>
+  <text x="74" y="261" text-anchor="middle" font-size="10" fill="#5d6070">持续反馈</text>
+
+  <!-- Bottom Foundation: M-D-A Mechanism Layer -->
+  <rect x="38" y="300" width="516" height="92" rx="9" fill="#ffffff" stroke="#8a96c0" stroke-width="1.3"/>
+  <text x="52" y="320" font-size="12" font-weight="700" fill="#252b54">底层机制底座（模糊帧数、打断或预输入会削弱动作深度）</text>
+
+  <rect x="50" y="330" width="158" height="50" rx="6" fill="#eef6f2" stroke="#b9dec9" stroke-width="1"/>
+  <text x="129" y="350" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2e6b52">状态机</text>
+  <text x="129" y="368" text-anchor="middle" font-size="10" fill="#5d6070">动画数量、长度与跳转</text>
+
+  <rect x="218" y="330" width="158" height="50" rx="6" fill="#eef2fa" stroke="#c9d3eb" stroke-width="1"/>
+  <text x="297" y="350" text-anchor="middle" font-size="11.5" font-weight="700" fill="#252b54">逻辑轴</text>
+  <text x="297" y="368" text-anchor="middle" font-size="10" fill="#5d6070">攻防框体、脚本与表现</text>
+
+  <rect x="386" y="330" width="156" height="50" rx="6" fill="#f5f2eb" stroke="#ddd6c9" stroke-width="1"/>
+  <text x="464" y="350" text-anchor="middle" font-size="11.5" font-weight="700" fill="#252b54">系统规则</text>
+  <text x="464" y="368" text-anchor="middle" font-size="10" fill="#5d6070">数值积蓄、能量释放条件</text>
+
+  <!-- RIGHT PANEL: Macro Progression & Trade-offs -->
+  <rect x="586" y="74" width="270" height="332" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.4"/>
+  <rect x="586" y="74" width="270" height="34" rx="10" fill="#eef2fa"/>
+  <rect x="586" y="96" width="270" height="12" fill="#eef2fa"/>
+  <text x="602" y="96" font-size="13" font-weight="700" fill="#252b54">B. 宏观递进与方向取舍</text>
+
+  <!-- Macro Stack -->
+  <rect x="600" y="120" width="242" height="132" rx="9" fill="#f5f2eb" stroke="#ddd6c9" stroke-width="1.1"/>
+  <text x="612" y="140" font-size="11.5" font-weight="700" fill="#252b54">从微观「帧」到宏观内容序列</text>
+
+  <rect x="614" y="150" width="96" height="26" rx="5" fill="#ffffff" stroke="#c8c2b4" stroke-width="1"/>
+  <text x="662" y="167" text-anchor="middle" font-size="10.8" fill="#252b54">离散画面/动作</text>
+  <line x1="710" y1="163" x2="732" y2="163" stroke="#252b54" stroke-width="1.5" marker-end="url(#arr-navy)"/>
+  <rect x="738" y="150" width="92" height="26" rx="5" fill="#ffffff" stroke="#c8c2b4" stroke-width="1"/>
+  <text x="784" y="167" text-anchor="middle" font-size="10.8" fill="#252b54">角色 / 敌人</text>
+
+  <line x1="784" y1="176" x2="784" y2="194" stroke="#252b54" stroke-width="1.5" marker-end="url(#arr-navy)"/>
+
+  <rect x="614" y="200" width="216" height="40" rx="6" fill="#252b54"/>
+  <text x="722" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fcfbf8">关卡编排 → 整款游戏</text>
+  <text x="722" y="233" text-anchor="middle" font-size="10" fill="#d9e0f5">控制心流区间 · 贴合叙事（英雄之旅）</text>
+
+  <!-- Trade-off Spectrum -->
+  <rect x="600" y="264" width="242" height="128" rx="9" fill="#eef6f2" stroke="#b9dec9" stroke-width="1.2"/>
+  <text x="612" y="284" font-size="11.5" font-weight="700" fill="#2e6b52">落地取舍：考验场合 × 操作选项</text>
+
+  <rect x="612" y="294" width="218" height="36" rx="6" fill="#ffffff" stroke="#b9dec9" stroke-width="1"/>
+  <text x="622" y="310" font-size="11" font-weight="700" fill="#252b54">场合少 · 选项多（无双类）</text>
+  <text x="622" y="324" font-size="9.8" fill="#5d6070">主角性能强、可操控多，怪物考核弱</text>
+
+  <rect x="612" y="336" width="218" height="36" rx="6" fill="#ffffff" stroke="#f2c6be" stroke-width="1"/>
+  <text x="622" y="352" font-size="11" font-weight="700" fill="#e44b3c">场合多 · 选项少（魂 like）</text>
+  <text x="622" y="366" font-size="9.8" fill="#5d6070">主角能力少，关卡与敌人考核极丰富</text>
+
+  <text x="721" y="386" text-anchor="middle" font-size="9.8" fill="#5d6070">均衡路线需控制各自难度、循序渐进</text>
+</svg>

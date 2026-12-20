@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Outer plate -->
+  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="34" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">河森正治的多维思考：原创性的生成路径</text>
+  <text x="440" y="54" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">以文化震撼为起点，借「变换视角」与「切换次元」在无答案领域提出新问题</text>
+
+  <!-- Left column: Two types + origin -->
+  <rect x="28" y="72" width="198" height="328" rx="10" fill="#f5f2eb" stroke="#dfd7c8" stroke-width="1.4"/>
+  <text x="127" y="96" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">原创性的起点与分类</text>
+
+  <rect x="40" y="110" width="174" height="74" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="127" y="131" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">发明的原创</text>
+  <text x="127" y="151" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">从无到有的纯创新</text>
+  <text x="127" y="168" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">造出此前未出现之物</text>
+
+  <rect x="40" y="196" width="174" height="74" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="127" y="217" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">个性的原创</text>
+  <text x="127" y="237" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">个人独特性无法模仿</text>
+  <text x="127" y="254" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">从自身「活法」长出来</text>
+
+  <rect x="40" y="284" width="174" height="102" rx="7" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <text x="127" y="305" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#e44b3c">创作起点：文化震撼</text>
+  <text x="127" y="326" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">深山童年 → 3岁赴横滨</text>
+  <text x="127" y="345" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">首次见城市的巨大落差</text>
+  <text x="127" y="364" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">驱动传达「初见之感动」</text>
+
+  <!-- Connectors from Left to Right Tracks -->
+  <path d="M 226 140 L 250 140" fill="none" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+  <path d="M 226 254 L 250 254" fill="none" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+  <!-- Track 1: Change perspective -->
+  <rect x="254" y="72" width="598" height="122" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.4"/>
+  <rect x="266" y="84" width="96" height="98" rx="7" fill="#252b54"/>
+  <text x="314" y="118" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#d6d9e6">方法一</text>
+  <text x="314" y="139" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#ffffff">变换视角</text>
+  <text x="314" y="160" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#d6d9e6">增维与反转</text>
+
+  <!-- 3 Examples inside Track 1 -->
+  <rect x="374" y="84" width="146" height="98" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="447" y="104" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">爬树：第三维</text>
+  <text x="447" y="124" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">二维平面加「高度」</text>
+  <text x="447" y="142" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">伴随风险激发观察</text>
+  <text x="447" y="164" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600" fill="#252b54">看见树上风景</text>
+
+  <rect x="532" y="84" width="148" height="98" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="606" y="104" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">胶带卷：反转</text>
+  <text x="606" y="124" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">平放（稳定状态）</text>
+  <text x="606" y="142" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#e44b3c">↓ 反转立起</text>
+  <text x="606" y="164" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600" fill="#252b54">不稳定 = 创新瞬间</text>
+
+  <rect x="692" y="84" width="148" height="98" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="766" y="104" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">滑雪屈膝 → VF-1</text>
+  <text x="766" y="124" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">人膝弯曲方向反转</text>
+  <text x="766" y="142" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#e44b3c">↓ 转为机器人腿</text>
+  <text x="766" y="164" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="600" fill="#252b54">催生《超时空要塞》</text>
+
+  <!-- Track 2: Switch dimension -->
+  <rect x="254" y="208" width="598" height="96" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.4"/>
+  <rect x="266" y="220" width="96" height="72" rx="7" fill="#e44b3c"/>
+  <text x="314" y="246" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#fff1ed">方法二</text>
+  <text x="314" y="267" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#ffffff">切换次元</text>
+  <text x="314" y="284" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#fff1ed">物件 → 故事</text>
+
+  <!-- Flow inside Track 2 -->
+  <rect x="376" y="226" width="136" height="60" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="444" y="249" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="600" fill="#5d6070">常规作品思路</text>
+  <text x="444" y="269" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">靠武器与武力打仗</text>
+
+  <line x1="512" y1="256" x2="546" y2="256" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+  <text x="529" y="247" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#e44b3c">跨次元</text>
+
+  <rect x="550" y="226" width="138" height="60" rx="7" fill="#ffffff" stroke="#e44b3c" stroke-width="1.3"/>
+  <text x="619" y="249" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#e44b3c">另一维度的力量</text>
+  <text x="619" y="269" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">歌声与文化冲击</text>
+
+  <line x1="688" y1="256" x2="710" y2="256" stroke="#252b54" stroke-width="1.6" marker-end="url(#arrow-navy)"/>
+
+  <rect x="714" y="226" width="126" height="60" rx="7" fill="#252b54"/>
+  <text x="777" y="249" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">故事原创性</text>
+  <text x="777" y="269" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#d6d9e6">林明美的歌止战</text>
+
+  <!-- Bottom foundation: Two capabilities -->
+  <rect x="254" y="318" width="598" height="82" rx="10" fill="#eef6f2" stroke="#c5ddd2" stroke-width="1.4"/>
+  <rect x="266" y="328" width="96" height="62" rx="7" fill="#2d7a5e"/>
+  <text x="314" y="355" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">底层双能力</text>
+  <text x="314" y="375" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#eef6f2">切换立脚点</text>
+
+  <rect x="376" y="328" width="214" height="62" rx="7" fill="#ffffff" stroke="#c5ddd2" stroke-width="1"/>
+  <text x="388" y="348" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">1. 感受的能力</text>
+  <text x="388" y="366" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">先去感受「感动」，才做得出</text>
+  <text x="388" y="381" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">让别人感动的东西</text>
+
+  <rect x="602" y="328" width="238" height="62" rx="7" fill="#ffffff" stroke="#c5ddd2" stroke-width="1"/>
+  <text x="614" y="348" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">2. 提出疑问的能力（无答案领域）</text>
+  <text x="614" y="366" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">• 演员：切换性格演出不同人</text>
+  <text x="614" y="381" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">• 旅行：不否定异文化（用手吃咖喱）</text>
+</svg>

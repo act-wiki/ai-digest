@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2a7a59"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《漫威蜘蛛侠》群战 AI 站位：梯度下降、内外圈层与防抖机制</text>
+  <text x="32" y="58" font-size="12" fill="#5d6070">取代玩家一动即失效的固定楔形站位，让最多 30 名活跃敌人在移动中自然散开而不围死玩家</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Left Spatial Diagram Container -->
+  <rect x="32" y="82" width="498" height="316" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.4"/>
+
+  <!-- NavMesh Polygon Boundary -->
+  <polygon points="56,110 492,100 508,356 420,382 68,376" fill="#f5f2eb" stroke="#5d6070" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="66" y="128" font-size="11" font-weight="700" fill="#5d6070">NavMesh 可行区域边界（越界则向内推回）</text>
+  <!-- Push-inward arrows from NavMesh boundary -->
+  <line x1="486" y1="126" x2="462" y2="144" stroke="#252b54" stroke-width="1.6" marker-end="url(#arr-p)"/>
+  <line x1="88" y1="362" x2="112" y2="342" stroke="#252b54" stroke-width="1.6" marker-end="url(#arr-p)"/>
+
+  <!-- Outer Ring (anyone can stand) -->
+  <circle cx="242" cy="242" r="120" fill="#eef2fa" fill-opacity="0.55" stroke="#9aa4c4" stroke-width="1.4" stroke-dasharray="5,4"/>
+  <text x="148" y="148" font-size="11" font-weight="700" fill="#252b54">外圈（人人可站）</text>
+
+  <!-- Inner Ring (high priority, max 6) -->
+  <circle cx="242" cy="242" r="66" fill="#fff1ed" fill-opacity="0.72" stroke="#e44b3c" stroke-width="1.5"/>
+  <rect x="176" y="182" width="132" height="20" rx="5" fill="#ffffff" fill-opacity="0.9" stroke="#f2c6be" stroke-width="1"/>
+  <text x="242" y="196" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e44b3c">内圈高优先区（最多 6 人）</text>
+
+  <!-- Spider-Man at Center -->
+  <circle cx="242" cy="242" r="17" fill="#e44b3c"/>
+  <text x="242" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">蜘蛛侠</text>
+
+  <!-- Another Enemy Personal Space Red Circle (Repulsion) -->
+  <circle cx="152" cy="274" r="30" fill="#fff1ed" fill-opacity="0.75" stroke="#e44b3c" stroke-width="1.3" stroke-dasharray="3,3"/>
+  <circle cx="152" cy="274" r="9" fill="#252b54"/>
+  <text x="152" y="317" text-anchor="middle" font-size="10.5" fill="#e44b3c" font-weight="700">自留区红圈（推开其他怪）</text>
+  <!-- Repulsion arrow -->
+  <line x1="176" y1="264" x2="196" y2="255" stroke="#e44b3c" stroke-width="1.4" marker-end="url(#arr-a)"/>
+
+  <!-- Active Evaluated Enemy with 5 Gradient Descent Sample Points -->
+  <!-- Line from Target (242,242) through Enemy (386,242) -->
+  <line x1="262" y1="242" x2="438" y2="242" stroke="#5d6070" stroke-width="1.1" stroke-dasharray="3,3"/>
+  <!-- Perpendicular line through Enemy (386,242) -->
+  <line x1="386" y1="188" x2="386" y2="296" stroke="#5d6070" stroke-width="1.1" stroke-dasharray="3,3"/>
+
+  <!-- 5 Sample Points -->
+  <!-- Forward (toward target) - selected lowest score -->
+  <circle cx="342" cy="242" r="7" fill="#2a7a59"/>
+  <text x="342" y="229" text-anchor="middle" font-size="10" font-weight="700" fill="#2a7a59">前（最低分）</text>
+  <!-- Back -->
+  <circle cx="430" cy="242" r="5.5" fill="#ffffff" stroke="#252b54" stroke-width="1.5"/>
+  <text x="444" y="246" font-size="10" fill="#5d6070">后</text>
+  <!-- Left (up) -->
+  <circle cx="386" cy="198" r="5.5" fill="#ffffff" stroke="#252b54" stroke-width="1.5"/>
+  <text x="386" y="185" text-anchor="middle" font-size="10" fill="#5d6070">左（垂线）</text>
+  <!-- Right (down) -->
+  <circle cx="386" cy="286" r="5.5" fill="#ffffff" stroke="#252b54" stroke-width="1.5"/>
+  <text x="386" y="304" text-anchor="middle" font-size="10" fill="#5d6070">右（垂线）</text>
+  <!-- Current Enemy position -->
+  <circle cx="386" cy="242" r="10" fill="#252b54"/>
+  <text x="386" y="246" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ffffff">当前</text>
+  <!-- Movement arrow to lowest score point -->
+  <line x1="374" y1="242" x2="352" y2="242" stroke="#2a7a59" stroke-width="2" marker-end="url(#arr-g)"/>
+
+  <text x="392" y="330" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">每次评估 5 个候选点</text>
+  <text x="392" y="346" text-anchor="middle" font-size="10.5" fill="#5d6070">目标连线前后 + 垂线左右 + 当前位</text>
+
+  <!-- Right Panel: Scoring & Hysteresis & Limits -->
+  <!-- Card 1: 5 Scoring Terms -->
+  <rect x="546" y="82" width="302" height="128" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.3"/>
+  <text x="562" y="105" font-size="13.5" font-weight="700" fill="#252b54">① 梯度下降评分（取最低分）</text>
+  <text x="562" y="126" font-size="11.5" fill="#252b54">· DistanceCurrent（距当前位置）</text>
+  <text x="562" y="144" font-size="11.5" fill="#252b54">· DistanceTarget（距目标理想距离）</text>
+  <text x="562" y="162" font-size="11" fill="#5d6070">· Close / FarPenalty（过近与过远惩罚）</text>
+  <text x="562" y="180" font-size="11.5" fill="#5d6070">· CrossOverPenalty（交叉穿行惩罚）</text>
+  <text x="562" y="199" font-size="11" fill="#e44b3c" font-weight="700">能量规则：红圈内推出 · NavMesh 外推回</text>
+
+  <!-- Card 2: Hysteresis -->
+  <rect x="546" y="222" width="302" height="100" rx="10" fill="#eef6f2" stroke="#b7d9c8" stroke-width="1.3"/>
+  <text x="562" y="245" font-size="13.5" font-weight="700" fill="#252b54">② 迟滞机制（防止来回抖动）</text>
+  <text x="562" y="266" font-size="11.5" fill="#5d6070">比较「当前位与新位到理想攻击位的距离差」</text>
+  <text x="562" y="285" font-size="11.5" fill="#5d6070">仅当位移落在前进/后退滞后阈值间才移动</text>
+  <text x="562" y="304" font-size="11.5" fill="#252b54" font-weight="700">停滞时间越久 → 阈值放松 → 越可能移动</text>
+
+  <!-- Card 3: Ring Patch + Cap -->
+  <rect x="546" y="334" width="302" height="64" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.3"/>
+  <text x="562" y="356" font-size="12.5" font-weight="700" fill="#e44b3c">③ 圈层补丁与性能红线</text>
+  <text x="562" y="375" font-size="11" fill="#5d6070">圈层只分配距离区间（非死站位），应对大混战增援</text>
+  <text x="562" y="390" font-size="11" fill="#252b54" font-weight="700">全局上限：活跃敌人 ≤ 30（主线程逻辑 &gt; 4ms）</text>
+</svg>

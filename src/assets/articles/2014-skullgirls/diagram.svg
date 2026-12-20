@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Outer plate -->
+  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">《骷髅女孩》手绘格斗动画：帧限制下的动作时间轴与减帧实例</text>
+  <text x="32" y="58" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">60fps 逐帧手绘资源宝贵——不堆多余中间帧，用清晰关键帧、残影、Overshoot 与 Hitstop 打出力量感</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- TOP PANEL: 4-Stage Attack Timeline -->
+  <rect x="28" y="82" width="824" height="174" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="28" y="82" width="824" height="28" rx="10" fill="#eef2fa"/>
+  <rect x="28" y="98" width="824" height="12" fill="#eef2fa"/>
+  <text x="44" y="101" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">招式动画时间轴：四阶段核心要领（把有限帧数全用在「可读性」与「动势」上）</text>
+
+  <!-- Stage 1: Anticipation -->
+  <rect x="44" y="122" width="180" height="120" rx="8" fill="#eef2fa" stroke="#c3cbe3" stroke-width="1.2"/>
+  <text x="134" y="142" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">1. 预测 Anticipation</text>
+  <!-- Mini motion icon: coiled pose -->
+  <circle cx="114" cy="162" r="7" fill="#252b54"/>
+  <path d="M 114,170 Q 100,180 112,190" fill="none" stroke="#252b54" stroke-width="3" stroke-linecap="round"/>
+  <path d="M 130,174 Q 146,166 154,174" fill="none" stroke="#e44b3c" stroke-width="1.6" stroke-dasharray="3,2"/>
+  <text x="56" y="206" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#252b54">· 起手蓄势，可打破骨骼限制</text>
+  <text x="56" y="221" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">  (先耸肩/身体上浮再出拳)</text>
+  <text x="56" y="235" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">· 敌招留足格挡/闪避反应窗</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="226" y1="182" x2="244" y2="182" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
+
+  <!-- Stage 2: Smears -->
+  <rect x="248" y="122" width="166" height="120" rx="8" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="331" y="142" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">2. 残影 Smears</text>
+  <!-- Smear arc visual -->
+  <path d="M 284,184 Q 328,150 376,172 Q 332,168 284,184 Z" fill="#e44b3c" opacity="0.28" stroke="#e44b3c" stroke-width="1.4"/>
+  <text x="260" y="206" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#252b54">· 用夸张残影连接起止</text>
+  <text x="260" y="221" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">· 省掉多余的过渡中间帧</text>
+  <text x="260" y="235" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">· 传达高速挥击的动势</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="416" y1="182" x2="434" y2="182" stroke="#e44b3c" stroke-width="2" marker-end="url(#arr-a)"/>
+
+  <!-- Stage 3: Keyframe + Overshoot + Hitstop (Accent Centerpiece) -->
+  <rect x="438" y="122" width="212" height="120" rx="8" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.6"/>
+  <text x="544" y="142" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#e44b3c">3. 关键帧 · Overshoot · Hitstop</text>
+  <!-- Impact burst icon -->
+  <polygon points="544,154 550,165 562,162 553,172 560,183 546,177 536,186 537,173 526,166 539,165" fill="#e44b3c"/>
+  <text x="450" y="206" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#252b54">· 轮廓剪影清晰（进攻露面部）</text>
+  <text x="450" y="221" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#252b54">· 1 帧 Overshoot 塞进重量感</text>
+  <text x="450" y="235" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#e44b3c">· 命中 Hitstop 静止 + Hold 省帧</text>
+
+  <!-- Arrow 3->4 -->
+  <line x1="652" y1="182" x2="670" y2="182" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
+
+  <!-- Stage 4: Followthrough -->
+  <rect x="674" y="122" width="162" height="120" rx="8" fill="#eef6f2" stroke="#9ac4b0" stroke-width="1.2"/>
+  <text x="755" y="142" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">4. 后续 Followthrough</text>
+  <!-- Wavy hair/cloth inertia lines -->
+  <path d="M 716,166 Q 742,154 764,168 T 798,164" fill="none" stroke="#252b54" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 720,178 Q 746,168 768,180 T 796,176" fill="none" stroke="#5d6070" stroke-width="1.6" stroke-linecap="round"/>
+  <text x="686" y="206" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#252b54">· 头发、帽子、衣物惯性</text>
+  <text x="686" y="221" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">· 填补关键帧之间的空隙</text>
+  <text x="686" y="235" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">· 哪怕多 1 帧也让角色活起</text>
+
+  <!-- BOTTOM LEFT: Empirical Frame Reduction Comparison -->
+  <rect x="28" y="268" width="538" height="130" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="28" y="268" width="538" height="28" rx="10" fill="#fff1ed"/>
+  <rect x="28" y="284" width="538" height="12" fill="#fff1ed"/>
+  <text x="44" y="287" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#e44b3c">实战教训：帧数不是越多越好——砍掉冗余帧反而更有冲击力</text>
+
+  <!-- Filia comparison (21 -> 15) -->
+  <text x="44" y="317" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">Filia 招式</text>
+  <rect x="136" y="305" width="150" height="16" rx="4" fill="#d6d9e6"/>
+  <text x="294" y="317" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">21 帧（初版：冗余细节让观感平庸）</text>
+  <rect x="136" y="325" width="107" height="16" rx="4" fill="#e44b3c"/>
+  <text x="251" y="337" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#e44b3c">15 帧（聚焦关键帧重做，冲击力更强）</text>
+
+  <!-- Cerebella comparison (45 -> 29) -->
+  <text x="44" y="365" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">Cerebella</text>
+  <rect x="136" y="353" width="270" height="16" rx="4" fill="#d6d9e6"/>
+  <text x="414" y="365" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">45 帧（初版：多余动作）</text>
+  <rect x="136" y="373" width="174" height="16" rx="4" fill="#252b54"/>
+  <text x="318" y="385" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#252b54">29 帧（砍掉多余动作，清晰度明显提升）</text>
+
+  <!-- BOTTOM RIGHT: Gameplay Alignment Note -->
+  <rect x="582" y="268" width="270" height="130" rx="10" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.2"/>
+  <text x="598" y="290" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">动画必须与玩法合拍</text>
+  <line x1="598" y1="299" x2="836" y2="299" stroke="#e4dfd5" stroke-width="1"/>
+  <text x="598" y="319" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">· <tspan font-weight="700">草稿定帧数：</tspan>按弱、中、强攻击</text>
+  <text x="608" y="335" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">先与策划对齐总帧数再做细节</text>
+  <text x="598" y="355" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">· <tspan font-weight="700">早期可玩：</tspan>基础动画先放进游戏</text>
+  <text x="608" y="371" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">给美术留足反馈打磨与清稿时间</text>
+  <text x="598" y="389" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#e44b3c">· Mike Z：没有 hitstop 没法做格斗游戏</text>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arr-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#5d6070"/>
+    </marker>
+  </defs>
+
+  <!-- Outer plate -->
+  <rect x="4" y="4" width="872" height="422" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">《碧蓝幻想 Relink》伙伴 AI、Meta AI 与辅助模式的共享控制架构</text>
+  <text x="32" y="58" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">分离「队伍协调」与「个体决策」，辅助模式复用底层输入 FSM 但改由「等待输入」决策，保留操作因果</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- TOP LAYER: Meta AI -->
+  <rect x="110" y="82" width="660" height="70" rx="10" fill="#252b54"/>
+  <text x="440" y="106" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#ffffff">Meta AI（队伍协调层 · 监视玩家与敌方全局信息）</text>
+  <rect x="130" y="116" width="192" height="26" rx="5" fill="#373f73"/>
+  <text x="226" y="133" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#eef2fa">玩家换位 → 重分配跟随位置</text>
+  <rect x="342" y="116" width="196" height="26" rx="5" fill="#373f73"/>
+  <text x="440" y="133" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#eef2fa">检查奥义槽 → 带头触发连锁</text>
+  <rect x="558" y="116" width="192" height="26" rx="5" fill="#373f73"/>
+  <text x="654" y="133" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#eef2fa">队友低血量 → 指派合适人选回复</text>
+
+  <!-- Arrows from Meta AI down to Left & Right branches -->
+  <path d="M 270,152 L 270,178" fill="none" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
+  <text x="280" y="169" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">下达协调命令</text>
+  <path d="M 610,152 L 610,178" fill="none" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
+  <text x="620" y="169" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">同步连携 / 支援指令</text>
+
+  <!-- MIDDLE LEFT: Companion AI -->
+  <rect x="32" y="182" width="388" height="122" rx="10" fill="#eef2fa" stroke="#b9c3df" stroke-width="1.3"/>
+  <text x="48" y="204" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#252b54">伙伴角色 AI（自主决定做什么）</text>
+  <rect x="48" y="216" width="356" height="44" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.1"/>
+  <text x="226" y="235" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">共用 Behavior Tree（行为树）</text>
+  <text x="226" y="252" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">按优先级决策：回避 ＞ Link Attack ＞ 攻击等大方向</text>
+  <rect x="48" y="266" width="356" height="28" rx="6" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1"/>
+  <text x="226" y="284" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54"><tspan font-weight="700" fill="#e44b3c">留出参与空间：</tspan>行动后按概率持武器走位调整姿态，不抢玩家表现</text>
+
+  <!-- MIDDLE RIGHT: Assist Mode (NOT simply replacing with Companion AI) -->
+  <rect x="444" y="182" width="404" height="122" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.4"/>
+  <text x="460" y="204" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#e44b3c">辅助模式（不直接换伙伴 AI，保留操作因果）</text>
+
+  <!-- Player input box -->
+  <rect x="460" y="216" width="154" height="78" rx="7" fill="#ffffff" stroke="#f2c6be" stroke-width="1.1"/>
+  <text x="537" y="235" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">玩家直接输入</text>
+  <text x="470" y="253" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">· 普通：移动 + 任意攻击</text>
+  <text x="470" y="269" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">· 全辅助：主要负责移动</text>
+  <text x="470" y="285" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">  (跳跃/防御等仍可手动)</text>
+
+  <!-- Arrow from Player Input to Decision FSM -->
+  <line x1="615" y1="255" x2="635" y2="255" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-a)"/>
+
+  <!-- Waiting-for-Input Decision FSM -->
+  <rect x="638" y="216" width="194" height="78" rx="7" fill="#ffffff" stroke="#e44b3c" stroke-width="1.3"/>
+  <text x="735" y="235" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">「等待输入」决策 FSM</text>
+  <text x="648" y="253" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#252b54">· 替换掉上层行为树</text>
+  <text x="648" y="269" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#252b54">· 代理转合适招式 / 奥义</text>
+  <text x="648" y="285" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#252b54">· 自动回避 + 响应连携</text>
+
+  <!-- Arrows down to Shared Bottom Layer -->
+  <line x1="226" y1="304" x2="226" y2="330" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
+  <line x1="537" y1="304" x2="537" y2="330" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-a)"/>
+  <line x1="735" y1="304" x2="735" y2="330" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-a)"/>
+
+  <!-- BOTTOM LAYER: Shared Input FSMs + AutoPlay -->
+  <rect x="32" y="334" width="600" height="74" rx="10" fill="#ffffff" stroke="#252b54" stroke-width="1.5"/>
+  <text x="48" y="355" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">共用底层：各类输入 FSM（负责具体按钮类型与输入时机）</text>
+
+  <rect x="48" y="364" width="272" height="34" rx="6" fill="#eef6f2" stroke="#9ac4b0" stroke-width="1.1"/>
+  <text x="184" y="385" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54"><tspan font-weight="700">非攻击行为 FSM：</tspan>尽量全角色共用降成本</text>
+
+  <rect x="334" y="364" width="282" height="34" rx="6" fill="#eef2fa" stroke="#b9c3df" stroke-width="1.1"/>
+  <text x="475" y="385" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54"><tspan font-weight="700">攻击行为 FSM：</tspan>按角色独立制作保留个性</text>
+
+  <!-- Side Reuse Box: AutoPlay Testing -->
+  <line x1="632" y1="371" x2="660" y2="371" stroke="#5d6070" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arr-m)"/>
+  <rect x="664" y="334" width="184" height="74" rx="10" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1.3"/>
+  <text x="756" y="356" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">开发收益：AutoPlay</text>
+  <text x="756" y="375" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">辅助能力直接复用为</text>
+  <text x="756" y="392" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">自动战斗测试发现问题</text>
+</svg>
