@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 436" width="880" height="436" role="img" aria-label="碧蓝幻想 Relink 战斗特效可读性全文知识总览：从单特效边缘、锚点、明度主次到四人同屏的时间、强度、空间密度治理">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456" role="img" aria-label="碧蓝幻想 Relink 战斗特效可读性全文知识总览：从单特效边缘、锚点、明度主次到四人同屏的时间、强度、空间密度治理">
   <defs>
     <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#252b54"/>
@@ -8,7 +8,7 @@
     </marker>
   </defs>
 
-  <rect x="4" y="4" width="872" height="428" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
 
   <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
     <!-- Header -->
@@ -88,4 +88,6 @@
     <rect x="24" y="388" width="832" height="30" rx="8" fill="#252b54"/>
     <text x="440" y="407" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">排查顺序：先测实战可读性 → 失败再逐项定位边缘、锚点、明度、余效与同屏装饰，而非笼统归咎「特效太花」</text>
   </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

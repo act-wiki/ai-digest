@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" role="img" aria-label="最后生还者第二部近战 AI 两层架构与配对动画帧时间轴">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" role="img" aria-label="最后生还者第二部近战 AI 两层架构与配对动画帧时间轴">
   <defs>
     <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#252b54"/>
@@ -9,7 +9,7 @@
   </defs>
 
   <!-- Card Background -->
-  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+  <rect x="4" y="4" width="872" height="452" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
 
   <!-- Header -->
   <text x="28" y="34" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" fill="#252b54">《最后生还者 第二部》近战 AI 两层架构与配对动画帧时间轴</text>
@@ -123,4 +123,6 @@
 
   <text x="765" y="387" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">Invincibility Frames</text>
   <text x="765" y="405" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">与退出条件交回 AI</text>
+  <!-- Site Footer -->
+  <text x="852" y="447" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

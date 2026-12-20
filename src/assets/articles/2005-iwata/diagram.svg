@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 436" width="880" height="436" role="img" aria-label="岩田聪 2005 GDC 玩家之心示意图：左侧三层身份同心圆与 HAL 早期历练，右侧二十年不变的四大铁律与任天堂打破门槛三支柱">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456" role="img" aria-label="岩田聪 2005 GDC 玩家之心示意图：左侧三层身份同心圆与 HAL 早期历练，右侧二十年不变的四大铁律与任天堂打破门槛三支柱">
   <!-- Outer Paper Plate -->
-  <rect x="4" y="4" width="872" height="428" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
 
   <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
     <!-- Header -->
@@ -95,4 +95,6 @@
     <rect x="374" y="381" width="470" height="26" rx="6" fill="#252b54"/>
     <text x="609" y="398" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">尾声《黄昏公主》预告印证：「扩大游戏人口」与「服务核心玩家」并不对立</text>
   </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

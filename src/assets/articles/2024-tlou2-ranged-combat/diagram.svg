@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 436" width="880" height="436" role="img" aria-label="最后生还者第二部远程战斗手感全文知识总览：围绕准星为王原则，汇总相机反算、瞄准历史缓冲、弓箭延迟重力与腿部硬直拆分及调试视图">
-  <rect x="4" y="4" width="872" height="428" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456" role="img" aria-label="最后生还者第二部远程战斗手感全文知识总览：围绕准星为王原则，汇总相机反算、瞄准历史缓冲、弓箭延迟重力与腿部硬直拆分及调试视图">
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
 
   <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
     <!-- Header -->
@@ -56,4 +56,6 @@
     <rect x="24" y="388" width="832" height="30" rx="8" fill="#eef2fa" stroke="#c8d1e8"/>
     <text x="440" y="407" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">四维闭环：相机反算消视差 · 历史缓冲消延迟 · 延迟重力+球体改弓箭 · 拆分膝盖判定合直觉</text>
   </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460">
   <defs>
     <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
@@ -6,7 +6,7 @@
   </defs>
 
   <!-- Outer Plate -->
-  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+  <rect x="4" y="4" width="872" height="452" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
 
   <!-- Header -->
   <text x="28" y="36" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="700" fill="#252b54">《战神：诸神黄昏》AI 重构：从 Lua 迁至自研行为树与续作三大支柱</text>
@@ -104,4 +104,6 @@
   <!-- Bottom Synthesis Pill -->
   <rect x="592" y="386" width="250" height="28" rx="6" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1"/>
   <text x="717" y="404" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">→ 汇入高侵略性、高鲜活度续作战斗</text>
+  <!-- Site Footer -->
+  <text x="852" y="447" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 430" width="880" height="430">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450">
   <defs>
     <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
@@ -8,7 +8,7 @@
     </marker>
   </defs>
 
-  <rect x="4" y="4" width="872" height="422" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+  <rect x="4" y="4" width="872" height="442" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
 
   <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
     <!-- Title -->
@@ -104,4 +104,6 @@
     <text x="600" y="376" font-size="11.5" font-weight="700" fill="#e44b3c">免操作自然相机</text>
     <text x="600" y="394" font-size="10.5" fill="#5d6070">随移动自动转向、贴近角色保代入与速度感</text>
   </g>
+  <!-- Site Footer -->
+  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
   <defs>
     <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#252b54"/>
@@ -12,7 +12,7 @@
   </defs>
 
   <!-- Background -->
-  <rect x="4" y="4" width="872" height="412" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
 
   <!-- Header -->
   <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《最后生还者》艾莉跟随选点：三组导航射线与移动稳态控制</text>
@@ -107,4 +107,6 @@
   <text x="568" y="335" font-size="11.5" fill="#5d6070">· 尽量不为了换侧从领队面前跑过</text>
   <text x="568" y="355" font-size="11.5" fill="#252b54" font-weight="700">· 动画速度缩放 ≤ 25%，减少走/跑切换</text>
   <text x="568" y="375" font-size="11.5" fill="#5d6070">· 原则不瞬移（仅不可见的抓取救援例外）</text>
+  <!-- Site Footer -->
+  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>
