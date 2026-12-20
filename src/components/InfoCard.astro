@@ -56,6 +56,10 @@ const authorBio = source?.authorBio;
     border: 1px solid var(--surface-border);
     padding: 6px 20px;
     box-shadow: var(--shadow-card), var(--surface-highlight);
+    transition: border-color 0.22s ease, box-shadow 0.24s ease;
+  }
+  .info:hover {
+    border-color: var(--surface-border-hover);
   }
   .row {
     display: flex;
@@ -79,6 +83,11 @@ const authorBio = source?.authorBio;
   .v a {
     color: var(--primary);
     border-bottom: 1px solid var(--link-underline);
+    transition: color 0.18s ease, border-bottom-color 0.18s ease;
+  }
+  .v a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
   }
   .v .name {
     color: var(--ink);

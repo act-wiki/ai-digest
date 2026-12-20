@@ -13,7 +13,7 @@ export const ARTICLE_CATEGORIES = [
 export const ARTICLE_CATEGORY_NAMES = ARTICLE_CATEGORIES.map((c) => c.name);
 export const ARTICLE_CATEGORY_MAP = Object.fromEntries(ARTICLE_CATEGORIES.map((c) => [c.name, c]));
 
-// 受控二级短标签（0~2 个；无增量信息可不填，绝不凑数）
+// 受控二级短标签（1~2 个，带图标，稳守单行）
 export const CONTROLLED_TAGS = [
   { label: '近战', icon: '🗡️' },
   { label: '远程射击', icon: '🎯' },
@@ -29,9 +29,14 @@ export const CONTROLLED_TAGS = [
   { label: '动画架构', icon: '🧩' },
   { label: '相机', icon: '🎥' },
   { label: '音效', icon: '🔊' },
+  { label: '可读性', icon: '✨' },
+  { label: '演出叙事', icon: '🎭' },
+  { label: '视线引导', icon: '🏮' },
   { label: '开放世界', icon: '🧭' },
   { label: '程序化', icon: '⚙️' },
   { label: '原型', icon: '🧪' },
+  { label: '核心框架', icon: '📐' },
+  { label: '创作理念', icon: '💡' },
 ];
 
 export const CONTROLLED_TAG_NAMES = CONTROLLED_TAGS.map((t) => t.label);
@@ -52,7 +57,8 @@ export const docsSchema = z.object({
           icon: z.string().optional(),
         })
       )
-      .max(2, 'article.tags 最多保留 2 个受控短标签（无增量信息可留空）')
+      .min(1, 'article.tags 至少保留 1 个受控短标签')
+      .max(2, 'article.tags 最多保留 2 个受控短标签')
       .default([]),
   }),
   source: z

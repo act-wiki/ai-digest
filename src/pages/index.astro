@@ -451,7 +451,7 @@ const categories = ARTICLE_CATEGORIES
     border-radius: var(--r-pill);
     background: var(--seg-thumb);
     border: 1px solid var(--seg-thumb-border);
-    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.38s var(--ease-spring);
     pointer-events: none;
   }
   .mode-toggle[data-mode='category'] .thumb {
@@ -469,10 +469,13 @@ const categories = ARTICLE_CATEGORIES
     cursor: pointer;
     white-space: nowrap;
     text-align: center;
-    transition: color 0.2s ease;
+    transition: color 0.2s ease, transform 0.12s ease;
   }
   .mode-toggle button:hover {
     color: var(--ink);
+  }
+  .mode-toggle button:active {
+    transform: scale(0.95);
   }
   .mode-toggle button.active {
     color: var(--primary);
@@ -509,10 +512,15 @@ const categories = ARTICLE_CATEGORIES
     font-size: 14px;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    transition: color 0.2s;
+    transition: color 0.2s ease, transform 0.2s var(--ease-out-expo);
   }
-  .rail .line :global(.tnode:hover) {
+  .rail .line :global(.tnode:not(.total):hover) {
     color: var(--ink);
+    transform: translateX(2px);
+  }
+  .rail .line :global(.tnode:not(.total):hover .dot) {
+    transform: scale(1.22);
+    background: var(--primary);
   }
   .rail .line :global(.tnode .dot) {
     position: absolute;
@@ -522,7 +530,7 @@ const categories = ARTICLE_CATEGORIES
     border-radius: 50%;
     background: var(--rail-dot);
     border: 2px solid var(--bg);
-    transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
+    transition: transform 0.24s var(--ease-spring), background-color 0.2s ease, box-shadow 0.2s ease;
   }
   /* 不改 font-weight，改用颜色与微弱 text-shadow 呈现高亮，避免字宽变化引发整栏抖动 */
   .rail .line :global(.tnode.active) {
@@ -631,6 +639,17 @@ const categories = ARTICLE_CATEGORIES
     border-color: var(--surface-border-hover);
     box-shadow: var(--shadow-card-hover), var(--surface-highlight);
   }
+  .art:active {
+    transform: translateY(-2px) scale(0.992);
+    transition-duration: 0.08s;
+  }
+  .art:hover .title-hl {
+    background: var(--hl-bg-hover);
+  }
+  .art:hover :global(.tax-tag) {
+    border-color: var(--surface-border-hover);
+    color: var(--ink);
+  }
   .art.is-flipping {
     pointer-events: none;
   }
@@ -706,8 +725,14 @@ const categories = ARTICLE_CATEGORIES
 
   @media (prefers-reduced-motion: reduce) {
     .mode-toggle .thumb,
-    .rail .line {
+    .rail .line,
+    .rail .line :global(.tnode),
+    .art {
       transition: none;
+    }
+    .art:hover,
+    .art:active {
+      transform: none;
     }
     .cards :global(.group-divider) {
       animation: none;

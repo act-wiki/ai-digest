@@ -53,10 +53,11 @@ const tocItems = [
 ---
 
 <Base title={title} description={d.description}>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
   <div class="page-grid">
     <article class="article">
       <div class="main">
-        <a class="back-mobile" href="/">← 返回首页</a>
+        <a class="back-mobile" href="/"><span class="arrow" aria-hidden="true">←</span> 返回首页</a>
         <ArticleCover
           title={title}
           description={d.description}
@@ -99,7 +100,6 @@ const tocItems = [
           <section class="related-section" aria-label="延伸阅读">
             <div class="related-head">
               <h2>延伸阅读</h2>
-              <span>按主分类、短标签与厂商推荐</span>
             </div>
             <div class="related-grid">
               {related.map((r) => (
@@ -119,7 +119,7 @@ const tocItems = [
     </article>
 
     <aside class="toc">
-        <a class="back" href="/">← 返回首页</a>
+        <a class="back" href="/"><span class="arrow" aria-hidden="true">←</span> 返回首页</a>
         {tocItems.length > 0 && <div class="toc-title">目录</div>}
         <nav>
           {tocItems.map((h) => (
@@ -134,18 +134,79 @@ const tocItems = [
   import { bindScrollSpy } from '../lib/scrollspy';
 
   let cleanup: (() => void) | undefined;
-  function initToc() {
-    cleanup?.();
-    cleanup = bindScrollSpy('.toc nav');
+  let cleanupProgress: (() => void) | undefined;
+
+  function bindReadProgress(): () => void {
+    const bar = document.getElementById('read-progress');
+    if (!bar) return () => {};
+    // 支持原生 CSS scroll-driven animation 时交由浏览器合成线程驱动，零 JS 开销
+    if (typeof CSS !== 'undefined' && CSS.supports?.('animation-timeline', 'scroll()')) {
+      return () => {};
+    }
+    let rafId = 0;
+    const paint = () => {
+      rafId = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    };
+    const schedule = () => {
+      if (!rafId) rafId = window.requestAnimationFrame(paint);
+    };
+    paint();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
   }
-  document.addEventListener('astro:page-load', initToc);
+
+  function initArticle() {
+    cleanup?.();
+    cleanupProgress?.();
+    cleanup = bindScrollSpy('.toc nav');
+    cleanupProgress = bindReadProgress();
+  }
+  document.addEventListener('astro:page-load', initArticle);
   document.addEventListener('astro:before-swap', () => {
     cleanup?.();
     cleanup = undefined;
+    cleanupProgress?.();
+    cleanupProgress = undefined;
   });
 </script>
 
 <style>
+  /* 顶部极细阅读进度条 */
+  .read-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 45;
+    width: 100%;
+    height: 2.5px;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+    transform-origin: 0 50%;
+    transform: scaleX(0);
+    pointer-events: none;
+    opacity: 0.85;
+  }
+  @supports (animation-timeline: scroll()) {
+    @keyframes read-progress-grow {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .read-progress {
+      animation: read-progress-grow linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+  @media print {
+    .read-progress { display: none !important; }
+  }
+
   .article-recap {
     margin: 28px 0 0;
     scroll-margin-top: 32px;
@@ -158,6 +219,11 @@ const tocItems = [
     border: 1px solid var(--quote-border);
     font-size: 14.5px;
     line-height: 1.75;
+    transition: transform 0.24s var(--ease-out-expo), box-shadow 0.24s ease;
+  }
+  .article-summary:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card);
   }
   .article-summary p {
     margin: 0;
@@ -172,6 +238,11 @@ const tocItems = [
     border-radius: var(--r-card);
     border: 1px solid var(--surface-border);
     box-shadow: var(--shadow-card);
+    transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease;
+  }
+  .article-overview img:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
   }
   .generation {
     margin: 24px 0 0;
@@ -201,10 +272,6 @@ const tocItems = [
     color: var(--primary);
     margin: 0;
   }
-  .related-head span {
-    font-size: 12.5px;
-    color: var(--muted);
-  }
   .related-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -231,10 +298,21 @@ const tocItems = [
       box-shadow 0.2s ease;
   }
   .rel-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
     background: var(--surface-hover);
     border-color: var(--surface-border-hover);
     box-shadow: var(--shadow-card-hover), var(--surface-highlight);
+  }
+  .rel-card:active {
+    transform: translateY(-1px) scale(0.992);
+    transition-duration: 0.08s;
+  }
+  .rel-card:hover .title-hl {
+    background: var(--hl-bg-hover);
+  }
+  .rel-card:hover .rel-reason {
+    border-color: var(--surface-border-hover);
+    color: var(--ink);
   }
   .rel-top {
     display: flex;
@@ -259,6 +337,7 @@ const tocItems = [
     color: var(--chip-ink);
     white-space: nowrap;
     flex-shrink: 0;
+    transition: border-color 0.2s ease, color 0.2s ease;
   }
   .rel-title {
     font-family: var(--font-serif);
@@ -294,27 +373,52 @@ const tocItems = [
     min-width: 0;
   }
   .back {
-    display: block;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
     margin-bottom: 14px;
     color: var(--muted);
     font-size: 13px;
-    transition: color 0.15s;
+    transition: color 0.16s ease;
   }
   .back:hover {
     color: var(--primary);
   }
+  .back .arrow,
+  .back-mobile .arrow {
+    display: inline-block;
+    transition: transform 0.22s var(--ease-spring);
+  }
+  .back:hover .arrow,
+  .back-mobile:hover .arrow {
+    transform: translateX(-3px);
+  }
   .back-mobile {
     display: none;
+    align-items: center;
+    gap: 4px;
     color: var(--muted);
     font-size: 13px;
     margin-bottom: 10px;
-    transition: color 0.15s;
+    transition: color 0.16s ease;
   }
   .back-mobile:hover {
     color: var(--primary);
   }
+  @keyframes article-body-in {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
   .prose {
     margin-top: 24px;
+    animation: article-body-in 0.34s var(--ease-out-expo) both;
   }
   .prose :global(h2),
   .prose :global(h3) {
@@ -358,7 +462,7 @@ const tocItems = [
     padding: 4px 0;
     line-height: 1.5;
     overflow-wrap: anywhere;
-    transition: color 0.15s;
+    transition: color 0.16s ease, transform 0.2s var(--ease-out-expo);
   }
   .toc nav a::before {
     content: '';
@@ -370,10 +474,13 @@ const tocItems = [
     border-radius: 3px;
     background: var(--accent);
     opacity: 0;
-    transition: opacity 0.15s;
+    transform: scaleY(0.25);
+    transform-origin: center;
+    transition: opacity 0.18s ease, transform 0.24s var(--ease-spring);
   }
   .toc nav a:hover {
     color: var(--primary);
+    transform: translateX(2px);
   }
   /* 不改 font-weight，避免高亮时目录项重新换行导致下方条目上下跳动 */
   .toc nav a.active {
@@ -382,6 +489,7 @@ const tocItems = [
   }
   .toc nav a.active::before {
     opacity: 1;
+    transform: scaleY(1);
   }
   @supports (scroll-target-group: auto) {
     .toc nav a:target-current {
@@ -390,6 +498,7 @@ const tocItems = [
     }
     .toc nav a:target-current::before {
       opacity: 1;
+      transform: scaleY(1);
     }
   }
   .toc nav a.h3 {
@@ -402,7 +511,27 @@ const tocItems = [
       display: none;
     }
     .back-mobile {
-      display: inline-block;
+      display: inline-flex;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .prose {
+      animation: none;
+    }
+    .article-summary,
+    .article-overview img,
+    .rel-card,
+    .back .arrow,
+    .back-mobile .arrow,
+    .toc nav a,
+    .toc nav a::before {
+      transition: none;
+    }
+    .rel-card:hover,
+    .rel-card:active,
+    .article-overview img:hover,
+    .article-summary:hover {
+      transform: none;
     }
   }
 </style>

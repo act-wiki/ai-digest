@@ -73,6 +73,7 @@ a {
   color: var(--primary);
   text-decoration: none; /* 去掉下划线 */
   border-bottom: 1px solid var(--link-underline);
+  transition: color 0.18s ease, border-bottom-color 0.18s ease;
 }
 .prose a:hover {
   color: var(--accent);
@@ -116,6 +117,11 @@ a {
   font-weight: 600;
   font-family: var(--font-sans);
   flex-shrink: 0;
+  transition: transform 0.28s var(--ease-spring), box-shadow 0.22s ease;
+}
+.prose h2:hover::before {
+  transform: scale(1.06) rotate(-2deg);
+  box-shadow: 0 4px 12px -4px var(--hook-accent-tint);
 }
 
 /* H3 与其正文在构建时组成完整卡片，兼容段落、列表、表格与图片。 */
@@ -127,6 +133,19 @@ a {
   margin: 0 0 12px;
   box-shadow: var(--shadow-card), var(--surface-highlight);
   overflow-wrap: anywhere;
+  transition: transform 0.24s var(--ease-out-expo),
+    border-color 0.22s ease,
+    box-shadow 0.24s ease,
+    background-color 0.22s ease;
+}
+.prose .article-point:hover {
+  transform: translateY(-1.5px);
+  border-color: var(--surface-border-hover);
+  box-shadow: var(--shadow-card-hover), var(--surface-highlight);
+}
+.prose .article-point:hover h3::before {
+  transform: scale(1.28);
+  box-shadow: 0 0 0 4px var(--hook-accent-tint);
 }
 .prose .article-point > :last-child {
   margin-bottom: 0;
@@ -147,6 +166,11 @@ a {
   margin: 14px auto 8px;
   border-radius: 12px;
   border: 1px solid var(--line);
+  transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease;
+}
+.prose img:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
 }
 .prose .article-point > p:has(> em:only-child),
 .prose > p:has(> img) + p:has(> em:only-child) {
@@ -172,6 +196,7 @@ a {
   border-radius: 50%;
   background: var(--accent);
   flex-shrink: 0;
+  transition: transform 0.24s var(--ease-spring), box-shadow 0.24s ease;
 }
 .prose li::marker {
   color: var(--ink); /* 对标 prototype：圆点用墨色，不用 accent 红 */
@@ -266,6 +291,22 @@ a {
   padding: 0 3px;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
+  transition: background 0.24s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prose h2::before,
+  .prose .article-point,
+  .prose h3::before,
+  .prose img,
+  .title-hl {
+    transition: none !important;
+  }
+  .prose .article-point:hover,
+  .prose img:hover,
+  .prose h2:hover::before {
+    transform: none !important;
+  }
 }
 
 /* —— 斜文字水印背景（配合 src/lib/watermark.js） —— */

@@ -23,6 +23,15 @@ const { insight } = Astro.props;
     border: 1px solid var(--surface-border);
     border-left: 4px solid var(--accent);
     box-shadow: var(--shadow-card), var(--surface-highlight);
+    transition: transform 0.26s var(--ease-out-expo), box-shadow 0.26s ease, border-color 0.22s ease;
+  }
+  .hook:hover {
+    transform: translateY(-1.5px);
+    box-shadow: var(--shadow-card-hover), var(--surface-highlight);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hook { transition: none; }
+    .hook:hover { transform: none; }
   }
   .label {
     display: block;

@@ -40,6 +40,9 @@
   --quote-ink: #9c3429;
   --quote-border: rgba(228, 75, 60, 0.24);
   --hl-bg: linear-gradient(transparent 62%, rgba(228, 75, 60, 0.18) 62%);
+  --hl-bg-hover: linear-gradient(transparent 56%, rgba(228, 75, 60, 0.28) 56%);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
 
   --sec-badge-bg: var(--primary);
   --sec-badge-ink: #ffffff;
@@ -119,6 +122,7 @@
   --quote-ink: #ffb59e;
   --quote-border: rgba(255, 123, 84, 0.28);
   --hl-bg: linear-gradient(transparent 62%, rgba(255, 123, 84, 0.28) 62%);
+  --hl-bg-hover: linear-gradient(transparent 56%, rgba(255, 123, 84, 0.42) 56%);
 
   --sec-badge-bg: rgba(154, 180, 255, 0.16);
   --sec-badge-ink: #d8e1ff;
@@ -181,6 +185,7 @@
     --quote-ink: #ffb59e;
     --quote-border: rgba(255, 123, 84, 0.28);
     --hl-bg: linear-gradient(transparent 62%, rgba(255, 123, 84, 0.28) 62%);
+  --hl-bg-hover: linear-gradient(transparent 56%, rgba(255, 123, 84, 0.42) 56%);
 
     --sec-badge-bg: rgba(154, 180, 255, 0.16);
     --sec-badge-ink: #d8e1ff;
