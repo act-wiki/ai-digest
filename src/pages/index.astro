@@ -775,14 +775,33 @@ const categories = ARTICLE_CATEGORIES
     overflow: hidden;
     text-overflow: ellipsis;
     flex-shrink: 0;
+    margin-left: -2px;
+    padding-left: 2px;
   }
   .art .meta-top :global(.meta-year) {
+    position: relative;
+    display: inline-block;
+    z-index: 0;
     font-variant-numeric: tabular-nums;
-    color: inherit;
-    transition: color var(--hl-dur) var(--hl-ease);
   }
-  .art.is-year-active .meta-top :global(.meta-year) {
-    color: var(--year-hl);
+  .art .meta-top :global(.meta-year)::after {
+    content: '';
+    position: absolute;
+    left: -2px;
+    right: -2px;
+    bottom: 1px;
+    height: 38%;
+    background: var(--hl-bar);
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--hl-dur) var(--hl-ease), background-color 0.24s ease;
+  }
+  .art.is-year-active .meta-top :global(.meta-year)::after {
+    opacity: 1;
+  }
+  .art.is-year-active:hover .meta-top :global(.meta-year)::after {
+    background: var(--hl-bar-hover);
   }
   .art .head {
     display: flex;
@@ -840,7 +859,7 @@ const categories = ARTICLE_CATEGORIES
     .rail .line :global(.tnode),
     .rail .line :global(.tnode .dot),
     .art,
-    .art .meta-top :global(.meta-year) {
+    .art .meta-top :global(.meta-year)::after {
       transition: none;
     }
     .art:hover,
