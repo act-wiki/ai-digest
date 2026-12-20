@@ -7,6 +7,7 @@ export const docsSchema = z.object({
   article: z.object({
     title: z.string().trim().min(1),
     insight: z.string().optional(),
+    summary: z.string().trim().min(1).optional(),
     tags: z
       .array(
         z.object({

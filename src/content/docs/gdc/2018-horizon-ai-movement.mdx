@@ -3,6 +3,7 @@ status: done
 article:
   title: 《地平线》机器 AI：让寻路与攻击服从身体能力
   insight: 「AI 知道身体怎样移动，才不会让正确的决策变成不自然的动作。」
+  summary: 移动、近战与转头最终遵循同一取舍——AI 的几何目标需要通过具体身体完成，精确度应与角色的自然表现一起评估。
   tags:
     - label: 敌人AI
       icon: 🤖
@@ -29,7 +30,7 @@ references:
     url: https://d3d3g8mu99pzk9.cloudfront.net/JulianBerteling/GDC+Presentation+beyond+killzone.pptx
     type: original
 description: 依据 Guerrilla 官方原始讲义（PPTX）整理，页码对应幻灯片序号。梳理《地平线》机器 AI 如何让寻路、避障、近战与转头都服从机器身体的实际能力。
-generation: 本文由 GPT-6 Astra 于 2026/09/20 生成，由 DeepSeek V4.1 Flash、Gemini Neon 后续修改
+generation: 本文由 GPT-6 Astra 首次生成，由 DeepSeek V4.1 Flash、Gemini Neon 后续修改
 ---
 ## 从航点网格转向适合开放世界的导航
 
@@ -70,11 +71,3 @@ generation: 本文由 GPT-6 Astra 于 2026/09/20 生成，由 DeepSeek V4.1 Flas
 
 - **注视 IK 的改法**：原来的注视 IK 会覆盖骨骼链旋转，让角色看起来不自然；新方式根据参考朝向计算差值，再以叠加旋转分配到所需骨骼，默认接受一定精度损失，以保留原动作。（第 74—77 页）
 - **精度按距离调节**：目标靠近时，可以提高对当前旋转的参考程度，让注视更准确。
-
-## 总结
-
-![《地平线》机器 AI 导航管线、Motion Table 停步预测与近战三阶段修正示意](../../../assets/articles/2018-horizon-ai-movement/diagram.svg)
-
-*图：本文示意——语义导航网格、矩形速度障碍避障、贝塞尔平滑与 Motion Table 驱动停步和近战三阶段加有限 Animation Warping 的协作结构，依据正文整理，非开发者原图。*
-
-> ✦ 一句话总结：移动、近战与转头最终遵循同一取舍——AI 的几何目标需要通过具体身体完成，精确度应与角色的自然表现一起评估。

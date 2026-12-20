@@ -1,9 +1,21 @@
 ---
 import { getCollection, render } from 'astro:content';
+import type { ImageMetadata } from 'astro';
 import Base from '../layouts/Base.astro';
 import ArticleCover from '../components/ArticleCover.astro';
 import Hook from '../components/Hook.astro';
 import InfoCard from '../components/InfoCard.astro';
+
+const diagramModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/articles/*/diagram.svg',
+  { eager: true }
+);
+const diagramBySlug = new Map(
+  Object.entries(diagramModules).map(([path, mod]) => {
+    const match = path.match(/\/articles\/([^/]+)\/diagram\.svg$/);
+    return [match?.[1] ?? '', mod.default];
+  })
+);
 
 export async function getStaticPaths() {
   const entries = await getCollection('docs');
@@ -16,7 +28,10 @@ const { entry } = Astro.props;
 const { Content, headings = [] } = await render(entry);
 const d = entry.data;
 const title = d.article.title;
+const summary = d.article.summary;
 const tags = d.article.tags ?? [];
+const slugLeaf = entry.slug.split('/').pop() ?? '';
+const overviewDiagram = diagramBySlug.get(slugLeaf);
 const tocItems = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 ---
 
@@ -35,9 +50,26 @@ const tocItems = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
         />
         <Hook insight={d.article.insight} />
         <InfoCard source={d.source} references={d.references} />
+        {overviewDiagram && (
+          <div class="article-overview">
+            <img
+              src={overviewDiagram.src}
+              width={overviewDiagram.width}
+              height={overviewDiagram.height}
+              alt={`${title} — 全文知识总览`}
+              loading="eager"
+              decoding="async"
+            />
+          </div>
+        )}
         <div class="prose">
           <Content />
         </div>
+        {summary && (
+          <div class="article-summary">
+            <p>✦ 一句话总结：{summary}</p>
+          </div>
+        )}
         {d.generation && (
           <p class="generation"><em>{d.generation}</em></p>
         )}
@@ -72,6 +104,30 @@ const tocItems = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
 </script>
 
 <style>
+  .article-overview {
+    margin: 18px 0 0;
+  }
+  .article-overview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--r-card);
+    border: 1px solid var(--surface-border);
+    box-shadow: var(--shadow-card);
+  }
+  .article-summary {
+    margin: 24px 0 0;
+    padding: 16px 20px;
+    border-radius: var(--r-card);
+    background: var(--quote-bg);
+    color: var(--quote-ink);
+    border: 1px solid var(--quote-border);
+    font-size: 14.5px;
+    line-height: 1.75;
+  }
+  .article-summary p {
+    margin: 0;
+  }
   .generation {
     margin: 24px 0 0;
     text-align: right;

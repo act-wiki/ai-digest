@@ -3,6 +3,7 @@ status: done
 article:
   title: 《街霸 5》的美术指导：美术在格斗游戏中的作用
   insight: 「在满足瞬间传达信息的前提下，再追求独特美术表现」——格斗游戏美术不是写实还原，而是为 1/60 秒对战循环服务的视觉符号工程。
+  summary: "先用反写实解剖比例、5° 身体偏转、Fix Projection 0.5 与分区调色守住 1/60 秒对战的「读得懂」，再按「脸 > 身体 > 衣服 > 小物件」叠加 NPR 油彩与全局光照做出「有个性」。"
   tags:
     - label: 美术设计
       icon: 🎨
@@ -31,7 +32,7 @@ references:
   - label: GAME Watch 现场详报（日文）
     url: https://game.watch.impress.co.jp/docs/news/1047774.html
     type: other
-generation: 本文由 DeepSeek V4 Pro 于 2026/08/17 生成，由 Gemini Neon 后续修改
+generation: 本文由 DeepSeek V4 Pro 首次生成，由 Gemini Neon 后续修改
 ---
 ## 第一优先级：为 1/60 秒对战循环服务的「瞬间可读性」
 
@@ -86,11 +87,3 @@ generation: 本文由 DeepSeek V4 Pro 于 2026/08/17 生成，由 Gemini Neon �
 
 - **按 RGB 色差强化轮廓线**：不死板地只描模型最外圈，而是通过后处理检测画面中 **RGB 色差较大（高对比度）** 的区域来加强线条，让肌肉转折与局部结构也呈现手绘插画般的力度。
 - **环境光与实时全局光照避免死黑**：借助 **UE4 Indirect Lighting Cache** 结合 **Enlighten** 实时全局光照（搭配环境光与间接光），让角色暗部呈现插画般丰富通透的环境反射色与饱和度，而不是生硬发闷的死黑。
-
-## 总结
-
-![《街霸 5》格斗美术优先级结构示意图：顶部展示 1/60 秒对战循环与废弃写实原型；左侧展示反写实解剖规范、5 度偏转、Fix Projection 0.5 与 UE4 MCG 分区调色；右侧展示脸大于身体大于衣服大于小物件的笔触权重、RGB 色差轮廓线与全局光照](../../../assets/articles/2017-street-fighter-5/diagram.svg)
-
-*图：本文示意——《街霸 5》格斗美术「先读得懂、再有个性」的双层优先级架构，涵盖 1/60 秒循环、反写实解剖、透视修正、UE4 分区调色与四级 NPR 笔触权重，依据正文整理，非开发者原图。*
-
-> ✦ 一句话总结：先用反写实解剖比例、5° 身体偏转、Fix Projection 0.5 与分区调色守住 1/60 秒对战的「读得懂」，再按「脸 > 身体 > 衣服 > 小物件」叠加 NPR 油彩与全局光照做出「有个性」。

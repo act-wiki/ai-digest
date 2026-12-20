@@ -35,6 +35,7 @@
 | `status` | `done` \| `wip` | ✅ | 兼容 `wip`；新收录仅发布 `done` |
 | `article.title` | string | ✅ | 中文标题（如 `街霸 5 的美术设计思路`） |
 | `article.insight` | string | 推荐 | **一级信息 Hook**：一句话结论 |
+| `article.summary` | string | 推荐 | **文末一句话总结**：渲染为独立 `.article-summary` 卡片（位于正文 `.prose` 后、`generation` 前） |
 | `article.tags` | object[] | 推荐 | `[{ label, icon? }]`，推荐 2~3 个，最多 3 个标签；`icon` 为可选 emoji |
 | `source.title` | string | | 原标题（演讲标题 / 文章标题） |
 | `source.author` | string | | 作者 / 分享人 |
@@ -44,7 +45,7 @@
 | `source.type` | string | | 来源类型（会议 / 平台，如 `GDC`、`CEDEC`、`Youtube`） |
 | `source.company` | string | | 厂商 / 来源方（如 `Capcom`、`Nintendo`；顶层分组沿用此字段） |
 | `references` | array | | `[{ label, url, type }]`，`type` ∈ `original`/`translation`/`other` |
-| `generation` | string | | 生成与修改说明，如 `本文由 GPT-6 Astra 于 2026/09/20 生成，由 DeepSeek V4.1 Flash 后续修改` |
+| `generation` | string | | 生成与修改说明（不带日期），如 `本文由 GPT-6 Astra 首次生成，由 DeepSeek V4.1 Flash、Gemini Neon 后续修改` |
 | `description` | string | | 摘要 |
 
 ## 约定
@@ -58,13 +59,13 @@
 5. 正文必须是纯文本（AI 可读）。
 6. 新增条目后跑 `npm run validate` 校验，再 `npm run build` 确认能构建。
 
-7. `generation` 用一句话说明生成与修改历史：`本文由 <模型> 于 <YYYY/MM/DD> 生成`，有实质内容改动再追加 `，由 <模型> 后续修改`；多个模型依次修改时用顿号连接（如 `由 DeepSeek V4.1 Flash、Gemini Neon 后续修改`）。模型名必须写**实际具体模型名**（不写泛称系列名，不按角色猜测）；日期取首次入库的真实 git 时间（`git log --follow --diff-filter=A --format=%cI -- <路径>`），后续排版、标签等修改不覆盖该日期。
+7. `generation` 不写日期，用一句话说明生成与修改历史：`本文由 <模型> 首次生成`，有实质内容改动再追加 `，由 <模型> 后续修改`；多个模型依次修改时用顿号连接（如 `由 DeepSeek V4.1 Flash、Gemini Neon 后续修改`）。模型名必须写**实际具体模型名**（不写泛称系列名，不按角色猜测）。
 
 ## 换模型防错（新模型接入前必读）
 
 以下规则来自 GPT-6 Astra 曾犯过的错误，任何新模型动笔前必须逐条遵守：
 
-1. **格式是硬约束，不是建议**：正文用 `## 分节 + ### 小节 + - **加粗**: 细节`，文末统一设独立 `## 总结` 章节（进入右侧目录），依次放置全文知识总览 SVG（`diagram.svg`）+ `*图：本文示意——...*` 图注 + `> ✦ 一句话总结：...`。动笔前先读 ≥3 篇已收录标杆文章逐条对齐；禁止用段落式散文、表格式或清单式替代要点式结构。
+1. **格式是硬约束，不是建议**：正文用 `## 分节 + ### 小节 + - **加粗**: 细节`，不在正文中另立 `## 总结` 章节，也不写 `*图：本文示意...*` 图注。全文知识总览 SVG 统一放 `src/assets/articles/<slug>/diagram.svg`（页面模板自动渲染在信息卡片 `.info` 后、正文 `.prose` 前）；一句话总结写入 frontmatter `article.summary`（页面模板渲染为独立 `.article-summary` 块，位于 `.prose` 后、`generation` 前）。动笔前先读 ≥3 篇已收录标杆文章逐条对齐；禁止用段落式散文、表格式或清单式替代要点式结构。
 2. **不得自行发明约定**：新增结尾样式、正文标记（如「设计自查」「本文归纳」）、frontmatter 字段、目录分类，必须先提给主对话/用户，获批后**全局一致**落地，禁止只改一部分。
 3. **信息密度不降级**：保留失败方案、具体条件、实现步骤、代价与反例；宁可长，不可略（历史教训：曾把复杂分享压成三个小节、漏掉细节）。
 4. **收录边界**：只收与动作设计直接相关的内容（战斗、关卡、动画、AI、手感、可读性等）；持续集成、背景美术、引擎技术等过泛主题不收录。

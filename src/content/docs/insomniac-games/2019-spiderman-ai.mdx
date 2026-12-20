@@ -3,6 +3,7 @@ status: done
 article:
   title: 《漫威蜘蛛侠》AI 复盘：失眠组如何重构战斗 AI，让「你就是蜘蛛侠」成为必然
   insight: 「做过《日落过载》就以为会做战斗？失眠组被《漫威蜘蛛侠》狠狠上了一课——64 种 AI 类、30 个活跃敌人上限，从行为树到数据驱动，全靠一次彻底的 AI 重构。」
+  summary: Insomniac 用一场彻底的数据驱动重构把 64 种 AI 类、30 个活跃敌人收进同一套系统，让「你就是蜘蛛侠」从目标变成必然。
   tags:
     - label: 战斗AI
       icon: 🤖
@@ -37,7 +38,7 @@ references:
   - label: B 站演讲视频（中字，indienova 译文所据视频）
     url: https://www.bilibili.com/video/BV1314y1X778/
     type: other
-generation: 本文由 DeepSeek V4 Pro 于 2026/08/20 生成，由 Gemini Neon 后续修改
+generation: 本文由 DeepSeek V4 Pro 首次生成，由 Gemini Neon 后续修改
 ---
 ## 开场：一次被现实打脸的复盘
 
@@ -136,11 +137,3 @@ generation: 本文由 DeepSeek V4 Pro 于 2026/08/20 生成，由 Gemini Neon �
 
 - **开放世界 NavMesh**：曼哈顿随剧情实时变化，运行时生成 CPU 成本过高，改为预生成最复杂版本、用脚本按章节开关补丁数据。
 - **性能上限**：最大活跃敌人限制为 30 个——物理与多核分摊成本随机器人数量上涨；大量核心 AI 逻辑仍跑在主线程，机器人逻辑单帧消耗超 4 毫秒。
-
-## 总结
-
-![《漫威蜘蛛侠》群战 AI 梯度下降站位、内外圈层与迟滞防抖示意图](../../../assets/articles/2019-spiderman-ai/diagram.svg)
-
-*图：本文示意——《漫威蜘蛛侠》以 5 候选点梯度下降、内外圈层距离分配与迟滞防抖机制控制群战站位，依据正文整理，非开发者原图。*
-
-> ✦ 一句话总结：Insomniac 用一场彻底的数据驱动重构把 64 种 AI 类、30 个活跃敌人收进同一套系统，让「你就是蜘蛛侠」从目标变成必然。
