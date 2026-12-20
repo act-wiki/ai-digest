@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 436" width="880" height="436" role="img" aria-label="忍者龙剑传 4 不潜行战斗动作设计全文知识总览：从玩家体验至上主义与脑内验证，到三层动作双架势矩阵、敌人公平底线与负荷波浪、跨职能分工与克制修补">
+  <rect x="4" y="4" width="872" height="428" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Header -->
+    <text x="28" y="36" font-size="17.5" font-weight="700" fill="#252b54">《忍者龙剑传 4》不潜行战斗设计全文总览：从体验规格到负荷波浪</text>
+    <text x="28" y="56" font-size="11.5" fill="#5d6070">「玩家体验至上主义」：写可验收的行动描述而非「爽快」感觉词，以三支柱「逆境 · 残虐 · 変化」统筹全局</text>
+    <line x1="28" y1="66" x2="852" y2="66" stroke="#e4dfd5" stroke-width="1"/>
+
+    <!-- Top Pillars Banner -->
+    <rect x="24" y="76" width="832" height="32" rx="8" fill="#252b54"/>
+    <text x="440" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">全作三支柱：逆境（公平高压）· 残虐（断肢感官兑现）· 変化（套餐起伏） ｜ 玩家双轴：繊細（精准响应）× 大胆（张扬进攻）</text>
+
+    <!-- 2x2 System Map -->
+    <!-- Q1: Pre-production & Lock Base -->
+    <rect x="24" y="120" width="408" height="126" rx="10" fill="#ffffff" stroke="#c8d1e8" stroke-width="1.3"/>
+    <rect x="24" y="120" width="408" height="28" rx="10" fill="#eef2fa"/>
+    <rect x="24" y="136" width="408" height="12" fill="#eef2fa"/>
+    <text x="40" y="139" font-size="12.5" font-weight="700" fill="#252b54">一、脑内跑通循环 × 早期锁死玩家底座</text>
+    <text x="40" y="168" font-size="10.8" fill="#252b54">• 反盲目堆原型：「不存在放进游戏才懂的规格」，先脑内玩顺再动工</text>
+    <text x="40" y="188" font-size="10.8" fill="#252b54">• 先决定、尽量不改：玩家侧核心规格早期锁死，不动摇整座地基</text>
+    <text x="40" y="208" font-size="10.8" fill="#2e6b52" font-weight="700">• 动静分工：把漫长实机调优周期集中投向敌人行为与关卡编排</text>
+    <text x="40" y="227" font-size="10.4" fill="#5d6070">避免地基晃动导致敌人、关卡与美术调优全部归零返工</text>
+
+    <!-- Q2: 3 Tiers x Dual Stance -->
+    <rect x="448" y="120" width="408" height="126" rx="10" fill="#ffffff" stroke="#f2c6be" stroke-width="1.3"/>
+    <rect x="448" y="120" width="408" height="28" rx="10" fill="#fff1ed"/>
+    <rect x="448" y="136" width="408" height="12" fill="#fff1ed"/>
+    <text x="464" y="139" font-size="12.5" font-weight="700" fill="#c9382a">二、三层递进 × 双架势风险回报矩阵</text>
+    <text x="464" y="168" font-size="10.8" fill="#252b54">• 先独立验收「基本要素」（轻重跳防闪），不靠派生技遮掩底座缺陷</text>
+    <text x="464" y="188" font-size="10.8" fill="#252b54">• 职能去重：单跳不足补二段跳；闪避过强挤压防御则加耐力约束</text>
+    <text x="464" y="208" font-size="10.8" fill="#c9382a" font-weight="700">• 鴉の型/鵺の型 × 基本/応用/発展：沿对角线同步拉升风险与回报</text>
+    <text x="464" y="227" font-size="10.4" fill="#5d6070">让高门槛「繊細」操作通向极具张力的「大胆」压倒性收益</text>
+
+    <!-- Q3: Enemy Fairness & Load Wave -->
+    <rect x="24" y="258" width="408" height="120" rx="10" fill="#ffffff" stroke="#bedbc9" stroke-width="1.3"/>
+    <rect x="24" y="258" width="408" height="28" rx="10" fill="#eef6f2"/>
+    <rect x="24" y="274" width="408" height="12" fill="#eef6f2"/>
+    <text x="40" y="277" font-size="12.5" font-weight="700" fill="#2e6b52">三、敌人公平底线 × 遭遇负荷波浪编排</text>
+    <text x="40" y="305" font-size="10.8" fill="#252b54">• 玩家本位反推敌人 + 设定最速启动帧下限，守住高压可看清底线</text>
+    <text x="40" y="324" font-size="10.8" fill="#252b54">• 画面外分流：禁近战偷袭，远程允许但必配预警；高难解禁等待</text>
+    <text x="40" y="343" font-size="10.8" fill="#2e6b52" font-weight="700">• 负荷量化（杂兵 1 vs 干扰怪 10）：在 ~80 高压与 ~30 低压间切换</text>
+    <text x="40" y="362" font-size="10.4" fill="#5d6070">法式套餐式起伏 + 招式随机度（揺らぎ），防麻木也防死背板</text>
+
+    <!-- Q4: Cross-Discipline & Restraint Fixes -->
+    <rect x="448" y="258" width="408" height="120" rx="10" fill="#ffffff" stroke="#dfd7c6" stroke-width="1.3"/>
+    <rect x="448" y="258" width="408" height="28" rx="10" fill="#f5f2eb"/>
+    <rect x="448" y="274" width="408" height="12" fill="#f5f2eb"/>
+    <text x="464" y="277" font-size="12.5" font-weight="700" fill="#252b54">四、跨职能边界 × 失败修补的克制铁律</text>
+    <text x="464" y="305" font-size="10.8" fill="#252b54">• 策划管定位与节奏，不替动画师编舞（超肢体大特效例外写明判定）</text>
+    <text x="464" y="324" font-size="10.8" fill="#c9382a">• 翻车案例：「血殺」常驻化抹平强弱起伏，破坏对比节奏</text>
+    <text x="464" y="343" font-size="10.8" fill="#252b54" font-weight="700">• 修补原则：收窄触发条件或局部删减，绝不轻易推倒耦合底层重写</text>
+    <text x="464" y="362" font-size="10.4" fill="#5d6070">避开两大高频陷阱：敌人本位立项、跳过循环验证的盲目堆原型</text>
+
+    <!-- Bottom Summary Strip -->
+    <rect x="24" y="388" width="832" height="30" rx="8" fill="#eef2fa" stroke="#c8d1e8"/>
+    <text x="440" y="407" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">落地闭环：体验规格验收 → 脑内跑通锁底座 → 双架势梯度 + 负荷波浪与公平底线 → 克制收窄调节奏</text>
+  </g>
+</svg>

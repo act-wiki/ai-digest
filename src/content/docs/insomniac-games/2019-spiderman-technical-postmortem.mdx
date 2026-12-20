@@ -49,7 +49,6 @@ references:
 description: Elan Ruskin 复盘《漫威蜘蛛侠》如何用串流、压缩、渲染、光照与程序化流水线，把曼哈顿开放世界塞进一张蓝光碟。
 generation: 本文由 DeepSeek V4 Pro 于 2026/08/20 生成，由 Gemini Neon 后续修改
 ---
-
 ## 三重矛盾：速度 × 规模 × 容量
 
 - **演讲背景**：GDC 2019「Programming」分会场演讲，主讲人 Elan Ruskin（Insomniac Games 高级引擎程序员），复盘 2018 年 9 月发售的 PS4《漫威蜘蛛侠》；截至 2019 年 7 月游戏销量超 900 万份。
@@ -72,10 +71,6 @@ generation: 本文由 DeepSeek V4 Pro 于 2026/08/20 生成，由 Gemini Neon �
 - **聪明冗余**：可延迟加载的文件、体积 >4MB 的文件、冗余次数 >400 的文件不再重复存储。
 - **模型格式魔改**：顶点索引改存增量（74,75,76 → 74,+1,+1），数据重复更多，配合 LZ4 压缩后模型文件体积再省约 20%。
 - **屋顶装饰 Hibernate**：水塔、烟囱等约 60 万个实例用精简对象只存必要信息（位置存为区块中心偏移量，16 位即可），从 384B/个降到 40B/个，总内存 230.4MB → 24MB，玩家靠近时才切换为完整 GameObject。
-
-![《漫威蜘蛛侠》32m/s 高速穿梭下的 Zone 直线预载、Delayed Loading 与 Hibernate 内存压缩示意图](../../../assets/articles/2019-spiderman-technical-postmortem/diagram.svg)
-
-*图：本文示意——《漫威蜘蛛侠》结合矩形 Zone 直线预载、Delayed Loading、屋顶装饰 Hibernate 与磁盘瘦身应对高速穿梭与容量红线，依据正文整理，非开发者原图。*
 
 ## 渲染与光照：把城市装进内存
 
@@ -104,5 +99,11 @@ generation: 本文由 DeepSeek V4 Pro 于 2026/08/20 生成，由 Gemini Neon �
 - **信条二：Fit Tech To Context**——因地制宜，自研引擎可以无限魔改。
 - **信条三：Revisit Speed-Space Tradeoffs**——重新权衡空间与速度，CPU 充裕、磁盘吃紧时反转传统取舍。
 - **信条四：If There's No Fun Then What is Even The Point**——做游戏先要好玩。
+
+## 总结
+
+![《漫威蜘蛛侠》32m/s 高速穿梭下的 Zone 直线预载、Delayed Loading 与 Hibernate 内存压缩示意图](../../../assets/articles/2019-spiderman-technical-postmortem/diagram.svg)
+
+*图：本文示意——《漫威蜘蛛侠》结合矩形 Zone 直线预载、Delayed Loading、屋顶装饰 Hibernate 与磁盘瘦身应对高速穿梭与容量红线，依据正文整理，非开发者原图。*
 
 > ✦ 一句话总结：把曼哈顿、32m/s 的高速移动和 AAA 品质同时塞进一张蓝光碟，靠的不是黑科技，而是串流、压缩、渲染、光照、程序化每个环节都调对一点点。
