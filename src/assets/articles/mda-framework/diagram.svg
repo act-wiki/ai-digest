@@ -127,5 +127,5 @@
   <path d="M 518 362 L 518 386 L 784 386 L 784 366" fill="none" stroke="#2d7a5e" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-green)"/>
   <text x="651" y="382" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#2d7a5e">实测情感不符 → 回头检视 Dynamics → 下沉调参 Mechanics</text>
   <!-- Site Footer -->
-  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

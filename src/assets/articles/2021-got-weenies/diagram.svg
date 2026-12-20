@@ -110,5 +110,5 @@
   <line x1="490" y1="376" x2="490" y2="398" stroke="#d6d9e6" stroke-width="1.2"/>
   <text x="506" y="391" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#252b54"><tspan font-weight="700" fill="#e44b3c">NPC 传闻：</tspan>按密度/间隔/冷却播撒，每类上限 2 条</text>
   <!-- Site Footer -->
-  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

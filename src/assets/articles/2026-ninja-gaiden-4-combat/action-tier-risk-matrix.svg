@@ -133,5 +133,5 @@
   <text x="614" y="385" font-size="12" font-weight="700" fill="#b53427" text-anchor="middle">↘ 沿对角线向右下推进：操作难度 / 风险 ↑  ·  爽快感与战术回报 ↑</text>
 
   <!-- Footer Note -->
-  <text x="848" y="422" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+  <text x="848" y="422" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

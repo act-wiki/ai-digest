@@ -112,5 +112,5 @@
   <text x="472" y="383" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#252b54">• 受击不回收 Token、打断延迟他人出招，维持进攻节奏</text>
   <text x="472" y="399" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#5d6070">• Hit Reaction Collisions 撞击波及邻敌，放大力量感</text>
   <!-- Site Footer -->
-  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

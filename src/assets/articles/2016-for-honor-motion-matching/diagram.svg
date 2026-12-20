@@ -95,5 +95,5 @@
     <text x="440" y="405" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">工程代价转移：省去状态机连线 → 换取高覆盖连续动捕依赖 + 线性增长内存 + 姿态/轨迹权重手感旋钮</text>
   </g>
   <!-- Site Footer -->
-  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

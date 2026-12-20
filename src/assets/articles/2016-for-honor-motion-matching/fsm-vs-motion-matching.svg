@@ -135,5 +135,5 @@
   <text x="472" y="356" font-size="11" fill="#2b7a5b">✓ 完整保留动捕重心转移，近战步法自然且响应灵敏</text>
   <text x="472" y="377" font-size="11" fill="#5d6070">△ 代价转移：依赖高质量连续动捕、权重调优与更大内存</text>
   <!-- Site Footer -->
-  <text x="850" y="431" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+  <text x="850" y="431" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

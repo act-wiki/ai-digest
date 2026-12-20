@@ -99,5 +99,5 @@
   <text x="472" y="362" font-size="12" font-weight="700" fill="#e44b3c">Animation Warping（动画位移修正）：只处理剩余偏差</text>
   <text x="472" y="381" font-size="10" fill="#5d6070">微调根骨骼变换贴近移动目标；若不先查表选招，修正就会变成滑行或追踪过度</text>
   <!-- Site Footer -->
-  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

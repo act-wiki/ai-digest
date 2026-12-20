@@ -97,5 +97,5 @@
   <!-- Footer Note -->
   <text x="440" y="421" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#5d6070">轻量化网格比例坐标（cx, cy + xr, yr）让各类边缘吸附规则廉价且可控，把失败原因牢牢锁死在战术判断上</text>
   <!-- Site Footer -->
-  <text x="852" y="447" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+  <text x="852" y="447" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

@@ -126,5 +126,5 @@
   <rect x="448" y="388" width="396" height="26" rx="6" fill="#eef2fa" stroke="#252b54" stroke-width="1.2"/>
   <text x="460" y="405" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">关补间拍二/拍四抽帧 + 非均匀骨骼作弊 + 必杀实时 3D 运镜</text>
   <!-- Site Footer -->
-  <text x="852" y="447" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+  <text x="852" y="447" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

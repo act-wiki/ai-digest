@@ -89,5 +89,5 @@
   <!-- Small upward arrows on left margin inside harmony box -->
   <line x1="528" y1="372" x2="528" y2="252" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
   <!-- Site Footer -->
-  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

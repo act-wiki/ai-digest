@@ -89,5 +89,5 @@
   <text x="100" y="384" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">机动性修改四检</text>
   <text x="178" y="384" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#252b54">① 玩家能否脱离攻击范围　　② 敌人预兆是否仍清楚　　③ 空间能否展开技能　　④ 新手是否有练习机会</text>
   <!-- Site Footer -->
-  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

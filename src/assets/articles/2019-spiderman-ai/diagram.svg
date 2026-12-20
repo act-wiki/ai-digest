@@ -100,5 +100,5 @@
   <text x="562" y="375" font-size="11" fill="#5d6070">圈层只分配距离区间（非死站位），应对大混战增援</text>
   <text x="562" y="390" font-size="11" fill="#252b54" font-weight="700">全局上限：活跃敌人 ≤ 30（主线程逻辑 &gt; 4ms）</text>
   <!-- Site Footer -->
-  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>

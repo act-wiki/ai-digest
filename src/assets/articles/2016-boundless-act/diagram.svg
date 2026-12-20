@@ -134,5 +134,5 @@
   <text x="572" y="357" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">设计值与感知值之间存在「损耗」，</text>
   <text x="572" y="375" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">编排步调必须以<tspan font-weight="700" fill="#e44b3c">玩家感受曲线</tspan>为基准。</text>
   <!-- Site Footer -->
-  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-style="italic" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
 </svg>
