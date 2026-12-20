@@ -1,15 +1,17 @@
 ---
 import SourceMeta from './SourceMeta.astro';
+import { ARTICLE_CATEGORY_MAP } from '../lib/content-schema.mjs';
 import type { CollectionEntry } from 'astro:content';
 interface Props {
   title: string;
   description?: string;
   wip?: boolean;
+  category?: string;
   tags?: { label: string; icon?: string }[];
   source?: CollectionEntry<'docs'>['data']['source'];
   slug?: string;
 }
-const { title, description, wip = false, tags = [], source, slug } = Astro.props;
+const { title, description, wip = false, category, tags = [], source, slug } = Astro.props;
 ---
 
 <header class="hero" data-article-slug={slug} style="view-transition-name: article-hero">
@@ -18,8 +20,9 @@ const { title, description, wip = false, tags = [], source, slug } = Astro.props
     {wip && <span class="wip-badge">🚧 施工中</span>}
     <span class="title-hl">{title}</span>
   </h1>
-  {tags.length > 0 && (
+  {(category || tags.length > 0) && (
     <div class="tags">
+      {category && <span class="tag tag-cat">{ARTICLE_CATEGORY_MAP[category]?.icon ? `${ARTICLE_CATEGORY_MAP[category].icon} ` : ''}{category}</span>}
       {tags.map((t) => <span class="tag">{t.icon ? `${t.icon} ` : ''}{t.label}</span>)}
     </div>
   )}
@@ -76,6 +79,12 @@ const { title, description, wip = false, tags = [], source, slug } = Astro.props
     border: 1px solid var(--chip-border);
     padding: 4px 12px;
     border-radius: var(--r-pill);
+  }
+  .tag.tag-cat {
+    color: var(--quote-ink);
+    background: var(--quote-bg);
+    border-color: var(--quote-border);
+    font-weight: 500;
   }
   .sub {
     color: var(--muted);

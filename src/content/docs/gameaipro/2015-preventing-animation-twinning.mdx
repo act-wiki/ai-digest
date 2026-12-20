@@ -4,13 +4,12 @@ article:
   title: 用简单黑板防止群体动画同步撞车：300ms 黄金窗口与空间豁免
   insight: 哪怕给杂兵换上截然不同的外观皮肤，只要两副同骨架在相近时刻播同一段动画，人眼瞬间就能揪出机械假人感——一张固定大小的环形队列黑板加上「常态 1s / 反应 300ms」错峰与空间距离豁免，就能用极低成本拯救群戏真实感。
   summary: 以固定长度环形队列实现的全局 AnimBlackboard 记录动画哈希、时间戳、世界坐标与双档优先级，借由「常态 1 秒 / 反应 300 毫秒（200～500ms 区间）」错峰校验、近距禁止远距放行以及动画起手前 0.5 秒差异化协作，低成本根治大规模 NPC 动画同步撞车。
+  category: 动画与手感
   tags:
-    - label: 动画表现
-      icon: 🦾
-    - label: 群体 AI
-      icon: 🤖
-    - label: 细节打磨
-      icon: ✨
+    - label: 角色与敌人动画
+      icon: 🏃
+    - label: 群战与小队
+      icon: 👥
 source:
   title: "Preventing Animation Twinning Using a Simple Blackboard"
   author: Michael Dawe

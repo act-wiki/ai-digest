@@ -2,11 +2,13 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SourceMeta from '../components/SourceMeta.astro';
+import { ARTICLE_CATEGORY_MAP } from '../lib/content-schema.mjs';
 
 const entries = (await getCollection('docs'))
   .filter((e) => e.id !== 'index.mdx' && !e.id.endsWith('/index.mdx'))
   .map((e) => ({
     t: e.data.article.title,
+    c: e.data.article.category,
     h: e.data.article.insight ?? '',
     g: e.data.article.tags ?? [],
     y: e.data.source?.year,
@@ -49,7 +51,10 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
               <div class="title">{d.wip && <span class="wip-badge">🚧 施工中</span>}<span class="title-text"><span class="title-hl">{d.t}</span></span></div>
               <div class="hook">{d.h}</div>
             </div>
-            <div class="chiprow">{d.g.map((g) => <span class="chip">{g.icon ? `${g.icon} ` : ''}{g.label}</span>)}</div>
+            <div class="chiprow">
+              {d.c && <span class="chip chip-cat">{ARTICLE_CATEGORY_MAP[d.c]?.icon ? `${ARTICLE_CATEGORY_MAP[d.c].icon} ` : ''}{d.c}</span>}
+              {d.g.map((g) => <span class="chip">{g.icon ? `${g.icon} ` : ''}{g.label}</span>)}
+            </div>
           </div>
         </a>)}
       </div></main>
@@ -311,5 +316,11 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
     color: var(--chip-ink);
     flex-shrink: 0;
     white-space: nowrap;
+  }
+  .art .chip.chip-cat {
+    background: var(--quote-bg);
+    border-color: var(--quote-border);
+    color: var(--quote-ink);
+    font-weight: 500;
   }
 </style>
