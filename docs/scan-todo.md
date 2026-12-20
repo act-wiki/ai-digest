@@ -16,13 +16,26 @@
 
 Dreamscaper 本轮未勾选，继续留在候选区。后续可先补齐下方已选条目的原始材料，再扩展新主题。
 
-## 已核题候选（1 项）
+## 已核题候选（9 项 P1 可立即整理 + 2 项 P2 付费墙待补）
 
-以下官方页面核对日期均为 2026-09-20。获取正文材料时优先找官方 YouTube 视频；已有讲义则先按目录定位相关章节，不必同时读取整段视频与全套幻灯片。
+以下条目均已完成讲题、讲者、年份与公开材料可用性核对（2026-12-20 更新）。获取正文材料时优先使用免费官方 YouTube 视频、作者公开论文/PPT PDF 或完整日媒详报；付费墙条目（P2）仅留待补，不盲目建文。
 
-### Afterburner Studios / Dreamscaper
+### P1 · 一手公开材料齐全（9 项，可直接排期整理）
 
-- [ ] **P1 · GDC 2022 · Ian Cofino** — [《Dreamscaper》：小团队如何打磨战斗](https://www.gdcvault.com/play/1027585/-Dreamscaper-Killer-Combat-on)（原题：'Dreamscaper': Killer Combat on an Indie Budget）。拟提取：有限资源下，设计、动画与特效如何共同形成操作反馈。下一步：找公开视频并记录具体战斗案例，不扩写为独立游戏创业经验。
+- [ ] **Itay Keren · GDC 2015** — [横版动作游戏镜头的理论与实践](https://www.gdcvault.com/play/1022204/Scroll-Back-The-Theory-and)（原题：*Scroll Back: The Theory and Practice of Cameras in Side-Scrollers*；另有 [Game Developer 作者完整图文长篇](https://www.gamedeveloper.com/design/scroll-back-the-theory-and-practice-of-cameras-in-side-scrollers) 与 GDC 官方 YouTube）。拟提取：相机窗口、死区、平台吸附、双向视野前瞻与平滑阻尼，与本站 3D《50 个镜头错误》形成 2D/3D 镜头双壁。
+- [ ] **Santa Monica Studio · GDC 2019 · Jason McDonald** — 《战神》利维坦之斧核心玩法设计（原题：*Taking an Axe to 'God of War' Gameplay*；GDC 官方 YouTube 完整免费录像可用）。拟提取：单武器投掷/召回循环、打击顿帧、瞄准辅助与近远程切换衔接（与现有 5 篇战神 2018 笔记分工不重）。
+- [ ] **Monolith Productions · GDC 2006 · Jeff Orkin** — [《F.E.A.R.》GOAP 与三状态战术 AI](http://alumni.media.mit.edu/~jorkin/gdc2006_orkin_jeff_fear.pdf)（原题：*Three States and a Plan: The A.I. of F.E.A.R.*；作者 MIT 公开会议论文 PDF + GDC Vault）。拟提取：`Goto / Animate / UseSmartObject` 三状态机 + A* 动态规划 + 小队语音如何制造「极聪明」的战术包抄错觉。
+- [ ] **Bungie · GDC 2008 · Damián Isla** — [《光环 3》AI Objectives 任务分配系统](https://www.gdcvault.com/presentation/10457/Building-a-Better-Battle-HALO-3-AI-Objectives)（原题：*Building a Better Battle: The Halo 3 AI Objectives System*；另有公开 [WPI 讲义 PDF](https://web.cs.wpi.edu/~rich/courses/imgd4000-d09/lectures/halo3.pdf) 与 GDC08 详实笔记）。拟提取：从《光环 2》指令式脚本转向声明式 AI Objectives，支撑敌群动态换防、推进与协同压迫。
+- [ ] **Bungie · GDC 2010 · Jaime Griesemer** — [《光环 3》狙击枪射击间隔 0.5→0.7 秒微观平衡术](https://www.gdcvault.com/play/1012211/)（原题：*Design in Detail: Changing the Time Between Shots for the Sniper Rifle from 0.5 to 0.7 Seconds for Halo 3*；GDC Vault + YouTube）。拟提取：占数据不足 0.00001% 的单参数微调（`0.5s → 0.9s 毁手感 → 0.7s 甜点`），如何在不破坏核心武器幻想下重塑竞技平衡。
+- [ ] **Capcom · CEDEC 2024 · 安原直宏 等** — [《街头霸王 6》拟人化对战 CPU 架构](https://www.4gamer.net/games/635/G063505/20240822055/)（原题：『ストリートファイター6』初心者から上級者まで対応した人間らしい有機的な行動を行うCPU（AI）のしくみ；4Gamer 详报 + CEDEC 官方页）。拟提取：将人类对战拆成「战术 · 作战 · 执行能力」映射全难度，且不在招式数据中硬埋 AI 参数（区别于本站 CEDEC 2025「V-Rival」篇）。
+- [ ] **Nintendo · GDC 2024 · 手塚卓志、毛利志朗** — [《超级马力欧兄弟 惊奇》：让 2D 横版动作重获惊喜](https://gdcvault.com/play/1034668/2D-and-Tomorrow-How-the)（原题：*2D and Tomorrow: How the Developers of 'Super Mario Bros. Wonder' Find New Joy in Creating Classic Side-Scrolling Adventures*；GDC Vault + 官方 YouTube）。拟提取：2,000+ 惊奇创意的筛选与原型验证、徽章机制如何拓展 2D 动作手感与惊喜节奏。
+- [ ] **Afterburner Studios · GDC 2022 · Ian Cofino** — [《Dreamscaper》：小团队如何打磨战斗](https://www.gdcvault.com/play/1027585/-Dreamscaper-Killer-Combat-on)（原题：*'Dreamscaper': Killer Combat on an Indie Budget*；GDC 官方 YouTube 完整录像 + Indienova 拆解）。拟提取：有限资源下按设计优先级、手感润色与精益管线打磨动作反馈，不扩写为创业鸡汤。
+- [ ] **grapefrukt & Kloonigames · GDC Europe 2012 · Martin Jonasson、Petri Purho** — [Juice It or Lose It：给动作原型逐层注入表现反馈](https://www.gdcvault.com/play/1016487/)（GDC Vault + YouTube 完整录像）。拟提取：在极简打砖块原型上逐层叠加缓动、形变、粒子、顿帧与音效，作为《屏幕震动的艺术》姊妹篇聚焦纯操作反馈收益。
+
+### P2 · 已核题但受会员墙限制（2 项，待公开录像或详实报道补齐）
+
+- [ ] **Insomniac Games · GDC 2024 · Adam Noonchester** — *Refining the Rogues Gallery: Building Boss Fights in 'Marvel's Spider-Man 2'*（GDC Vault 会员墙）：聚焦 Boss 攻击前摇信号、阶段转换以及如何把 Boss 战紧扣回核心战斗与蛛丝摆荡能力。
+- [ ] **Respawn Entertainment · GDC 2024 · Chris McEntee** — *Refining Player Traversal in 'Star Wars Jedi: Survivor'*（GDC Vault 会员墙）：聚焦动作冒险游戏的立体移动工具箱扩展与空间关卡协同迭代。
 
 ## 本轮已选，待补材料
 
@@ -55,13 +68,9 @@ Dreamscaper 本轮未勾选，继续留在候选区。后续可先补齐下方�
 |---|---|---|
 | Battlefield / 工作室待核 | [Battlefield 6: Game Feel is the Message（2026 GDC）](https://schedule.gdconf.com/session/battlefield-6-game-feel-is-the-message/915257) | 核对 2026 议程、讲者归属和录像，确认武器手感的可复用案例。 |
 | Bungie / Halo | [Design in Detail: HALO 等离子枪弹速调校（2011 GDC）](https://www.gdcvault.com/play/1014704/) | 核对游戏版本、讲者、弹速调校的真实案例。 |
-| Bungie / Halo 3 | [Building a Better Battle: Halo 3 AI（2008 GDC）](https://web.cs.wpi.edu/~rich/courses/imgd4000-d09/lectures/halo3.pdf) | 核实讲义年份与原始演讲，提取敌群行为组织案例。 |
-| Bungie / Halo 3 | [Design in Detail: Halo 3 狙击枪射击间隔 0.5→0.7 秒（2010 GDC）](https://www.gdcvault.com/play/1012211/) | 核对讲题与数值上下文，不能直接沿用旧清单的 0.5→0.7 秒结论。 |
-| Monolith / F.E.A.R. | [Three States and a Plan: F.E.A.R. GOAP（2006 GDC）](https://gdcvault.com/play/1013459/) | 核实演讲年份和 GOAP 原始资料，重点找战术表现而非算法概论。 |
 | Monolith / Middle-earth | [Helping Players Hate Their Nemesis（2018 GDC）](https://gdcvault.com/play/1025150/) | 确认系统如何实际改变战斗对手；只涉及叙事记忆则暂缓。 |
 | UFC 2009 / 工作室待核 | [UFC 2009 物理与动画（2010 GDC）](https://www.gdcvault.com/play/1012871/) | 核实动画与物理分别负责什么，不能沿用“全物理受击”的旧概括。 |
 | Ubisoft / The Lost Crown | [Prince of Persia 3C 移动端（2026 GDC）](https://schedule.gdconf.com/session/ux-mobile-porting-challenges-from-3cs-to-accessibility-prince-of-persia-the-lost-crown-case-study/915038) | 核实移动端讲题及讲者，重点是角色、镜头、控制适配而非泛 UX。 |
-| 独立开发 / 通用手感 | [Juice It or Lose It（2012 GDC Europe）](https://www.gdcvault.com/play/1016487/) | 核实会议归属和原始视频；只提取操作反馈，避免与 Game Feel 重复。 |
 
 ## 暂缓池（不进入当前整理队列）
 
