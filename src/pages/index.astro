@@ -390,11 +390,11 @@ const categories = ARTICLE_CATEGORIES
   .mobile-toggle-wrap {
     display: none;
     position: sticky;
-    top: 12px;
+    top: 14px;
     z-index: 30;
     max-width: var(--content-width);
     margin: 0 auto 18px;
-    padding: 8px 12px;
+    padding: 6px 10px 6px 14px;
     border-radius: var(--r-pill);
     background: var(--toggle-bg);
     backdrop-filter: blur(16px) saturate(145%);
@@ -403,13 +403,14 @@ const categories = ARTICLE_CATEGORIES
     box-shadow: var(--shadow-card);
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
   }
   .mobile-total {
     font-size: 13px;
     color: var(--muted);
     font-variant-numeric: tabular-nums;
-    padding-left: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .layout {
@@ -455,6 +456,8 @@ const categories = ARTICLE_CATEGORIES
     }
     .mobile-toggle-wrap {
       display: flex;
+      /* 右侧为固定定位的主题切换按钮（right: 20px, width: 38px）留出间距，避免遮挡「按分类」 */
+      margin: 0 46px 18px 0;
     }
   }
 
@@ -515,6 +518,7 @@ const categories = ARTICLE_CATEGORIES
   .mobile-toggle-wrap .mode-toggle {
     margin-bottom: 0;
     width: 156px;
+    flex-shrink: 0;
   }
 
   .rail .line {
@@ -640,9 +644,13 @@ const categories = ARTICLE_CATEGORIES
     position: relative;
     display: flex;
     flex-direction: column;
+    /* 显式锁定列宽，防止 aspect-ratio + min-height 在 300~340px 窄列中触发跨轴最小宽传递导致左右卡片重叠 */
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
     scroll-margin-top: 32px;
     aspect-ratio: 1.618 / 1; /* 黄金矩形（宽:高 = φ:1） */
-    min-height: 210px; /* 窄屏兜底，保证内容不裁切 */
+    min-height: 216px; /* 窄列兜底，保证标签栏与底边距不裁切 */
     padding: 16px;
     border-radius: var(--r-card);
     overflow: hidden;
@@ -685,10 +693,26 @@ const categories = ARTICLE_CATEGORIES
   }
   .art-body {
     position: relative;
+    flex: 1;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 6px;
-    margin-top: 12px;
+    margin-top: 6px;
+  }
+  .art-body :global(.tax-sm) {
+    margin-top: auto;
+    padding-top: 8px;
+  }
+  @media (max-width: 661px) {
+    .art {
+      aspect-ratio: auto;
+      min-height: 0;
+    }
+    .art-body :global(.tax-sm) {
+      margin-top: 10px;
+      padding-top: 0;
+    }
   }
   .art .meta-top {
     font-size: 11.5px;
