@@ -58,6 +58,12 @@
   --toggle-bg: rgba(255, 254, 252, 0.78);
   --toggle-border: rgba(37, 43, 84, 0.12);
 
+  /* —— 导览轴模式切换（通透墨染，无白底，融入暖纸与氛围光） —— */
+  --seg-bg: rgba(37, 43, 84, 0.048);
+  --seg-border: rgba(37, 43, 84, 0.085);
+  --seg-thumb: rgba(37, 43, 84, 0.115);
+  --seg-thumb-border: rgba(37, 43, 84, 0.12);
+
   /* —— 圆角（苹果风格统一） —— */
   --r-card: 18px;
   --r-pill: 999px;
@@ -125,6 +131,11 @@
   --toggle-bg: rgba(22, 27, 42, 0.76);
   --toggle-border: rgba(226, 234, 255, 0.14);
 
+  --seg-bg: rgba(226, 234, 255, 0.055);
+  --seg-border: rgba(226, 234, 255, 0.10);
+  --seg-thumb: rgba(216, 225, 255, 0.15);
+  --seg-thumb-border: rgba(216, 225, 255, 0.16);
+
   --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.32), 0 14px 32px -10px rgba(0, 0, 0, 0.50);
   --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.46), 0 24px 52px -12px rgba(255, 123, 84, 0.20);
 }
@@ -178,6 +189,11 @@
 
     --toggle-bg: rgba(22, 27, 42, 0.76);
     --toggle-border: rgba(226, 234, 255, 0.14);
+
+    --seg-bg: rgba(226, 234, 255, 0.055);
+    --seg-border: rgba(226, 234, 255, 0.10);
+    --seg-thumb: rgba(216, 225, 255, 0.15);
+    --seg-thumb-border: rgba(216, 225, 255, 0.16);
 
     --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.32), 0 14px 32px -10px rgba(0, 0, 0, 0.50);
     --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.46), 0 24px 52px -12px rgba(255, 123, 84, 0.20);

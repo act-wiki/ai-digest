@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SourceMeta from '../components/SourceMeta.astro';
-import { ARTICLE_CATEGORY_MAP } from '../lib/content-schema.mjs';
+import { ARTICLE_CATEGORIES, ARTICLE_CATEGORY_MAP } from '../lib/content-schema.mjs';
 
 const entries = (await getCollection('docs'))
   .filter((e) => e.id !== 'index.mdx' && !e.id.endsWith('/index.mdx'))
@@ -20,7 +20,7 @@ const entries = (await getCollection('docs'))
   .sort((a, b) => {
     const av = typeof a.y === 'number' ? a.y : -Infinity;
     const bv = typeof b.y === 'number' ? b.y : -Infinity;
-    return bv - av;
+    return bv - av || a.slug.localeCompare(b.slug);
   });
 
 // 年份导航链接到该年份的第一张卡片；非数字年份不进入时间轴。
@@ -28,36 +28,72 @@ const yearCounts: Record<number, number> = {};
 for (const d of entries) {
   if (typeof d.y === 'number') yearCounts[d.y] = (yearCounts[d.y] || 0) + 1;
 }
-const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'number'))];
+const years = [...new Set(entries.map((d) => d.y).filter((y): y is number => typeof y === 'number'))];
+
+// 主分类导览顺序：按文章篇数从多到少排列。
+const catCounts: Record<string, number> = {};
+for (const d of entries) {
+  if (d.c) catCounts[d.c] = (catCounts[d.c] || 0) + 1;
+}
+const categories = ARTICLE_CATEGORIES
+  .map((cat) => ({ name: cat.name, icon: cat.icon, count: catCounts[cat.name] || 0 }))
+  .filter((cat) => cat.count > 0)
+  .sort((a, b) => b.count - a.count);
 ---
 
 <Base contentWidth="1080px">
   <div class="wrap">
     <header class="hero">
       <h1><span class="title-hl">动作游戏设计知识库.AI驱动</span></h1>
-      <p class="sub">本站是由AI驱动整理的动作游戏设计知识库：把 GDC、CEDEC 等专业会议上的分享，提炼成带「一句话结论」与标签的速览笔记，覆盖战斗、关卡、动画、AI 等主题。每篇都附原始出处与参考链接，方便回到源头核实；左侧时间轴可按年份快速跳转。AI 整理未必全对，但足够高效，希望对读者有所帮助。</p>
+      <p class="sub">本站是由AI驱动整理的动作游戏设计知识库：把 GDC、CEDEC、Game AI Pro 等专业分享提炼成带「一句话结论」与精简标签的速览笔记，覆盖战斗、AI、动画、镜头与关卡等主题。每篇都附原始出处与参考链接，左侧支持在「按时间」与「按分类」之间一键切换排布。AI 整理未必全对，但足够高效，希望对读者有所帮助。</p>
     </header>
 
+    <div class="mobile-toggle-wrap">
+      <span class="mobile-total">合计{entries.length}篇</span>
+      <div class="mode-toggle" data-mode="time" role="tablist" aria-label="切换排列方式">
+        <span class="thumb" aria-hidden="true"></span>
+        <button type="button" data-set-mode="time" class="active" role="tab" aria-selected="true">按时间</button>
+        <button type="button" data-set-mode="category" role="tab" aria-selected="false">按分类</button>
+      </div>
+    </div>
+
     <div class="layout">
-      <aside class="rail" aria-label="按年份浏览"><div class="line" id="rail">
-        <div class="tnode total">合计{entries.length}篇</div>
-        {years.map((year) => <a class="tnode" data-year={year} href={`#year-${year}`}><span class="dot"></span>{year}年（{yearCounts[year]}篇）</a>)}
-      </div></aside>
-      <main id="content"><div class="cards">
-        {entries.map((d, i) => <a class="art" href={d.href} data-slug={d.slug} data-year={d.y} id={typeof d.y === 'number' && (i === 0 || entries[i - 1].y !== d.y) ? `year-${d.y}` : undefined}>
-          <div class="art-body">
-            <div class="meta-top"><SourceMeta source={d.source} /></div>
-            <div class="head">
-              <div class="title">{d.wip && <span class="wip-badge">🚧 施工中</span>}<span class="title-text"><span class="title-hl">{d.t}</span></span></div>
-              <div class="hook">{d.h}</div>
+      <aside class="rail" aria-label="导览轴">
+        <div class="mode-toggle" data-mode="time" role="tablist" aria-label="切换排列方式">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" data-set-mode="time" class="active" role="tab" aria-selected="true">按时间</button>
+          <button type="button" data-set-mode="category" role="tab" aria-selected="false">按分类</button>
+        </div>
+        <div class="line" id="rail" data-total={entries.length}>
+          <div class="tnode total">合计{entries.length}篇</div>
+          {years.map((year) => <a class="tnode" data-year={year} href={`#year-${year}`}><span class="dot"></span>{year}年（{yearCounts[year]}篇）</a>)}
+        </div>
+      </aside>
+      <main id="content">
+        <div class="cards" id="cards" data-categories={JSON.stringify(categories)}>
+          {entries.map((d, i) => <a
+            class="art"
+            href={d.href}
+            data-slug={d.slug}
+            data-year={d.y}
+            data-category={d.c}
+            data-order={i}
+            id={typeof d.y === 'number' && (i === 0 || entries[i - 1].y !== d.y) ? `year-${d.y}` : undefined}
+          >
+            <div class="art-body">
+              <div class="meta-top"><SourceMeta source={d.source} /></div>
+              <div class="head">
+                <div class="title">{d.wip && <span class="wip-badge">🚧 施工中</span>}<span class="title-text"><span class="title-hl">{d.t}</span></span></div>
+                <div class="hook">{d.h}</div>
+              </div>
+              <div class="chiprow">
+                {d.c && <span class="chip">{ARTICLE_CATEGORY_MAP[d.c]?.icon ? `${ARTICLE_CATEGORY_MAP[d.c].icon} ` : ''}{d.c}</span>}
+                {d.g.map((g) => <span class="chip">{g.icon ? `${g.icon} ` : ''}{g.label}</span>)}
+              </div>
             </div>
-            <div class="chiprow">
-              {d.c && <span class="chip">{ARTICLE_CATEGORY_MAP[d.c]?.icon ? `${ARTICLE_CATEGORY_MAP[d.c].icon} ` : ''}{d.c}</span>}
-              {d.g.map((g) => <span class="chip">{g.icon ? `${g.icon} ` : ''}{g.label}</span>)}
-            </div>
-          </div>
-        </a>)}
-      </div></main>
+          </a>)}
+        </div>
+      </main>
     </div>
   </div>
 </Base>
@@ -65,15 +101,267 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
 <script>
   import { bindScrollSpy } from '../lib/scrollspy';
 
-  let cleanup: (() => void) | undefined;
-  function initRail() {
-    cleanup?.();
-    cleanup = bindScrollSpy('#rail');
+  interface CatMeta {
+    name: string;
+    icon: string;
+    count: number;
   }
-  document.addEventListener('astro:page-load', initRail);
+
+  type ArrangeMode = 'time' | 'category';
+  const MODE_STORAGE_KEY = 'agd-home-mode';
+
+  let cleanupSpy: (() => void) | undefined;
+  let cleanupPage: (() => void) | undefined;
+
+  function initHome() {
+    const cardsEl = document.getElementById('cards');
+    const railEl = document.getElementById('rail');
+    if (!cardsEl || !railEl) return;
+    if (cardsEl.dataset.homeInit === '1') return;
+    cardsEl.dataset.homeInit = '1';
+
+    cleanupPage?.();
+    cleanupSpy?.();
+
+    const rawCats = cardsEl.getAttribute('data-categories');
+    const categories: CatMeta[] = rawCats ? JSON.parse(rawCats) : [];
+    const totalCount = Number(railEl.getAttribute('data-total') || '0');
+
+    // 保存初始按年份排序的真实卡片节点列表，FLIP 直接复用原 DOM 节点
+    const timeCards = Array.from(cardsEl.querySelectorAll<HTMLAnchorElement>('a.art[data-slug]'))
+      .sort((a, b) => Number(a.dataset.order || 0) - Number(b.dataset.order || 0));
+
+    const yearNodes = (() => {
+      const counts = new Map<string, number>();
+      for (const el of timeCards) {
+        const y = el.dataset.year;
+        if (y && /^\d+$/.test(y)) counts.set(y, (counts.get(y) || 0) + 1);
+      }
+      return Array.from(counts.entries()).map(([y, n]) => ({
+        id: `year-${y}`,
+        label: `${y}年（${n}篇）`,
+      }));
+    })();
+
+    const categoryNodes = categories.map((cat, idx) => ({
+      id: `cat-${idx}`,
+      label: `${cat.icon} ${cat.name}（${cat.count}篇）`,
+    }));
+
+    let mode: ArrangeMode = 'time';
+    let flipTimer = 0;
+    let railSwapTimer = 0;
+
+    const syncToggleUi = (nextMode: ArrangeMode) => {
+      document.querySelectorAll<HTMLElement>('.mode-toggle').forEach((wrap) => {
+        wrap.dataset.mode = nextMode;
+        wrap.querySelectorAll<HTMLButtonElement>('button[data-set-mode]').forEach((btn) => {
+          const isActive = btn.dataset.setMode === nextMode;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', String(isActive));
+        });
+      });
+    };
+
+    const renderRail = (nodes: { id: string; label: string }[], animate: boolean) => {
+      const paint = () => {
+        const frag = document.createDocumentFragment();
+        const totalDiv = document.createElement('div');
+        totalDiv.className = 'tnode total';
+        totalDiv.textContent = `合计${totalCount}篇`;
+        frag.appendChild(totalDiv);
+
+        nodes.forEach((n) => {
+          const a = document.createElement('a');
+          a.className = 'tnode';
+          a.href = `#${n.id}`;
+          const dot = document.createElement('span');
+          dot.className = 'dot';
+          a.appendChild(dot);
+          a.appendChild(document.createTextNode(n.label));
+          frag.appendChild(a);
+        });
+
+        railEl.innerHTML = '';
+        railEl.appendChild(frag);
+        cleanupSpy?.();
+        cleanupSpy = bindScrollSpy('#rail');
+      };
+
+      clearTimeout(railSwapTimer);
+      if (!animate) {
+        railEl.classList.remove('swapping');
+        paint();
+        return;
+      }
+      railEl.classList.add('swapping');
+      railSwapTimer = window.setTimeout(() => {
+        paint();
+        requestAnimationFrame(() => railEl.classList.remove('swapping'));
+      }, 130);
+    };
+
+    const applyMode = (targetMode: ArrangeMode, withFlip: boolean) => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const animate = Boolean(withFlip && !reduced);
+      const vh = window.innerHeight;
+
+      // 1. FIRST：记录切换前各卡片视口位置
+      const firstRects = new Map<HTMLElement, DOMRect>();
+      if (animate) {
+        clearTimeout(flipTimer);
+        for (const el of timeCards) {
+          el.style.transition = '';
+          el.style.transform = '';
+          el.style.opacity = '';
+          el.classList.remove('is-flipping');
+          firstRects.set(el, el.getBoundingClientRect());
+        }
+      }
+
+      // 2. LAST：重排卡片并按需插入/移除分类分隔标
+      const frag = document.createDocumentFragment();
+      for (const el of timeCards) el.removeAttribute('id');
+
+      if (targetMode === 'time') {
+        const seenYears = new Set<string>();
+        for (const el of timeCards) {
+          const y = el.dataset.year;
+          if (y && /^\d+$/.test(y) && !seenYears.has(y)) {
+            seenYears.add(y);
+            el.id = `year-${y}`;
+          }
+          frag.appendChild(el);
+        }
+      } else {
+        categories.forEach((cat, idx) => {
+          const group = timeCards.filter((el) => el.dataset.category === cat.name);
+          if (!group.length) return;
+          const divider = document.createElement('div');
+          divider.className = 'group-divider';
+          divider.id = `cat-${idx}`;
+          const h2 = document.createElement('h2');
+          h2.textContent = `${cat.icon} ${cat.name}`;
+          const span = document.createElement('span');
+          span.textContent = `${group.length} 篇`;
+          divider.appendChild(h2);
+          divider.appendChild(span);
+          frag.appendChild(divider);
+          for (const el of group) frag.appendChild(el);
+        });
+      }
+
+      cardsEl.innerHTML = '';
+      cardsEl.appendChild(frag);
+      renderRail(targetMode === 'time' ? yearNodes : categoryNodes, animate);
+
+      // 3. INVERT & PLAY：仅对视口及相邻区域卡片执行硬件加速 FLIP 重排
+      if (!animate) return;
+
+      const animated: { el: HTMLAnchorElement; delay: number }[] = [];
+      let visibleIdx = 0;
+
+      for (const el of timeCards) {
+        const first = firstRects.get(el);
+        const last = el.getBoundingClientRect();
+        const wasNear = Boolean(first && first.bottom >= -vh * 0.35 && first.top <= vh * 1.35);
+        const isNear = last.bottom >= -vh * 0.35 && last.top <= vh * 1.35;
+        if (!wasNear && !isNear) continue;
+
+        const dx = first ? first.left - last.left : 0;
+        const dy = first ? first.top - last.top : 0;
+        if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+
+        const farJump = !wasNear || Math.abs(dy) > vh * 1.15;
+        const delay = Math.min(visibleIdx * 16, 150);
+        visibleIdx++;
+
+        el.classList.add('is-flipping');
+        el.style.transition = 'none';
+        if (farJump) {
+          const clampedDy = (dy >= 0 ? 1 : -1) * Math.min(Math.abs(dy), 54);
+          el.style.transform = `translate3d(0, ${clampedDy}px, 0) scale(0.965)`;
+          el.style.opacity = '0';
+        } else {
+          el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+          el.style.opacity = '1';
+        }
+        animated.push({ el, delay });
+      }
+
+      // 单次强制回流后同时启动过渡
+      cardsEl.getBoundingClientRect();
+
+      requestAnimationFrame(() => {
+        for (const { el, delay } of animated) {
+          el.style.transition = `transform 520ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, opacity 360ms ease ${delay}ms`;
+          el.style.transform = 'translate3d(0, 0, 0) scale(1)';
+          el.style.opacity = '1';
+        }
+      });
+
+      flipTimer = window.setTimeout(() => {
+        for (const { el } of animated) {
+          el.style.transition = '';
+          el.style.transform = '';
+          el.style.opacity = '';
+          el.classList.remove('is-flipping');
+        }
+      }, 740);
+    };
+
+    const setMode = (nextMode: ArrangeMode, withFlip: boolean) => {
+      if (nextMode === mode) return;
+      mode = nextMode;
+      syncToggleUi(mode);
+      try {
+        sessionStorage.setItem(MODE_STORAGE_KEY, mode);
+      } catch {
+        // ignore
+      }
+      applyMode(mode, withFlip);
+    };
+
+    const onClick = (ev: Event) => {
+      const btn = ev.target instanceof Element ? ev.target.closest<HTMLButtonElement>('button[data-set-mode]') : null;
+      if (!btn) return;
+      const next = btn.dataset.setMode === 'category' ? 'category' : 'time';
+      setMode(next, true);
+    };
+
+    document.addEventListener('click', onClick);
+
+    // 若用户本会话已切到「按分类」，从文章返回首页时静默保持分类排布
+    let savedMode: ArrangeMode = 'time';
+    try {
+      if (sessionStorage.getItem(MODE_STORAGE_KEY) === 'category') savedMode = 'category';
+    } catch {
+      // ignore
+    }
+
+    if (savedMode === 'category') {
+      mode = 'category';
+      syncToggleUi('category');
+      applyMode('category', false);
+    } else {
+      syncToggleUi('time');
+      cleanupSpy = bindScrollSpy('#rail');
+    }
+
+    cleanupPage = () => {
+      clearTimeout(flipTimer);
+      clearTimeout(railSwapTimer);
+      document.removeEventListener('click', onClick);
+    };
+  }
+
+  document.addEventListener('astro:after-swap', initHome);
+  document.addEventListener('astro:page-load', initHome);
   document.addEventListener('astro:before-swap', () => {
-    cleanup?.();
-    cleanup = undefined;
+    cleanupPage?.();
+    cleanupPage = undefined;
+    cleanupSpy?.();
+    cleanupSpy = undefined;
   });
 </script>
 
@@ -97,16 +385,30 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
     margin: 0;
   }
 
+  .mobile-toggle-wrap {
+    display: none;
+    max-width: var(--content-width);
+    margin: 0 auto 18px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .mobile-total {
+    font-size: 13px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+
   .layout {
     display: grid;
-    grid-template-columns: minmax(184px, 1fr) minmax(0, var(--content-width)) minmax(0, 1fr);
+    grid-template-columns: minmax(194px, 1fr) minmax(0, var(--content-width)) minmax(0, 1fr);
     align-items: start;
   }
   .rail {
     grid-column: 1;
     justify-self: end;
-    /* 固定宽度 + 左侧留白，防止高亮切换或圆点光晕放大时整条时间轴左右位移/裁切 */
-    width: 184px;
+    /* 固定宽度 + 左侧留白，防止高亮切换或圆点光晕放大时整条导览轴左右位移/裁切 */
+    width: 194px;
     padding: 0 28px 0 14px;
     position: sticky;
     top: 40px;
@@ -126,14 +428,80 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
     .rail {
       display: none;
     }
+    .mobile-toggle-wrap {
+      display: flex;
+    }
   }
+
+  /* 无白底通透墨染切换开关：与暖纸/暮夜氛围光及左侧细线自然融合 */
+  .mode-toggle {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 3px;
+    margin-bottom: 16px;
+    border-radius: var(--r-pill);
+    background: var(--seg-bg);
+    border: 1px solid var(--seg-border);
+  }
+  .mode-toggle .thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: calc(50% - 3px);
+    height: calc(100% - 6px);
+    border-radius: var(--r-pill);
+    background: var(--seg-thumb);
+    border: 1px solid var(--seg-thumb-border);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+  }
+  .mode-toggle[data-mode='category'] .thumb {
+    transform: translateX(100%);
+  }
+  .mode-toggle button {
+    position: relative;
+    z-index: 1;
+    border: 0;
+    background: transparent;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    line-height: 1.4;
+    color: var(--rail-idle);
+    cursor: pointer;
+    white-space: nowrap;
+    text-align: center;
+    transition: color 0.2s ease;
+  }
+  .mode-toggle button:hover {
+    color: var(--ink);
+  }
+  .mode-toggle button.active {
+    color: var(--primary);
+    text-shadow: 0 0 0.45px currentColor;
+  }
+  .mode-toggle button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--r-pill);
+  }
+  .mobile-toggle-wrap .mode-toggle {
+    margin-bottom: 0;
+    width: 156px;
+  }
+
   .rail .line {
     position: relative;
     padding-left: 20px;
     border-left: 2px solid var(--rail-line);
     scroll-target-group: auto;
+    transition: opacity 0.18s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .tnode {
+  .rail .line.swapping {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  .rail .line :global(.tnode) {
     position: relative;
     display: flex;
     align-items: center;
@@ -145,10 +513,10 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
     white-space: nowrap;
     transition: color 0.2s;
   }
-  .tnode:hover {
+  .rail .line :global(.tnode:hover) {
     color: var(--ink);
   }
-  .tnode .dot {
+  .rail .line :global(.tnode .dot) {
     position: absolute;
     left: -25.5px;
     width: 9px;
@@ -159,34 +527,34 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
     transition: transform 0.2s, background-color 0.2s, box-shadow 0.2s;
   }
   /* 不改 font-weight，改用颜色与微弱 text-shadow 呈现高亮，避免字宽变化引发整栏抖动 */
-  .tnode.active {
+  .rail .line :global(.tnode.active) {
     color: var(--primary);
     text-shadow: 0 0 0.45px currentColor;
   }
-  .tnode.active .dot {
+  .rail .line :global(.tnode.active .dot) {
     background: var(--accent);
     transform: scale(1.35);
     box-shadow: 0 0 0 4px var(--hook-accent-tint);
   }
   @supports (scroll-target-group: auto) {
-    .tnode:target-current {
+    .rail .line :global(.tnode:target-current) {
       color: var(--primary);
       text-shadow: 0 0 0.45px currentColor;
     }
-    .tnode:target-current .dot {
+    .rail .line :global(.tnode:target-current .dot) {
       background: var(--accent);
       transform: scale(1.35);
       box-shadow: 0 0 0 4px var(--hook-accent-tint);
     }
   }
-  .tnode.total {
+  .rail .line :global(.tnode.total) {
     margin-bottom: 4px;
     border-bottom: 1px dashed var(--line);
     color: var(--muted);
     font-weight: 600;
     cursor: default;
   }
-  .tnode.total .dot {
+  .rail .line :global(.tnode.total .dot) {
     display: none;
   }
 
@@ -202,6 +570,40 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
     grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
     gap: 14px;
   }
+
+  /* 按分类模式下的网格内分组分隔标（动态插入，需使用 :global） */
+  .cards :global(.group-divider) {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 18px 2px 4px;
+    margin-top: 8px;
+    border-bottom: 1px dashed var(--line);
+    scroll-margin-top: 32px;
+    animation: divider-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .cards :global(.group-divider:first-child) {
+    margin-top: 0;
+    padding-top: 0;
+  }
+  .cards :global(.group-divider h2) {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0;
+  }
+  .cards :global(.group-divider span) {
+    font-size: 12.5px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  @keyframes divider-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
   .art {
     position: relative;
     display: flex;
@@ -230,6 +632,9 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
     background: var(--surface-hover);
     border-color: var(--surface-border-hover);
     box-shadow: var(--shadow-card-hover), var(--surface-highlight);
+  }
+  .art.is-flipping {
+    pointer-events: none;
   }
   /* 滚动期间屏蔽 hover：鼠标停在右侧时，掠过指针的卡片不会被逐张抬起、提亮而留下白色拖影 */
   :global(:root.is-scrolling) .art {
@@ -316,5 +721,15 @@ const years = [...new Set(entries.map((d) => d.y).filter((y) => typeof y === 'nu
     color: var(--chip-ink);
     flex-shrink: 0;
     white-space: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mode-toggle .thumb,
+    .rail .line {
+      transition: none;
+    }
+    .cards :global(.group-divider) {
+      animation: none;
+    }
   }
 </style>

@@ -5,6 +5,8 @@ import Base from '../layouts/Base.astro';
 import ArticleCover from '../components/ArticleCover.astro';
 import Hook from '../components/Hook.astro';
 import InfoCard from '../components/InfoCard.astro';
+import SourceMeta from '../components/SourceMeta.astro';
+import { getRelatedArticles, type RelatedArticleItem } from '../lib/related-articles';
 
 const diagramModules = import.meta.glob<{ default: ImageMetadata }>(
   '../assets/articles/*/diagram.svg',
@@ -18,13 +20,24 @@ const diagramBySlug = new Map(
 );
 
 export async function getStaticPaths() {
-  const entries = await getCollection('docs');
-  return entries
-    .filter((e) => e.id !== 'index.mdx' && !e.id.endsWith('/index.mdx'))
-    .map((e) => ({ params: { slug: e.slug }, props: { entry: e } }));
+  const allDocs = (await getCollection('docs')).filter(
+    (e) => e.id !== 'index.mdx' && !e.id.endsWith('/index.mdx')
+  );
+  return allDocs.map((e) => ({
+    params: { slug: e.slug },
+    props: {
+      entry: e,
+      related: getRelatedArticles(e, allDocs, 4),
+    },
+  }));
 }
 
-const { entry } = Astro.props;
+interface Props {
+  entry: Awaited<ReturnType<typeof getCollection<'docs'>>>[number];
+  related: RelatedArticleItem[];
+}
+
+const { entry, related } = Astro.props;
 const { Content, headings = [] } = await render(entry);
 const d = entry.data;
 const title = d.article.title;
@@ -81,6 +94,26 @@ const tocItems = [
         )}
         {d.generation && (
           <p class="generation"><em>{d.generation}</em></p>
+        )}
+        {related.length > 0 && (
+          <section class="related-section" aria-label="延伸阅读">
+            <div class="related-head">
+              <h2>延伸阅读</h2>
+              <span>按主分类、短标签与厂商推荐</span>
+            </div>
+            <div class="related-grid">
+              {related.map((r) => (
+                <a class="rel-card" href={r.href}>
+                  <div class="rel-top">
+                    <span class="rel-meta"><SourceMeta source={r.source} /></span>
+                    <span class="rel-reason">{r.reason}</span>
+                  </div>
+                  <div class="rel-title"><span class="title-hl">{r.title}</span></div>
+                  {r.insight && <div class="rel-hook">{r.insight}</div>}
+                </a>
+              ))}
+            </div>
+          </section>
         )}
       </div>
     </article>
@@ -146,6 +179,106 @@ const tocItems = [
     color: var(--muted);
     font-size: 13px;
     line-height: 1.8;
+  }
+
+  /* 延伸阅读相关推荐 */
+  .related-section {
+    margin: 36px 0 0;
+    padding-top: 26px;
+    border-top: 1px dashed var(--line);
+  }
+  .related-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .related-head h2 {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--primary);
+    margin: 0;
+  }
+  .related-head span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  @media (max-width: 680px) {
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  .rel-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 15px 16px;
+    border-radius: var(--r-card);
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    box-shadow: var(--shadow-card), var(--surface-highlight);
+    color: var(--ink);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  .rel-card:hover {
+    transform: translateY(-3px);
+    background: var(--surface-hover);
+    border-color: var(--surface-border-hover);
+    box-shadow: var(--shadow-card-hover), var(--surface-highlight);
+  }
+  .rel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .rel-meta {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .rel-reason {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: var(--r-pill);
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+    color: var(--chip-ink);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .rel-title {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--ink);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .rel-hook {
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
 
   .page-grid {

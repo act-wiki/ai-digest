@@ -38,7 +38,7 @@
 | `article.category` | enum | ✅ | **一级受控主分类**（6 选 1：`战斗系统`、`游戏 AI`、`动画手感`、`镜头视觉`、`关卡引导`、`设计方法`），定义见 `src/lib/content-schema.mjs` |
 | `article.insight` | string | 推荐 | **一级信息 Hook**：一句话结论 |
 | `article.summary` | string | 推荐 | **文末一句话总结**：与总览图一同渲染在 `.prose` 后、`generation` 前的 `#summary-recap` 区块，并自动加入目录项「一句话总结&一图流回顾」 |
-| `article.tags` | object[] | 可选 | **二级受控短标签**（`[{ label, icon? }]`，0~2 个，推荐 1 个、无增量信息留空 `[]`，禁止凑数；必须从 `src/lib/content-schema.mjs` 的 `CONTROLLED_TAGS` 18 词受控表中选取） |
+| `article.tags` | object[] | 可选 | **二级受控短标签**（`[{ label, icon? }]`，0~2 个，推荐 1 个、无增量信息留空 `[]`，禁止凑数；必须从 `src/lib/content-schema.mjs` 的 `CONTROLLED_TAGS` 17 词受控表中选取） |
 | `source.title` | string | | 原标题（演讲标题 / 文章标题） |
 | `source.author` | string | | 作者 / 分享人 |
 | `source.authorBio` | string | | 作者简介（如 `Capcom 美术总监，负责《街霸 4》《街霸 5》`） |

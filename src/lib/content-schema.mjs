@@ -19,7 +19,6 @@ export const CONTROLLED_TAGS = [
   { label: '远程射击', icon: '🎯' },
   { label: '难度平衡', icon: '⚖️' },
   { label: '格斗', icon: '🥊' },
-  { label: '无障碍', icon: '🛡️' },
   { label: '决策架构', icon: '🧠' },
   { label: '群战', icon: '👥' },
   { label: 'AI 导演', icon: '🎬' },
