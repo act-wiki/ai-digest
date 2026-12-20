@@ -27,6 +27,7 @@
 - `src/content/docs/<章节>/<slug>.mdx` —— 所有内容（GDC 演讲、视频、文章、原创方法论）
 - 同一实际公司的文章达到 3 篇（`source.company`，先统一同公司别名，如 `Ubisoft Montreal` 统一为 `Ubisoft`）时，或经确认的知名厂商（如 `ubisoft`、`square-enix`），新建公司专属同级目录，并将该公司的文章统一迁入；公司目录优先于 `gdc`、`cedec`、`gameaipro`、`other`。已有厂商或专题目录保留；尚无专属目录且不满 3 篇的公司按来源放入 `gdc`、`cedec`、`gameaipro` 或 `other`。“其他”“设计者笔记”等泛分类不视为公司。目录名用 kebab-case。迁移时更新归档链接和旧 URL 跳转，历史跳转直接指向最终地址，生成时间保持不变。
 - `src/pages/index.astro` —— 首页（不要往内容目录里堆首页）
+- `sources/` —— 本地原始参考资料缓存（已加入 `.gitignore`，不入库上传），按主题/批次存放已下载的 PDF、幻灯片与原文报道（如 `sources/gameaipro/`、`sources/cedec-2026-relink/`），方便人工对照核实与后续二次修订复用。
 
 ## Frontmatter 字段
 
