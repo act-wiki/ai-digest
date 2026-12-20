@@ -2,5 +2,9 @@
 import type { CollectionEntry } from 'astro:content';
 interface Props { source?: CollectionEntry<'docs'>['data']['source'] }
 const { source } = Astro.props;
+const AUTHORITATIVE_TYPES = ['GDC', 'CEDEC', 'Game AI Pro'];
+const rawType = source?.type?.trim();
+const isAuthoritative = Boolean(rawType && AUTHORITATIVE_TYPES.includes(rawType));
+const displayType = isAuthoritative ? rawType : '独立文章';
 ---
-{source?.year ?? '年份不详'}{source?.type && <> · <span class:list={{ 'title-hl': ['GDC', 'CEDEC'].includes(source.type) }}>{source.type}</span></>}{source?.company && <> · {source.company}</>}
+{source?.year ?? '年份不详'} · <span class:list={{ 'title-hl': isAuthoritative }}>{displayType}</span>{source?.company && <> · {source.company}</>}

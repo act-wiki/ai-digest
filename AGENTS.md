@@ -25,7 +25,7 @@
 ## 内容目录
 
 - `src/content/docs/<章节>/<slug>.mdx` —— 所有内容（GDC 演讲、视频、文章、原创方法论）
-- 同一实际公司的文章达到 3 篇（`source.company`，先统一同公司别名）时，新建公司专属同级目录，并将该公司的文章统一迁入；公司目录优先于 `gdc`、`cedec`、`other`。已有厂商或专题目录保留；尚无专属目录且不满 3 篇的公司按来源放入 `gdc`、`cedec` 或 `other`。“其他”“设计者笔记”等泛分类不视为公司。目录名用 kebab-case。迁移时更新归档链接和旧 URL 跳转，历史跳转直接指向最终地址，生成时间保持不变。
+- 同一实际公司的文章达到 3 篇（`source.company`，先统一同公司别名，如 `Ubisoft Montreal` 统一为 `Ubisoft`）时，或经确认的知名厂商（如 `ubisoft`、`square-enix`），新建公司专属同级目录，并将该公司的文章统一迁入；公司目录优先于 `gdc`、`cedec`、`gameaipro`、`other`。已有厂商或专题目录保留；尚无专属目录且不满 3 篇的公司按来源放入 `gdc`、`cedec`、`gameaipro` 或 `other`。“其他”“设计者笔记”等泛分类不视为公司。目录名用 kebab-case。迁移时更新归档链接和旧 URL 跳转，历史跳转直接指向最终地址，生成时间保持不变。
 - `src/pages/index.astro` —— 首页（不要往内容目录里堆首页）
 
 ## Frontmatter 字段
@@ -42,7 +42,7 @@
 | `source.authorBio` | string | | 作者简介（如 `Capcom 美术总监，负责《街霸 4》《街霸 5》`） |
 | `source.url` | string | | 源链接 |
 | `source.year` | number | | 分享 / 发布年份 |
-| `source.type` | string | | 来源类型（会议 / 平台，如 `GDC`、`CEDEC`、`Youtube`） |
+| `source.type` | string | | 来源类型：权威信源为 `GDC`、`CEDEC`、`Game AI Pro`（前端带高亮下划线）；其余无法归类或单篇出处统一记为 `独立文章` |
 | `source.company` | string | | 厂商 / 来源方（如 `Capcom`、`Nintendo`；顶层分组沿用此字段） |
 | `references` | array | | `[{ label, url, type }]`，`type` ∈ `original`/`translation`/`other` |
 | `generation` | string | | 生成与修改说明（不带日期），如 `本文由 GPT-6 Astra 首次生成，由 DeepSeek V4.1 Flash、Gemini Neon 后续修改` |

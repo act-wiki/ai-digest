@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456" role="img" aria-label="碧蓝幻想 Relink 战斗特效可读性全文知识总览：从单特效边缘、锚点、明度主次到四人同屏的时间、强度、空间密度治理">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456" role="img" aria-label="碧蓝幻想 Relink 战斗特效可读性全文知识总览：硬3软7边缘、三锚点、主从明度配分、三轴同屏治理与VFX前移推动设计">
   <defs>
     <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
       <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#252b54"/>
@@ -12,81 +12,83 @@
 
   <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
     <!-- Header -->
-    <text x="28" y="36" font-size="17.5" font-weight="700" fill="#252b54">《碧蓝幻想 Relink》战斗特效可读性：两尺度信息取舍总览</text>
-    <text x="28" y="56" font-size="11.5" fill="#5d6070">把 VFX 视为「看见 → 判断 → 输入」链路中的判断信息：先明确单个特效线索，再治理四人同屏画面拥挤</text>
-    <line x1="28" y1="66" x2="852" y2="66" stroke="#e4dfd5" stroke-width="1"/>
+    <text x="28" y="34" font-size="17.5" font-weight="700" fill="#252b54">《碧蓝幻想 Relink》战斗特效可读性：两尺度逻辑治理总览</text>
+    <text x="28" y="54" font-size="11.5" fill="#5d6070">告别「整体变淡」印象论，把 VFX 当成「看见 → 判断 → 输入」的辅助信息，兼顾瞬间判读与世界观自然融入</text>
+    <line x1="28" y1="64" x2="852" y2="64" stroke="#e4dfd5" stroke-width="1"/>
 
     <!-- Top Chain Banner -->
-    <rect x="24" y="76" width="832" height="36" rx="8" fill="#eef2fa" stroke="#c8d1e8"/>
-    <text x="42" y="99" font-size="11.5" font-weight="700" fill="#252b54">处理顺序</text>
-    <rect x="114" y="83" width="166" height="22" rx="6" fill="#ffffff" stroke="#c8d1e8"/>
-    <text x="197" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">尺度 1 · 单特效信息明确</text>
-    <line x1="286" y1="94" x2="314" y2="94" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
-    <rect x="320" y="83" width="186" height="22" rx="6" fill="#fff1ed" stroke="#f2c6be"/>
-    <text x="413" y="98" text-anchor="middle" font-size="11" font-weight="700" fill="#e44b3c">尺度 2 · 四人同屏密度治理</text>
-    <line x1="512" y1="94" x2="540" y2="94" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-a)"/>
-    <rect x="546" y="83" width="296" height="22" rx="6" fill="#252b54"/>
-    <text x="694" y="98" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">验收：连招同屏下仍可读清位置、方向与时机</text>
+    <rect x="24" y="74" width="832" height="34" rx="8" fill="#eef2fa" stroke="#c8d1e8"/>
+    <text x="40" y="95" font-size="11.2" font-weight="700" fill="#252b54">治理路径</text>
+    <rect x="110" y="80" width="176" height="22" rx="6" fill="#ffffff" stroke="#c8d1e8"/>
+    <text x="198" y="95" text-anchor="middle" font-size="10.8" font-weight="700" fill="#252b54">尺度 1 · 单招线索清晰</text>
+    <line x1="292" y1="91" x2="318" y2="91" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
+    <rect x="324" y="80" width="194" height="22" rx="6" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="421" y="95" text-anchor="middle" font-size="10.8" font-weight="700" fill="#e44b3c">尺度 2 · 四人同屏三轴控密</text>
+    <line x1="524" y1="91" x2="550" y2="91" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-a)"/>
+    <rect x="556" y="80" width="286" height="22" rx="6" fill="#252b54"/>
+    <text x="699" y="95" text-anchor="middle" font-size="10.6" font-weight="700" fill="#ffffff">管线前移 · 防策划误判招式不公或乱加 UI</text>
 
     <!-- LEFT COLUMN: Single VFX Clarity -->
-    <rect x="24" y="124" width="406" height="254" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
-    <rect x="24" y="124" width="406" height="28" rx="10" fill="#eef2fa"/>
-    <rect x="24" y="140" width="406" height="12" fill="#eef2fa"/>
-    <text x="40" y="143" font-size="12.5" font-weight="700" fill="#252b54">一、单特效尺度：边缘 · 三类锚点 · 明度主次</text>
+    <rect x="24" y="120" width="406" height="256" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
+    <rect x="24" y="120" width="406" height="28" rx="10" fill="#eef2fa"/>
+    <rect x="24" y="136" width="406" height="12" fill="#eef2fa"/>
+    <text x="40" y="139" font-size="12.2" font-weight="700" fill="#252b54">一、单特效尺度：硬 3 软 7 · 三类锚点 · 起点明度</text>
 
     <!-- Left Card 1: Edges -->
-    <rect x="38" y="162" width="378" height="58" rx="8" fill="#fcfbf8" stroke="#e4dfd5"/>
-    <rect x="48" y="170" width="84" height="20" rx="10" fill="#252b54"/>
-    <text x="90" y="184" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">硬软边缘分工</text>
-    <text x="142" y="184" font-size="11.2" font-weight="700" fill="#252b54">同一特效内部分配视觉主次</text>
-    <text x="48" y="207" font-size="10.6" fill="#5d6070">硬边缘留住视线作信息中心；软边缘柔化外围气氛防全屏抢眼</text>
+    <rect x="38" y="158" width="378" height="60" rx="8" fill="#fcfbf8" stroke="#e4dfd5"/>
+    <rect x="48" y="166" width="84" height="20" rx="10" fill="#252b54"/>
+    <text x="90" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">硬 3 : 软 7</text>
+    <text x="142" y="180" font-size="11" font-weight="700" fill="#252b54">刀锋/矛尖/核心硬边，外围剑风软边</text>
+    <text x="48" y="204" font-size="10.2" fill="#5d6070">硬边锁视线立信息芯；软边融入世界观，防全硬边变卡通贴纸</text>
 
     <!-- Left Card 2: Three Anchors -->
-    <rect x="38" y="228" width="378" height="80" rx="8" fill="#eef6f2" stroke="#bedbc9"/>
-    <rect x="48" y="236" width="84" height="20" rx="10" fill="#2e6b52"/>
-    <text x="90" y="250" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">三类行动锚点</text>
-    <text x="142" y="250" font-size="11.2" font-weight="700" fill="#2e6b52">回答「在哪 · 往哪走 · 何时生效」</text>
-    <text x="48" y="272" font-size="10.5" fill="#252b54">• 位置锚点：补足底部透视与展开轮廓，并与真实碰撞判定核对</text>
-    <text x="48" y="290" font-size="10.5" fill="#252b54">• 方向与时机锚点：形状/运动指明回避路线，明示何时进入危险</text>
+    <rect x="38" y="226" width="378" height="82" rx="8" fill="#eef6f2" stroke="#bedbc9"/>
+    <rect x="48" y="234" width="84" height="20" rx="10" fill="#2e6b52"/>
+    <text x="90" y="248" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">三类行动锚点</text>
+    <text x="142" y="248" font-size="11" font-weight="700" fill="#2e6b52">回答「在哪 · 往哪飞 · 何时生效」</text>
+    <text x="48" y="270" font-size="10.1" fill="#252b54">• 位置：贴地透视底框 + 点光源标坐标，叠加真实碰撞框核对</text>
+    <text x="48" y="287" font-size="10.1" fill="#252b54">• 方向：给游走暗炎球加彗尾拖尾，单帧立判运动向量</text>
+    <text x="48" y="302" font-size="10.1" fill="#252b54">• 时机：拉开蓄力预警与起爆生效的视觉反差，明示闪避拍</text>
 
     <!-- Left Card 3: Luminance -->
-    <rect x="38" y="316" width="378" height="52" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <rect x="38" y="316" width="378" height="50" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
     <rect x="48" y="324" width="84" height="20" rx="10" fill="#e44b3c"/>
-    <text x="90" y="338" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">明度注意力分配</text>
-    <text x="142" y="338" font-size="11.2" font-weight="700" fill="#c9382a">拒绝整体提亮导致叠加过曝</text>
-    <text x="48" y="359" font-size="10.5" fill="#5d6070">把明度集中到关键判断区，其余部分退后，避免多效果亮面挤满视野</text>
+    <text x="90" y="338" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">主从明度配分</text>
+    <text x="142" y="338" font-size="11" font-weight="700" fill="#c9382a">高亮集中触地起点，压暗后方气浪</text>
+    <text x="48" y="357" font-size="10.1" fill="#5d6070">避免等亮元素互抢焦点，多道风刃连发时仍逐道清晰可辨</text>
 
     <!-- RIGHT COLUMN: Multi-Player Crowd Control -->
-    <rect x="450" y="124" width="406" height="254" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
-    <rect x="450" y="124" width="406" height="28" rx="10" fill="#fff1ed"/>
-    <rect x="450" y="140" width="406" height="12" fill="#fff1ed"/>
-    <text x="466" y="143" font-size="12.5" font-weight="700" fill="#c9382a">二、多人同屏尺度：时间 · 强度 · 空间治理</text>
+    <rect x="450" y="120" width="406" height="256" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
+    <rect x="450" y="120" width="406" height="28" rx="10" fill="#fff1ed"/>
+    <rect x="450" y="136" width="406" height="12" fill="#fff1ed"/>
+    <text x="466" y="139" font-size="12.2" font-weight="700" fill="#c9382a">二、四人同屏尺度：时间 · 画面压迫感 · 空间密度</text>
 
     <!-- Right Card 1: Time -->
-    <rect x="464" y="162" width="378" height="58" rx="8" fill="#fcfbf8" stroke="#e4dfd5"/>
-    <rect x="474" y="170" width="84" height="20" rx="10" fill="#252b54"/>
-    <text x="516" y="184" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">时间 · 余效控制</text>
-    <text x="568" y="184" font-size="11.2" font-weight="700" fill="#252b54">持续时间也是战斗参数</text>
-    <text x="474" y="207" font-size="10.6" fill="#5d6070">单次完整尾韵在连招中会叠成遮挡，无判断价值的残光须及时退场</text>
+    <rect x="464" y="158" width="378" height="58" rx="8" fill="#fcfbf8" stroke="#e4dfd5"/>
+    <rect x="474" y="166" width="84" height="20" rx="10" fill="#252b54"/>
+    <text x="516" y="180" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">表示时间裁剪</text>
+    <text x="568" y="180" font-size="11" font-weight="700" fill="#252b54">余韵寿命也是战斗节奏参数</text>
+    <text x="474" y="204" font-size="10.2" fill="#5d6070">无后续判断价值的残光烟尘及时退场，防止连招叠加盖住敌招</text>
 
-    <!-- Right Card 2: Intensity -->
-    <rect x="464" y="228" width="378" height="62" rx="8" fill="#eef2fa" stroke="#c8d1e8"/>
-    <rect x="474" y="236" width="84" height="20" rx="10" fill="#252b54"/>
-    <text x="516" y="250" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">强度 · 贴镜限制</text>
-    <text x="568" y="250" font-size="11.2" font-weight="700" fill="#252b54">不用简单相机透明淡出</text>
-    <text x="474" y="273" font-size="10.6" fill="#5d6070">改用距离关联的明度限制：保留技能轮廓与层次，压住近处白亮遮挡</text>
+    <!-- Right Card 2: Intensity / Camera Luminance Clamp -->
+    <rect x="464" y="224" width="378" height="66" rx="8" fill="#eef2fa" stroke="#c8d1e8"/>
+    <rect x="474" y="232" width="84" height="20" rx="10" fill="#252b54"/>
+    <text x="516" y="246" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">距离明度钳制</text>
+    <text x="568" y="246" font-size="11" font-weight="700" fill="#252b54">弃用观感割裂的相机透明淡出</text>
+    <text x="474" y="268" font-size="10.1" fill="#252b54">• 三参数驱动：明度钳制上限值 / 开始生效距离 / 插值过渡距离</text>
+    <text x="474" y="283" font-size="10.1" fill="#5d6070">• 近镜压住刺眼白光爆屏，完整保住技能轮廓与背景层次</text>
 
     <!-- Right Card 3: Space / Purpose -->
-    <rect x="464" y="298" width="378" height="70" rx="8" fill="#f5f2eb" stroke="#dfd7c6"/>
+    <rect x="464" y="298" width="378" height="68" rx="8" fill="#f5f2eb" stroke="#dfd7c6"/>
     <rect x="474" y="306" width="84" height="20" rx="10" fill="#e44b3c"/>
-    <text x="516" y="320" text-anchor="middle" font-size="10.2" font-weight="700" fill="#ffffff">空间 · 按用途减</text>
-    <text x="568" y="320" font-size="11.2" font-weight="700" fill="#252b54">按信息用途删减，而非只留自己</text>
-    <text x="474" y="341" font-size="10.4" fill="#2e6b52" font-weight="700">✓ 留：敌攻危险区 · 己方反馈 · 队友增益/屏障/治疗区</text>
-    <text x="474" y="358" font-size="10.4" fill="#5d6070">✕ 减：他方攻击低优先余波 · 装饰粒子（配三档显示量选项）</text>
+    <text x="516" y="320" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">按用途间引</text>
+    <text x="568" y="320" font-size="11" font-weight="700" fill="#252b54">保留判断信息，不只粗暴藏队友</text>
+    <text x="474" y="341" font-size="10.1" fill="#2e6b52" font-weight="700">✓ 留：敌攻危险区 · 己方反馈 · 队友增益/屏障/治疗区</text>
+    <text x="474" y="357" font-size="10.1" fill="#5d6070">✕ 减：他方低优先余波 · 装饰粒子（配通常/稍少/少三档）</text>
 
     <!-- Bottom Review Bar -->
-    <rect x="24" y="388" width="832" height="30" rx="8" fill="#252b54"/>
-    <text x="440" y="407" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">排查顺序：先测实战可读性 → 失败再逐项定位边缘、锚点、明度、余效与同屏装饰，而非笼统归咎「特效太花」</text>
+    <rect x="24" y="386" width="832" height="36" rx="8" fill="#252b54"/>
+    <text x="440" y="408" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">终章启示：好料理（好玩）始于好食材（VFX）— 清晰 VFX 尽早介入验证，免去大量误判改案与 UI 补丁</text>
   </g>
   <!-- Site Footer -->
   <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>

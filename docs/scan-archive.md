@@ -2,7 +2,7 @@
 
 [返回收录待办](scan-todo.md)
 
-更新日期：2026-12-20。共 102 篇完成文章：2026-09-20 基线 70 篇，2026-12-20 累计新增 32 篇（首轮 7 篇并新建 `naughty-dog/` 专属目录迁入 2 篇旧文；次轮补齐 9 篇 P1 经典与近期分享；第三轮从《Game AI Pro》系列精选收录 16 篇动作与战斗 AI 章节，并同步补充 3 篇既有文章的一手细节与原文引用，全站均配一图流总览 SVG）；资料不足的主题仅留在[待办](scan-todo.md)，不计入本归档。历史正文没有在本轮重新核实，新增笔记在各文中说明资料范围。工作室分组仅用于查找，同公司别名统一；达到 3 篇的公司归入专属目录，其余会议文章放在 `gdc`、`cedec`、`other` 目录。
+更新日期：2026-12-20。共 102 篇完成文章：2026-09-20 基线 70 篇，2026-12-20 累计新增 32 篇（首轮 7 篇并新建 `naughty-dog/` 专属目录迁入 2 篇旧文；次轮补齐 9 篇 P1 经典与近期分享；第三轮从《Game AI Pro》系列精选收录 16 篇动作与战斗 AI 章节、补充 3 篇既有文章一手细节，并拆出 `gameaipro/`、`ubisoft/`、`square-enix/` 目录，全站均配一图流总览 SVG）；资料不足的主题仅留在[待办](scan-todo.md)，不计入本归档。历史正文没有在本轮重新核实，新增笔记在各文中说明资料范围。工作室分组仅用于查找，同公司别名统一；达到 3 篇的公司或经确认的知名厂商归入专属目录，其余文章按来源放在 `gdc`、`cedec`、`gameaipro`、`other` 目录。
 
 这里也保留早期较宽范围的历史文章，方便去重；是否继续扩展同类主题，仍以当前 [收录范围](EXTRACTION.md) 为准。本轮不删除这些正文。
 
@@ -96,8 +96,8 @@
 
 ## Square Enix
 
-- [x] 2017 · [《最终幻想 XV》AI Graph：把行为树与状态机合一的三层角色决策架构](../src/content/docs/other/2017-ffxv-ai-graph-bt-fsm.mdx)
-- [x] 2023 · [《最终幻想16》：为各层次玩家打造的正统动作战斗](../src/content/docs/cedec/2023-ff16-combat.mdx)
+- [x] 2017 · [《最终幻想 XV》AI Graph：把行为树与状态机合一的三层角色决策架构](../src/content/docs/square-enix/2017-ffxv-ai-graph-bt-fsm.mdx)
+- [x] 2023 · [《最终幻想16》：为各层次玩家打造的正统动作战斗](../src/content/docs/square-enix/2023-ff16-combat.mdx)
 
 ## Sucker Punch Productions
 
@@ -137,17 +137,17 @@
 - [x] 2004 · [MDA 框架：机制、动态与美学](../src/content/docs/other/mda-framework.mdx)
 - [x] 2004 · [《游戏设计：风险与回报》：解读游戏趣味性的底层机制](../src/content/docs/gdc/2004-sakurai-risk-reward.mdx)
 - [x] 2007 · [《游戏手感：隐藏的秘方》](../src/content/docs/gdc/2007-game-feel.mdx)
-- [x] 2013 · [构建健壮第三人称相机系统的实用技巧：防穿墙、防乒乓与多敌取景](../src/content/docs/other/2013-robust-third-person-camera.mdx)
-- [x] 2015 · [智能体反应时间：AI 看到玩家后，究竟应该过几百毫秒才出手？](../src/content/docs/other/2015-agent-reaction-time.mdx)
-- [x] 2015 · [用简单黑板防止群体动画同步撞车：300ms 黄金窗口与空间豁免](../src/content/docs/other/2015-preventing-animation-twinning.mdx)
-- [x] 2015 · [AI 与动画的关注点分离（SoC）架构：消灭「隐形第三状态机」与耦合噩梦](../src/content/docs/other/2015-ai-animation-separation-of-concerns.mdx)
+- [x] 2013 · [构建健壮第三人称相机系统的实用技巧：防穿墙、防乒乓与多敌取景](../src/content/docs/gameaipro/2013-robust-third-person-camera.mdx)
+- [x] 2015 · [智能体反应时间：AI 看到玩家后，究竟应该过几百毫秒才出手？](../src/content/docs/gameaipro/2015-agent-reaction-time.mdx)
+- [x] 2015 · [用简单黑板防止群体动画同步撞车：300ms 黄金窗口与空间豁免](../src/content/docs/gameaipro/2015-preventing-animation-twinning.mdx)
+- [x] 2015 · [AI 与动画的关注点分离（SoC）架构：消灭「隐形第三状态机」与耦合噩梦](../src/content/docs/gameaipro/2015-ai-animation-separation-of-concerns.mdx)
 - [x] 2016 · [《血源诅咒》的哥特式恐怖音乐](../src/content/docs/gdc/2015-bloodborne.mdx)
 - [x] 2017 · [如何多维思考，创造原创性](../src/content/docs/other/kawamori-originality.mdx)
-- [x] 2017 · [利用战斗 AI 命中率平衡难度：动态命中令牌与「好看的打偏」](../src/content/docs/other/2017-combat-ai-accuracy-balance.mdx)
-- [x] 2017 · [智能的幻觉：为什么游戏 AI 要主动「兜售聪明」，而不只是埋头补算法](../src/content/docs/other/2017-illusion-of-intelligence.mdx)
-- [x] 2017 · [所见非所得：实证拆解玩家对 AI 对手的真实心理感知](../src/content/docs/other/2017-player-perception-of-ai.mdx)
-- [x] 2021 · [一声「啊啊啊」胜过千言：为什么反应设计决定玩家眼中的 AI 智商](../src/content/docs/other/2021-ai-reactions-importance.mdx)
-- [x] 2021 · [驾驭空间查询：自然站位选择的实用技巧](../src/content/docs/other/2021-taming-spatial-queries.mdx)
+- [x] 2017 · [利用战斗 AI 命中率平衡难度：动态命中令牌与「好看的打偏」](../src/content/docs/gameaipro/2017-combat-ai-accuracy-balance.mdx)
+- [x] 2017 · [智能的幻觉：为什么游戏 AI 要主动「兜售聪明」，而不只是埋头补算法](../src/content/docs/gameaipro/2017-illusion-of-intelligence.mdx)
+- [x] 2017 · [所见非所得：实证拆解玩家对 AI 对手的真实心理感知](../src/content/docs/gameaipro/2017-player-perception-of-ai.mdx)
+- [x] 2021 · [一声「啊啊啊」胜过千言：为什么反应设计决定玩家眼中的 AI 智商](../src/content/docs/gameaipro/2021-ai-reactions-importance.mdx)
+- [x] 2021 · [驾驭空间查询：自然站位选择的实用技巧](../src/content/docs/gameaipro/2021-taming-spatial-queries.mdx)
 - [x] 2024 · [海外文献中频繁出现的关卡设计用语](../src/content/docs/cedec/level-design-terms.mdx)
 
 ## THQ
@@ -187,10 +187,10 @@
 
 - [x] 2014 · [《50 个游戏镜头错误》：让镜头退居幕后、不与玩家抢控制权的核心原则](../src/content/docs/gdc/2014-camera-mistakes.mdx)
 
-## Ubisoft Montreal
+## Ubisoft
 
-- [x] 2016 · [《荣耀战魂》Motion Matching：用连续动捕检索替代状态机迷宫](../src/content/docs/gdc/2016-for-honor-motion-matching.mdx)
-- [x] 2021 · [《看门狗 2》电影化玩法：全动捕分支、姿态匹配与多 NPC 同步协同](../src/content/docs/other/2021-watchdogs2-cinematic-ai.mdx)
+- [x] 2016 · [《荣耀战魂》Motion Matching：用连续动捕检索替代状态机迷宫](../src/content/docs/ubisoft/2016-for-honor-motion-matching.mdx)
+- [x] 2021 · [《看门狗 2》电影化玩法：全动捕分支、姿态匹配与多 NPC 同步协同](../src/content/docs/ubisoft/2021-watchdogs2-cinematic-ai.mdx)
 
 ## NeoBards Entertainment
 
@@ -219,20 +219,20 @@
 
 ## Bend Studio
 
-- [x] 2021 · [《往日不再》小队协调：用「信心值」与「动态战线」治理开放世界混战](../src/content/docs/other/2021-days-gone-squad-coordination.mdx)
+- [x] 2021 · [《往日不再》小队协调：用「信心值」与「动态战线」治理开放世界混战](../src/content/docs/gameaipro/2021-days-gone-squad-coordination.mdx)
 
 ## Big Huge Games
 
-- [x] 2013 · [超越「功夫圈」：用双容量网格系统灵活调度近战 NPC 攻击](../src/content/docs/other/2013-beyond-kung-fu-circle.mdx)
+- [x] 2013 · [超越「功夫圈」：用双容量网格系统灵活调度近战 NPC 攻击](../src/content/docs/gameaipro/2013-beyond-kung-fu-circle.mdx)
 
 ## BioWare
 
-- [x] 2017 · [《龙腾世纪：审判》的效用评分行为决策系统](../src/content/docs/other/2017-dai-utility-scoring.mdx)
+- [x] 2017 · [《龙腾世纪：审判》的效用评分行为决策系统](../src/content/docs/gameaipro/2017-dai-utility-scoring.mdx)
 
 ## Digital Extremes
 
-- [x] 2021 · [《星际战甲》程序化关卡节奏管理：用 TacMap 与 AI 导演编排过山车式战斗](../src/content/docs/other/2021-warframe-procedural-pacing.mdx)
+- [x] 2021 · [《星际战甲》程序化关卡节奏管理：用 TacMap 与 AI 导演编排过山车式战斗](../src/content/docs/gameaipro/2021-warframe-procedural-pacing.mdx)
 
 ## Hangar 13
 
-- [x] 2021 · [《四海兄弟 III》开放世界敌人 AI：模块化数据继承、动态掩体拼接与三级站位筛选](../src/content/docs/other/2021-mafia3-open-world-enemy-ai.mdx)
+- [x] 2021 · [《四海兄弟 III》开放世界敌人 AI：模块化数据继承、动态掩体拼接与三级站位筛选](../src/content/docs/gameaipro/2021-mafia3-open-world-enemy-ai.mdx)
