@@ -1,9 +1,20 @@
+export interface ScrollSpyOptions {
+  /** 强制使用 JS 驱动，便于在需要与正文元素同步联动时保证同一帧精确响应。 */
+  forceJs?: boolean;
+  /** 高亮项切换时触发，与 `.active` 类变更在同一帧同步执行。 */
+  onChange?: (active: HTMLAnchorElement | null) => void;
+}
+
 // 渐进增强滚动高亮：
-// 支持原生 CSS `scroll-target-group: auto` + `:target-current`（Chrome/Edge 140+）时完全交由浏览器 CSS 引擎处理；
-// 不支持时（Safari/Firefox 等）回退到基于有序锚点位置的 rAF 节流监听，避免多列网格或短标题闪烁。
-export function bindScrollSpy(containerSelector: string, activeClass = 'active'): () => void {
+// 默认在支持原生 CSS `scroll-target-group: auto` + `:target-current`（Chrome/Edge 140+）时交由浏览器 CSS 引擎处理；
+// 不支持时（Safari/Firefox 等）或显式指定 `forceJs`（需与页面卡片联动）时，使用基于有序锚点位置的 rAF 节流监听。
+export function bindScrollSpy(
+  containerSelector: string,
+  activeClass = 'active',
+  options?: ScrollSpyOptions
+): () => void {
   if (typeof window === 'undefined') return () => {};
-  if (typeof CSS !== 'undefined' && CSS.supports?.('scroll-target-group', 'auto')) {
+  if (!options?.forceJs && typeof CSS !== 'undefined' && CSS.supports?.('scroll-target-group', 'auto')) {
     return () => {};
   }
 
@@ -33,6 +44,7 @@ export function bindScrollSpy(containerSelector: string, activeClass = 'active')
     current?.classList.remove(activeClass);
     next?.classList.add(activeClass);
     current = next;
+    options?.onChange?.(next);
   };
 
   const update = () => {

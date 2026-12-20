@@ -133,26 +133,71 @@ const categories = ARTICLE_CATEGORIES
     const timeCards = Array.from(cardsEl.querySelectorAll<HTMLAnchorElement>('a.art[data-slug]'))
       .sort((a, b) => Number(a.dataset.order || 0) - Number(b.dataset.order || 0));
 
-    const yearNodes = (() => {
-      const counts = new Map<string, number>();
-      for (const el of timeCards) {
-        const y = el.dataset.year;
-        if (y && /^\d+$/.test(y)) counts.set(y, (counts.get(y) || 0) + 1);
+    // 按年份建立索引表，切换高亮年份时仅更新对应年份的卡片，避免遍历全量卡片
+    const cardsByYear = new Map<string, HTMLAnchorElement[]>();
+    for (const el of timeCards) {
+      const y = el.dataset.year;
+      if (y && /^\d+$/.test(y)) {
+        const list = cardsByYear.get(y);
+        if (list) list.push(el);
+        else cardsByYear.set(y, [el]);
       }
-      return Array.from(counts.entries()).map(([y, n]) => ({
-        id: `year-${y}`,
-        label: `${y}年（${n}篇）`,
-      }));
-    })();
+    }
+
+    const yearNodes = Array.from(cardsByYear.entries()).map(([y, list]) => ({
+      id: `year-${y}`,
+      label: `${y}年（${list.length}篇）`,
+      year: y,
+    }));
 
     const categoryNodes = categories.map((cat, idx) => ({
       id: `cat-${idx}`,
       label: `${cat.icon} ${cat.name}（${cat.count}篇）`,
+      year: undefined as string | undefined,
     }));
 
     let mode: ArrangeMode = 'time';
+    let activeYear: string | null = null;
     let flipTimer = 0;
     let railSwapTimer = 0;
+    const railScrollEl = railEl.closest<HTMLElement>('.rail-scroll');
+
+    const setActiveYear = (nextYear: string | null) => {
+      if (nextYear === activeYear) return;
+      if (activeYear) {
+        for (const el of cardsByYear.get(activeYear) ?? []) {
+          el.classList.remove('is-year-active');
+        }
+      }
+      if (nextYear) {
+        for (const el of cardsByYear.get(nextYear) ?? []) {
+          el.classList.add('is-year-active');
+        }
+      }
+      activeYear = nextYear;
+    };
+
+    const keepRailNodeVisible = (node: HTMLAnchorElement | null) => {
+      if (!node || !railScrollEl) return;
+      const top = node.offsetTop;
+      const bottom = top + node.offsetHeight;
+      const viewTop = railScrollEl.scrollTop;
+      const viewBottom = viewTop + railScrollEl.clientHeight;
+      if (top < viewTop + 12) {
+        railScrollEl.scrollTo({ top: Math.max(0, top - 24), behavior: 'smooth' });
+      } else if (bottom > viewBottom - 12) {
+        railScrollEl.scrollTo({ top: bottom - railScrollEl.clientHeight + 24, behavior: 'smooth' });
+      }
+    };
+
+    const bindRailSpy = () =>
+      bindScrollSpy('#rail', 'active', {
+        forceJs: true,
+        onChange: (link) => {
+          keepRailNodeVisible(link);
+          setActiveYear(mode === 'time' ? (link?.dataset.year ?? null) : null);
+        },
+      });
 
     const syncToggleUi = (nextMode: ArrangeMode) => {
       document.querySelectorAll<HTMLElement>('.mode-toggle').forEach((wrap) => {
@@ -165,7 +210,7 @@ const categories = ARTICLE_CATEGORIES
       });
     };
 
-    const renderRail = (nodes: { id: string; label: string }[], animate: boolean) => {
+    const renderRail = (nodes: { id: string; label: string; year?: string }[], animate: boolean) => {
       const paint = () => {
         const frag = document.createDocumentFragment();
         const totalDiv = document.createElement('div');
@@ -177,6 +222,7 @@ const categories = ARTICLE_CATEGORIES
           const a = document.createElement('a');
           a.className = 'tnode';
           a.href = `#${n.id}`;
+          if (n.year) a.dataset.year = n.year;
           const dot = document.createElement('span');
           dot.className = 'dot';
           a.appendChild(dot);
@@ -187,7 +233,7 @@ const categories = ARTICLE_CATEGORIES
         railEl.innerHTML = '';
         railEl.appendChild(frag);
         cleanupSpy?.();
-        cleanupSpy = bindScrollSpy('#rail');
+        cleanupSpy = bindRailSpy();
       };
 
       clearTimeout(railSwapTimer);
@@ -255,6 +301,7 @@ const categories = ARTICLE_CATEGORIES
 
       cardsEl.innerHTML = '';
       cardsEl.appendChild(frag);
+      if (targetMode !== 'time') setActiveYear(null);
       renderRail(targetMode === 'time' ? yearNodes : categoryNodes, animate);
 
       // 3. INVERT & PLAY：仅对视口及相邻区域卡片执行硬件加速 FLIP 重排
@@ -309,6 +356,9 @@ const categories = ARTICLE_CATEGORIES
           el.style.opacity = '';
           el.classList.remove('is-flipping');
         }
+        // FLIP 位移结束后按最终布局坐标复核一次导览轴与卡片年份高亮
+        cleanupSpy?.();
+        cleanupSpy = bindRailSpy();
       }, 740);
     };
 
@@ -347,7 +397,7 @@ const categories = ARTICLE_CATEGORIES
       applyMode('category', false);
     } else {
       syncToggleUi('time');
-      cleanupSpy = bindScrollSpy('#rail');
+      cleanupSpy = bindRailSpy();
     }
 
     cleanupPage = () => {
@@ -414,6 +464,9 @@ const categories = ARTICLE_CATEGORIES
   }
 
   .layout {
+    /* 统一左侧导览高亮与右侧卡片年份徽章的亮起/熄灭节奏 */
+    --hl-dur: 300ms;
+    --hl-ease: cubic-bezier(0.4, 0, 0.2, 1);
     display: grid;
     grid-template-columns: minmax(194px, 1fr) minmax(0, var(--content-width)) minmax(0, 1fr);
     align-items: start;
@@ -525,7 +578,6 @@ const categories = ARTICLE_CATEGORIES
     position: relative;
     padding-left: 20px;
     border-left: 2px solid var(--rail-line);
-    scroll-target-group: auto;
     transition: opacity 0.18s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .rail .line.swapping {
@@ -539,18 +591,14 @@ const categories = ARTICLE_CATEGORIES
     height: 38px;
     cursor: pointer;
     color: var(--rail-idle);
+    text-shadow: 0 0 0.45px transparent;
     font-size: 14px;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
-    transition: color 0.2s ease, transform 0.2s var(--ease-out-expo);
-  }
-  .rail .line :global(.tnode:not(.total):hover) {
-    color: var(--ink);
-    transform: translateX(2px);
-  }
-  .rail .line :global(.tnode:not(.total):hover .dot) {
-    transform: scale(1.22);
-    background: var(--primary);
+    transition:
+      color var(--hl-dur) var(--hl-ease),
+      text-shadow var(--hl-dur) var(--hl-ease),
+      transform var(--hl-dur) var(--hl-ease);
   }
   .rail .line :global(.tnode .dot) {
     position: absolute;
@@ -558,30 +606,35 @@ const categories = ARTICLE_CATEGORIES
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: var(--rail-dot);
+    background-color: var(--rail-dot);
     border: 2px solid var(--bg);
-    transition: transform 0.24s var(--ease-spring), background-color 0.2s ease, box-shadow 0.2s ease;
+    transform: scale(1);
+    box-shadow: 0 0 0 0 transparent;
+    transition:
+      transform var(--hl-dur) var(--hl-ease),
+      background-color var(--hl-dur) var(--hl-ease),
+      box-shadow var(--hl-dur) var(--hl-ease);
   }
-  /* 不改 font-weight，改用颜色与微弱 text-shadow 呈现高亮，避免字宽变化引发整栏抖动 */
+  .rail .line :global(.tnode:not(.total):hover) {
+    transform: translateX(2px);
+  }
+  .rail .line :global(.tnode:not(.total):not(.active):hover) {
+    color: var(--ink);
+  }
+  .rail .line :global(.tnode:not(.total):not(.active):hover .dot) {
+    transform: scale(1.22);
+    background-color: var(--primary);
+  }
+  /* 不改 font-weight，改用颜色与微弱 text-shadow 呈现高亮，避免字宽变化引发整栏抖动；
+     亮起与熄灭共用同一 --hl-dur / --hl-ease 曲线，与右侧年份徽章同步呼吸。 */
   .rail .line :global(.tnode.active) {
     color: var(--primary);
     text-shadow: 0 0 0.45px currentColor;
   }
   .rail .line :global(.tnode.active .dot) {
-    background: var(--accent);
+    background-color: var(--accent);
     transform: scale(1.35);
     box-shadow: 0 0 0 4px var(--hook-accent-tint);
-  }
-  @supports (scroll-target-group: auto) {
-    .rail .line :global(.tnode:target-current) {
-      color: var(--primary);
-      text-shadow: 0 0 0.45px currentColor;
-    }
-    .rail .line :global(.tnode:target-current .dot) {
-      background: var(--accent);
-      transform: scale(1.35);
-      box-shadow: 0 0 0 4px var(--hook-accent-tint);
-    }
   }
   .rail .line :global(.tnode.total) {
     margin-bottom: 4px;
@@ -722,6 +775,31 @@ const categories = ARTICLE_CATEGORIES
     overflow: hidden;
     text-overflow: ellipsis;
     flex-shrink: 0;
+    /* 为左侧年份柔光徽章预留负边距呼吸区，保证文字与下方标题齐平且不被 overflow: hidden 裁切 */
+    margin: -2px 0 -2px -5px;
+    padding: 2px 0 2px 5px;
+  }
+  .art .meta-top :global(.meta-year) {
+    display: inline-block;
+    padding: 1px 5px;
+    margin: -1px -1px -1px -5px;
+    border-radius: 5px;
+    font-variant-numeric: tabular-nums;
+    color: inherit;
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px transparent;
+    text-shadow: 0 0 0.45px transparent;
+    transition:
+      color var(--hl-dur) var(--hl-ease),
+      background-color var(--hl-dur) var(--hl-ease),
+      box-shadow var(--hl-dur) var(--hl-ease),
+      text-shadow var(--hl-dur) var(--hl-ease);
+  }
+  .art.is-year-active .meta-top :global(.meta-year) {
+    color: var(--quote-ink);
+    background-color: var(--hook-accent-tint);
+    box-shadow: inset 0 0 0 1px var(--quote-border);
+    text-shadow: 0 0 0.45px currentColor;
   }
   .art .head {
     display: flex;
@@ -777,7 +855,9 @@ const categories = ARTICLE_CATEGORIES
     .mode-toggle .thumb,
     .rail .line,
     .rail .line :global(.tnode),
-    .art {
+    .rail .line :global(.tnode .dot),
+    .art,
+    .art .meta-top :global(.meta-year) {
       transition: none;
     }
     .art:hover,
