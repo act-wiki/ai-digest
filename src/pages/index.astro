@@ -775,31 +775,14 @@ const categories = ARTICLE_CATEGORIES
     overflow: hidden;
     text-overflow: ellipsis;
     flex-shrink: 0;
-    /* 为左侧年份柔光徽章预留负边距呼吸区，保证文字与下方标题齐平且不被 overflow: hidden 裁切 */
-    margin: -2px 0 -2px -5px;
-    padding: 2px 0 2px 5px;
   }
   .art .meta-top :global(.meta-year) {
-    display: inline-block;
-    padding: 1px 5px;
-    margin: -1px -1px -1px -5px;
-    border-radius: 5px;
     font-variant-numeric: tabular-nums;
     color: inherit;
-    background-color: transparent;
-    box-shadow: inset 0 0 0 1px transparent;
-    text-shadow: 0 0 0.45px transparent;
-    transition:
-      color var(--hl-dur) var(--hl-ease),
-      background-color var(--hl-dur) var(--hl-ease),
-      box-shadow var(--hl-dur) var(--hl-ease),
-      text-shadow var(--hl-dur) var(--hl-ease);
+    transition: color var(--hl-dur) var(--hl-ease);
   }
   .art.is-year-active .meta-top :global(.meta-year) {
-    color: var(--quote-ink);
-    background-color: var(--hook-accent-tint);
-    box-shadow: inset 0 0 0 1px var(--quote-border);
-    text-shadow: 0 0 0.45px currentColor;
+    color: var(--accent);
   }
   .art .head {
     display: flex;
