@@ -5,24 +5,57 @@ import SourceMeta from '../components/SourceMeta.astro';
 import TaxonomyRow from '../components/TaxonomyRow.astro';
 import { ARTICLE_CATEGORIES } from '../lib/content-schema.mjs';
 
-const entries = (await getCollection('docs'))
+const AUTHORITATIVE_SOURCES = ['GDC', 'CEDEC', 'Game AI Pro'] as const;
+const SOURCE_ORDER = ['GDC', 'CEDEC', 'Game AI Pro', '其他'] as const;
+const SOURCE_ICONS: Record<string, string> = {
+  GDC: '🎤',
+  CEDEC: '🏛️',
+  'Game AI Pro': '📘',
+  其他: '📄',
+};
+const GENERIC_COMPANIES = new Set(['其他', '设计者笔记']);
+
+const rawEntries = (await getCollection('docs'))
   .filter((e) => e.id !== 'index.mdx' && !e.id.endsWith('/index.mdx'))
-  .map((e) => ({
-    t: e.data.article.title,
-    c: e.data.article.category,
-    h: e.data.article.insight ?? '',
-    g: e.data.article.tags ?? [],
-    y: e.data.source?.year,
-    source: e.data.source,
-    wip: e.data.status === 'wip',
-    slug: e.slug,
-    href: `/${e.slug}/`,
-  }))
+  .map((e) => {
+    const rawType = e.data.source?.type?.trim() ?? '';
+    const sourceGroup = (AUTHORITATIVE_SOURCES as readonly string[]).includes(rawType) ? rawType : '其他';
+    const rawCompany = e.data.source?.company?.trim() ?? '';
+    return {
+      t: e.data.article.title,
+      c: e.data.article.category,
+      h: e.data.article.insight ?? '',
+      g: e.data.article.tags ?? [],
+      y: e.data.source?.year,
+      source: e.data.source,
+      sourceGroup,
+      rawCompany,
+      wip: e.data.status === 'wip',
+      slug: e.slug,
+      href: `/${e.slug}/`,
+    };
+  })
   .sort((a, b) => {
     const av = typeof a.y === 'number' ? a.y : -Infinity;
     const bv = typeof b.y === 'number' ? b.y : -Infinity;
     return bv - av || a.slug.localeCompare(b.slug);
   });
+
+// 统计有效厂商篇数（泛分类及少于 3 篇的厂商统一归入「其他」）。
+const companyRawCounts: Record<string, number> = {};
+for (const d of rawEntries) {
+  if (d.rawCompany && !GENERIC_COMPANIES.has(d.rawCompany)) {
+    companyRawCounts[d.rawCompany] = (companyRawCounts[d.rawCompany] || 0) + 1;
+  }
+}
+
+const entries = rawEntries.map((d) => ({
+  ...d,
+  companyGroup:
+    d.rawCompany && !GENERIC_COMPANIES.has(d.rawCompany) && (companyRawCounts[d.rawCompany] || 0) >= 3
+      ? d.rawCompany
+      : '其他',
+}));
 
 // 年份导航链接到该年份的第一张卡片；非数字年份不进入时间轴。
 const yearCounts: Record<number, number> = {};
@@ -31,15 +64,43 @@ for (const d of entries) {
 }
 const years = [...new Set(entries.map((d) => d.y).filter((y): y is number => typeof y === 'number'))];
 
-// 主分类导览顺序：按文章篇数从多到少排列。
+// 二次分类维度 1：类别（主题），按篇数降序排列。
 const catCounts: Record<string, number> = {};
 for (const d of entries) {
   if (d.c) catCounts[d.c] = (catCounts[d.c] || 0) + 1;
 }
-const categories = ARTICLE_CATEGORIES
+const topicGroups = ARTICLE_CATEGORIES
   .map((cat) => ({ name: cat.name, icon: cat.icon, count: catCounts[cat.name] || 0 }))
   .filter((cat) => cat.count > 0)
   .sort((a, b) => b.count - a.count);
+
+// 二次分类维度 2：来源（固定顺序 GDC → CEDEC → Game AI Pro → 其他）。
+const sourceCounts: Record<string, number> = {};
+for (const d of entries) {
+  sourceCounts[d.sourceGroup] = (sourceCounts[d.sourceGroup] || 0) + 1;
+}
+const sourceGroups = SOURCE_ORDER
+  .map((name) => ({ name, icon: SOURCE_ICONS[name] || '', count: sourceCounts[name] || 0 }))
+  .filter((item) => item.count > 0);
+
+// 二次分类维度 3：厂商（>=3 篇的厂商按篇数降序排列，「其他」始终置底）。
+const companyCounts: Record<string, number> = {};
+for (const d of entries) {
+  companyCounts[d.companyGroup] = (companyCounts[d.companyGroup] || 0) + 1;
+}
+const companyGroups = Object.entries(companyCounts)
+  .filter(([name]) => name !== '其他')
+  .map(([name, count]) => ({ name, icon: '', count }))
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+if (companyCounts['其他']) {
+  companyGroups.push({ name: '其他', icon: '', count: companyCounts['其他'] });
+}
+
+const groupSets = {
+  topic: topicGroups,
+  source: sourceGroups,
+  company: companyGroups,
+};
 ---
 
 <Base contentWidth="1080px">
@@ -50,11 +111,23 @@ const categories = ARTICLE_CATEGORIES
     </header>
 
     <div class="mobile-toggle-wrap">
-      <span class="mobile-total">合计{entries.length}篇</span>
-      <div class="mode-toggle" data-mode="time" role="tablist" aria-label="切换排列方式">
-        <span class="thumb" aria-hidden="true"></span>
-        <button type="button" data-set-mode="time" class="active" role="tab" aria-selected="true">按时间</button>
-        <button type="button" data-set-mode="category" role="tab" aria-selected="false">按分类</button>
+      <div class="mobile-toggle-main">
+        <span class="mobile-total">合计{entries.length}篇</span>
+        <div class="mode-toggle" data-mode="time" role="tablist" aria-label="切换排列方式">
+          <span class="thumb" aria-hidden="true"></span>
+          <button type="button" data-set-mode="time" class="active" role="tab" aria-selected="true">按时间</button>
+          <button type="button" data-set-mode="category" role="tab" aria-selected="false">按分类</button>
+        </div>
+      </div>
+      <div class="sub-toggle-wrap" data-open="false" aria-hidden="true">
+        <div class="sub-toggle-inner">
+          <div class="sub-toggle" data-group="topic" role="tablist" aria-label="选择分类维度">
+            <span class="thumb" aria-hidden="true"></span>
+            <button type="button" data-set-group="topic" class="active" role="tab" aria-selected="true" tabindex="-1">类别</button>
+            <button type="button" data-set-group="source" role="tab" aria-selected="false" tabindex="-1">来源</button>
+            <button type="button" data-set-group="company" role="tab" aria-selected="false" tabindex="-1">厂商</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -66,22 +139,40 @@ const categories = ARTICLE_CATEGORIES
             <button type="button" data-set-mode="time" class="active" role="tab" aria-selected="true">按时间</button>
             <button type="button" data-set-mode="category" role="tab" aria-selected="false">按分类</button>
           </div>
+          <div class="sub-toggle-wrap" data-open="false" aria-hidden="true">
+            <div class="sub-toggle-inner">
+              <div class="sub-toggle" data-group="topic" role="tablist" aria-label="选择分类维度">
+                <span class="thumb" aria-hidden="true"></span>
+                <button type="button" data-set-group="topic" class="active" role="tab" aria-selected="true" tabindex="-1">类别</button>
+                <button type="button" data-set-group="source" role="tab" aria-selected="false" tabindex="-1">来源</button>
+                <button type="button" data-set-group="company" role="tab" aria-selected="false" tabindex="-1">厂商</button>
+              </div>
+            </div>
+          </div>
         </div>
         <div class="rail-scroll">
           <div class="line" id="rail" data-total={entries.length}>
             <div class="tnode total">合计{entries.length}篇</div>
-            {years.map((year) => <a class="tnode" data-year={year} href={`#year-${year}`}><span class="dot"></span>{year}年（{yearCounts[year]}篇）</a>)}
+            {years.map((year) => (
+              <a class="tnode" data-year={year} href={`#year-${year}`} title={`${year}年（${yearCounts[year]}篇）`}>
+                <span class="dot"></span>
+                <span class="tnode-name">{year}年</span>
+                <span class="tnode-count">（{yearCounts[year]}篇）</span>
+              </a>
+            ))}
           </div>
         </div>
       </aside>
       <main id="content">
-        <div class="cards" id="cards" data-categories={JSON.stringify(categories)}>
+        <div class="cards" id="cards" data-groups={JSON.stringify(groupSets)}>
           {entries.map((d, i) => <a
             class="art"
             href={d.href}
             data-slug={d.slug}
             data-year={d.y}
             data-category={d.c}
+            data-source-group={d.sourceGroup}
+            data-company-group={d.companyGroup}
             data-order={i}
             id={typeof d.y === 'number' && (i === 0 || entries[i - 1].y !== d.y) ? `year-${d.y}` : undefined}
           >
@@ -103,14 +194,30 @@ const categories = ARTICLE_CATEGORIES
 <script>
   import { bindScrollSpy } from '../lib/scrollspy';
 
-  interface CatMeta {
+  interface GroupMeta {
     name: string;
     icon: string;
     count: number;
   }
 
   type ArrangeMode = 'time' | 'category';
+  type GroupBy = 'topic' | 'source' | 'company';
+
+  interface GroupSets {
+    topic: GroupMeta[];
+    source: GroupMeta[];
+    company: GroupMeta[];
+  }
+
+  interface RailNode {
+    id: string;
+    name: string;
+    count: number;
+    year?: string;
+  }
+
   const MODE_STORAGE_KEY = 'agd-home-mode';
+  const GROUP_STORAGE_KEY = 'agd-home-group';
 
   let cleanupSpy: (() => void) | undefined;
   let cleanupPage: (() => void) | undefined;
@@ -125,8 +232,10 @@ const categories = ARTICLE_CATEGORIES
     cleanupPage?.();
     cleanupSpy?.();
 
-    const rawCats = cardsEl.getAttribute('data-categories');
-    const categories: CatMeta[] = rawCats ? JSON.parse(rawCats) : [];
+    const rawGroups = cardsEl.getAttribute('data-groups');
+    const groupSets: GroupSets = rawGroups
+      ? JSON.parse(rawGroups)
+      : { topic: [], source: [], company: [] };
     const totalCount = Number(railEl.getAttribute('data-total') || '0');
 
     // 保存初始按年份排序的真实卡片节点列表，FLIP 直接复用原 DOM 节点
@@ -144,19 +253,28 @@ const categories = ARTICLE_CATEGORIES
       }
     }
 
-    const yearNodes = Array.from(cardsByYear.entries()).map(([y, list]) => ({
+    const yearNodes: RailNode[] = Array.from(cardsByYear.entries()).map(([y, list]) => ({
       id: `year-${y}`,
-      label: `${y}年（${list.length}篇）`,
+      name: `${y}年`,
+      count: list.length,
       year: y,
     }));
 
-    const categoryNodes = categories.map((cat, idx) => ({
-      id: `cat-${idx}`,
-      label: `${cat.icon} ${cat.name}（${cat.count}篇）`,
-      year: undefined as string | undefined,
-    }));
+    const buildGroupNodes = (by: GroupBy): RailNode[] =>
+      groupSets[by].map((item, idx) => ({
+        id: `grp-${by}-${idx}`,
+        name: item.icon ? `${item.icon} ${item.name}` : item.name,
+        count: item.count,
+      }));
+
+    const getCardGroupKey = (el: HTMLAnchorElement, by: GroupBy): string => {
+      if (by === 'source') return el.dataset.sourceGroup || '其他';
+      if (by === 'company') return el.dataset.companyGroup || '其他';
+      return el.dataset.category || '';
+    };
 
     let mode: ArrangeMode = 'time';
+    let groupBy: GroupBy = 'topic';
     let activeYear: string | null = null;
     let flipTimer = 0;
     let railSwapTimer = 0;
@@ -199,7 +317,7 @@ const categories = ARTICLE_CATEGORIES
         },
       });
 
-    const syncToggleUi = (nextMode: ArrangeMode) => {
+    const syncToggleUi = (nextMode: ArrangeMode, nextGroup: GroupBy) => {
       document.querySelectorAll<HTMLElement>('.mode-toggle').forEach((wrap) => {
         wrap.dataset.mode = nextMode;
         wrap.querySelectorAll<HTMLButtonElement>('button[data-set-mode]').forEach((btn) => {
@@ -208,9 +326,27 @@ const categories = ARTICLE_CATEGORIES
           btn.setAttribute('aria-selected', String(isActive));
         });
       });
+
+      const isSubOpen = nextMode === 'category';
+      document.querySelectorAll<HTMLElement>('.sub-toggle-wrap').forEach((wrap) => {
+        wrap.dataset.open = String(isSubOpen);
+        wrap.setAttribute('aria-hidden', String(!isSubOpen));
+        wrap.querySelectorAll<HTMLButtonElement>('button[data-set-group]').forEach((btn) => {
+          btn.tabIndex = isSubOpen ? 0 : -1;
+        });
+      });
+
+      document.querySelectorAll<HTMLElement>('.sub-toggle').forEach((wrap) => {
+        wrap.dataset.group = nextGroup;
+        wrap.querySelectorAll<HTMLButtonElement>('button[data-set-group]').forEach((btn) => {
+          const isActive = btn.dataset.setGroup === nextGroup;
+          btn.classList.toggle('active', isActive);
+          btn.setAttribute('aria-selected', String(isActive));
+        });
+      });
     };
 
-    const renderRail = (nodes: { id: string; label: string; year?: string }[], animate: boolean) => {
+    const renderRail = (nodes: RailNode[], animate: boolean) => {
       const paint = () => {
         const frag = document.createDocumentFragment();
         const totalDiv = document.createElement('div');
@@ -222,11 +358,19 @@ const categories = ARTICLE_CATEGORIES
           const a = document.createElement('a');
           a.className = 'tnode';
           a.href = `#${n.id}`;
+          a.title = `${n.name}（${n.count}篇）`;
           if (n.year) a.dataset.year = n.year;
           const dot = document.createElement('span');
           dot.className = 'dot';
+          const nameSpan = document.createElement('span');
+          nameSpan.className = 'tnode-name';
+          nameSpan.textContent = n.name;
+          const countSpan = document.createElement('span');
+          countSpan.className = 'tnode-count';
+          countSpan.textContent = `（${n.count}篇）`;
           a.appendChild(dot);
-          a.appendChild(document.createTextNode(n.label));
+          a.appendChild(nameSpan);
+          a.appendChild(countSpan);
           frag.appendChild(a);
         });
 
@@ -249,7 +393,7 @@ const categories = ARTICLE_CATEGORIES
       }, 130);
     };
 
-    const applyMode = (targetMode: ArrangeMode, withFlip: boolean) => {
+    const applyMode = (targetMode: ArrangeMode, targetGroup: GroupBy, withFlip: boolean) => {
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const animate = Boolean(withFlip && !reduced);
       const vh = window.innerHeight;
@@ -282,14 +426,15 @@ const categories = ARTICLE_CATEGORIES
           frag.appendChild(el);
         }
       } else {
-        categories.forEach((cat, idx) => {
-          const group = timeCards.filter((el) => el.dataset.category === cat.name);
+        const items = groupSets[targetGroup];
+        items.forEach((item, idx) => {
+          const group = timeCards.filter((el) => getCardGroupKey(el, targetGroup) === item.name);
           if (!group.length) return;
           const divider = document.createElement('div');
           divider.className = 'group-divider';
-          divider.id = `cat-${idx}`;
+          divider.id = `grp-${targetGroup}-${idx}`;
           const h2 = document.createElement('h2');
-          h2.textContent = `${cat.icon} ${cat.name}`;
+          h2.textContent = item.icon ? `${item.icon} ${item.name}` : item.name;
           const span = document.createElement('span');
           span.textContent = `${group.length} 篇`;
           divider.appendChild(h2);
@@ -302,7 +447,7 @@ const categories = ARTICLE_CATEGORIES
       cardsEl.innerHTML = '';
       cardsEl.appendChild(frag);
       if (targetMode !== 'time') setActiveYear(null);
-      renderRail(targetMode === 'time' ? yearNodes : categoryNodes, animate);
+      renderRail(targetMode === 'time' ? yearNodes : buildGroupNodes(targetGroup), animate);
 
       // 3. INVERT & PLAY：仅对视口及相邻区域卡片执行硬件加速 FLIP 重排
       if (!animate) return;
@@ -362,41 +507,56 @@ const categories = ARTICLE_CATEGORIES
       }, 740);
     };
 
-    const setMode = (nextMode: ArrangeMode, withFlip: boolean) => {
-      if (nextMode === mode) return;
+    const setArrange = (nextMode: ArrangeMode, nextGroup: GroupBy, withFlip: boolean) => {
+      if (nextMode === mode && nextGroup === groupBy) return;
       mode = nextMode;
-      syncToggleUi(mode);
+      groupBy = nextGroup;
+      syncToggleUi(mode, groupBy);
       try {
         sessionStorage.setItem(MODE_STORAGE_KEY, mode);
+        sessionStorage.setItem(GROUP_STORAGE_KEY, groupBy);
       } catch {
         // ignore
       }
-      applyMode(mode, withFlip);
+      applyMode(mode, groupBy, withFlip);
     };
 
     const onClick = (ev: Event) => {
-      const btn = ev.target instanceof Element ? ev.target.closest<HTMLButtonElement>('button[data-set-mode]') : null;
-      if (!btn) return;
-      const next = btn.dataset.setMode === 'category' ? 'category' : 'time';
-      setMode(next, true);
+      if (!(ev.target instanceof Element)) return;
+      const modeBtn = ev.target.closest<HTMLButtonElement>('button[data-set-mode]');
+      if (modeBtn) {
+        const nextMode: ArrangeMode = modeBtn.dataset.setMode === 'category' ? 'category' : 'time';
+        setArrange(nextMode, groupBy, true);
+        return;
+      }
+      const groupBtn = ev.target.closest<HTMLButtonElement>('button[data-set-group]');
+      if (groupBtn) {
+        const raw = groupBtn.dataset.setGroup;
+        const nextGroup: GroupBy = raw === 'source' || raw === 'company' ? raw : 'topic';
+        setArrange('category', nextGroup, true);
+      }
     };
 
     document.addEventListener('click', onClick);
 
-    // 若用户本会话已切到「按分类」，从文章返回首页时静默保持分类排布
+    // 若用户本会话已切到「按分类」及对应二次维度，从文章返回首页时静默保持排布
     let savedMode: ArrangeMode = 'time';
+    let savedGroup: GroupBy = 'topic';
     try {
       if (sessionStorage.getItem(MODE_STORAGE_KEY) === 'category') savedMode = 'category';
+      const rawGroup = sessionStorage.getItem(GROUP_STORAGE_KEY);
+      if (rawGroup === 'source' || rawGroup === 'company' || rawGroup === 'topic') savedGroup = rawGroup;
     } catch {
       // ignore
     }
 
+    groupBy = savedGroup;
     if (savedMode === 'category') {
       mode = 'category';
-      syncToggleUi('category');
-      applyMode('category', false);
+      syncToggleUi('category', groupBy);
+      applyMode('category', groupBy, false);
     } else {
-      syncToggleUi('time');
+      syncToggleUi('time', groupBy);
       cleanupSpy = bindRailSpy();
     }
 
@@ -439,18 +599,23 @@ const categories = ARTICLE_CATEGORIES
 
   .mobile-toggle-wrap {
     display: none;
+    flex-direction: column;
+    align-items: stretch;
     position: sticky;
     top: 14px;
     z-index: 30;
     max-width: var(--content-width);
     margin: 0 auto 18px;
     padding: 6px 10px 6px 14px;
-    border-radius: var(--r-pill);
+    border-radius: 22px;
     background: var(--toggle-bg);
     backdrop-filter: blur(16px) saturate(145%);
     -webkit-backdrop-filter: blur(16px) saturate(145%);
     border: 1px solid var(--toggle-border);
     box-shadow: var(--shadow-card);
+  }
+  .mobile-toggle-main {
+    display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
@@ -468,14 +633,14 @@ const categories = ARTICLE_CATEGORIES
     --hl-dur: 300ms;
     --hl-ease: cubic-bezier(0.4, 0, 0.2, 1);
     display: grid;
-    grid-template-columns: minmax(194px, 1fr) minmax(0, var(--content-width)) minmax(0, 1fr);
+    grid-template-columns: minmax(208px, 1fr) minmax(0, var(--content-width)) minmax(0, 1fr);
     align-items: start;
   }
   .rail {
     grid-column: 1;
     justify-self: end;
     /* 固定宽度；外层 flex 垂直拆分，顶部切换按钮永远置顶，仅下方导览列表独立滚动 */
-    width: 194px;
+    width: 208px;
     position: sticky;
     top: 40px;
     max-height: calc(100vh - 80px);
@@ -486,7 +651,7 @@ const categories = ARTICLE_CATEGORIES
   }
   .rail-head {
     flex-shrink: 0;
-    padding: 0 28px 14px 14px;
+    padding: 0 18px 14px 14px;
   }
   .rail-scroll {
     flex: 1 1 auto;
@@ -495,7 +660,7 @@ const categories = ARTICLE_CATEGORIES
     overscroll-behavior: contain;
     scrollbar-width: none;
     /* 保留左侧 14px 留白，防止高亮圆点放大与光晕被滚动容器裁切 */
-    padding: 4px 28px 10px 14px;
+    padding: 4px 18px 10px 14px;
   }
   .rail-scroll::-webkit-scrollbar {
     display: none;
@@ -574,6 +739,90 @@ const categories = ARTICLE_CATEGORIES
     flex-shrink: 0;
   }
 
+  /* 「按分类」下的二次分类维度切换（类别 / 来源 / 厂商），仅分类模式平滑展开 */
+  .sub-toggle-wrap {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transform: translateY(-4px);
+    pointer-events: none;
+    transition:
+      grid-template-rows 0.28s var(--ease-out-expo),
+      opacity 0.22s ease,
+      transform 0.28s var(--ease-out-expo);
+  }
+  .sub-toggle-wrap[data-open='true'] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .sub-toggle-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+  .sub-toggle {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 8px;
+    padding: 2px;
+    border-radius: var(--r-pill);
+    background: var(--seg-bg);
+    border: 1px solid var(--seg-border);
+  }
+  .sub-toggle .thumb {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: calc((100% - 4px) / 3);
+    height: calc(100% - 4px);
+    border-radius: var(--r-pill);
+    background: var(--seg-thumb);
+    border: 1px solid var(--seg-thumb-border);
+    transition: transform 0.36s var(--ease-spring);
+    pointer-events: none;
+  }
+  .sub-toggle[data-group='source'] .thumb {
+    transform: translateX(100%);
+  }
+  .sub-toggle[data-group='company'] .thumb {
+    transform: translateX(200%);
+  }
+  .sub-toggle button {
+    position: relative;
+    z-index: 1;
+    border: 0;
+    background: transparent;
+    padding: 3px 4px;
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--rail-idle);
+    cursor: pointer;
+    white-space: nowrap;
+    text-align: center;
+    transition: color 0.2s ease, transform 0.12s ease;
+  }
+  .sub-toggle button:hover {
+    color: var(--ink);
+  }
+  .sub-toggle button:active {
+    transform: scale(0.95);
+  }
+  .sub-toggle button.active {
+    color: var(--primary);
+    text-shadow: 0 0 0.45px currentColor;
+  }
+  .sub-toggle button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: var(--r-pill);
+  }
+  .mobile-toggle-wrap .sub-toggle {
+    margin-top: 8px;
+    margin-bottom: 2px;
+  }
+
   .rail .line {
     position: relative;
     padding-left: 20px;
@@ -588,17 +837,29 @@ const categories = ARTICLE_CATEGORIES
     position: relative;
     display: flex;
     align-items: center;
+    min-width: 0;
+    max-width: 100%;
     height: 38px;
     cursor: pointer;
     color: var(--rail-idle);
     text-shadow: 0 0 0.45px transparent;
-    font-size: 14px;
+    font-size: 13.5px;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     transition:
       color var(--hl-dur) var(--hl-ease),
       text-shadow var(--hl-dur) var(--hl-ease),
       transform var(--hl-dur) var(--hl-ease);
+  }
+  .rail .line :global(.tnode-name) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .rail .line :global(.tnode-count) {
+    flex-shrink: 0;
+    white-space: nowrap;
   }
   .rail .line :global(.tnode .dot) {
     position: absolute;
@@ -855,6 +1116,8 @@ const categories = ARTICLE_CATEGORIES
 
   @media (prefers-reduced-motion: reduce) {
     .mode-toggle .thumb,
+    .sub-toggle-wrap,
+    .sub-toggle .thumb,
     .rail .line,
     .rail .line :global(.tnode),
     .rail .line :global(.tnode .dot),
