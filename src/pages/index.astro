@@ -206,7 +206,6 @@ const groupSets = {
     id: string;
     name: string;
     count: number;
-    year?: string;
   }
 
   const MODE_STORAGE_KEY = 'agd-home-mode';
@@ -235,23 +234,18 @@ const groupSets = {
     const timeCards = Array.from(cardsEl.querySelectorAll<HTMLAnchorElement>('a.art[data-slug]'))
       .sort((a, b) => Number(a.dataset.order || 0) - Number(b.dataset.order || 0));
 
-    // 按年份建立索引表，切换高亮年份时仅更新对应年份的卡片，避免遍历全量卡片
-    const cardsByYear = new Map<string, HTMLAnchorElement[]>();
-    for (const el of timeCards) {
-      const y = el.dataset.year;
-      if (y && /^\d+$/.test(y)) {
-        const list = cardsByYear.get(y);
-        if (list) list.push(el);
-        else cardsByYear.set(y, [el]);
+    const yearNodes: RailNode[] = (() => {
+      const counts = new Map<string, number>();
+      for (const el of timeCards) {
+        const y = el.dataset.year;
+        if (y && /^\d+$/.test(y)) counts.set(y, (counts.get(y) || 0) + 1);
       }
-    }
-
-    const yearNodes: RailNode[] = Array.from(cardsByYear.entries()).map(([y, list]) => ({
-      id: `year-${y}`,
-      name: `${y}年`,
-      count: list.length,
-      year: y,
-    }));
+      return Array.from(counts.entries()).map(([y, count]) => ({
+        id: `year-${y}`,
+        name: `${y}年`,
+        count,
+      }));
+    })();
 
     const buildGroupNodes = (by: GroupBy): RailNode[] =>
       groupSets[by].map((item, idx) => ({
@@ -268,47 +262,8 @@ const groupSets = {
 
     let mode: ArrangeMode = 'time';
     let groupBy: GroupBy = 'topic';
-    let activeYear: string | null = null;
     let flipTimer = 0;
     let railSwapTimer = 0;
-    const railScrollEl = railEl.closest<HTMLElement>('.rail-scroll');
-
-    const setActiveYear = (nextYear: string | null) => {
-      if (nextYear === activeYear) return;
-      if (activeYear) {
-        for (const el of cardsByYear.get(activeYear) ?? []) {
-          el.classList.remove('is-year-active');
-        }
-      }
-      if (nextYear) {
-        for (const el of cardsByYear.get(nextYear) ?? []) {
-          el.classList.add('is-year-active');
-        }
-      }
-      activeYear = nextYear;
-    };
-
-    const keepRailNodeVisible = (node: HTMLAnchorElement | null) => {
-      if (!node || !railScrollEl) return;
-      const top = node.offsetTop;
-      const bottom = top + node.offsetHeight;
-      const viewTop = railScrollEl.scrollTop;
-      const viewBottom = viewTop + railScrollEl.clientHeight;
-      if (top < viewTop + 12) {
-        railScrollEl.scrollTo({ top: Math.max(0, top - 24), behavior: 'smooth' });
-      } else if (bottom > viewBottom - 12) {
-        railScrollEl.scrollTo({ top: bottom - railScrollEl.clientHeight + 24, behavior: 'smooth' });
-      }
-    };
-
-    const bindRailSpy = () =>
-      bindScrollSpy('#rail', 'active', {
-        forceJs: true,
-        onChange: (link) => {
-          keepRailNodeVisible(link);
-          setActiveYear(mode === 'time' ? (link?.dataset.year ?? null) : null);
-        },
-      });
 
     const syncToggleUi = (nextMode: ArrangeMode, nextGroup: GroupBy) => {
       document.querySelectorAll<HTMLElement>('.mode-toggle').forEach((wrap) => {
@@ -352,7 +307,6 @@ const groupSets = {
           a.className = 'tnode';
           a.href = `#${n.id}`;
           a.title = `${n.name}（${n.count}篇）`;
-          if (n.year) a.dataset.year = n.year;
           const dot = document.createElement('span');
           dot.className = 'dot';
           const nameSpan = document.createElement('span');
@@ -370,7 +324,7 @@ const groupSets = {
         railEl.innerHTML = '';
         railEl.appendChild(frag);
         cleanupSpy?.();
-        cleanupSpy = bindRailSpy();
+        cleanupSpy = bindScrollSpy('#rail');
       };
 
       clearTimeout(railSwapTimer);
@@ -439,7 +393,6 @@ const groupSets = {
 
       cardsEl.innerHTML = '';
       cardsEl.appendChild(frag);
-      if (targetMode !== 'time') setActiveYear(null);
       renderRail(targetMode === 'time' ? yearNodes : buildGroupNodes(targetGroup), animate);
 
       // 3. INVERT & PLAY：仅对视口及相邻区域卡片执行硬件加速 FLIP 重排
@@ -494,9 +447,9 @@ const groupSets = {
           el.style.opacity = '';
           el.classList.remove('is-flipping');
         }
-        // FLIP 位移结束后按最终布局坐标复核一次导览轴与卡片年份高亮
+        // FLIP 位移结束后为非原生 scroll-target-group 浏览器复核一次回退高亮
         cleanupSpy?.();
-        cleanupSpy = bindRailSpy();
+        cleanupSpy = bindScrollSpy('#rail');
       }, 740);
     };
 
@@ -550,7 +503,7 @@ const groupSets = {
       applyMode('category', groupBy, false);
     } else {
       syncToggleUi('time', groupBy);
-      cleanupSpy = bindRailSpy();
+      cleanupSpy = bindScrollSpy('#rail');
     }
 
     cleanupPage = () => {
@@ -622,7 +575,7 @@ const groupSets = {
   }
 
   .layout {
-    /* 统一左侧导览高亮与右侧卡片年份徽章的亮起/熄灭节奏 */
+    /* 统一左侧导览高亮的亮起与熄灭节奏 */
     --hl-dur: 300ms;
     --hl-ease: cubic-bezier(0.4, 0, 0.2, 1);
     display: grid;
@@ -820,6 +773,7 @@ const groupSets = {
     position: relative;
     padding-left: 16px;
     border-left: 2px solid var(--rail-line);
+    scroll-target-group: auto;
     transition: opacity 0.18s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .rail .line.swapping {
@@ -872,18 +826,16 @@ const groupSets = {
       background-color var(--hl-dur) var(--hl-ease),
       box-shadow var(--hl-dur) var(--hl-ease);
   }
-  .rail .line :global(.tnode:not(.total):hover) {
+  .rail .line :global(.tnode:where(:not(.total)):hover) {
     transform: translateX(2px);
-  }
-  .rail .line :global(.tnode:not(.total):not(.active):hover) {
     color: var(--ink);
   }
-  .rail .line :global(.tnode:not(.total):not(.active):hover .dot) {
+  .rail .line :global(.tnode:where(:not(.total)):hover .dot) {
     transform: scale(1.22);
     background-color: var(--primary);
   }
   /* 不改 font-weight，改用颜色与微弱 text-shadow 呈现高亮，避免字宽变化引发整栏抖动；
-     亮起与熄灭共用同一 --hl-dur / --hl-ease 曲线，与右侧年份徽章同步呼吸。 */
+     亮起与熄灭共用同一 --hl-dur / --hl-ease 对称曲线。 */
   .rail .line :global(.tnode.active) {
     color: var(--primary);
     text-shadow: 0 0 0.45px currentColor;
@@ -892,6 +844,17 @@ const groupSets = {
     background-color: var(--accent);
     transform: scale(1.35);
     box-shadow: 0 0 0 4px var(--hook-accent-tint);
+  }
+  @supports (scroll-target-group: auto) {
+    .rail .line :global(.tnode:target-current) {
+      color: var(--primary);
+      text-shadow: 0 0 0.45px currentColor;
+    }
+    .rail .line :global(.tnode:target-current .dot) {
+      background-color: var(--accent);
+      transform: scale(1.35);
+      box-shadow: 0 0 0 4px var(--hook-accent-tint);
+    }
   }
   .rail .line :global(.tnode.total) {
     margin-bottom: 4px;
@@ -1032,33 +995,6 @@ const groupSets = {
     overflow: hidden;
     text-overflow: ellipsis;
     flex-shrink: 0;
-    margin-left: -2px;
-    padding-left: 2px;
-  }
-  .art .meta-top :global(.meta-year) {
-    position: relative;
-    display: inline-block;
-    z-index: 0;
-    font-variant-numeric: tabular-nums;
-  }
-  .art .meta-top :global(.meta-year)::after {
-    content: '';
-    position: absolute;
-    left: -2px;
-    right: -2px;
-    bottom: 1px;
-    height: 38%;
-    background: var(--hl-bar);
-    z-index: -1;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity var(--hl-dur) var(--hl-ease), background-color 0.24s ease;
-  }
-  .art.is-year-active .meta-top :global(.meta-year)::after {
-    opacity: 1;
-  }
-  .art.is-year-active:hover .meta-top :global(.meta-year)::after {
-    background: var(--hl-bar-hover);
   }
   .art .head {
     display: flex;
@@ -1117,8 +1053,7 @@ const groupSets = {
     .rail .line,
     .rail .line :global(.tnode),
     .rail .line :global(.tnode .dot),
-    .art,
-    .art .meta-top :global(.meta-year)::after {
+    .art {
       transition: none;
     }
     .art:hover,

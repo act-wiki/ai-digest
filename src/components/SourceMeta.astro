@@ -7,4 +7,4 @@ const rawType = source?.type?.trim();
 const isAuthoritative = Boolean(rawType && AUTHORITATIVE_TYPES.includes(rawType));
 const displayType = isAuthoritative ? rawType : '独立文章';
 ---
-<span class="meta-year">{source?.year ?? '年份不详'}</span> · <span class:list={{ 'title-hl': isAuthoritative }}>{displayType}</span>{source?.company && <> · {source.company}</>}
+{source?.year ?? '年份不详'} · <span class:list={{ 'title-hl': isAuthoritative }}>{displayType}</span>{source?.company && <> · {source.company}</>}
