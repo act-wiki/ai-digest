@@ -13,7 +13,7 @@ const SOURCE_ICONS: Record<string, string> = {
   'Game AI Pro': '📘',
   其他: '📄',
 };
-const GENERIC_COMPANIES = new Set(['其他', '设计者笔记']);
+const GENERIC_COMPANIES = new Set(['其他', '设计者笔记', '旗舰评论']);
 
 const rawEntries = (await getCollection('docs'))
   .filter((e) => e.id !== 'index.mdx' && !e.id.endsWith('/index.mdx'))
@@ -41,18 +41,11 @@ const rawEntries = (await getCollection('docs'))
     return bv - av || a.slug.localeCompare(b.slug);
   });
 
-// 统计有效厂商篇数（泛分类及少于 3 篇的厂商统一归入「其他」）。
-const companyRawCounts: Record<string, number> = {};
-for (const d of rawEntries) {
-  if (d.rawCompany && !GENERIC_COMPANIES.has(d.rawCompany)) {
-    companyRawCounts[d.rawCompany] = (companyRawCounts[d.rawCompany] || 0) + 1;
-  }
-}
-
+// 厂商分组：仅将空值与泛分类归入「其他」，保留全部独立厂商。
 const entries = rawEntries.map((d) => ({
   ...d,
   companyGroup:
-    d.rawCompany && !GENERIC_COMPANIES.has(d.rawCompany) && (companyRawCounts[d.rawCompany] || 0) >= 3
+    d.rawCompany && !GENERIC_COMPANIES.has(d.rawCompany)
       ? d.rawCompany
       : '其他',
 }));
@@ -83,7 +76,7 @@ const sourceGroups = SOURCE_ORDER
   .map((name) => ({ name, icon: SOURCE_ICONS[name] || '', count: sourceCounts[name] || 0 }))
   .filter((item) => item.count > 0);
 
-// 二次分类维度 3：厂商（>=3 篇的厂商按篇数降序排列，「其他」始终置底）。
+// 二次分类维度 3：厂商（全部独立厂商按篇数降序 + 名称升序排列，「其他」始终置底）。
 const companyCounts: Record<string, number> = {};
 for (const d of entries) {
   companyCounts[d.companyGroup] = (companyCounts[d.companyGroup] || 0) + 1;
@@ -91,7 +84,7 @@ for (const d of entries) {
 const companyGroups = Object.entries(companyCounts)
   .filter(([name]) => name !== '其他')
   .map(([name, count]) => ({ name, icon: '', count }))
-  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
 if (companyCounts['其他']) {
   companyGroups.push({ name: '其他', icon: '', count: companyCounts['其他'] });
 }
@@ -157,7 +150,7 @@ const groupSets = {
               <a class="tnode" data-year={year} href={`#year-${year}`} title={`${year}年（${yearCounts[year]}篇）`}>
                 <span class="dot"></span>
                 <span class="tnode-name">{year}年</span>
-                <span class="tnode-count">（{yearCounts[year]}篇）</span>
+                <span class="tnode-count">({yearCounts[year]})</span>
               </a>
             ))}
           </div>
@@ -367,7 +360,7 @@ const groupSets = {
           nameSpan.textContent = n.name;
           const countSpan = document.createElement('span');
           countSpan.className = 'tnode-count';
-          countSpan.textContent = `（${n.count}篇）`;
+          countSpan.textContent = `(${n.count})`;
           a.appendChild(dot);
           a.appendChild(nameSpan);
           a.appendChild(countSpan);
@@ -633,14 +626,14 @@ const groupSets = {
     --hl-dur: 300ms;
     --hl-ease: cubic-bezier(0.4, 0, 0.2, 1);
     display: grid;
-    grid-template-columns: minmax(208px, 1fr) minmax(0, var(--content-width)) minmax(0, 1fr);
+    grid-template-columns: minmax(224px, 1fr) minmax(0, var(--content-width)) minmax(0, 1fr);
     align-items: start;
   }
   .rail {
     grid-column: 1;
     justify-self: end;
     /* 固定宽度；外层 flex 垂直拆分，顶部切换按钮永远置顶，仅下方导览列表独立滚动 */
-    width: 208px;
+    width: 224px;
     position: sticky;
     top: 40px;
     max-height: calc(100vh - 80px);
@@ -651,7 +644,7 @@ const groupSets = {
   }
   .rail-head {
     flex-shrink: 0;
-    padding: 0 18px 14px 14px;
+    padding: 0 14px 14px 14px;
   }
   .rail-scroll {
     flex: 1 1 auto;
@@ -660,7 +653,7 @@ const groupSets = {
     overscroll-behavior: contain;
     scrollbar-width: none;
     /* 保留左侧 14px 留白，防止高亮圆点放大与光晕被滚动容器裁切 */
-    padding: 4px 18px 10px 14px;
+    padding: 4px 14px 10px 14px;
   }
   .rail-scroll::-webkit-scrollbar {
     display: none;
@@ -825,7 +818,7 @@ const groupSets = {
 
   .rail .line {
     position: relative;
-    padding-left: 20px;
+    padding-left: 16px;
     border-left: 2px solid var(--rail-line);
     transition: opacity 0.18s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
   }
@@ -859,11 +852,14 @@ const groupSets = {
   }
   .rail .line :global(.tnode-count) {
     flex-shrink: 0;
+    margin-left: 4px;
+    font-size: 12px;
+    opacity: 0.72;
     white-space: nowrap;
   }
   .rail .line :global(.tnode .dot) {
     position: absolute;
-    left: -25.5px;
+    left: -21.5px;
     width: 9px;
     height: 9px;
     border-radius: 50%;
