@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Outer plate -->
+  <rect x="4" y="4" width="872" height="442" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="34" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">迪士尼动画 12 项基本法则：四大维度表演系统</text>
+  <text x="440" y="54" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">《The Illusion of Life》（1981）· 不只是把动作画准，而是建立遵守物理且有生命力的错觉</text>
+
+  <!-- Top visual diagram strip -->
+  <rect x="28" y="66" width="824" height="102" rx="10" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.2"/>
+
+  <!-- Left visual: Bouncing ball (Arc + Slow In/Out + Squash & Stretch) -->
+  <text x="44" y="85" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">物理法则缩影：弹跳球</text>
+  <line x1="46" y1="154" x2="416" y2="154" stroke="#5d6070" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <!-- Parabolic arc guide -->
+  <path d="M 62 96 Q 140 90 198 148 Q 254 96 330 108 Q 374 115 404 148" fill="none" stroke="#d6d9e6" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <!-- Slow out near top-left (dense circles) -->
+  <circle cx="64" cy="96" r="7.5" fill="#eef2fa" stroke="#252b54" stroke-width="1.3"/>
+  <circle cx="84" cy="97" r="7.5" fill="#eef2fa" stroke="#252b54" stroke-width="1.3"/>
+  <circle cx="110" cy="102" r="7.5" fill="#eef2fa" stroke="#252b54" stroke-width="1.3"/>
+  <!-- Fast fall stretched -->
+  <ellipse cx="162" cy="124" rx="5.5" ry="10.5" transform="rotate(-32 162 124)" fill="#eef2fa" stroke="#252b54" stroke-width="1.4"/>
+  <!-- Impact squashed (volume constant) -->
+  <ellipse cx="198" cy="148" rx="13" ry="5.5" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.8"/>
+  <!-- Rebound stretched -->
+  <ellipse cx="234" cy="124" rx="5.5" ry="10.5" transform="rotate(30 234 124)" fill="#eef2fa" stroke="#252b54" stroke-width="1.4"/>
+  <!-- Second peak slow in/out -->
+  <circle cx="290" cy="108" r="7.5" fill="#eef2fa" stroke="#252b54" stroke-width="1.3"/>
+  <circle cx="314" cy="107" r="7.5" fill="#eef2fa" stroke="#252b54" stroke-width="1.3"/>
+  <circle cx="338" cy="110" r="7.5" fill="#eef2fa" stroke="#252b54" stroke-width="1.3"/>
+
+  <text x="98" y="124" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">缓入缓出（首尾密帧）</text>
+  <text x="198" y="164" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="600" fill="#e44b3c">触地挤压（体积不变）</text>
+  <text x="314" y="94" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#252b54">弧线轨迹（Arc）</text>
+
+  <!-- Vertical divider -->
+  <line x1="442" y1="78" x2="442" y2="156" stroke="#e4dfd5" stroke-width="1.2"/>
+
+  <!-- Right visual: Action phrasing sequence -->
+  <text x="460" y="85" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">一次完整动作的时间串联</text>
+
+  <rect x="460" y="100" width="84" height="40" rx="7" fill="#eef6f2" stroke="#c5ddd2" stroke-width="1.2"/>
+  <text x="502" y="117" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">2. 预备动作</text>
+  <text x="502" y="132" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">屈膝 / 预告</text>
+
+  <line x1="544" y1="120" x2="562" y2="120" stroke="#252b54" stroke-width="1.5" marker-end="url(#arrow-navy)"/>
+
+  <rect x="566" y="100" width="84" height="40" rx="7" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.4"/>
+  <text x="608" y="117" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">主动作爆发</text>
+  <text x="608" y="132" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">节奏与夸张</text>
+
+  <line x1="650" y1="120" x2="668" y2="120" stroke="#252b54" stroke-width="1.5" marker-end="url(#arrow-navy)"/>
+
+  <rect x="672" y="100" width="84" height="40" rx="7" fill="#f5f2eb" stroke="#dfd7c8" stroke-width="1.2"/>
+  <text x="714" y="117" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">5. 跟随重叠</text>
+  <text x="714" y="132" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">松散部阻尼</text>
+
+  <line x1="756" y1="120" x2="774" y2="120" stroke="#252b54" stroke-width="1.5" marker-end="url(#arrow-navy)"/>
+
+  <rect x="778" y="100" width="60" height="40" rx="7" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="808" y="117" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">静止微动</text>
+  <text x="808" y="132" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">呼吸保活</text>
+
+  <text x="650" y="158" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">配合 3. 舞台呈现（聚焦视线）与 8. 次要动作（衬托不抢戏）让动作清晰可信</text>
+
+  <!-- Bottom 4 Pillar Cards -->
+  <!-- Pillar 1: Physics -->
+  <rect x="28" y="182" width="196" height="228" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.4"/>
+  <rect x="28" y="182" width="196" height="42" rx="10" fill="#252b54"/>
+  <rect x="28" y="210" width="196" height="14" fill="#252b54"/>
+  <text x="126" y="200" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#ffffff">一、物理感（4 项）</text>
+  <text x="126" y="217" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#d6d9e6">让动作「像真的」</text>
+
+  <rect x="38" y="232" width="176" height="38" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="48" y="248" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">1. 挤压与拉伸</text>
+  <text x="48" y="264" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">赋予重量弹性，体积不变</text>
+
+  <rect x="38" y="276" width="176" height="38" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="48" y="292" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">6. 缓入缓出</text>
+  <text x="48" y="308" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">首尾多画帧、中段少画帧</text>
+
+  <rect x="38" y="320" width="176" height="38" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="48" y="336" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">7. 弧线运动</text>
+  <text x="48" y="352" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">自然动作走弧，机械走直</text>
+
+  <rect x="38" y="364" width="176" height="38" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="48" y="380" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">9. 时间节奏</text>
+  <text x="48" y="396" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">帧数决定轻重物理与情绪</text>
+
+  <!-- Pillar 2: Process -->
+  <rect x="237" y="182" width="196" height="228" rx="10" fill="#f5f2eb" stroke="#dfd7c8" stroke-width="1.4"/>
+  <rect x="237" y="182" width="196" height="42" rx="10" fill="#5d6070"/>
+  <rect x="237" y="210" width="196" height="14" fill="#5d6070"/>
+  <text x="335" y="200" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#ffffff">二、流程（2 项）</text>
+  <text x="335" y="217" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#eef2fa">怎么把动作画出来</text>
+
+  <rect x="247" y="236" width="176" height="74" rx="6" fill="#ffffff" stroke="#dfd7c8"/>
+  <text x="257" y="254" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">4. 逐帧画 / 关键帧画</text>
+  <text x="257" y="272" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">• 逐帧：流畅动态，易丢比例</text>
+  <text x="257" y="288" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">• 关键帧：构图可控，重戏剧</text>
+  <text x="257" y="303" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">• 3D 仍先摆 pose 再人工把关</text>
+
+  <rect x="247" y="320" width="176" height="78" rx="6" fill="#ffffff" stroke="#dfd7c8"/>
+  <text x="257" y="338" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">5. 跟随与重叠</text>
+  <text x="257" y="356" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">• 跟随：停住后松散部续动</text>
+  <text x="257" y="372" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">• 重叠：身体各部节奏错开</text>
+  <text x="257" y="388" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">• 含 Drag 拖曳与静止微动</text>
+
+  <!-- Pillar 3: Communication -->
+  <rect x="446" y="182" width="196" height="228" rx="10" fill="#eef6f2" stroke="#c5ddd2" stroke-width="1.4"/>
+  <rect x="446" y="182" width="196" height="42" rx="10" fill="#2d7a5e"/>
+  <rect x="446" y="210" width="196" height="14" fill="#2d7a5e"/>
+  <text x="544" y="200" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#ffffff">三、传达（3 项）</text>
+  <text x="544" y="217" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#eef6f2">让观众看对地方</text>
+
+  <rect x="456" y="234" width="176" height="50" rx="6" fill="#ffffff" stroke="#c5ddd2"/>
+  <text x="466" y="252" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">2. 预备动作</text>
+  <text x="466" y="269" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">屈膝挥杆或视线聚焦预告</text>
+
+  <rect x="456" y="292" width="176" height="50" rx="6" fill="#ffffff" stroke="#c5ddd2"/>
+  <text x="466" y="310" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">3. 舞台呈现</text>
+  <text x="466" y="327" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">借站位光影机位聚焦重点</text>
+
+  <rect x="456" y="350" width="176" height="50" rx="6" fill="#ffffff" stroke="#c5ddd2"/>
+  <text x="466" y="368" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">8. 次要动作</text>
+  <text x="466" y="385" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">衬托主动作，绝不可抢戏</text>
+
+  <!-- Pillar 4: Expression -->
+  <rect x="655" y="182" width="197" height="228" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.4"/>
+  <rect x="655" y="182" width="197" height="42" rx="10" fill="#e44b3c"/>
+  <rect x="655" y="210" width="197" height="14" fill="#e44b3c"/>
+  <text x="753" y="200" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#ffffff">四、表现（3 项）</text>
+  <text x="753" y="217" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#fff1ed">夸张、立体与魅力</text>
+
+  <rect x="665" y="234" width="177" height="50" rx="6" fill="#ffffff" stroke="#f2c6be"/>
+  <text x="675" y="252" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">10. 夸张</text>
+  <text x="675" y="269" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">忠于现实且更狂野，忌失衡</text>
+
+  <rect x="665" y="292" width="177" height="50" rx="6" fill="#ffffff" stroke="#f2c6be"/>
+  <text x="675" y="310" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">11. 扎实的造型</text>
+  <text x="675" y="327" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">三维体积平衡，忌左右镜像</text>
+
+  <rect x="665" y="350" width="177" height="50" rx="6" fill="#ffffff" stroke="#f2c6be"/>
+  <text x="675" y="368" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">12. 吸引力</text>
+  <text x="675" y="385" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">真实有趣的气场，反派亦可</text>
+  <!-- Site Footer -->
+  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

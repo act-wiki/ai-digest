@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《智能的幻觉》：经营游戏 AI 聪明感的三大心理基石与六大杠杆</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">游戏 AI 不是比谁的底层更像通用智能，而是主动管理预期与表演词汇，让玩家乐于脑补角色「真的活着」</text>
+
+    <!-- Top Strip: 3 Scientific Pillars -->
+    <rect x="30" y="76" width="262" height="60" rx="9" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="44" y="97" font-size="11.5" font-weight="700" fill="#252b54">基石 1 · 玩家渴望相信</text>
+    <text x="44" y="119" font-size="10.5" fill="#5d6070">不犯低级穿帮错误，玩家极其宽容</text>
+
+    <rect x="309" y="76" width="262" height="60" rx="9" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="323" y="97" font-size="11.5" font-weight="700" fill="#2e6b52">基石 2 · 大脑天生拟人化</text>
+    <text x="323" y="119" font-size="10.5" fill="#5d6070">默认拿人类动机去解释人形角色行为</text>
+
+    <rect x="588" y="76" width="262" height="60" rx="9" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="602" y="97" font-size="11.5" font-weight="700" fill="#e44b3c">基石 3 · 预期改写神经体验</text>
+    <text x="602" y="119" font-size="10.5" fill="#5d6070">同酒标 $45 vs $5 脑扫描愉悦度不同</text>
+
+    <!-- 2x3 Grid: 6 Concrete Levers -->
+    <!-- Row 1 -->
+    <rect x="30" y="152" width="262" height="126" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="152" width="262" height="26" rx="10" fill="#252b54"/>
+    <rect x="30" y="166" width="262" height="12" fill="#252b54"/>
+    <text x="44" y="170" font-size="11.5" font-weight="700" fill="#ffffff">1. 谨慎管理预期与加载提示</text>
+    <text x="44" y="198" font-size="10.5" fill="#252b54">• 正例：Radiant AI / AI Director</text>
+    <text x="44" y="218" font-size="10.5" fill="#252b54">• 加载小贴士点破 AI 决策考量</text>
+    <text x="44" y="238" font-size="10.5" fill="#e44b3c">• 反例：Liquid AI 糟糕比喻遭群嘲</text>
+    <text x="44" y="262" font-size="10" fill="#5d6070">前提：真有亮点再宣传，绝不虚吹</text>
+
+    <rect x="309" y="152" width="262" height="126" rx="10" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="309" y="152" width="262" height="26" rx="10" fill="#e44b3c"/>
+    <rect x="309" y="166" width="262" height="12" fill="#e44b3c"/>
+    <text x="323" y="170" font-size="11.5" font-weight="700" fill="#ffffff">2. 扩充 AI 表演「词汇量」</text>
+    <text x="323" y="198" font-size="10.5" fill="#252b54">• <tspan font-weight="700">头部注视</tspan>：花 1s 打量两敌+回头防备</text>
+    <text x="323" y="218" font-size="10.5" fill="#252b54">• <tspan font-weight="700">动作速度</tspan>：快=焦躁，慢=从容掌控</text>
+    <text x="323" y="238" font-size="10.5" fill="#252b54">• <tspan font-weight="700">留白+对话</tspan>：挑眉任脑补、小队问答</text>
+    <text x="323" y="262" font-size="10" fill="#e44b3c">把瞬时内部算分演成可见心智活动</text>
+
+    <rect x="588" y="152" width="262" height="126" rx="10" fill="#ffffff" stroke="#c8dfd3" stroke-width="1.2"/>
+    <rect x="588" y="152" width="262" height="26" rx="10" fill="#2e6b52"/>
+    <rect x="588" y="166" width="262" height="12" fill="#2e6b52"/>
+    <text x="602" y="170" font-size="11.5" font-weight="700" fill="#ffffff">3. 告别机械移动与死追</text>
+    <text x="602" y="198" font-size="10.5" fill="#252b54">• 宁容轻微穿模，拒硬撞生硬急停</text>
+    <text x="602" y="218" font-size="10.5" fill="#252b54">• 严守 0.2s/0.4s+ 人类反应延迟</text>
+    <text x="602" y="238" font-size="10.5" fill="#252b54">• 拒终结者死追：会停顿犹豫与暂退</text>
+    <text x="602" y="262" font-size="10" fill="#2e6b52">借鉴《吃豆人》波次攻退节奏</text>
+
+    <!-- Row 2 -->
+    <rect x="30" y="294" width="262" height="126" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="294" width="262" height="26" rx="10" fill="#252b54"/>
+    <rect x="30" y="308" width="262" height="12" fill="#252b54"/>
+    <text x="44" y="312" font-size="11.5" font-weight="700" fill="#ffffff">4. 赋予「不围着玩家转的动机」</text>
+    <text x="44" y="340" font-size="10.5" fill="#252b54">• 杜绝原地罚站干等玩家触发</text>
+    <text x="44" y="360" font-size="10.5" fill="#252b54">• 给 NPC 当下日程与背景理由</text>
+    <text x="44" y="380" font-size="10.5" fill="#5d6070">• 让玩家相信世界本身在独立运转</text>
+    <text x="44" y="404" font-size="10" fill="#252b54">哪怕极简日常互动也能倍增鲜活感</text>
+
+    <rect x="309" y="294" width="262" height="126" rx="10" fill="#ffffff" stroke="#c8dfd3" stroke-width="1.2"/>
+    <rect x="309" y="294" width="262" height="26" rx="10" fill="#2e6b52"/>
+    <rect x="309" y="308" width="262" height="12" fill="#2e6b52"/>
+    <text x="323" y="312" font-size="11.5" font-weight="700" fill="#ffffff">5. 立住鲜明人格保护壳</text>
+    <text x="323" y="340" font-size="10.5" fill="#252b54">• 强人格暗示深厚经历与内在深度</text>
+    <text x="323" y="360" font-size="10.5" fill="#2e6b52">• 隐藏红利：天然遮盖 AI 逻辑瑕疵</text>
+    <text x="323" y="380" font-size="10.5" fill="#5d6070">• 怪异举动会被宽容归因于「性格」</text>
+    <text x="323" y="404" font-size="10" fill="#2e6b52">而非直接被玩家判定为「AI 写崩了」</text>
+
+    <rect x="588" y="294" width="262" height="126" rx="10" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="588" y="294" width="262" height="26" rx="10" fill="#e44b3c"/>
+    <rect x="588" y="308" width="262" height="12" fill="#e44b3c"/>
+    <text x="602" y="312" font-size="11.5" font-weight="700" fill="#ffffff">6. 按需直演情绪，拒「方法派」</text>
+    <text x="602" y="340" font-size="10.5" fill="#252b54">• 别沉迷底层仿真喜怒哀乐数值</text>
+    <text x="602" y="360" font-size="10.5" fill="#252b54">• 玩家只看外在表现，不看内存状态</text>
+    <text x="602" y="380" font-size="10.5" fill="#e44b3c">• 陷入绝境就直接演出求生恐惧</text>
+    <text x="602" y="404" font-size="10" fill="#5d6070">情境触发 → 动画台词直给情感冲击</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

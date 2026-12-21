@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《看门狗 2》电影化玩法：全动捕姿态匹配 × 群体轨道 × 台词 PONR</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">化解「近景全动捕」与「玩家随时打断骇入」的尖锐冲突，在可控拍摄量内造出无缝互动电影体验</text>
+
+    <!-- 2x2 Architecture Grid -->
+    <!-- Card 1: Pose Matching & Base Poses -->
+    <rect x="30" y="78" width="404" height="166" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="78" width="404" height="28" rx="11" fill="#252b54"/>
+    <rect x="30" y="94" width="404" height="12" fill="#252b54"/>
+    <text x="46" y="97" font-size="12" font-weight="700" fill="#ffffff">1. 全动捕无缝分支：分段切点 + 有机基础姿态</text>
+
+    <rect x="46" y="116" width="372" height="34" rx="6" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="232" y="137" font-size="10.5" font-weight="700" fill="#252b54" text-anchor="middle">移动 → [有机 Base Pose] → 动作 → [Base Pose] → 离开</text>
+
+    <text x="46" y="169" font-size="10.5" fill="#252b54">• <tspan font-weight="700">借人类延迟藏切点</tspan>：把动作切成 0.5~2s 短段，打断推至下段起播</text>
+    <text x="46" y="189" font-size="10.5" fill="#252b54">• <tspan font-weight="700">有机基础姿态</tspan>：伸手拿遥控器等自然姿势，告别僵硬站姿</text>
+    <text x="46" y="209" font-size="10.5" fill="#2e6b52">• <tspan font-weight="700">长待机破局</tspan>：下半身稳脚防滑步 + 夸张上身挥臂藏混合接缝</text>
+    <text x="46" y="229" font-size="10" fill="#5d6070">（0.5s 常规 / 1~2s 分心延迟窗口，靠设备声光先给玩家即时确认）</text>
+
+    <!-- Card 2: Escalation & Statefulness Control -->
+    <rect x="446" y="78" width="404" height="166" rx="11" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="446" y="78" width="404" height="28" rx="11" fill="#e44b3c"/>
+    <rect x="446" y="94" width="404" height="12" fill="#e44b3c"/>
+    <text x="462" y="97" font-size="12" font-weight="700" fill="#ffffff">2. 压缩动捕量：情绪单向阶梯 + 道具防分叉三招</text>
+
+    <rect x="462" y="116" width="372" height="34" rx="6" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="648" y="137" font-size="10.5" font-weight="700" fill="#e44b3c" text-anchor="middle">单向情绪阶梯：调查（1）→ 愤怒升级（2）→ 崩溃高潮（3）</text>
+
+    <text x="462" y="169" font-size="10.5" fill="#252b54">• <tspan font-weight="700">条条大路通罗马</tspan>：一支摘耳机，其余分支也顺势摘下立刻收拢</text>
+    <text x="462" y="189" font-size="10.5" fill="#252b54">• <tspan font-weight="700">兔子快闪</tspan>：拿按放遥控器压进 &lt;1s 不可打断微动作，零分叉</text>
+    <text x="462" y="209" font-size="10.5" fill="#252b54">• <tspan font-weight="700">充耳不闻</tspan>：叙事合理忽略次要刺激（不反应就无需补拍动捕）</text>
+    <text x="462" y="229" font-size="10" fill="#5d6070">• 结局 Outro 一律不可打断，释放姿态匹配与状态约束</text>
+
+    <!-- Card 3: Group Behavior Coordination -->
+    <rect x="30" y="258" width="404" height="166" rx="11" fill="#ffffff" stroke="#c8dfd3" stroke-width="1.2"/>
+    <rect x="30" y="258" width="404" height="28" rx="11" fill="#2e6b52"/>
+    <rect x="30" y="274" width="404" height="12" fill="#2e6b52"/>
+    <text x="46" y="277" font-size="12" font-weight="700" fill="#ffffff">3. 双层群体行为协同（自顶向下严控同步）</text>
+
+    <text x="46" y="306" font-size="10.5" fill="#252b54">• <tspan font-weight="700">策略层（Strategy）</tspan>：抽象行为块按黑板前提自动挑特化版</text>
+    <text x="46" y="326" font-size="10.5" fill="#252b54">• <tspan font-weight="700">行为轨道（Track）</tspan>：类 Petri 网跨轨 OnStart/OnEnd 延时同步</text>
+    <text x="46" y="346" font-size="10.5" fill="#252b54">• <tspan font-weight="700">容器动作（Container）</tspan>：接管被打断动作（即停/延时/等同步）</text>
+    <rect x="46" y="362" width="372" height="48" rx="7" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="58" y="381" font-size="10" font-weight="700" fill="#2e6b52">案例《Bad Publicity》卡帧同步：警察破门需 30 帧</text>
+    <text x="58" y="398" font-size="10" fill="#252b54">主播先保持原动作 30 帧，结局跳过前 30 帧 → 精确衔接双人戴铐</text>
+
+    <!-- Card 4: Branch-Resilient Dialog PONR -->
+    <rect x="446" y="258" width="404" height="166" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="446" y="258" width="404" height="28" rx="11" fill="#252b54"/>
+    <rect x="446" y="274" width="404" height="12" fill="#252b54"/>
+    <text x="462" y="277" font-size="12" font-weight="700" fill="#ffffff">4. 可打断台词叙事：1.5 秒「不归点（PONR）」</text>
+
+    <!-- PONR Timeline Bar -->
+    <rect x="462" y="298" width="150" height="32" rx="5" fill="#fff1ed" stroke="#e44b3c"/>
+    <text x="537" y="318" font-size="10" font-weight="700" fill="#e44b3c" text-anchor="middle">核心剧情前置（≤1.5s）</text>
+    <line x1="616" y1="292" x2="616" y2="336" stroke="#252b54" stroke-width="2" stroke-dasharray="3 2"/>
+    <rect x="620" y="298" width="214" height="32" rx="5" fill="#f5f2eb" stroke="#d6d9e6"/>
+    <text x="727" y="318" font-size="10" fill="#5d6070" text-anchor="middle">PONR 后：补充润色台词（可跳过）</text>
+
+    <text x="462" y="356" font-size="10.5" fill="#252b54">• <tspan font-weight="700">PONR 前打断</tspan>：玩家没听全 → 回来安全重播整段不显僵硬</text>
+    <text x="462" y="376" font-size="10.5" fill="#252b54">• <tspan font-weight="700">PONR 后打断</tspan>：重点已送达 → 直接跳过剩余润色不漏剧情</text>
+    <text x="462" y="396" font-size="10.5" fill="#2e6b52">• <tspan font-weight="700">衔接句回归</tspan>：配姿态匹配「刚才说到哪了…」平滑接回对话</text>
+    <text x="462" y="414" font-size="10" fill="#5d6070">迫使编剧把关键信息前置，彻底消灭复读机感与剧情断层</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

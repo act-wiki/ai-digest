@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《迈尔斯·莫拉莱斯》开场 30 分钟：叙事与设计双轨咬合蓝图</text>
+  <text x="32" y="58" font-size="12" fill="#5d6070">编剧与关卡设计从立项首日并行协作，把「角色确立」与「新能力教学」合为同一段体验</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Left Track Labels -->
+  <rect x="32" y="88" width="96" height="86" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.3"/>
+  <text x="80" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="#e44b3c">叙事轨道</text>
+  <text x="80" y="142" text-anchor="middle" font-size="11" fill="#5d6070">情感目标与</text>
+  <text x="80" y="157" text-anchor="middle" font-size="11" fill="#5d6070">角色确立</text>
+
+  <rect x="32" y="200" width="96" height="86" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.3"/>
+  <text x="80" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="#252b54">设计轨道</text>
+  <text x="80" y="254" text-anchor="middle" font-size="11" fill="#5d6070">玩法目标与</text>
+  <text x="80" y="269" text-anchor="middle" font-size="11" fill="#5d6070">机制验证</text>
+
+  <!-- Stage 1 (x=144..304) -->
+  <rect x="144" y="88" width="160" height="86" rx="10" fill="#ffffff" stroke="#f2c6be" stroke-width="1.3"/>
+  <text x="156" y="109" font-size="11" font-weight="700" fill="#e44b3c">阶段 1 · 先成为迈尔斯</text>
+  <text x="156" y="130" font-size="12" font-weight="700" fill="#252b54">日常、家庭与社区</text>
+  <text x="156" y="148" font-size="11" fill="#5d6070">呈现哈莱姆社区氛围</text>
+  <text x="156" y="164" font-size="11" fill="#5d6070">建立普通人身份起点</text>
+
+  <rect x="144" y="200" width="160" height="86" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
+  <text x="156" y="221" font-size="11" font-weight="700" fill="#252b54">建立第一印象窗口</text>
+  <text x="156" y="242" font-size="12" font-weight="700" fill="#252b54">低门槛互动铺垫</text>
+  <text x="156" y="260" font-size="11" fill="#5d6070">避免一开场就堆满教学</text>
+  <text x="156" y="276" font-size="11" fill="#5d6070">为身份转变留出空间</text>
+
+  <!-- Vertical interlock 1 -->
+  <line x1="224" y1="176" x2="224" y2="198" stroke="#e44b3c" stroke-width="1.6" stroke-dasharray="3,2"/>
+
+  <!-- Stage 2 (x=324..484) -->
+  <rect x="324" y="88" width="160" height="86" rx="10" fill="#ffffff" stroke="#f2c6be" stroke-width="1.3"/>
+  <text x="336" y="109" font-size="11" font-weight="700" fill="#e44b3c">阶段 2 · 成为蜘蛛侠</text>
+  <text x="336" y="130" font-size="12" font-weight="700" fill="#252b54">同伴甘克自然互动</text>
+  <text x="336" y="148" font-size="11" fill="#5d6070">借人物对话包装指引</text>
+  <text x="336" y="164" font-size="11" fill="#5d6070">替代干巴巴的指令灌输</text>
+
+  <rect x="324" y="200" width="160" height="86" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
+  <text x="336" y="221" font-size="11" font-weight="700" fill="#252b54">小步递进上手</text>
+  <text x="336" y="242" font-size="12" font-weight="700" fill="#252b54">摆荡移动 → 基础战斗</text>
+  <text x="336" y="260" font-size="11" fill="#5d6070">先稳固核心操作手感</text>
+  <text x="336" y="276" font-size="11" fill="#5d6070">再逐步引入新能力层</text>
+
+  <line x1="404" y1="176" x2="404" y2="198" stroke="#e44b3c" stroke-width="1.6" stroke-dasharray="3,2"/>
+
+  <!-- Stage 3 (x=504..664) -->
+  <rect x="504" y="88" width="160" height="86" rx="10" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.5"/>
+  <text x="516" y="109" font-size="11" font-weight="700" fill="#e44b3c">阶段 3 · 剧情即解锁</text>
+  <text x="516" y="130" font-size="12" font-weight="700" fill="#252b54">圣诞夜能量事故</text>
+  <text x="516" y="148" font-size="11" fill="#5d6070">角色成长与剧情高潮</text>
+  <text x="516" y="164" font-size="11" fill="#252b54" font-weight="700">驱动独有能力自然登场</text>
+
+  <rect x="504" y="200" width="160" height="86" rx="10" fill="#eef2fa" stroke="#252b54" stroke-width="1.5"/>
+  <text x="516" y="221" font-size="11" font-weight="700" fill="#252b54">机制区分于彼得</text>
+  <text x="516" y="242" font-size="12" font-weight="700" fill="#252b54">逐级解锁「毒液」能力</text>
+  <text x="516" y="260" font-size="11" fill="#5d6070">毒液拳/震击/冲刺/跳跃</text>
+  <text x="516" y="276" font-size="11" fill="#5d6070">每项配明确验证场景</text>
+
+  <line x1="584" y1="176" x2="584" y2="198" stroke="#e44b3c" stroke-width="2"/>
+
+  <!-- Stage 4 (x=684..848) -->
+  <rect x="684" y="88" width="164" height="86" rx="10" fill="#ffffff" stroke="#f2c6be" stroke-width="1.3"/>
+  <text x="696" y="109" font-size="11" font-weight="700" fill="#e44b3c">阶段 4 · 身份确立</text>
+  <text x="696" y="130" font-size="12" font-weight="700" fill="#252b54">完成开场情感弧线</text>
+  <text x="696" y="148" font-size="11" fill="#5d6070">玩家认同新主角定位</text>
+  <text x="696" y="164" font-size="11" fill="#5d6070">不是彼得的换皮续作</text>
+
+  <rect x="684" y="200" width="164" height="86" rx="10" fill="#eef6f2" stroke="#b7d9c8" stroke-width="1.4"/>
+  <text x="696" y="221" font-size="11" font-weight="700" fill="#252b54">综合「考卷」验收</text>
+  <text x="696" y="242" font-size="12" font-weight="700" fill="#252b54">对战犀牛人（Rhino）</text>
+  <text x="696" y="260" font-size="11" fill="#5d6070">融合摆荡、战斗与毒液</text>
+  <text x="696" y="276" font-size="11" fill="#252b54" font-weight="700">确保学了就用、用即会</text>
+
+  <line x1="766" y1="176" x2="766" y2="198" stroke="#e44b3c" stroke-width="1.6" stroke-dasharray="3,2"/>
+
+  <!-- Horizontal Progression Arrows -->
+  <line x1="304" y1="131" x2="321" y2="131" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arr-a)"/>
+  <line x1="484" y1="131" x2="501" y2="131" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arr-a)"/>
+  <line x1="664" y1="131" x2="681" y2="131" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arr-a)"/>
+
+  <line x1="304" y1="243" x2="321" y2="243" stroke="#252b54" stroke-width="1.6" marker-end="url(#arr-p)"/>
+  <line x1="484" y1="243" x2="501" y2="243" stroke="#252b54" stroke-width="1.6" marker-end="url(#arr-p)"/>
+  <line x1="664" y1="243" x2="681" y2="243" stroke="#252b54" stroke-width="1.6" marker-end="url(#arr-p)"/>
+
+  <!-- Staggered Pacing Strip -->
+  <rect x="32" y="302" width="816" height="44" rx="9" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.2"/>
+  <text x="48" y="329" font-size="12" font-weight="700" fill="#252b54">教学与演出错峰：</text>
+  <rect x="166" y="312" width="110" height="24" rx="5" fill="#eef2fa" stroke="#d6d9e6"/>
+  <text x="221" y="328" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">操作提示</text>
+  <text x="291" y="328" text-anchor="middle" font-size="12" fill="#5d6070">⇄</text>
+  <rect x="306" y="312" width="110" height="24" rx="5" fill="#fff1ed" stroke="#f2c6be"/>
+  <text x="361" y="328" text-anchor="middle" font-size="11" font-weight="700" fill="#e44b3c">角色对白</text>
+  <text x="431" y="328" text-anchor="middle" font-size="12" fill="#5d6070">⇄</text>
+  <rect x="446" y="312" width="110" height="24" rx="5" fill="#eef6f2" stroke="#b7d9c8"/>
+  <text x="501" y="328" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">演出镜头</text>
+  <text x="574" y="329" font-size="11.5" fill="#5d6070">交替出现，控制信息密度、防止引导过载</text>
+
+  <!-- Reusable Roadmap Footer -->
+  <rect x="32" y="358" width="816" height="40" rx="9" fill="#252b54"/>
+  <text x="440" y="383" text-anchor="middle" font-size="12" font-weight="700" fill="#fcfbf8">可复用协作路线：早期原型验证  →  叙事-设计节拍表对齐  →  综合关卡共同验收  →  上线后复盘迭代</text>
+  <!-- Site Footer -->
+  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

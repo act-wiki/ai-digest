@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="442" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="40" font-size="18" font-weight="700" fill="#252b54">战斗动画的身体原理：地面支撑、运动连锁与姿态转速</text>
+    <text x="32" y="61" font-size="12" fill="#5d6070">力量感并非「把拳脚调快」，而是来自「地面支撑 → 根部依次制动 → 末端爆发」与「收拢加速 → 伸展打击」</text>
+
+    <!-- Left Panel: Kinetic Chain & Ground Support -->
+    <rect x="30" y="78" width="528" height="324" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="78" width="528" height="32" rx="12" fill="#252b54"/>
+    <rect x="30" y="98" width="528" height="12" fill="#252b54"/>
+    <text x="46" y="99" font-size="12.5" font-weight="700" fill="#ffffff">运动连锁（踏步右直拳）：前一部位减速固定，为后一部位加速创造条件</text>
+
+    <!-- 5-Stage Sequential Chain -->
+    <rect x="46" y="126" width="86" height="62" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="89" y="147" font-size="12" font-weight="700" fill="#252b54" text-anchor="middle">1. 前脚落地</text>
+    <text x="89" y="165" font-size="10.5" fill="#5d6070" text-anchor="middle">建立地面支撑</text>
+    <text x="89" y="180" font-size="10" fill="#252b54" text-anchor="middle">（稳定根基）</text>
+
+    <line x1="134" y1="157" x2="146" y2="157" stroke="#252b54" stroke-width="1.6" marker-end="url(#arrow-navy)"/>
+
+    <rect x="150" y="126" width="84" height="62" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="192" y="147" font-size="12" font-weight="700" fill="#252b54" text-anchor="middle">2. 膝部固定</text>
+    <text x="192" y="165" font-size="10.5" fill="#5d6070" text-anchor="middle">不可松散</text>
+    <text x="192" y="180" font-size="10" fill="#252b54" text-anchor="middle">支撑向上贯穿</text>
+
+    <line x1="236" y1="157" x2="248" y2="157" stroke="#252b54" stroke-width="1.6" marker-end="url(#arrow-navy)"/>
+
+    <rect x="252" y="126" width="84" height="62" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="294" y="147" font-size="12" font-weight="700" fill="#252b54" text-anchor="middle">3. 腰部扭转</text>
+    <text x="294" y="165" font-size="10.5" fill="#5d6070" text-anchor="middle">反向预备贴近</text>
+    <text x="294" y="180" font-size="10" fill="#252b54" text-anchor="middle">发力后制动</text>
+
+    <line x1="338" y1="157" x2="350" y2="157" stroke="#252b54" stroke-width="1.6" marker-end="url(#arrow-navy)"/>
+
+    <rect x="354" y="126" width="84" height="62" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="396" y="147" font-size="12" font-weight="700" fill="#252b54" text-anchor="middle">4. 胸肩传导</text>
+    <text x="396" y="165" font-size="10.5" fill="#5d6070" text-anchor="middle">左手反向回收</text>
+    <text x="396" y="180" font-size="10" fill="#252b54" text-anchor="middle">配合作用反作用</text>
+
+    <line x1="440" y1="157" x2="452" y2="157" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+    <rect x="456" y="126" width="86" height="62" rx="8" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.4"/>
+    <text x="499" y="147" font-size="12" font-weight="700" fill="#e44b3c" text-anchor="middle">5. 拳头爆发</text>
+    <text x="499" y="165" font-size="10.5" fill="#252b54" text-anchor="middle">末端最高速</text>
+    <text x="499" y="180" font-size="10" fill="#e44b3c" font-weight="700" text-anchor="middle">可信打击感</text>
+
+    <!-- Staggered Velocity Waves Schematic -->
+    <rect x="46" y="200" width="496" height="108" rx="8" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="60" y="220" font-size="11.5" font-weight="700" fill="#252b54">各段峰值错峰传递（无需同时启动、同时最快、同时结束）</text>
+
+    <!-- Baseline -->
+    <line x1="64" y1="292" x2="522" y2="292" stroke="#5d6070" stroke-width="1"/>
+    <text x="524" y="295" font-size="10" fill="#5d6070">时间</text>
+
+    <!-- Wave 1: Knee/Hip -->
+    <path d="M 76 292 Q 130 238, 184 292" fill="none" stroke="#5d6070" stroke-width="2"/>
+    <text x="130" y="242" font-size="10.5" fill="#5d6070" text-anchor="middle">膝·腰先达峰后制动</text>
+
+    <!-- Wave 2: Chest/Shoulder -->
+    <path d="M 176 292 Q 254 232, 332 292" fill="none" stroke="#252b54" stroke-width="2.2"/>
+    <text x="266" y="236" font-size="10.5" font-weight="700" fill="#252b54" text-anchor="middle">胸·肩承接加速</text>
+
+    <!-- Wave 3: Fist -->
+    <path d="M 294 292 Q 396 220, 488 292" fill="none" stroke="#e44b3c" stroke-width="2.8"/>
+    <text x="424" y="230" font-size="11" font-weight="700" fill="#e44b3c" text-anchor="middle">拳头末端爆发</text>
+
+    <!-- Counter-Example Bar -->
+    <rect x="46" y="320" width="496" height="68" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="60" y="340" font-size="12" font-weight="700" fill="#e44b3c">常见失真反例与排查方向</text>
+    <text x="60" y="359" font-size="11" fill="#252b54">• 全身一起猛动 / 只拉快拳头 → 抹掉分段顺序、缺少支撑与反作用 → 动作像在空中滑过</text>
+    <text x="60" y="376" font-size="11" fill="#5d6070">• 蓄力停太久 ≠ 更有力：预备动作要贴近发力时刻，且须检查 C 形(强硬) / S 形(柔软)整体意图</text>
+
+    <!-- Right Panel: Spinning Kick & Air Constraints -->
+    <rect x="574" y="78" width="276" height="324" rx="12" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="574" y="78" width="276" height="32" rx="12" fill="#e44b3c"/>
+    <rect x="574" y="98" width="276" height="12" fill="#e44b3c"/>
+    <text x="590" y="99" font-size="12.5" font-weight="700" fill="#ffffff">回旋踢：靠姿态变化支撑转速</text>
+
+    <!-- Step A: Tuck in -->
+    <rect x="590" y="124" width="244" height="92" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="602" y="144" font-size="12" font-weight="700" fill="#252b54">① 起转：屈膝收拢靠近旋转轴</text>
+    <!-- Small schematic: narrow orbit -->
+    <line x1="636" y1="154" x2="636" y2="208" stroke="#5d6070" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <ellipse cx="636" cy="182" rx="18" ry="8" fill="none" stroke="#e44b3c" stroke-width="2"/>
+    <circle cx="654" cy="182" r="4" fill="#e44b3c"/>
+    <text x="676" y="168" font-size="11" fill="#252b54">脚跟收近身体</text>
+    <text x="676" y="186" font-size="11" font-weight="700" fill="#e44b3c">→ 转动快速加速</text>
+    <text x="676" y="203" font-size="10.5" fill="#5d6070">（如滑冰者收拢双臂）</text>
+
+    <line x1="712" y1="216" x2="712" y2="234" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+    <!-- Step B: Extend on Strike -->
+    <rect x="590" y="240" width="244" height="86" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="602" y="260" font-size="12" font-weight="700" fill="#252b54">② 打击前：腿部伸展开</text>
+    <!-- Small schematic: wide orbit -->
+    <line x1="636" y1="270" x2="636" y2="318" stroke="#5d6070" stroke-width="1.2" stroke-dasharray="3,2"/>
+    <ellipse cx="636" cy="294" rx="34" ry="11" fill="none" stroke="#252b54" stroke-width="2"/>
+    <circle cx="670" cy="294" r="4.5" fill="#e44b3c"/>
+    <text x="684" y="284" font-size="11" fill="#252b54">快速转动与打击距离</text>
+    <text x="684" y="302" font-size="11" font-weight="700" fill="#252b54">同时在视觉上成立</text>
+    <text x="684" y="318" font-size="10.5" fill="#5d6070">（非整段硬拉倍速）</text>
+
+    <!-- Bottom Air & Stylization Note -->
+    <rect x="590" y="336" width="244" height="52" rx="8" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="602" y="355" font-size="11" font-weight="700" fill="#252b54">空中约束 &amp; 风格边界</text>
+    <text x="602" y="373" font-size="10.5" fill="#5d6070">空中无地面支撑须上下身配合；合理原理</text>
+    <text x="602" y="385" font-size="10.5" fill="#5d6070">用于诊断，也允许为角色个性刻意偏离</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

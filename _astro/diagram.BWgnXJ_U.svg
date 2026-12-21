@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2a7a59"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《最后生还者》艾莉跟随选点：三组导航射线与移动稳态控制</text>
+  <text x="32" y="58" font-size="12" fill="#5d6070">好跟随不是盲目贴近坐标，而是先排除「跨墙、面壁、隔门框」候选点，让两人像在共同探索</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Left Spatial Floorplan Container -->
+  <rect x="32" y="82" width="504" height="316" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.4"/>
+
+  <!-- Room Shading: Current Room vs Adjacent Room -->
+  <rect x="46" y="106" width="322" height="274" fill="#f5f2eb" fill-opacity="0.55"/>
+  <rect x="378" y="106" width="144" height="274" fill="#eef2fa" fill-opacity="0.45"/>
+
+  <!-- Room Labels -->
+  <text x="58" y="124" font-size="11" font-weight="700" fill="#5d6070">当前房间（共同探索空间）</text>
+  <text x="390" y="124" font-size="11" font-weight="700" fill="#5d6070">隔壁房间</text>
+
+  <!-- Top Solid Wall -->
+  <rect x="46" y="98" width="476" height="10" rx="2" fill="#252b54"/>
+  <!-- Left Interior Partition Wall (blocks Ray 1) -->
+  <rect x="132" y="176" width="12" height="96" rx="2" fill="#252b54"/>
+  <!-- Right Wall with Doorframe Gap (separates Current Room and Adjacent Room) -->
+  <rect x="368" y="106" width="12" height="96" rx="2" fill="#252b54"/>
+  <rect x="368" y="258" width="12" height="122" rx="2" fill="#252b54"/>
+  <!-- Doorframe label -->
+  <text x="374" y="234" text-anchor="middle" font-size="10" font-weight="700" fill="#5d6070">门框</text>
+
+  <!-- Annular Candidate Ring around Joel (236, 242) -->
+  <circle cx="236" cy="242" r="118" fill="none" stroke="#9aa4c4" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <circle cx="236" cy="242" r="46" fill="none" stroke="#9aa4c4" stroke-width="1.2" stroke-dasharray="4,4"/>
+
+  <!-- Joel (Leader) -->
+  <circle cx="236" cy="242" r="16" fill="#252b54"/>
+  <text x="236" y="246" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">乔尔</text>
+  <!-- Joel facing arrow -->
+  <line x1="236" y1="224" x2="236" y2="196" stroke="#252b54" stroke-width="2" marker-end="url(#arr-p)"/>
+
+  <!-- Ray 1 Rejected Candidate A (behind left partition wall) -->
+  <circle cx="96" cy="222" r="7.5" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.8"/>
+  <line x1="220" y1="239" x2="148" y2="229" stroke="#e44b3c" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <!-- Red X at wall hit -->
+  <text x="138" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#e44b3c">✕</text>
+  <rect x="52" y="280" width="142" height="36" rx="6" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <text x="60" y="295" font-size="10.5" font-weight="700" fill="#e44b3c">射线① 领队→候选点</text>
+  <text x="60" y="310" font-size="10" fill="#5d6070">排除无直接可行路线点</text>
+
+  <!-- Ray 2 Rejected Candidate B (facing top wall) -->
+  <circle cx="236" cy="134" r="7.5" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.8"/>
+  <line x1="236" y1="126" x2="236" y2="112" stroke="#e44b3c" stroke-width="1.8"/>
+  <text x="236" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#e44b3c">✕</text>
+  <rect x="248" y="122" width="116" height="36" rx="6" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <text x="256" y="137" font-size="10.5" font-weight="700" fill="#e44b3c">射线② 候选→前方</text>
+  <text x="256" y="152" font-size="10" fill="#5d6070">排除走过去面朝墙壁</text>
+
+  <!-- Ray 3 Rejected Candidate C (in adjacent room across doorframe) -->
+  <circle cx="412" cy="212" r="7.5" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.8"/>
+  <!-- Forward point of C -->
+  <circle cx="412" cy="180" r="4" fill="#e44b3c"/>
+  <line x1="412" y1="204" x2="412" y2="186" stroke="#5d6070" stroke-width="1.2" stroke-dasharray="2,2"/>
+  <!-- Ray 3 from Joel to C's forward point hits doorframe wall -->
+  <line x1="251" y1="236" x2="365" y2="196" stroke="#e44b3c" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="374" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#e44b3c">✕</text>
+  <rect x="384" y="264" width="138" height="50" rx="6" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <text x="392" y="280" font-size="10.5" font-weight="700" fill="#e44b3c">射线③ 玩家→候选前方</text>
+  <text x="392" y="295" font-size="10" fill="#5d6070">排除隔门框/围栏，看</text>
+  <text x="392" y="308" font-size="10" fill="#5d6070">似靠近实则在隔壁</text>
+
+  <!-- Valid Candidate D (same room, clear sight, same side) -->
+  <line x1="246" y1="256" x2="292" y2="316" stroke="#2a7a59" stroke-width="2" marker-end="url(#arr-g)"/>
+  <circle cx="298" cy="324" r="9.5" fill="#2a7a59"/>
+  <text x="298" y="328" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">✓</text>
+  <rect x="206" y="344" width="154" height="32" rx="6" fill="#eef6f2" stroke="#b7d9c8" stroke-width="1.2"/>
+  <text x="283" y="364" text-anchor="middle" font-size="11" font-weight="700" fill="#2a7a59">通过三组射线 → 参与评分</text>
+
+  <!-- Right Panel: Scoring & Movement Stability -->
+  <!-- Card 1: 5 Scoring Conditions -->
+  <rect x="552" y="82" width="296" height="146" rx="12" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.4"/>
+  <text x="568" y="106" font-size="13.5" font-weight="700" fill="#252b54">① 候选点五项评分条件</text>
+  <line x1="568" y1="116" x2="832" y2="116" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="568" y="137" font-size="11.5" fill="#252b54">· 与玩家距离（合适跟随半径）</text>
+  <text x="568" y="156" font-size="11.5" fill="#252b54">· 是否维持与玩家同侧</text>
+  <text x="568" y="175" font-size="11.5" fill="#5d6070">· 敌方可见性（避免暴露）</text>
+  <text x="568" y="194" font-size="11.5" fill="#5d6070">· 是否挡住玩家前方行进路线</text>
+  <text x="568" y="213" font-size="11.5" fill="#5d6070">· 与其他伙伴保持间距</text>
+
+  <!-- Card 2: Movement Stability -->
+  <rect x="552" y="240" width="296" height="158" rx="12" fill="#eef6f2" stroke="#b7d9c8" stroke-width="1.4"/>
+  <text x="568" y="264" font-size="13.5" font-weight="700" fill="#252b54">② 移动稳态：防抖动与防瞬移</text>
+  <line x1="568" y1="274" x2="832" y2="274" stroke="#b7d9c8" stroke-width="1"/>
+  <text x="568" y="295" font-size="11.5" fill="#252b54" font-weight="700">· 走到「足够近」即停，不硬贴最优点</text>
+  <text x="568" y="315" font-size="11.5" fill="#5d6070">· 限制无意义小移动（暴露时除外）</text>
+  <text x="568" y="335" font-size="11.5" fill="#5d6070">· 尽量不为了换侧从领队面前跑过</text>
+  <text x="568" y="355" font-size="11.5" fill="#252b54" font-weight="700">· 动画速度缩放 ≤ 25%，减少走/跑切换</text>
+  <text x="568" y="375" font-size="11.5" fill="#5d6070">· 原则不瞬移（仅不可见的抓取救援例外）</text>
+  <!-- Site Footer -->
+  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

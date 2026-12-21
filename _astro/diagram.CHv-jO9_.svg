@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Plate -->
+  <rect x="4" y="4" width="872" height="452" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="700" fill="#252b54">《罪恶装备 Xrd》：反物理 3D 卡通渲染管线与破绽对策</text>
+  <text x="28" y="56" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#5d6070">魔改 UE3「干掉一切看起来像 3D 的东西」：单角色约 40,000 面保剪影 · 约 500 骨骼支持独立 X/Y/Z 非均匀缩放</text>
+  <line x1="28" y1="66" x2="852" y2="66" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- TOP HALF: Data Channel Architecture (3 Cards) -->
+
+  <!-- Card 1: Normals + Per-Character Light + Base x SSS -->
+  <rect x="24" y="78" width="266" height="168" rx="10" fill="#ffffff" stroke="#b9c3df" stroke-width="1.3"/>
+  <rect x="24" y="78" width="266" height="28" rx="10" fill="#252b54"/>
+  <rect x="24" y="94" width="266" height="12" fill="#252b54"/>
+  <text x="157" y="97" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">1. 法线 × 独立光 × Base×SSS</text>
+
+  <!-- Base x SSS Mini Formula Pills -->
+  <rect x="36" y="116" width="94" height="24" rx="5" fill="#eef2fa" stroke="#b9c3df" stroke-width="1"/>
+  <text x="83" y="132" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">Base 固有色</text>
+  <text x="139" y="132" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#e44b3c">×</text>
+  <rect x="148" y="116" width="130" height="24" rx="5" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <text x="213" y="132" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#e44b3c">SSS 手绘暗部色</text>
+
+  <text x="36" y="162" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">• 关实时阴影与标准 PBR/法线贴图</text>
+  <text x="36" y="182" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">• Softimage 手工/代理体传递法线</text>
+  <text x="36" y="202" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">• 逐角色独立定向光，按帧调光向</text>
+  <text x="36" y="222" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">• 受影乘 SSS 取代发灰变暗</text>
+
+  <!-- Card 2: ILM 4-Channel Map -->
+  <rect x="306" y="78" width="268" height="168" rx="10" fill="#ffffff" stroke="#f2c6be" stroke-width="1.3"/>
+  <rect x="306" y="78" width="268" height="28" rx="10" fill="#e44b3c"/>
+  <rect x="306" y="94" width="268" height="12" fill="#e44b3c"/>
+  <text x="440" y="97" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">2. ILM 四通道贴图（Illumination）</text>
+
+  <!-- ILM Rows -->
+  <rect x="318" y="116" width="244" height="24" rx="5" fill="#f5f2eb"/>
+  <rect x="318" y="116" width="26" height="24" rx="5" fill="#e44b3c"/>
+  <text x="331" y="132" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">R</text>
+  <text x="352" y="132" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">高光强度（Specular Intensity）</text>
+
+  <rect x="318" y="146" width="244" height="24" rx="5" fill="#f5f2eb"/>
+  <rect x="318" y="146" width="26" height="24" rx="5" fill="#2e6b52"/>
+  <text x="331" y="162" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">G</text>
+  <text x="352" y="162" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">阴影阈值 / 偏置（Threshold）</text>
+
+  <rect x="318" y="176" width="244" height="24" rx="5" fill="#f5f2eb"/>
+  <rect x="318" y="176" width="26" height="24" rx="5" fill="#252b54"/>
+  <text x="331" y="192" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">B</text>
+  <text x="352" y="192" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">高光范围 / 大小（Spec Size）</text>
+
+  <rect x="318" y="206" width="244" height="26" rx="5" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <rect x="318" y="206" width="26" height="26" rx="5" fill="#5d6070"/>
+  <text x="331" y="223" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">A</text>
+  <text x="352" y="223" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#e44b3c">内描边（本村线 · 横竖 UV 拉直）</text>
+
+  <!-- Card 3: Vertex Color RGBA + Inverted Hull -->
+  <rect x="590" y="78" width="266" height="168" rx="10" fill="#ffffff" stroke="#c5dfd1" stroke-width="1.3"/>
+  <rect x="590" y="78" width="266" height="28" rx="10" fill="#2e6b52"/>
+  <rect x="590" y="94" width="266" height="12" fill="#2e6b52"/>
+  <text x="723" y="97" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">3. 顶点色 RGBA × 反面法外轮廓</text>
+
+  <!-- Vertex Color Rows -->
+  <rect x="602" y="116" width="242" height="24" rx="5" fill="#eef6f2"/>
+  <rect x="602" y="116" width="26" height="24" rx="5" fill="#e44b3c"/>
+  <text x="615" y="132" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">R</text>
+  <text x="636" y="132" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">手绘 AO（0 常暗 / 1 常亮）</text>
+
+  <rect x="602" y="146" width="242" height="24" rx="5" fill="#eef6f2"/>
+  <rect x="602" y="146" width="26" height="24" rx="5" fill="#2e6b52"/>
+  <text x="615" y="162" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">G</text>
+  <text x="636" y="162" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">镜头距离 / FOV 线宽补偿</text>
+
+  <rect x="602" y="176" width="242" height="24" rx="5" fill="#eef6f2"/>
+  <rect x="602" y="176" width="26" height="24" rx="5" fill="#252b54"/>
+  <text x="615" y="192" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">B</text>
+  <text x="636" y="192" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">Z 轴偏移（后推隐藏发丝杂线）</text>
+
+  <rect x="602" y="206" width="242" height="26" rx="5" fill="#eef2fa" stroke="#b9c3df" stroke-width="1"/>
+  <rect x="602" y="206" width="26" height="26" rx="5" fill="#5d6070"/>
+  <text x="615" y="223" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">A</text>
+  <text x="636" y="223" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">描边粗细权重（默认 0.5 / 0 消线）</text>
+
+  <!-- BOTTOM HALF: 4-Row Standard 3D Tells vs Xrd Engineering Countermeasures -->
+  <rect x="24" y="258" width="832" height="166" rx="10" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.3"/>
+  <rect x="24" y="258" width="832" height="26" rx="10" fill="#f5f2eb"/>
+  <rect x="24" y="272" width="832" height="12" fill="#f5f2eb"/>
+  <text x="40" y="275" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">常规 3D 卡通渲染破绽（穿帮源）</text>
+  <text x="424" y="275" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#5d6070">→</text>
+  <text x="454" y="275" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">《罪恶装备 Xrd》工程对策（纯 2D 观感 × 实时 3D 运镜红利）</text>
+
+  <!-- Row 1 -->
+  <rect x="36" y="292" width="366" height="26" rx="6" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <text x="48" y="309" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">1. 真实法线点积 → 鼻梁、眼窝切出游走脏阴影</text>
+  <line x1="408" y1="305" x2="440" y2="305" stroke="#252b54" stroke-width="1.6" marker-end="url(#arr-p)"/>
+  <rect x="448" y="292" width="396" height="26" rx="6" fill="#eef2fa" stroke="#b9c3df" stroke-width="1"/>
+  <text x="460" y="309" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">手工/代理体传递法线 + 逐角色独立光 + SSS 贴图指定暗部色</text>
+
+  <!-- Row 2 -->
+  <rect x="36" y="324" width="366" height="26" rx="6" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <text x="48" y="341" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">2. 低分辨率贴图画斜线/曲线 → 内描边严重锯齿</text>
+  <line x1="408" y1="337" x2="440" y2="337" stroke="#252b54" stroke-width="1.6" marker-end="url(#arr-p)"/>
+  <rect x="448" y="324" width="396" height="26" rx="6" fill="#eef2fa" stroke="#b9c3df" stroke-width="1"/>
+  <text x="460" y="341" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">「本村线」：ILM A 通道只画横竖像素线，反向扭曲拉直 UV 对齐</text>
+
+  <!-- Row 3 -->
+  <rect x="36" y="356" width="366" height="26" rx="6" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <text x="48" y="373" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">3. 后处理描边闪烁断线 / 统一外扩五官头发糊团</text>
+  <line x1="408" y1="369" x2="440" y2="369" stroke="#252b54" stroke-width="1.6" marker-end="url(#arr-p)"/>
+  <rect x="448" y="356" width="396" height="26" rx="6" fill="#eef6f2" stroke="#c5dfd1" stroke-width="1"/>
+  <text x="460" y="373" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">采样 Base 压暗反面法 + 顶点色 RGBA 控粗细/距离/Z 偏移</text>
+
+  <!-- Row 4 -->
+  <rect x="36" y="388" width="366" height="26" rx="6" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <text x="48" y="405" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">4. 3D 默认平滑插值与动态模糊 → 软绵绵 CG 感</text>
+  <line x1="408" y1="401" x2="440" y2="401" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arr-c)"/>
+  <rect x="448" y="388" width="396" height="26" rx="6" fill="#eef2fa" stroke="#252b54" stroke-width="1.2"/>
+  <text x="460" y="405" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">关补间拍二/拍四抽帧 + 非均匀骨骼作弊 + 必杀实时 3D 运镜</text>
+  <!-- Site Footer -->
+  <text x="852" y="447" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《战神（2018）》利维坦之斧：越肩视角下的近远程无缝战斗循环</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">以「投掷—嵌敌—徒手衔接—最高优先级随时召回」破局贴身越肩视野，重塑重量感与神话爽感</text>
+
+    <!-- Left Panel: The 4-Stage Core Loop -->
+    <rect x="30" y="78" width="474" height="270" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="78" width="474" height="30" rx="11" fill="#252b54"/>
+    <rect x="30" y="96" width="474" height="12" fill="#252b54"/>
+    <text x="46" y="98" font-size="12" font-weight="700" fill="#ffffff">核心武器闭环：一把斧头零菜单打通「远瞄 + 控场 + 徒手肉搏」</text>
+
+    <!-- Stage 1 -->
+    <rect x="48" y="122" width="198" height="84" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="60" y="142" font-size="12" font-weight="700" fill="#252b54">1. L2 瞬切瞄准与投掷</text>
+    <text x="60" y="161" font-size="10.5" fill="#252b54">• R1 轻投：平直快打断/点弱点</text>
+    <text x="60" y="178" font-size="10.5" fill="#252b54">• R2 重投：强冲击/冰冻控场</text>
+    <text x="60" y="195" font-size="10" fill="#5d6070">近战后摇可极速取消切入瞄准</text>
+
+    <line x1="250" y1="164" x2="282" y2="164" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+    <!-- Stage 2 -->
+    <rect x="288" y="122" width="198" height="84" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="300" y="142" font-size="12" font-weight="700" fill="#e44b3c">2. 刺入嵌敌 + 微顿帧</text>
+    <text x="300" y="161" font-size="10.5" fill="#252b54">• 严禁弹开/直穿，必须扎进躯体</text>
+    <text x="300" y="178" font-size="10.5" fill="#252b54">• 定制微顿帧 + 镜头微震卖重量</text>
+    <text x="300" y="195" font-size="10" fill="#5d6070">冰封定身形成持续战场控制</text>
+
+    <line x1="387" y1="208" x2="387" y2="238" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+    <!-- Stage 3 -->
+    <rect x="288" y="244" width="198" height="86" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="300" y="264" font-size="12" font-weight="700" fill="#2e6b52">3. 动态切换徒手与盾击</text>
+    <text x="300" y="283" font-size="10.5" fill="#252b54">• 斧头离手即刻转为拳脚盾牌</text>
+    <text x="300" y="300" font-size="10.5" fill="#252b54">• 高眩晕积累 → 触发 R3 处决</text>
+    <text x="300" y="317" font-size="10" fill="#5d6070">无需切武器菜单，节奏零割裂</text>
+
+    <line x1="284" y1="287" x2="252" y2="287" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+    <!-- Stage 4 -->
+    <rect x="48" y="244" width="198" height="86" rx="8" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.4"/>
+    <text x="60" y="264" font-size="12" font-weight="700" fill="#e44b3c">4. △ 最高优先级召回</text>
+    <text x="60" y="283" font-size="10.5" fill="#252b54">• 几乎可取消一切动作即时回手</text>
+    <text x="60" y="300" font-size="10.5" fill="#252b54">• 先拉扯撕裂二次伤害，再砸掌心</text>
+    <text x="60" y="317" font-size="10" fill="#5d6070">手感优先：宁容轻微融合瑕疵</text>
+
+    <line x1="147" y1="242" x2="147" y2="212" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+    <!-- Right Panel: Design Context & Pillars -->
+    <rect x="520" y="78" width="330" height="270" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="520" y="78" width="330" height="30" rx="11" fill="#e44b3c"/>
+    <rect x="520" y="96" width="330" height="12" fill="#e44b3c"/>
+    <text x="536" y="98" font-size="12" font-weight="700" fill="#ffffff">为什么这么改：视角变革与战术交互</text>
+
+    <rect x="536" y="122" width="298" height="66" rx="8" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="548" y="142" font-size="11.5" font-weight="700" fill="#252b54">起点：贴身越肩打破老战神模型</text>
+    <text x="548" y="160" font-size="10.5" fill="#252b54">• 广角链刃横扫失效，纯写实肉搏又显平淡</text>
+    <text x="548" y="177" font-size="10.5" fill="#5d6070">• 飞斧召回既适配 3D 瞄准又重燃神话威压</text>
+
+    <rect x="536" y="200" width="298" height="66" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="548" y="220" font-size="11.5" font-weight="700" fill="#252b54">Play with Your Enemies（戏耍敌人）</text>
+    <text x="548" y="238" font-size="10.5" fill="#252b54">• 挑空、绊倒、冰冻、撞墙、推崖构成积木</text>
+    <text x="548" y="255" font-size="10.5" fill="#5d6070">• 用状态交互取代无脑按键刮痧</text>
+
+    <rect x="536" y="278" width="298" height="56" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="548" y="298" font-size="11.5" font-weight="700" fill="#2e6b52">单键伙伴（Atreus）+ 斯巴达之怒</text>
+    <text x="548" y="317" font-size="10.5" fill="#252b54">• 低心智负担补足盲区牵制、延空与爆发救急</text>
+
+    <!-- Bottom Strip -->
+    <rect x="30" y="364" width="820" height="62" rx="10" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="48" y="387" font-size="12" font-weight="700" fill="#252b54">核心手感铁律：把「想要立刻响应」排在「动画绝对写实」之前</text>
+    <text x="48" y="408" font-size="11" fill="#252b54">• 拔出（Tug &amp; Tear）→ 飞行呼啸 → 接斧手腕缓冲 + 低频震动，让非战斗跑图时玩家都忍不住反复抛接把玩</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#2e6b52"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="880" height="456" rx="12" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">《龙腾世纪：审判》效用评分行为决策系统（BDS）总览</text>
+  <text x="28" y="54" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#5d6070">技能与动机解耦为可插拔片段 · 分档评估树同步选目标 · 通用执行树复用上下文并统一被动与拉回</text>
+  <line x1="28" y1="64" x2="852" y2="64" stroke="#e4dfd5" stroke-width="1.2"/>
+
+  <!-- Column 1: Behavior Snippets -->
+  <rect x="28" y="80" width="212" height="270" rx="8" fill="#f5f1e8" stroke="#dcd5c7" stroke-width="1.2"/>
+  <rect x="28" y="80" width="212" height="28" rx="8" fill="#252b54"/>
+  <rect x="28" y="98" width="212" height="10" fill="#252b54"/>
+  <text x="134" y="99" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#fcfbf8">1. 动态注册行为片段</text>
+
+  <text x="42" y="126" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">装备 / 技能动态插拔（10~50+ 个）</text>
+
+  <!-- Snippet cards -->
+  <rect x="40" y="138" width="188" height="46" rx="6" fill="#fcfbf8" stroke="#c8c0b0" stroke-width="1"/>
+  <text x="50" y="156" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">冲锋蛮牛 · 进攻击倒</text>
+  <text x="50" y="173" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">同一技能拆出「进攻」动机</text>
+
+  <rect x="40" y="194" width="188" height="46" rx="6" fill="#fcfbf8" stroke="#c8c0b0" stroke-width="1"/>
+  <text x="50" y="212" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">冲锋蛮牛 · 残血脱身</text>
+  <text x="50" y="229" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">同一技能拆出「逃生」动机</text>
+
+  <rect x="40" y="250" width="188" height="40" rx="6" fill="#fcfbf8" stroke="#c8c0b0" stroke-width="1"/>
+  <text x="50" y="268" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#2e6b52">治疗 / 护盾 / 火球术</text>
+  <text x="50" y="283" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">共享法力与耐力的机会成本</text>
+
+  <rect x="40" y="298" width="188" height="40" rx="6" fill="#eef4f0" stroke="#2e6b52" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="50" y="316" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#2e6b52">被动跟随(0) / 拴绳拉回</text>
+  <text x="50" y="331" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">无特判状态机，统一进评分池</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="240" y1="215" x2="268" y2="215" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+  <!-- Column 2: Evaluation Tree & Tiered Score Table -->
+  <rect x="272" y="80" width="320" height="270" rx="8" fill="#f5f1e8" stroke="#dcd5c7" stroke-width="1.2"/>
+  <rect x="272" y="80" width="320" height="28" rx="8" fill="#252b54"/>
+  <rect x="272" y="98" width="320" height="10" fill="#252b54"/>
+  <text x="432" y="99" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#fcfbf8">2. 评估树分档算分与同步选目标</text>
+
+  <!-- Score Ladder -->
+  <text x="286" y="125" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">策划分值阶梯（不强行归一化，保直观优先级）</text>
+
+  <!-- Bar 1: Reaction -->
+  <text x="286" y="148" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#e44b3c">Reaction</text>
+  <rect x="352" y="137" width="166" height="15" rx="3" fill="#e44b3c"/>
+  <text x="526" y="149" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#e44b3c">50~70 应急</text>
+
+  <!-- Bar 2: Support -->
+  <text x="286" y="170" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#2e6b52">Support</text>
+  <rect x="352" y="159" width="128" height="15" rx="3" fill="#2e6b52"/>
+  <text x="488" y="171" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#2e6b52">25~45 支援</text>
+
+  <!-- Bar 3: Offensive -->
+  <text x="286" y="192" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">Offensive</text>
+  <rect x="352" y="181" width="112" height="15" rx="3" fill="#252b54"/>
+  <text x="472" y="193" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#252b54">20~40 进攻</text>
+
+  <!-- Bar 4: Basic -->
+  <text x="286" y="214" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">Basic</text>
+  <rect x="352" y="203" width="44" height="15" rx="3" fill="#8c909e"/>
+  <text x="404" y="215" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">10 基础普攻</text>
+
+  <!-- Bar 5: Follow -->
+  <text x="286" y="236" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">Follow</text>
+  <rect x="352" y="225" width="18" height="15" rx="3" fill="#c8c0b0"/>
+  <text x="378" y="237" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">0 兜底跟随（拴绳越界 &gt; 70 强拉回）</text>
+
+  <!-- Target Selector sub-box -->
+  <rect x="286" y="252" width="292" height="86" rx="6" fill="#fcfbf8" stroke="#252b54" stroke-width="1.2"/>
+  <text x="298" y="270" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">Target Selector 节点（算分 + 选人合一）</text>
+  <text x="298" y="288" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#5d6070">• 遍历候选目标（如 10m 内敌人），逐个重置初值</text>
+  <text x="298" y="305" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.2" fill="#5d6070">• 过滤与加分（非火免 +5、弱火 +5）并记录全表调试</text>
+  <text x="298" y="322" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.2" font-weight="700" fill="#2e6b52">→ 输出最高分 + 最佳目标写入 Behavior Target</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="592" y1="215" x2="620" y2="215" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+  <!-- Column 3: Execution Tree & Lifecycle -->
+  <rect x="624" y="80" width="228" height="270" rx="8" fill="#f5f1e8" stroke="#dcd5c7" stroke-width="1.2"/>
+  <rect x="624" y="80" width="228" height="28" rx="8" fill="#2e6b52"/>
+  <rect x="624" y="98" width="228" height="10" fill="#2e6b52"/>
+  <text x="738" y="99" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#fcfbf8">3. 通用执行树与算力节流</text>
+
+  <!-- Step A: Prep -->
+  <rect x="638" y="122" width="200" height="62" rx="6" fill="#fcfbf8" stroke="#2e6b52" stroke-width="1.2"/>
+  <text x="648" y="140" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">准备阶段（走位 / 找视线）</text>
+  <text x="648" y="157" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">持续重评 BDS，目标死亡或</text>
+  <text x="648" y="172" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">突发威胁时可立即平滑改判</text>
+
+  <line x1="738" y1="184" x2="738" y2="202" stroke="#2e6b52" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Step B: Execute Ability -->
+  <rect x="638" y="206" width="200" height="58" rx="6" fill="#fcfbf8" stroke="#e44b3c" stroke-width="1.2"/>
+  <text x="648" y="224" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">Execute Ability 上下文复用</text>
+  <text x="648" y="241" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">读上下文技能与目标，拳击/</text>
+  <text x="648" y="256" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">刺击/撕咬共用一棵执行子树</text>
+
+  <line x1="738" y1="264" x2="738" y2="282" stroke="#2e6b52" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Step C: Suspend -->
+  <rect x="638" y="286" width="200" height="52" rx="6" fill="#eef4f0" stroke="#2e6b52" stroke-width="1"/>
+  <text x="648" y="304" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#2e6b52">释放期休眠决策</text>
+  <text x="648" y="321" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">演出期间挂起评估，既防打断</text>
+  <text x="648" y="334" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">又省 CPU，招式结束后恢复</text>
+
+  <!-- Bottom Takeaway Bar -->
+  <rect x="28" y="366" width="824" height="54" rx="8" fill="#252b54"/>
+  <text x="46" y="388" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#fcfbf8">工程收益：敌我同构 + 自由配装零特判</text>
+  <text x="46" y="407" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#dcd5c7">同一套 BDS 兼管玩家可洗点队友与开放世界敌方阵营；换装备自动增删片段，高复用子树池大幅压缩维护成本。</text>
+
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

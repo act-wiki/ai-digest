@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-c" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Plate -->
+  <rect x="4" y="4" width="872" height="452" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="17" font-weight="700" fill="#252b54">《骷髅女孩》：先可玩再清稿管线 × 60fps 手绘帧节奏拆解</text>
+  <text x="28" y="56" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">单角色约 1,200–1,500 帧全手绘 · Photoshop + 自研 PNG 导出脚本 · 轻/中/重帧预算由 GDC 2014/2015 同讲者互证</text>
+  <line x1="28" y1="66" x2="852" y2="66" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- TOP HALF: Playable-First 7-Step Pipeline -->
+  <rect x="24" y="78" width="832" height="168" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
+  <rect x="24" y="78" width="832" height="26" rx="10" fill="#eef2fa"/>
+  <rect x="24" y="92" width="832" height="12" fill="#eef2fa"/>
+  <text x="38" y="95" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">七步手绘管线：草稿期直接挂 Hitbox 实测手感，锁定帧数后再投入昂贵清稿与上色</text>
+
+  <!-- Step 1 -->
+  <rect x="36" y="116" width="86" height="62" rx="7" fill="#eef2fa" stroke="#b9c3df" stroke-width="1.1"/>
+  <text x="79" y="135" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">1. 头脑风暴</text>
+  <text x="79" y="153" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">定招式功能</text>
+  <text x="79" y="168" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">与角色性格</text>
+
+  <line x1="122" y1="147" x2="135" y2="147" stroke="#252b54" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+  <!-- Step 2 -->
+  <rect x="138" y="116" width="96" height="62" rx="7" fill="#eef2fa" stroke="#b9c3df" stroke-width="1.1"/>
+  <text x="186" y="135" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">2. 快速草图</text>
+  <text x="186" y="153" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#e44b3c">按轻/中/重等级</text>
+  <text x="186" y="168" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">先定总帧预算</text>
+
+  <line x1="234" y1="147" x2="247" y2="147" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arr-c)"/>
+
+  <!-- Step 3 (Accent: Playable Milestone) -->
+  <rect x="250" y="112" width="122" height="70" rx="8" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.8"/>
+  <text x="311" y="132" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">3. 进引擎可玩占位</text>
+  <text x="311" y="150" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" font-weight="700" fill="#252b54">Mike Z 挂 Hitbox</text>
+  <text x="311" y="167" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">草稿直接实机对战</text>
+
+  <line x1="372" y1="147" x2="385" y2="147" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arr-c)"/>
+
+  <!-- Step 4 -->
+  <rect x="388" y="116" width="96" height="62" rx="7" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1.1"/>
+  <text x="436" y="135" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">4. 反馈调帧</text>
+  <text x="436" y="153" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">增删帧调节奏</text>
+  <text x="436" y="168" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">改草稿成本极低</text>
+
+  <!-- Feedback Loop Arrow: Step 4 back to Step 2 -->
+  <path d="M 436,178 L 436,204 L 186,204 L 186,181" fill="none" stroke="#e44b3c" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr-c)"/>
+  <rect x="233" y="194" width="156" height="20" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <text x="311" y="208" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" font-weight="700" fill="#e44b3c">手感验证闭环 · 防清稿返工</text>
+
+  <line x1="484" y1="147" x2="497" y2="147" stroke="#252b54" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+  <!-- Step 5: Tie-down -->
+  <rect x="500" y="116" width="104" height="62" rx="7" fill="#eef6f2" stroke="#c5dfd1" stroke-width="1.1"/>
+  <text x="552" y="135" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#2e6b52">5. 定型稿</text>
+  <text x="552" y="153" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#252b54">Tie-down 对齐</text>
+  <text x="552" y="168" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">设定表与判定框</text>
+
+  <line x1="604" y1="147" x2="617" y2="147" stroke="#252b54" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+  <!-- Step 6: Clean-up -->
+  <rect x="620" y="116" width="96" height="62" rx="7" fill="#eef6f2" stroke="#c5dfd1" stroke-width="1.1"/>
+  <text x="668" y="135" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#2e6b52">6. 清稿</text>
+  <text x="668" y="153" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#252b54">Clean-up</text>
+  <text x="668" y="168" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">精描最终线稿</text>
+
+  <line x1="716" y1="147" x2="729" y2="147" stroke="#252b54" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+  <!-- Step 7: Color & Shading -->
+  <rect x="732" y="116" width="112" height="62" rx="7" fill="#252b54"/>
+  <text x="788" y="135" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">7. 底色与光影</text>
+  <text x="788" y="153" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#eef2fa">Flat Color +</text>
+  <text x="788" y="168" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#eef2fa">手绘光影/调色板</text>
+
+  <!-- Photoshop Pipeline Note -->
+  <line x1="36" y1="220" x2="844" y2="220" stroke="#e4dfd5" stroke-width="1"/>
+  <text x="38" y="236" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070"><tspan font-weight="700" fill="#252b54">Photoshop 工程选型：</tspan>① 核心画师最顺手  ② 位图高效 + 自研脚本直出 PNG 序列进引擎  ③ 兼容 PSD 方便外包画师协作</text>
+
+  <!-- BOTTOM LEFT: 60fps Attack Frame Timeline -->
+  <rect x="24" y="258" width="548" height="166" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
+  <rect x="24" y="258" width="548" height="26" rx="10" fill="#f5f2eb"/>
+  <rect x="24" y="272" width="548" height="12" fill="#f5f2eb"/>
+  <text x="38" y="275" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">60fps 攻击帧时间轴：砍起手缓出 + 极短涂抹/过冲 + 关键帧多停 + 滞后跟随</text>
+
+  <!-- Timeline 6 Blocks (y=294..346, x=38..558) -->
+  <rect x="38" y="294" width="54" height="50" rx="6" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1.1"/>
+  <text x="65" y="315" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#5d6070">待机</text>
+  <text x="65" y="333" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9" fill="#5d6070">砍缓出</text>
+
+  <rect x="96" y="294" width="68" height="50" rx="6" fill="#eef2fa" stroke="#b9c3df" stroke-width="1.1"/>
+  <text x="130" y="315" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#252b54">极短起手</text>
+  <text x="130" y="333" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9" fill="#5d6070">按键即响应</text>
+
+  <rect x="168" y="294" width="66" height="50" rx="6" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.3"/>
+  <text x="201" y="315" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#e44b3c">涂抹帧</text>
+  <text x="201" y="333" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9" fill="#e44b3c">1–2f 极短</text>
+
+  <rect x="238" y="294" width="70" height="50" rx="6" fill="#e44b3c"/>
+  <text x="273" y="315" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#ffffff">过冲 1f</text>
+  <text x="273" y="333" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9" fill="#fff1ed">替代缓入</text>
+
+  <rect x="312" y="294" width="118" height="50" rx="6" fill="#252b54"/>
+  <text x="371" y="315" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">命中关键帧多停</text>
+  <text x="371" y="333" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9" fill="#eef2fa">3–4f 强剪影读盘</text>
+
+  <rect x="434" y="294" width="124" height="50" rx="6" fill="#eef6f2" stroke="#c5dfd1" stroke-width="1.2"/>
+  <text x="496" y="315" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#2e6b52">滞后跟随收招</text>
+  <text x="496" y="333" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9" fill="#2e6b52">发摆补全「缺失环节」</text>
+
+  <!-- Timeline Notes -->
+  <text x="38" y="368" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">• <tspan font-weight="700">涂抹帧（Smear）</tspan>：单帧手绘拉伸同时编码「起点 + 轨迹 + 落点」，无需动态模糊</text>
+  <text x="38" y="388" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">• <tspan font-weight="700">基准 ~30fps 非均匀停顿</tspan>：全 60fps 手绘既贵又易发飘水滑（floaty/watery）</text>
+  <text x="38" y="408" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">• <tspan font-weight="700" fill="#e44b3c">打破解剖服务动势</tspan>：动画的目的是创造运动，而不是画一张静态完美的插画</text>
+
+  <!-- BOTTOM RIGHT: Light / Medium / Heavy Budget Comparison -->
+  <rect x="586" y="258" width="270" height="166" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
+  <rect x="586" y="258" width="270" height="26" rx="10" fill="#252b54"/>
+  <rect x="586" y="272" width="270" height="12" fill="#252b54"/>
+  <text x="721" y="275" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">轻 / 中 / 重 帧数参考（2014/2015 互证）</text>
+
+  <!-- Light -->
+  <rect x="598" y="292" width="246" height="38" rx="6" fill="#eef6f2" stroke="#c5dfd1" stroke-width="1"/>
+  <text x="608" y="308" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#2e6b52">轻攻击（Light）</text>
+  <text x="834" y="308" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#2e6b52">总计 5–7 帧</text>
+  <text x="608" y="324" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">7 帧轻拳砍 1 帧冗余即现锐度质变</text>
+
+  <!-- Medium -->
+  <rect x="598" y="336" width="246" height="38" rx="6" fill="#eef2fa" stroke="#b9c3df" stroke-width="1"/>
+  <text x="608" y="352" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">中攻击（Medium）</text>
+  <text x="834" y="352" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">约 3 + 1 + 3 帧</text>
+  <text x="608" y="368" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">3f 起手 + 1f 命中关键帧 + 3f 收招</text>
+
+  <!-- Heavy -->
+  <rect x="598" y="380" width="246" height="38" rx="6" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <text x="608" y="396" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#e44b3c">重攻击（Heavy）</text>
+  <text x="834" y="396" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#e44b3c">约 5 + 1 + 5 帧</text>
+  <text x="608" y="412" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">5f 起手 + 1f 命中关键帧 + 5f 收招</text>
+  <!-- Site Footer -->
+  <text x="852" y="447" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

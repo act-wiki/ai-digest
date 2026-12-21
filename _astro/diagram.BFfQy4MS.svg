@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456" role="img" aria-label="死亡细胞手感与容错全文知识总览：从 Roguevania 转型约束、善意作弊手感、格斗式顿帧与微观生存护栏到宏观永久死亡正反馈">
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Header -->
+    <text x="28" y="36" font-size="17.5" font-weight="700" fill="#252b54">《死亡细胞》手感与容错全文总览：用「善意作弊」撑起永久死亡</text>
+    <text x="28" y="56" font-size="11.5" fill="#5d6070">红线铁律：只惩罚战斗中的战术判断失误，绝不惩罚平台跳跃与输入的细微瑕疵</text>
+    <line x1="28" y1="66" x2="852" y2="66" stroke="#e4dfd5" stroke-width="1"/>
+
+    <!-- Top Origin Strip -->
+    <rect x="24" y="76" width="832" height="32" rx="8" fill="#f5f2eb" stroke="#dfd7c6"/>
+    <text x="440" y="96" text-anchor="middle" font-size="10.8" font-weight="700" fill="#252b54">约束起源：砍掉失败塔防《Hordes Zero》（留炮台遗产）→ 产能倒逼「Roguevania」（概念流程图 + 手工房间）+ 18 个月 EA 提速</text>
+
+    <!-- 2x2 Quadrant Map -->
+    <!-- Q1: Benevolent Cheating -->
+    <rect x="24" y="120" width="408" height="128" rx="10" fill="#ffffff" stroke="#c8d1e8" stroke-width="1.3"/>
+    <rect x="24" y="120" width="408" height="28" rx="10" fill="#eef2fa"/>
+    <rect x="24" y="136" width="408" height="12" fill="#eef2fa"/>
+    <text x="40" y="139" font-size="12.5" font-weight="700" fill="#252b54">一、五项「善意作弊」隐形操作辅助</text>
+    <text x="40" y="168" font-size="10.8" fill="#252b54">• 土狼时间（~0.1s）+ 网格比例边缘吸附/抓边攀爬防跳短跌落</text>
+    <text x="40" y="187" font-size="10.8" fill="#252b54">• 输入缓冲队列：硬直结束首个合法帧立即触发，消除按键发粘</text>
+    <text x="40" y="206" font-size="10.8" fill="#252b54">• 自动转身与远程微自瞄 + 开局即送二段跳，零门槛保空中修正</text>
+    <text x="40" y="226" font-size="10.5" fill="#2e6b52" font-weight="700">核心心理：辅助足够隐蔽 → 玩家把丝滑极限操作归功于自己</text>
+
+    <!-- Q2: Fighting Game Impact -->
+    <rect x="448" y="120" width="408" height="128" rx="10" fill="#ffffff" stroke="#dfd7c6" stroke-width="1.3"/>
+    <rect x="448" y="120" width="408" height="28" rx="10" fill="#f5f2eb"/>
+    <rect x="448" y="136" width="408" height="12" fill="#f5f2eb"/>
+    <text x="464" y="139" font-size="12.5" font-weight="700" fill="#252b54">二、格斗游戏式打击感与 50 把武器区分度</text>
+    <text x="464" y="168" font-size="10.8" fill="#252b54">• 借鉴《街霸 4》《苍翼》等经典格斗游戏的命中顿帧（Hitstop）</text>
+    <text x="464" y="187" font-size="10.8" fill="#252b54">• 轻快武器短顿帧保连击，重武器长顿帧与大幅受击传爆发威力</text>
+    <text x="464" y="206" font-size="10.8" fill="#252b54">• 挥砍轨迹 + 前后摇微减速 + 条件暴击（背刺 / 贴墙 / 踩水）</text>
+    <text x="464" y="226" font-size="10.5" fill="#5d6070">不靠盯着伤害数字，仅凭手感节奏即可直觉判读命中质量</text>
+
+    <!-- Q3: Micro Survival Guardrails -->
+    <rect x="24" y="260" width="408" height="118" rx="10" fill="#ffffff" stroke="#f2c6be" stroke-width="1.3"/>
+    <rect x="24" y="260" width="408" height="28" rx="10" fill="#fff1ed"/>
+    <rect x="24" y="276" width="408" height="12" fill="#fff1ed"/>
+    <text x="40" y="279" font-size="12.5" font-weight="700" fill="#c9382a">三、微观战斗护栏：防意外暴毙，反消极龟缩</text>
+    <text x="40" y="307" font-size="10.8" fill="#252b54">• 防秒杀保护：血量 &gt;25% 且无诅咒锁 1 HP + 邻敌晕 ~1s（45s CD）</text>
+    <text x="40" y="326" font-size="10.8" fill="#252b54">• 边界清楚：不防多段连击、持续环境扣血与诅咒一击必死</text>
+    <text x="40" y="345" font-size="10.8" fill="#c9382a" font-weight="700">• 橙血反击池（Rally）：立刻反打吸回损血，退缩或再挨打清零</text>
+    <text x="40" y="364" font-size="10.4" fill="#5d6070">高难度叠「疫病」封死磨血龟缩；另配自定义与辅助模式交还调节权</text>
+
+    <!-- Q4: Macro Permadeath Loop -->
+    <rect x="448" y="260" width="408" height="118" rx="10" fill="#ffffff" stroke="#bedbc9" stroke-width="1.3"/>
+    <rect x="448" y="260" width="408" height="28" rx="10" fill="#eef6f2"/>
+    <rect x="448" y="276" width="408" height="12" fill="#eef6f2"/>
+    <text x="464" y="279" font-size="12.5" font-weight="700" fill="#2e6b52">四、宏观节奏：「永久死亡即热爱」的正反馈</text>
+    <text x="464" y="307" font-size="10.8" fill="#252b54">• 取消单局折返：用死亡自然充当「免费回城」，直奔新生态分支</text>
+    <text x="464" y="326" font-size="10.8" fill="#252b54">• 极速重开（Ultra-Fast Restart）：趁挫败感未发酵已开下一局</text>
+    <text x="464" y="345" font-size="10.8" fill="#2e6b52" font-weight="700">• 跨局永久沉淀：符文开隐藏通路 + 收藏家图纸把阵亡转成期待</text>
+    <text x="464" y="364" font-size="10.4" fill="#5d6070">代价提醒：自动转身偶有陷阱边缘误拉，须与公平挑战边界共同校验</text>
+
+    <!-- Bottom Summary Strip -->
+    <rect x="24" y="388" width="832" height="30" rx="8" fill="#252b54"/>
+    <text x="440" y="407" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">总逻辑：隐形辅助消「冤死」→ 顿帧与防秒杀/橙血护进攻 → 极速重开与永久解锁接住每一次阵亡</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

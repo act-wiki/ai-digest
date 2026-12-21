@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">健壮第三人称相机系统：调试工具 × 过渡控制 × 战斗取景 × 避障双轨</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">将相机做成数据驱动工具链：先解决看得见（调试），再管住切镜不反弹、群战取景稳、撞墙不鬼畜</text>
+
+    <!-- 2x2 Main Architecture Grid -->
+    <!-- Card 1: Top-Left Debug & Multi-Cam -->
+    <rect x="30" y="78" width="404" height="164" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="78" width="404" height="28" rx="11" fill="#252b54"/>
+    <rect x="30" y="94" width="404" height="12" fill="#252b54"/>
+    <text x="46" y="97" font-size="12" font-weight="700" fill="#ffffff">1. 可视化调试 + 多相机视图管理</text>
+    <text x="46" y="126" font-size="11" fill="#252b54">• <tspan font-weight="700">3D 红柱查错</tspan>：碰撞失败原地立红柱，揪出网格与碰撞脱节</text>
+    <text x="46" y="146" font-size="11" fill="#252b54">• <tspan font-weight="700">第二手柄调试相机</tspan>：不扰主操，兼顾动画检查与实机录片</text>
+    <text x="46" y="166" font-size="11" fill="#252b54">• <tspan font-weight="700">逻辑激活 + 快优先混合</tspan>：过渡时长取 min(旧切出, 新切入)</text>
+    <text x="46" y="186" font-size="11" fill="#e44b3c">• <tspan font-weight="700">防切镜「乒乓反弹」</tspan>：硬切后保留旧视图矩阵直至松摇杆</text>
+    <text x="46" y="206" font-size="10.5" fill="#5d6070">• 视角差 &gt;90° 宜硬切；新相机激活先对齐旧中心视野</text>
+    <text x="46" y="226" font-size="10" fill="#2e6b52" font-weight="600">→ 消除切镜反向鬼畜，让策划零编译自配相机规则</text>
+
+    <!-- Card 2: Top-Right Advanced Framing -->
+    <rect x="446" y="78" width="404" height="164" rx="11" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="446" y="78" width="404" height="28" rx="11" fill="#e44b3c"/>
+    <rect x="446" y="94" width="404" height="12" fill="#e44b3c"/>
+    <text x="462" y="97" font-size="12" font-weight="700" fill="#ffffff">2. 进阶取景：垂直样条 × 骨骼 × 战斗甜点框</text>
+    <text x="462" y="126" font-size="11" fill="#252b54">• <tspan font-weight="700">垂直样条臂长</tspan>：低仰角自动拉近特写，高俯角自动拉远</text>
+    <text x="462" y="146" font-size="11" fill="#252b54">• <tspan font-weight="700">相机骨骼</tspan>：翻滚贴地等动作由动画师直接 K 帧控机位/FOV</text>
+    <text x="462" y="166" font-size="11" fill="#252b54">• <tspan font-weight="700">越肩近距视差</tspan>：加 IK 瞄准层动态修正近距离枪口朝向</text>
+    <text x="462" y="186" font-size="11" fill="#e44b3c">• <tspan font-weight="700">甜点框群敌取景</tspan>：按距排近 n 敌最小微调，最后必保玩家</text>
+    <text x="462" y="206" font-size="10.5" fill="#5d6070">• 屏幕矩形转角度仅需 2 次点积，吸收蹲跳抖动</text>
+    <text x="462" y="226" font-size="10" fill="#e44b3c" font-weight="600">→ 敌人进出战场画面稳如泰山，兼顾艺术构图</text>
+
+    <!-- Card 3: Bottom-Left Collision Reaction -->
+    <rect x="30" y="256" width="404" height="168" rx="11" fill="#ffffff" stroke="#c8dfd3" stroke-width="1.2"/>
+    <rect x="30" y="256" width="404" height="28" rx="11" fill="#2e6b52"/>
+    <rect x="30" y="272" width="404" height="12" fill="#2e6b52"/>
+    <text x="46" y="275" font-size="12" font-weight="700" fill="#ffffff">3. 碰撞系统：专用标记 + 区分手控与自动撞墙</text>
+    <text x="46" y="304" font-size="11" fill="#252b54">• <tspan font-weight="700">专用碰撞/遮挡标记</tspan>：无视细杆、树叶仅遮挡不挡相机位移</text>
+    <text x="46" y="324" font-size="11" fill="#252b54">• <tspan font-weight="700">玩家手控撞墙</tspan>：保方位角不变，仅按撞击点缩短距目标距离</text>
+    <text x="46" y="344" font-size="11" fill="#2e6b52">• <tspan font-weight="700">自动跟随撞墙（倒退贴墙）</tspan>：沿碰撞法线平滑横滑方位角</text>
+    <text x="46" y="364" font-size="10.5" fill="#5d6070">  → 彻底避免墙角来回弹跳震荡</text>
+    <rect x="46" y="378" width="372" height="32" rx="6" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="58" y="398" font-size="10" fill="#5d6070">复盘教训：给相机加虚拟物理体积有效，但多数情况直接调大 Near Clip 更省心</text>
+
+    <!-- Card 4: Bottom-Right Occlusion & Philosophy -->
+    <rect x="446" y="256" width="404" height="168" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="446" y="256" width="404" height="28" rx="11" fill="#252b54"/>
+    <rect x="446" y="272" width="404" height="12" fill="#252b54"/>
+    <text x="462" y="275" font-size="12" font-weight="700" fill="#ffffff">4. 遮挡处理与「尊重玩家控制权」原则</text>
+    <text x="462" y="304" font-size="11" fill="#252b54">• <tspan font-weight="700">玩家手动转进遮挡物</tspan>：什么都不做，尊重玩家主动选择</text>
+    <text x="462" y="324" font-size="11" fill="#252b54">• <tspan font-weight="700">自动跟随遇静态遮挡</tspan>：向玩家位移反方向平移补偿快速绕开</text>
+    <text x="462" y="344" font-size="10.5" fill="#5d6070">  （垂直遮挡则沿垂直样条滑动，大道至简）</text>
+    <text x="462" y="366" font-size="11" fill="#252b54">• <tspan font-weight="700">轨道移动回正</tspan>：闲置摇杆且角色移动时自动平缓回正身后</text>
+    <rect x="462" y="378" width="372" height="32" rx="6" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="474" y="398" font-size="10" font-weight="600" fill="#252b54">核心心法：让策划和动画师早用上工具，并尽早拉全员试玩挑刺</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

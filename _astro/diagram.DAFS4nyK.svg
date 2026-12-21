@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2d7a58"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-size="18" font-weight="700" fill="#252b54">《守望先锋》第一人称动画：视线保护与最终视角变形</text>
+  <text x="28" y="56" font-size="12" fill="#5d6070">在玩法给定的时间窗口内（如麦克雷换弹 45 帧），同时保住战场准星视野、动作功能与打击表现</text>
+  <line x1="28" y1="68" x2="852" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Left Panel: Reload Sightline Protection -->
+  <rect x="28" y="82" width="414" height="248" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="44" y="106" font-size="13" font-weight="700" fill="#252b54">一、换弹先保视线：士兵 76 换手避开准星</text>
+
+  <!-- First-person 16:9 viewport frame -->
+  <rect x="44" y="118" width="382" height="168" rx="8" fill="#f5f2eb" stroke="#252b54" stroke-width="1.5"/>
+
+  <!-- Safe central observation circle around crosshair -->
+  <circle cx="235" cy="196" r="46" fill="#eef2fa" fill-opacity="0.7" stroke="#252b54" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <!-- Crosshair -->
+  <line x1="223" y1="196" x2="247" y2="196" stroke="#252b54" stroke-width="1.8"/>
+  <line x1="235" y1="184" x2="235" y2="208" stroke="#252b54" stroke-width="1.8"/>
+  <circle cx="235" cy="196" r="2.5" fill="#e44b3c"/>
+  <text x="235" y="144" text-anchor="middle" font-size="10" font-weight="700" fill="#252b54">准星核心观察区（换弹时仍需跟踪敌人）</text>
+
+  <!-- Bad path: Right hand reload crossing center -->
+  <path d="M 386 280 Q 332 214 246 196 Q 214 190 198 206" fill="none" stroke="#e44b3c" stroke-width="2.6" stroke-dasharray="6 4" marker-end="url(#arrow-accent)"/>
+  <rect x="288" y="218" width="128" height="36" rx="6" fill="#fff1ed" stroke="#f2c6be"/>
+  <text x="352" y="233" text-anchor="middle" font-size="10" font-weight="700" fill="#e44b3c">✕ 原方案：右手换弹</text>
+  <text x="352" y="247" text-anchor="middle" font-size="10" fill="#b63a2e">手臂横穿准星遮挡敌人</text>
+
+  <!-- Good path: Left hand reload staying at lower-left edge -->
+  <path d="M 70 280 Q 84 226 144 236 Q 168 242 178 266" fill="none" stroke="#2d7a58" stroke-width="2.8" marker-end="url(#arrow-green)"/>
+  <rect x="54" y="182" width="124" height="36" rx="6" fill="#eef6f2" stroke="#c3dfd0"/>
+  <text x="116" y="197" text-anchor="middle" font-size="10" font-weight="700" fill="#2d7a58">✓ 改进：左手换弹</text>
+  <text x="116" y="211" text-anchor="middle" font-size="10" fill="#252b54">功能人设不变，避开视线</text>
+
+  <text x="44" y="305" font-size="11" fill="#5d6070">• 黑百合步枪亦曾因尺寸遮挡右侧视野而调整</text>
+  <text x="44" y="321" font-size="11" fill="#252b54">• 必须放进真实交战画面评审占屏，而非仅在空场景看模型</text>
+
+  <!-- Right Panel: Perspective-specific Deformation -->
+  <rect x="458" y="82" width="394" height="248" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="474" y="106" font-size="13" font-weight="700" fill="#252b54">二、仅为最终第一人称视角成立的局部变形</text>
+
+  <!-- Case 1: Genji -->
+  <rect x="474" y="118" width="362" height="46" rx="8" fill="#ffffff" stroke="#d6d9e6"/>
+  <rect x="484" y="128" width="76" height="26" rx="6" fill="#252b54"/>
+  <text x="522" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">源氏挥刀</text>
+  <text x="572" y="138" font-size="12" font-weight="700" fill="#252b54">拉长刀身</text>
+  <text x="572" y="155" font-size="11" fill="#5d6070">扩大挥动幅度与速度印象</text>
+
+  <!-- Case 2: Zenyatta -->
+  <rect x="474" y="172" width="362" height="46" rx="8" fill="#ffffff" stroke="#d6d9e6"/>
+  <rect x="484" y="182" width="76" height="26" rx="6" fill="#252b54"/>
+  <text x="522" y="199" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">禅雅塔近战</text>
+  <text x="572" y="192" font-size="12" font-weight="700" fill="#252b54">腿部夸张伸长</text>
+  <text x="572" y="209" font-size="11" fill="#5d6070">让踢击更明确地进入玩家视野</text>
+
+  <!-- Case 3: McCree -->
+  <rect x="474" y="226" width="362" height="46" rx="8" fill="#ffffff" stroke="#d6d9e6"/>
+  <rect x="484" y="236" width="76" height="26" rx="6" fill="#e44b3c"/>
+  <text x="522" y="253" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">麦克雷开枪</text>
+  <text x="572" y="246" font-size="12" font-weight="700" fill="#252b54">手臂先向前延伸，再向上收回</text>
+  <text x="572" y="263" font-size="11" fill="#5d6070">加强大口径左轮的后坐力感</text>
+
+  <!-- Caveat box -->
+  <rect x="474" y="280" width="362" height="40" rx="6" fill="#fff1ed" stroke="#f2c6be"/>
+  <text x="486" y="297" font-size="10" font-weight="700" fill="#e44b3c">旁观视角可见的取舍（并非越拉长越好）：</text>
+  <text x="486" y="312" font-size="10" fill="#5d6070">莱因哈特双臂相穿、温斯顿左臂未触地——仅服务第一人称镜头</text>
+
+  <!-- Bottom Strip: Conditions -->
+  <rect x="28" y="342" width="824" height="58" rx="10" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1"/>
+  <text x="44" y="364" font-size="12" font-weight="700" fill="#252b54">成立边界（变形与表演的共同前提）</text>
+  <text x="44" y="385" font-size="11" fill="#5d6070">1. 最终第一人称画面更清楚、更有力　　2. 不吞掉准星附近的战场信息　　3. 不破坏玩家对攻击范围与阶段的理解</text>
+  <!-- Site Footer -->
+  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-size="18" font-weight="700" fill="#252b54">《地平线》机器兽动画：跨物种性格参考 × 攻击三段可读性</text>
+  <text x="28" y="56" font-size="12" fill="#5d6070">先用跨物种参考建立「整体自然 + 局部机械」的行为性格，再把攻击拆成预备、判定与收招三段接受实战检验</text>
+  <line x1="28" y1="68" x2="852" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Top Section: Personality-first Cross-species Reference -->
+  <text x="28" y="92" font-size="13" font-weight="700" fill="#252b54">一、性格先行：外形参考不必等于运动参考（按运动问题跨物种取材）</text>
+
+  <!-- Machine 1: Rockbreaker -->
+  <rect x="28" y="102" width="264" height="108" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="40" y="112" width="86" height="22" rx="11" fill="#252b54"/>
+  <text x="83" y="127" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">破石者</text>
+  <text x="134" y="127" font-size="11" font-weight="600" fill="#5d6070">庞大而敏捷逼近</text>
+  <rect x="40" y="142" width="112" height="28" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="96" y="160" text-anchor="middle" font-size="11" fill="#252b54">外形：鼹鼠</text>
+  <text x="160" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#e44b3c">+</text>
+  <rect x="168" y="142" width="112" height="28" rx="6" fill="#fff1ed" stroke="#f2c6be"/>
+  <text x="224" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#e44b3c">移动：海狮搏斗</text>
+  <text x="40" y="192" font-size="10" fill="#5d6070">海狮兼具重量与突然发力的灵活性</text>
+
+  <!-- Machine 2: Bellowback -->
+  <rect x="308" y="102" width="264" height="108" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="320" y="112" width="86" height="22" rx="11" fill="#252b54"/>
+  <text x="363" y="127" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">风背兽</text>
+  <text x="414" y="127" font-size="11" font-weight="600" fill="#5d6070">局部动作跨类取材</text>
+  <rect x="320" y="142" width="112" height="28" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="376" y="160" text-anchor="middle" font-size="11" fill="#252b54">外形：两足恐龙</text>
+  <text x="440" y="160" text-anchor="middle" font-size="12" font-weight="700" fill="#e44b3c">+</text>
+  <rect x="448" y="142" width="112" height="28" rx="6" fill="#fff1ed" stroke="#f2c6be"/>
+  <text x="504" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#e44b3c">腿部跳跃：袋鼠</text>
+  <text x="320" y="192" font-size="10" fill="#5d6070">不同类别动物仍能匹配特定功能动作</text>
+
+  <!-- Machine 3: Longleg & Snapmaw -->
+  <rect x="588" y="102" width="264" height="108" rx="10" fill="#eef6f2" stroke="#c3dfd0" stroke-width="1.2"/>
+  <rect x="600" y="112" width="144" height="22" rx="11" fill="#2d7a58"/>
+  <text x="672" y="127" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">长腿兽 / 鳄鱼形 Snapmaw</text>
+  <text x="600" y="154" font-size="11" fill="#252b54">• 长腿兽：参考鸡刨地、激动姿态</text>
+  <text x="600" y="173" font-size="11" fill="#252b54">• Snapmaw：用扫尾/快游/陆行原型</text>
+  <text x="600" y="192" font-size="10" fill="#2d7a58">以可演示行为集合证明玩法潜力</text>
+
+  <!-- Divider note -->
+  <rect x="28" y="218" width="824" height="24" rx="6" fill="#f5f2eb" stroke="#e4dfd5"/>
+  <text x="440" y="234" text-anchor="middle" font-size="11" fill="#5d6070">动静平衡：整体运动自然有生命感 + 局部保留机械结构感（与生态分离的古代机器除外，更近工业设备）</text>
+
+  <!-- Bottom Section: 3-Phase Attack Readability -->
+  <text x="28" y="266" font-size="13" font-weight="700" fill="#252b54">二、战斗攻击三段评审（与玩家反应机会和实战镜头一起检验）</text>
+
+  <!-- Phase 1: Anticipation -->
+  <rect x="28" y="276" width="256" height="122" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <rect x="42" y="288" width="134" height="24" rx="12" fill="#e44b3c"/>
+  <text x="109" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">1. 预备（告知危险）</text>
+  <text x="42" y="332" font-size="11" fill="#252b54">• 满足玩家反应所需的预备时间</text>
+  <text x="42" y="351" font-size="11" fill="#252b54">• 强化预告姿态、放大关键运动</text>
+  <text x="42" y="370" font-size="11" fill="#b63a2e">• 让玩家看清攻击时机与方向</text>
+  <text x="42" y="388" font-size="10" fill="#5d6070">回答：「攻击前告诉了玩家什么？」</text>
+
+  <line x1="284" y1="337" x2="306" y2="337" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-accent)"/>
+
+  <!-- Phase 2: Hit / Collision -->
+  <rect x="312" y="276" width="256" height="122" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="326" y="288" width="134" height="24" rx="12" fill="#252b54"/>
+  <text x="393" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">2. 攻击（判定配合）</text>
+  <text x="326" y="332" font-size="11" fill="#252b54">• 动画必须严格匹配碰撞判定要求</text>
+  <text x="326" y="351" font-size="11" fill="#252b54">• 不能单凭动画软件流畅度通过</text>
+  <text x="326" y="370" font-size="11" fill="#252b54">• 自然不等于可读：受实战镜头影响</text>
+  <text x="326" y="388" font-size="10" fill="#5d6070">跨外观/技美/动画/玩法/AI 反复往返</text>
+
+  <line x1="568" y1="337" x2="590" y2="337" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+  <!-- Phase 3: Recovery -->
+  <rect x="596" y="276" width="256" height="122" rx="10" fill="#eef6f2" stroke="#c3dfd0" stroke-width="1.2"/>
+  <rect x="610" y="288" width="134" height="24" rx="12" fill="#2d7a58"/>
+  <text x="677" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">3. 收招（兑现重量）</text>
+  <text x="610" y="332" font-size="11" fill="#252b54">• 补入符合机器特点的落地与制动</text>
+  <text x="610" y="351" font-size="11" fill="#252b54">• 避免落地后立刻无重量切换下段</text>
+  <text x="610" y="370" font-size="11" fill="#2d7a58">• 兑现前面建立的大体型重量承诺</text>
+  <text x="610" y="388" font-size="10" fill="#5d6070">回答：「攻击后身体付出了什么代价？」</text>
+  <!-- Site Footer -->
+  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

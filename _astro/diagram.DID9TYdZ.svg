@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="4" y="4" width="872" height="452" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Header -->
+    <text x="28" y="34" font-size="17" font-weight="700" fill="#252b54">《街霸 5》格斗美术优先级结构：先「读得懂」，再「有个性」</text>
+    <text x="28" y="53" font-size="11.5" fill="#5d6070">服务于 1/60 秒极速对战与电竞观赛：先保证信息瞬间可读，再叠加 NPR 油彩与光照风格</text>
+
+    <!-- Top Banner: 1/60s Combat Loop + Rejected Photorealistic Prototype -->
+    <rect x="26" y="66" width="828" height="48" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+    <text x="40" y="95" font-size="11.5" font-weight="700" fill="#252b54">1/60秒循环</text>
+
+    <rect x="114" y="77" width="96" height="26" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+    <text x="162" y="94" font-size="11" font-weight="700" fill="#252b54" text-anchor="middle">1. 信息获取</text>
+    <line x1="214" y1="90" x2="232" y2="90" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+    <rect x="238" y="77" width="96" height="26" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+    <text x="286" y="94" font-size="11" font-weight="700" fill="#252b54" text-anchor="middle">2. 大脑处理</text>
+    <line x1="338" y1="90" x2="356" y2="90" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+    <rect x="362" y="77" width="96" height="26" rx="6" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="410" y="94" font-size="11" font-weight="700" fill="#e44b3c" text-anchor="middle">3. 即时操作</text>
+
+    <rect x="476" y="74" width="366" height="32" rx="6" fill="#fff1ed" stroke="#e44b3c" stroke-dasharray="4,3"/>
+    <text x="490" y="94" font-size="10.5" fill="#252b54">
+      <tspan fill="#e44b3c" font-weight="700">✕ 废弃写实原型：</tspan>细节淹没轮廓与起手，实测「非常难玩」
+    </text>
+
+    <!-- Left Panel: Priority 1 Readability Engineering -->
+    <rect x="26" y="126" width="484" height="294" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="26" y="126" width="484" height="30" rx="12" fill="#252b54"/>
+    <rect x="26" y="144" width="484" height="12" fill="#252b54"/>
+    <text x="42" y="145" font-size="12" font-weight="700" fill="#ffffff">第一优先级：信息瞬间传达与可读性工程</text>
+
+    <!-- Left Sub-card 1: Anatomy & Animation -->
+    <rect x="40" y="166" width="224" height="150" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="52" y="185" font-size="11.5" font-weight="700" fill="#252b54">反写实角色造型与动画</text>
+    <text x="52" y="205" font-size="10.5" fill="#252b54">•《あやしい美術解剖図》规范</text>
+    <text x="52" y="223" font-size="10.5" fill="#5d6070">  放大手脚前臂：反写实才正确</text>
+    <text x="52" y="241" font-size="10.5" fill="#252b54">• 汤姆与杰瑞式夸张受击形变</text>
+    <text x="52" y="259" font-size="10.5" fill="#252b54">• 以隆为基准，贝卡靠站姿立威</text>
+    <text x="52" y="277" font-size="10.5" fill="#5d6070">• 桑吉尔夫行走刻意侧扭保轮廓</text>
+    <text x="52" y="297" font-size="10.5" font-weight="700" fill="#252b54">• 动画：功能(HitBox)·流派·重心</text>
+
+    <!-- Left Sub-card 2: 3D Camera & Fix Projection -->
+    <rect x="276" y="166" width="220" height="150" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="288" y="185" font-size="11.5" font-weight="700" fill="#e44b3c">3D 透视与镜头修正</text>
+    <text x="288" y="204" font-size="10.5" fill="#252b54">• 躯干朝相机偏转 <tspan fill="#e44b3c" font-weight="700">5°</tspan> 展开轮廓</text>
+
+    <!-- Fix Projection Slider -->
+    <rect x="288" y="214" width="196" height="58" rx="6" fill="#ffffff" stroke="#f2c6be"/>
+    <text x="298" y="229" font-size="10" font-weight="700" fill="#252b54">Fix Projection 透视折中</text>
+    <line x1="306" y1="245" x2="466" y2="245" stroke="#d6d9e6" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="306" cy="245" r="3.5" fill="#5d6070"/>
+    <circle cx="386" cy="245" r="5" fill="#e44b3c"/>
+    <circle cx="466" cy="245" r="3.5" fill="#5d6070"/>
+    <text x="302" y="264" font-size="9.5" fill="#5d6070" text-anchor="start">0.0 畸变</text>
+    <text x="386" y="264" font-size="10" font-weight="700" fill="#e44b3c" text-anchor="middle">0.5 折中</text>
+    <text x="470" y="264" font-size="9.5" fill="#5d6070" text-anchor="end">1.0 扁平</text>
+
+    <!-- FOV Split Pill -->
+    <rect x="288" y="280" width="196" height="26" rx="5" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="386" y="297" font-size="10" font-weight="700" fill="#252b54" text-anchor="middle">角色弱 FOV 保判定 · 背景强 FOV</text>
+
+    <!-- Left Sub-card 3: Stage MCG & Iconic Supers -->
+    <rect x="40" y="326" width="456" height="82" rx="8" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="52" y="346" font-size="11.5" font-weight="700" fill="#252b54">场景退后与必杀技符号化</text>
+    <text x="52" y="368" font-size="10.5" fill="#252b54">• UE4 MCG（多重色彩分级）：按前/后、左/右分区套用独立 LUT，压低背景噪点</text>
+    <text x="52" y="389" font-size="10.5" fill="#5d6070">• 必杀技须能「一句话复述画面」（如升龙拳、七川美华臀部夹击），忌堆砌琐碎动作</text>
+
+    <!-- Connector Arrow -->
+    <line x1="514" y1="273" x2="534" y2="273" stroke="#e44b3c" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+
+    <!-- Right Panel: Priority 2 Unique NPR Style -->
+    <rect x="540" y="126" width="314" height="294" rx="12" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="540" y="126" width="314" height="30" rx="12" fill="#e44b3c"/>
+    <rect x="540" y="144" width="314" height="12" fill="#e44b3c"/>
+    <text x="556" y="145" font-size="12" font-weight="700" fill="#ffffff">第二优先级：NPR 风格（丰富光线+油彩笔触）</text>
+
+    <!-- Detail Weight Hierarchy -->
+    <text x="554" y="174" font-size="11" font-weight="700" fill="#252b54">笔触疏密权重：脸 &gt; 身体 &gt; 衣服 &gt; 小物件</text>
+
+    <!-- Bar 1: Face -->
+    <rect x="554" y="184" width="286" height="24" rx="6" fill="#fff1ed" stroke="#f2c6be"/>
+    <rect x="554" y="184" width="224" height="24" rx="6" fill="#e44b3c" opacity="0.18"/>
+    <text x="566" y="200" font-size="11" font-weight="700" fill="#e44b3c">脸部（最细腻）</text>
+    <text x="828" y="200" font-size="10" fill="#5d6070" text-anchor="end">表情与首要视觉焦点</text>
+
+    <!-- Bar 2: Body -->
+    <rect x="554" y="216" width="286" height="24" rx="6" fill="#eef2fa" stroke="#d6d9e6"/>
+    <rect x="554" y="216" width="168" height="24" rx="6" fill="#252b54" opacity="0.14"/>
+    <text x="566" y="232" font-size="11" font-weight="700" fill="#252b54">身体（中等）</text>
+    <text x="828" y="232" font-size="10" fill="#5d6070" text-anchor="end">凸显力量与肌肉块面</text>
+
+    <!-- Bar 3: Clothes -->
+    <rect x="554" y="248" width="286" height="24" rx="6" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <rect x="554" y="248" width="112" height="24" rx="6" fill="#5d6070" opacity="0.15"/>
+    <text x="566" y="264" font-size="11" font-weight="700" fill="#5d6070">衣服（较疏）</text>
+    <text x="828" y="264" font-size="10" fill="#5d6070" text-anchor="end">粗犷带过、不抢轮廓</text>
+
+    <!-- Bar 4: Props -->
+    <rect x="554" y="280" width="286" height="24" rx="6" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <rect x="554" y="280" width="64" height="24" rx="6" fill="#5d6070" opacity="0.10"/>
+    <text x="566" y="296" font-size="11" font-weight="700" fill="#5d6070">小物件（最疏）</text>
+    <text x="828" y="296" font-size="10" fill="#5d6070" text-anchor="end">极简笔触、降噪留白</text>
+
+    <!-- NPR Implementation Box -->
+    <rect x="554" y="314" width="286" height="94" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="566" y="333" font-size="11" font-weight="700" fill="#2e6b52">插画感实时具现化手段（替代 SF4 滤镜）</text>
+    <text x="566" y="353" font-size="10.5" fill="#252b54">• 轮廓线：检测 RGB 色差大处加线，非只描外圈</text>
+    <text x="566" y="372" font-size="10" fill="#252b54">• UE4 Indirect Lighting Cache + Enlighten GI</text>
+    <text x="566" y="391" font-size="10.5" fill="#5d6070">  环境光+间接光塑造通透暗部，告别死黑</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="447" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

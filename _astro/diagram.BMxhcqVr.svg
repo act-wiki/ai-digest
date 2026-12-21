@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450">
+  <defs>
+    <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#252b54"/>
+    </marker>
+  </defs>
+
+  <!-- Background Plate -->
+  <rect x="4" y="4" width="872" height="442" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">终局大战编排：破除认知过载、扩场复用与 Boss 场地尺度</text>
+  <text x="32" y="57" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">视觉满载时「加料」失效，靠听觉降噪让关键剧情被感知；高压工期靠复用与尺度匹配兜底</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- LEFT PANEL: Cognitive Overload & Audio Rescue -->
+  <rect x="28" y="82" width="478" height="324" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="46" y="106" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">案例一：看不见的平民 —— 从视觉加料失败到声音组救命</text>
+
+  <!-- Top Sub-box: Visual Overload -->
+  <rect x="44" y="118" width="446" height="118" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <text x="58" y="138" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#e44b3c">✕ 视觉通道已饱和（认知过载）：画面侧补救全部失效</text>
+  <!-- Packed Visual Channel Bar -->
+  <rect x="58" y="148" width="102" height="24" rx="4" fill="#252b54"/>
+  <text x="109" y="164" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ffffff">满屏特效</text>
+  <rect x="164" y="148" width="76" height="24" rx="4" fill="#e44b3c"/>
+  <text x="202" y="164" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ffffff">爆炸</text>
+  <rect x="244" y="148" width="76" height="24" rx="4" fill="#5d6070"/>
+  <text x="282" y="164" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ffffff">怪物</text>
+  <rect x="324" y="148" width="90" height="24" rx="4" fill="#252b54"/>
+  <text x="369" y="164" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#ffffff">前景人物</text>
+  <rect x="418" y="148" width="58" height="24" rx="4" fill="#ffffff" stroke="#e44b3c" stroke-width="1" stroke-dasharray="3,2"/>
+  <text x="447" y="164" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#e44b3c">15平民</text>
+
+  <text x="58" y="191" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">首版测试：全场无人看见被战争机器压死的 15 名平民</text>
+  <text x="58" y="210" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">失败加料：✕ 台沿摆满平民 · ✕ 火把照得像圣诞树 · ✕ 眼前放尸体</text>
+  <text x="58" y="227" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#e44b3c">原因：大脑信息超载，再加视觉元素也处理不过来</text>
+
+  <!-- Arrow Down: Switch Sensory Channel -->
+  <line x1="267" y1="236" x2="267" y2="264" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-dark)"/>
+  <rect x="172" y="241" width="190" height="20" rx="10" fill="#252b54"/>
+  <text x="267" y="255" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">切换感官通道：听觉减法引导</text>
+
+  <!-- Bottom Sub-box: Audio Ducking Mixer -->
+  <rect x="44" y="268" width="446" height="122" rx="8" fill="#eef6f2" stroke="#c5dfd1" stroke-width="1.2"/>
+  <text x="58" y="289" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">✓ 声音方案：压低全局噪音，拉满平民惨叫</text>
+
+  <!-- Mixer Fader 1: Other Audio -->
+  <text x="58" y="317" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#5d6070">其他战场音量</text>
+  <rect x="150" y="306" width="236" height="14" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <rect x="150" y="306" width="52" height="14" rx="7" fill="#5d6070"/>
+  <circle cx="202" cy="313" r="8" fill="#252b54" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="398" y="317" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#5d6070">全部压低</text>
+
+  <!-- Mixer Fader 2: Civilian Screams -->
+  <text x="58" y="348" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">平民惨叫声</text>
+  <rect x="150" y="337" width="236" height="14" rx="7" fill="#ffffff" stroke="#f2c6be" stroke-width="1"/>
+  <rect x="150" y="337" width="224" height="14" rx="7" fill="#e44b3c"/>
+  <circle cx="374" cy="344" r="8" fill="#e44b3c" stroke="#ffffff" stroke-width="1.5"/>
+  <text x="398" y="348" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">直接拉满</text>
+
+  <text x="58" y="378" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">效果：画面做不到的叙事转折，听觉做到了（支撑阿特柔斯的醒悟）</text>
+
+  <!-- RIGHT PANEL TOP: Production Reuse Tricks -->
+  <rect x="524" y="82" width="328" height="142" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="542" y="106" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">高压工期扩场：剪贴与序列帧</text>
+
+  <rect x="540" y="118" width="296" height="44" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="554" y="137" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">剪贴复用战壕</text>
+  <text x="554" y="154" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">剪切初访阿斯加德战壕，旋转重摆拼出新路线</text>
+
+  <rect x="540" y="170" width="296" height="44" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="554" y="189" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">背景士兵 2D Flipbook</text>
+  <text x="554" y="206" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">基础战斗动画压成序列帧转 2D 模型，省性能</text>
+
+  <!-- RIGHT PANEL BOTTOM: Thor vs Odin Arena Scale -->
+  <rect x="524" y="236" width="328" height="170" rx="10" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.2"/>
+  <text x="542" y="260" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">背靠背 Boss：场地规模 vs 压迫感</text>
+
+  <!-- Mini Arena 1: Thor (compact, big presence) -->
+  <rect x="542" y="274" width="128" height="86" rx="8" fill="#ffffff" stroke="#252b54" stroke-width="1.4"/>
+  <circle cx="606" cy="312" r="24" fill="#252b54"/>
+  <text x="606" y="316" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#ffffff">索尔</text>
+  <text x="606" y="352" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">近战 · 体型填满压迫</text>
+
+  <!-- Mini Arena 2: Odin (huge arena, small figure) -->
+  <rect x="684" y="274" width="152" height="86" rx="8" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <circle cx="760" cy="312" r="11" fill="#e44b3c"/>
+  <text x="760" y="335" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#e44b3c">奥丁（显得渺小）</text>
+  <text x="760" y="352" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">放风筝法师 · 场地过大</text>
+
+  <text x="542" y="382" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">核心教训：终局竞技场规模须与 Boss 气势匹配</text>
+  <text x="542" y="398" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">二阶段场地变大反而稀释奥丁存在感</text>
+  <!-- Site Footer -->
+  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" role="img" aria-label="Motion Matching 运行时主循环示意图：左侧输入期望轨迹、当前实时姿态与荣耀战魂声明式标签，中间通过降频的 KD-Tree 或 AABB 加速搜索选出最低代价帧，右侧执行 0.1 到 0.3 秒短混合与 0.1 到 0.2 米限幅锁脚 IK 并回传至下一周期">
+  <defs>
+    <marker id="loop-arr-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#252b54"/>
+    </marker>
+    <marker id="loop-arr-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="loop-arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2b7a5b"/>
+    </marker>
+    <style>
+      text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Outer Paper Card -->
+  <rect x="10" y="10" width="860" height="440" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="34" y="44" font-size="18" font-weight="700" fill="#252b54">Motion Matching 运行时主循环（《荣耀战魂》落地管线）</text>
+  <text x="34" y="66" font-size="12" fill="#5d6070">局部空间特征向量构建 → 降频加速最近邻搜索 → 短时混合与轮廓限幅锁脚 IK</text>
+
+  <!-- COLUMN 1: Inputs (x=32, w=250) -->
+  <!-- Box 1: Stick Input -> Desired Trajectory -->
+  <rect x="32" y="86" width="250" height="94" rx="9" fill="#eef2fa" stroke="#c7d2ea" stroke-width="1.2"/>
+  <rect x="32" y="86" width="250" height="24" rx="9" fill="#252b54"/>
+  <rect x="32" y="102" width="250" height="8" fill="#252b54"/>
+  <text x="44" y="102" font-size="11.5" font-weight="700" fill="#ffffff">1. 摇杆输入 → 期望未来轨迹</text>
+  <text x="44" y="128" font-size="11" font-weight="700" fill="#252b54">速度弹簧阻尼器（Spring-Damper）</text>
+  <text x="44" y="147" font-size="10.5" fill="#5d6070">平滑生成 mDesiredTrajectory</text>
+  <text x="44" y="166" font-size="10.5" font-weight="700" fill="#e44b3c">采样点：0.33s / 0.66s / 1.0s 位置与朝向</text>
+
+  <!-- Box 2: Current Live Pose -->
+  <rect x="32" y="192" width="250" height="92" rx="9" fill="#f5f2eb" stroke="#dfd7c6" stroke-width="1.2"/>
+  <rect x="32" y="192" width="250" height="24" rx="9" fill="#5d6070"/>
+  <rect x="32" y="208" width="250" height="8" fill="#5d6070"/>
+  <text x="44" y="208" font-size="11.5" font-weight="700" fill="#ffffff">2. 当前实时姿态（Now）</text>
+  <text x="44" y="234" font-size="10.5" fill="#252b54">• 左右脚局部空间位置与速度</text>
+  <text x="44" y="253" font-size="10.5" fill="#252b54">• 臀部 / 根节点线速度与角速度</text>
+  <text x="44" y="272" font-size="10.5" fill="#5d6070">• 上半身姿态与持械上下文</text>
+
+  <!-- Box 3: For Honor Tags -->
+  <rect x="32" y="296" width="250" height="86" rx="9" fill="#fff1ed" stroke="#f0c5bc" stroke-width="1.2"/>
+  <rect x="32" y="296" width="250" height="24" rx="9" fill="#e44b3c"/>
+  <rect x="32" y="312" width="250" height="8" fill="#e44b3c"/>
+  <text x="44" y="312" font-size="11.5" font-weight="700" fill="#ffffff">3. 《荣耀战魂》声明式玩法标签</text>
+  <text x="44" y="338" font-size="10.5" fill="#252b54">• 防御架势、锁定状态、攻击与受击</text>
+  <text x="44" y="357" font-size="10.5" fill="#252b54">• 英雄与武器风格（重甲守望者/敏捷大蛇）</text>
+  <text x="44" y="374" font-size="10" fill="#c9382a">→ 过滤搜索空间，仅检索合法战斗帧</text>
+
+  <!-- Connectors Col 1 -> Col 2 -->
+  <path d="M 282 133 L 302 133 L 302 222 L 318 222" fill="none" stroke="#252b54" stroke-width="1.8" marker-end="url(#loop-arr-indigo)"/>
+  <path d="M 282 238 L 318 238" fill="none" stroke="#252b54" stroke-width="1.8" marker-end="url(#loop-arr-indigo)"/>
+  <path d="M 282 339 L 302 339 L 302 254 L 318 254" fill="none" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#loop-arr-coral)"/>
+
+  <!-- COLUMN 2: Search Core (x=322, w=244) -->
+  <rect x="322" y="86" width="244" height="296" rx="10" fill="#ffffff" stroke="#252b54" stroke-width="1.8"/>
+  <rect x="322" y="86" width="244" height="32" rx="10" fill="#252b54"/>
+  <rect x="322" y="108" width="244" height="10" fill="#252b54"/>
+  <text x="444" y="107" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">核心：加速特征最近邻搜索</text>
+
+  <!-- Weighted Cost Card -->
+  <rect x="336" y="130" width="216" height="72" rx="7" fill="#f5f2eb" stroke="#dfd7c6" stroke-width="1"/>
+  <text x="444" y="148" font-size="11" font-weight="700" fill="#252b54" text-anchor="middle">加权代价函数（Cost Function）</text>
+  <text x="444" y="168" font-size="11" font-weight="700" fill="#e44b3c" text-anchor="middle">Cost = w_pose·姿态差 + w_traj·轨迹差</text>
+  <text x="444" y="189" font-size="10" fill="#5d6070" text-anchor="middle">调权重 = 权衡过渡平滑度 vs 摇杆响应</text>
+
+  <!-- Performance & Data Structure Card -->
+  <rect x="336" y="214" width="216" height="104" rx="7" fill="#eef2fa" stroke="#c7d2ea" stroke-width="1"/>
+  <text x="348" y="233" font-size="11" font-weight="700" fill="#252b54">实时性能优化手段：</text>
+  <text x="348" y="253" font-size="10.5" fill="#252b54">• 降频检索：约 10Hz（每 0.1–0.2s）</text>
+  <text x="348" y="273" font-size="10.5" fill="#252b54">• KD-Tree / AABB BVH 空间剪枝</text>
+  <text x="348" y="293" font-size="10.5" fill="#252b54">• 连续内存布局提升缓存命中</text>
+  <text x="348" y="311" font-size="10.5" font-weight="700" fill="#2b7a5b">→ 单角色开销约 0.1–0.2ms</text>
+
+  <!-- Best Frame Output Badge -->
+  <rect x="336" y="330" width="216" height="38" rx="7" fill="#e44b3c"/>
+  <text x="444" y="353" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">选出总代价最低的目标动画帧</text>
+
+  <!-- Connector Col 2 -> Col 3 -->
+  <path d="M 566 234 L 598 234 L 598 148 L 604 148" fill="none" stroke="#252b54" stroke-width="2" marker-end="url(#loop-arr-indigo)"/>
+
+  <!-- COLUMN 3: Blend & Foot-Lock IK (x=608, w=240) -->
+  <!-- Box 4: Short Blend -->
+  <rect x="608" y="86" width="240" height="122" rx="9" fill="#eef6f2" stroke="#badec9" stroke-width="1.2"/>
+  <rect x="608" y="86" width="240" height="24" rx="9" fill="#2b7a5b"/>
+  <rect x="608" y="102" width="240" height="8" fill="#2b7a5b"/>
+  <text x="620" y="102" font-size="11.5" font-weight="700" fill="#ffffff">4. 短时平滑混合（消除跳帧）</text>
+  <text x="620" y="130" font-size="10.5" fill="#252b54">• 交叉淡入（Cross-Fade）或惯性混合</text>
+  <text x="620" y="151" font-size="10.5" font-weight="700" fill="#2b7a5b">• 混合窗口：0.1–0.3 秒</text>
+  <text x="620" y="172" font-size="10.5" fill="#5d6070">• 在不牺牲跟手度的前提下抹平</text>
+  <text x="620" y="190" font-size="10.5" fill="#5d6070">  跨镜头跳转造成的姿态突变</text>
+
+  <!-- Arrow Box 4 -> Box 5 -->
+  <line x1="728" y1="208" x2="728" y2="228" stroke="#2b7a5b" stroke-width="2" marker-end="url(#loop-arr-green)"/>
+
+  <!-- Box 5: Procedural Foot-Lock IK -->
+  <rect x="608" y="232" width="240" height="150" rx="9" fill="#eef2fa" stroke="#c7d2ea" stroke-width="1.2"/>
+  <rect x="608" y="232" width="240" height="24" rx="9" fill="#252b54"/>
+  <rect x="608" y="248" width="240" height="8" fill="#252b54"/>
+  <text x="620" y="248" font-size="11.5" font-weight="700" fill="#ffffff">5. 程序化锁脚 IK（Foot-Lock）</text>
+  <text x="620" y="276" font-size="10.5" fill="#252b54">• 监测脚部离地高度与线速度</text>
+  <text x="620" y="296" font-size="10.5" fill="#252b54">• 落地瞬间触发脚尖钉住（Toe-Pinning）</text>
+  <rect x="620" y="308" width="216" height="60" rx="6" fill="#ffffff" stroke="#c7d2ea" stroke-width="1"/>
+  <text x="630" y="326" font-size="10.5" font-weight="700" fill="#e44b3c">轮廓保护机制（Silhouette Clamp）：</text>
+  <text x="630" y="344" font-size="10" fill="#5d6070">IK 纠偏超过约 0.1–0.2m 时限幅或</text>
+  <text x="630" y="360" font-size="10" fill="#5d6070">直接解除锁定，宁可微滑也不拉坏腿形</text>
+
+  <!-- Bottom Feedback Loop Arrow into Box 2 (Current Live Pose) -->
+  <path d="M 728 382 L 728 406 L 21 406 L 21 238 L 30 238" fill="none" stroke="#5d6070" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#loop-arr-indigo)"/>
+  <!-- Feedback label pill -->
+  <rect x="310" y="394" width="290" height="22" rx="11" fill="#f5f2eb" stroke="#dfd7c6" stroke-width="1"/>
+  <text x="455" y="409" font-size="10.5" font-weight="700" fill="#5d6070" text-anchor="middle">最终姿态输出 → 反馈为下一周期「当前实时姿态」</text>
+  <!-- Site Footer -->
+  <text x="850" y="441" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

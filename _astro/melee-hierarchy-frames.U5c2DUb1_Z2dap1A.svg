@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460" role="img" aria-label="最后生还者第二部近战 AI 两层架构与配对动画帧时间轴">
+  <defs>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-coral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Card Background -->
+  <rect x="4" y="4" width="872" height="452" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" fill="#252b54">《最后生还者 第二部》近战 AI 两层架构与配对动画帧时间轴</text>
+  <text x="28" y="54" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" fill="#5d6070">行为层控制走位与选招 → 招式层校验空间前置条件 → 帧时间轴在玩家触发闪避时立即切断追踪</text>
+  <line x1="28" y1="65" x2="852" y2="65" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Tier 1: Melee Behaviors -->
+  <rect x="28" y="78" width="356" height="170" rx="10" fill="#eef2fa" stroke="#c5d0ea" stroke-width="1.5"/>
+  <rect x="28" y="78" width="356" height="32" rx="10" fill="#252b54"/>
+  <rect x="28" y="98" width="356" height="12" fill="#252b54"/>
+  <text x="42" y="99" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#ffffff">第 1 层：近战行为（Melee Behaviors）</text>
+  <text x="370" y="99" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#c9d4f2">AI 状态决策层</text>
+
+  <!-- Tier 1 Sub-cards (2x2) -->
+  <rect x="42" y="122" width="158" height="52" rx="7" fill="#ffffff" stroke="#cfd8ec" stroke-width="1"/>
+  <text x="54" y="142" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#252b54">招式清单</text>
+  <text x="188" y="142" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" fill="#5d6070">Attack List</text>
+  <text x="54" y="161" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">限定当前状态可用招式池</text>
+
+  <rect x="212" y="122" width="158" height="52" rx="7" fill="#ffffff" stroke="#cfd8ec" stroke-width="1"/>
+  <text x="224" y="142" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#252b54">目标位置</text>
+  <text x="358" y="142" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" fill="#5d6070">Destination</text>
+  <text x="224" y="161" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">贴身压迫或保持试探间距</text>
+
+  <rect x="42" y="184" width="158" height="52" rx="7" fill="#ffffff" stroke="#cfd8ec" stroke-width="1"/>
+  <text x="54" y="204" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#252b54">移动方式</text>
+  <text x="188" y="204" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" fill="#5d6070">Motion Type</text>
+  <text x="54" y="223" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">步行 / 奔跑 / 冲刺切换</text>
+
+  <rect x="212" y="184" width="158" height="52" rx="7" fill="#ffffff" stroke="#cfd8ec" stroke-width="1"/>
+  <text x="224" y="204" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#252b54">进出条件</text>
+  <text x="358" y="204" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" fill="#5d6070">Enter / Exit</text>
+  <text x="224" y="223" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">何时切入与退出当前行为</text>
+
+  <!-- Arrow Tier 1 -> Tier 2 -->
+  <line x1="384" y1="163" x2="430" y2="163" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+  <text x="407" y="152" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">选招</text>
+  <text x="407" y="180" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" fill="#5d6070">触发</text>
+
+  <!-- Tier 2: Melee Attacks -->
+  <rect x="434" y="78" width="418" height="170" rx="10" fill="#f5f2eb" stroke="#ded8ca" stroke-width="1.5"/>
+  <rect x="434" y="78" width="418" height="32" rx="10" fill="#252b54"/>
+  <rect x="434" y="98" width="418" height="12" fill="#252b54"/>
+  <text x="448" y="99" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#ffffff">第 2 层：近战招式（Melee Attacks）</text>
+  <text x="838" y="99" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#c9d4f2">配对动画与前置校验</text>
+
+  <!-- Tier 2 Sub-cards (2x2) -->
+  <rect x="448" y="122" width="189" height="52" rx="7" fill="#ffffff" stroke="#ddd6c7" stroke-width="1"/>
+  <text x="460" y="142" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#252b54">距离区间</text>
+  <text x="625" y="142" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" fill="#5d6070">Range</text>
+  <text x="460" y="161" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">目标位于有效起手射程内</text>
+
+  <rect x="649" y="122" width="189" height="52" rx="7" fill="#ffffff" stroke="#ddd6c7" stroke-width="1"/>
+  <text x="661" y="142" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#252b54">相对朝向</text>
+  <text x="826" y="142" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" fill="#5d6070">Facing</text>
+  <text x="661" y="161" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">攻守朝向满足双人配对条件</text>
+
+  <rect x="448" y="184" width="189" height="52" rx="7" fill="#ffffff" stroke="#ddd6c7" stroke-width="1"/>
+  <text x="460" y="204" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#252b54">运动轨迹</text>
+  <text x="625" y="204" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" fill="#5d6070">Line of Motion</text>
+  <text x="460" y="223" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">出招轨迹无阻挡或可绕角</text>
+
+  <rect x="649" y="184" width="189" height="52" rx="7" fill="#ffffff" stroke="#ddd6c7" stroke-width="1"/>
+  <text x="661" y="204" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#252b54">墙体与地面探针</text>
+  <text x="826" y="204" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10" fill="#5d6070">Nav &amp; Wall</text>
+  <text x="661" y="223" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">高低碰撞与可行走区双重校验</text>
+
+  <!-- Downward connector -->
+  <line x1="643" y1="248" x2="643" y2="275" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-indigo)"/>
+  <text x="631" y="266" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#252b54">前置条件全部通过 → 播放配对动画帧时间轴</text>
+
+  <!-- Lower Band: Animation Frame Timeline -->
+  <rect x="28" y="279" width="824" height="143" rx="10" fill="#ffffff" stroke="#d9d3c6" stroke-width="1.5"/>
+  <text x="44" y="302" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#252b54">配对动画帧时间轴（Paired Animation Frame Timeline）</text>
+
+  <!-- Dodge Cutoff Callout Pill -->
+  <rect x="366" y="286" width="328" height="24" rx="12" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.2"/>
+  <text x="530" y="302" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">玩家触发闪避 → 立即切断目标追踪，攻击自然挥空</text>
+  <line x1="464" y1="310" x2="464" y2="324" stroke="#e44b3c" stroke-width="1.8" stroke-dasharray="3,2" marker-end="url(#arrow-coral)"/>
+
+  <!-- Timeline Segments -->
+  <!-- Seg 1: Long Tell -->
+  <rect x="44" y="328" width="218" height="38" rx="6" fill="#eef2fa" stroke="#252b54" stroke-width="1.4"/>
+  <text x="153" y="351" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">长起手前摇（Long Tell）</text>
+
+  <!-- Seg 2: Target Tracking -->
+  <rect x="266" y="328" width="268" height="38" rx="6" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.4"/>
+  <text x="365" y="351" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">目标追踪（Target Tracking）</text>
+  <!-- Cutoff Vertical Line inside Seg 2 -->
+  <line x1="464" y1="328" x2="464" y2="366" stroke="#e44b3c" stroke-width="2" stroke-dasharray="4,3"/>
+  <rect x="470" y="335" width="58" height="24" rx="4" fill="#e44b3c"/>
+  <text x="499" y="351" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">闪避断追</text>
+
+  <!-- Seg 3: Hit Frames -->
+  <rect x="538" y="328" width="152" height="38" rx="6" fill="#fde3dc" stroke="#e44b3c" stroke-width="1.4"/>
+  <text x="614" y="351" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#b43225">命中帧（Hit Frames）</text>
+
+  <!-- Seg 4: Invincibility / End -->
+  <rect x="694" y="328" width="142" height="38" rx="6" fill="#eef6f2" stroke="#1f7a5c" stroke-width="1.4"/>
+  <text x="765" y="351" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="700" fill="#1f7a5c">无敌帧 / 收招结束</text>
+
+  <!-- Timeline Sub-captions -->
+  <text x="153" y="387" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">清晰预告方向与出手时机</text>
+  <text x="153" y="405" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">取代前作「出招即必中」</text>
+
+  <text x="400" y="387" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">常规走位时跟踪玩家以防无故挥空</text>
+  <text x="400" y="405" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#e44b3c">一旦闪避即冻结朝向，留出反击窗口</text>
+
+  <text x="614" y="387" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">攻击判定正式生效</text>
+  <text x="614" y="405" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">衔接双人配对受击</text>
+
+  <text x="765" y="387" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">Invincibility Frames</text>
+  <text x="765" y="405" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" fill="#5d6070">与退出条件交回 AI</text>
+  <!-- Site Footer -->
+  <text x="852" y="447" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

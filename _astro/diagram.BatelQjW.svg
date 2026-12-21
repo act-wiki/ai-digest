@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arrow-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《寂静岭 f》纯近战恐怖设计：从枪械到近战的体验职责迁移</text>
+  <text x="32" y="58" font-size="12" fill="#5d6070">去掉枪械不是只删武器，而是为「资源消耗、等待时机、局部确认、压力释放」寻找纯近战新载体</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Column Headers -->
+  <rect x="32" y="80" width="214" height="30" rx="7" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1"/>
+  <text x="139" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#5d6070">传统枪械恐怖的原职责</text>
+
+  <rect x="284" y="80" width="240" height="30" rx="7" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="404" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#252b54">《寂静岭 f》纯近战新载体</text>
+
+  <rect x="562" y="80" width="286" height="30" rx="7" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <text x="705" y="100" text-anchor="middle" font-size="12.5" font-weight="700" fill="#e44b3c">保留的心理判断与紧张感</text>
+
+  <!-- Row 1: Ammo -> Weapon Durability -->
+  <rect x="32" y="122" width="214" height="52" rx="9" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="48" y="144" font-size="13" font-weight="700" fill="#252b54">弹药消耗与装填</text>
+  <text x="48" y="163" font-size="11" fill="#5d6070">少量子弹与充裕子弹决策不同</text>
+
+  <line x1="246" y1="148" x2="280" y2="148" stroke="#252b54" stroke-width="1.6" marker-end="url(#arrow-p)"/>
+
+  <rect x="284" y="122" width="240" height="52" rx="9" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="300" y="144" font-size="13" font-weight="700" fill="#252b54">武器耐久损坏</text>
+  <text x="300" y="163" font-size="11" fill="#5d6070">攻击可见消耗，隐藏精确血量/伤害</text>
+
+  <line x1="524" y1="148" x2="558" y2="148" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arrow-a)"/>
+
+  <rect x="562" y="122" width="286" height="52" rx="9" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+  <text x="578" y="144" font-size="12.5" font-weight="700" fill="#252b54">这场遭遇值得花多少资源？</text>
+  <text x="578" y="163" font-size="11" fill="#5d6070">知道花掉多少，却算不清还要打几下</text>
+
+  <!-- Row 2: Aiming Weakpoints -> Focus & Counter Timing -->
+  <rect x="32" y="184" width="214" height="52" rx="9" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="48" y="206" font-size="13" font-weight="700" fill="#252b54">瞄准弱点射击</text>
+  <text x="48" y="225" font-size="11" fill="#5d6070">用瞄准精度换取更有效打击</text>
+
+  <line x1="246" y1="210" x2="280" y2="210" stroke="#252b54" stroke-width="1.6" marker-end="url(#arrow-p)"/>
+
+  <rect x="284" y="184" width="240" height="52" rx="9" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="300" y="206" font-size="13" font-weight="700" fill="#252b54">专注系统与反击时机</text>
+  <text x="300" y="225" font-size="11" fill="#5d6070">以耐心等待与准确出手触发强效果</text>
+
+  <line x1="524" y1="210" x2="558" y2="210" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arrow-a)"/>
+
+  <rect x="562" y="184" width="286" height="52" rx="9" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+  <text x="578" y="206" font-size="12.5" font-weight="700" fill="#252b54">何时出手最有效？</text>
+  <text x="578" y="225" font-size="11" fill="#5d6070">将瞄准的等待压力转为近战时机判断</text>
+
+  <!-- Row 3: Hit Feedback -> Enemy Physical Reaction -->
+  <rect x="32" y="246" width="214" height="52" rx="9" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="48" y="268" font-size="13" font-weight="700" fill="#252b54">命中反馈</text>
+  <text x="48" y="287" font-size="11" fill="#5d6070">确认攻击是否生效</text>
+
+  <line x1="246" y1="272" x2="280" y2="272" stroke="#252b54" stroke-width="1.6" marker-end="url(#arrow-p)"/>
+
+  <rect x="284" y="246" width="240" height="52" rx="9" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="300" y="268" font-size="13" font-weight="700" fill="#252b54">敌人身体受击反应</text>
+  <text x="300" y="287" font-size="11" fill="#5d6070">只确认这一击有效，不暴露剩余血量</text>
+
+  <line x1="524" y1="272" x2="558" y2="272" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arrow-a)"/>
+
+  <rect x="562" y="246" width="286" height="52" rx="9" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+  <text x="578" y="268" font-size="12.5" font-weight="700" fill="#252b54">「打好了」与「还要打多久」分离</text>
+  <text x="578" y="287" font-size="11" fill="#5d6070">获得局部确认，同时继续面对整体未知</text>
+
+  <!-- Row 4: Heavy Weapon -> Skeleton Key (Fox Arm / Focus Heavy) -->
+  <rect x="32" y="308" width="214" height="52" rx="9" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="48" y="330" font-size="13" font-weight="700" fill="#252b54">手榴弹 / 火箭筒</text>
+  <text x="48" y="349" font-size="11" fill="#5d6070">暂时打破常规应对关系的强手段</text>
+
+  <line x1="246" y1="334" x2="280" y2="334" stroke="#252b54" stroke-width="1.6" marker-end="url(#arrow-p)"/>
+
+  <rect x="284" y="308" width="240" height="52" rx="9" fill="#eef6f2" stroke="#b7d9c8" stroke-width="1.2"/>
+  <text x="300" y="330" font-size="13" font-weight="700" fill="#252b54">「万能钥匙」：狐狸手臂</text>
+  <text x="300" y="349" font-size="11" fill="#5d6070">专注重击亦提供轻量同类压力释放</text>
+
+  <line x1="524" y1="334" x2="558" y2="334" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arrow-a)"/>
+
+  <rect x="562" y="308" width="286" height="52" rx="9" fill="#eef6f2" stroke="#b7d9c8" stroke-width="1.2"/>
+  <text x="578" y="330" font-size="12.5" font-weight="700" fill="#252b54">何时主动打破当前压力节奏？</text>
+  <text x="578" y="349" font-size="11" fill="#5d6070">由玩家决定释放时机，防止持续紧张麻木</text>
+
+  <!-- Bottom Principle Banner -->
+  <rect x="32" y="372" width="816" height="32" rx="8" fill="#252b54"/>
+  <text x="440" y="393" text-anchor="middle" font-size="12" font-weight="700" fill="#fcfbf8">核心张力平衡：可感知的消耗 × 尚未确定的结果（避免纯算术与随机感） ⇄ 玩家可控的压力释放</text>
+  <!-- Site Footer -->
+  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《Juice It or Lose It》：零规则改动下的「六层反馈叠加」模型</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">核心公式：最小玩家输入 → 最大连锁视听响应；在极简打砖块原型上逐层打开开关，让静态方块「活」起来</text>
+
+    <!-- Left Baseline Box -->
+    <rect x="30" y="82" width="174" height="264" rx="11" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1.2"/>
+    <text x="117" y="108" font-size="12.5" font-weight="700" fill="#5d6070" text-anchor="middle">起点：干瘪原型</text>
+    <rect x="48" y="124" width="138" height="92" rx="7" fill="#ffffff" stroke="#d6d9e6"/>
+    <!-- Minimal Dry Breakout -->
+    <rect x="64" y="138" width="28" height="10" fill="#8c909e"/>
+    <rect x="98" y="138" width="28" height="10" fill="#8c909e"/>
+    <rect x="132" y="138" width="28" height="10" fill="#8c909e"/>
+    <circle cx="117" cy="176" r="5" fill="#252b54"/>
+    <rect x="94" y="200" width="46" height="6" fill="#252b54"/>
+
+    <text x="48" y="240" font-size="11" fill="#252b54">• 匀速直线弹跳</text>
+    <text x="48" y="260" font-size="11" fill="#252b54">• 砖块无声消失</text>
+    <text x="48" y="280" font-size="11" fill="#5d6070">• 规则完整却乏味</text>
+    <text x="48" y="308" font-size="10.5" font-weight="700" fill="#e44b3c">核心逻辑一行不改</text>
+    <text x="48" y="326" font-size="10" fill="#5d6070">→ 仅逐层叠加 Juice</text>
+
+    <!-- Arrow Baseline -> Grid -->
+    <line x1="208" y1="214" x2="232" y2="214" stroke="#e44b3c" stroke-width="2.2" marker-end="url(#arrow-red)"/>
+
+    <!-- Right 2x3 Grid of 6 Juice Layers -->
+    <!-- Row 1 -->
+    <rect x="240" y="82" width="194" height="124" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="240" y="82" width="194" height="26" rx="10" fill="#252b54"/>
+    <rect x="240" y="96" width="194" height="12" fill="#252b54"/>
+    <text x="252" y="100" font-size="11.5" font-weight="700" fill="#ffffff">1. 缓动曲线（Easing）</text>
+    <text x="252" y="128" font-size="10.5" fill="#252b54">• 用弹性/回弹曲线替代匀速</text>
+    <text x="252" y="148" font-size="10.5" fill="#252b54">• 开局砖块交错飞入立节奏</text>
+    <text x="252" y="168" font-size="10" fill="#5d6070">→ 赋予静态几何物理惯性</text>
+    <text x="252" y="192" font-size="10" font-weight="600" fill="#252b54">成本极低 · 几行公式见效</text>
+
+    <rect x="448" y="82" width="194" height="124" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="448" y="82" width="194" height="26" rx="10" fill="#252b54"/>
+    <rect x="448" y="96" width="194" height="12" fill="#252b54"/>
+    <text x="460" y="100" font-size="11.5" font-weight="700" fill="#ffffff">2. 挤压拉伸（Squash）</text>
+    <text x="460" y="128" font-size="10.5" fill="#252b54">• 撞击瞬间压扁再沿速度拉长</text>
+    <text x="460" y="148" font-size="10.5" fill="#252b54">• 挡板接球微陷回弹、砖闪白</text>
+    <text x="460" y="168" font-size="10" fill="#5d6070">→ 借传统动画法卖出撞击力道</text>
+    <text x="460" y="192" font-size="10" font-weight="600" fill="#252b54">体积守恒 · 柔韧触觉质感</text>
+
+    <rect x="656" y="82" width="194" height="124" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="656" y="82" width="194" height="26" rx="10" fill="#2e6b52"/>
+    <rect x="656" y="96" width="194" height="12" fill="#2e6b52"/>
+    <text x="668" y="100" font-size="11.5" font-weight="700" fill="#ffffff">3. 色彩、尾迹与粒子</text>
+    <text x="668" y="128" font-size="10.5" fill="#252b54">• 小球拖尾辅助预判飞行角度</text>
+    <text x="668" y="148" font-size="10.5" fill="#252b54">• 砖块爆裂成带重力旋转碎片</text>
+    <text x="668" y="168" font-size="10" fill="#5d6070">→ 撞击溅射火花，强化命中感</text>
+    <text x="668" y="192" font-size="10" font-weight="600" fill="#2e6b52">微型庆祝 · 强化视觉追踪</text>
+
+    <!-- Row 2 -->
+    <rect x="240" y="222" width="194" height="124" rx="10" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="240" y="222" width="194" height="26" rx="10" fill="#e44b3c"/>
+    <rect x="240" y="236" width="194" height="12" fill="#e44b3c"/>
+    <text x="252" y="240" font-size="11.5" font-weight="700" fill="#ffffff">4. 顿帧与屏幕震动</text>
+    <text x="252" y="268" font-size="10.5" fill="#252b54">• 命中瞬间数毫秒定格（Hitstop）</text>
+    <text x="252" y="288" font-size="10.5" fill="#252b54">• 配合方向微震与轻幅缩放</text>
+    <text x="252" y="308" font-size="10" fill="#5d6070">→ 把局部碰撞放大为全屏冲击</text>
+    <text x="252" y="332" font-size="10" font-weight="600" fill="#e44b3c">时间呼吸 · 切出打击重量</text>
+
+    <rect x="448" y="222" width="194" height="124" rx="10" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="448" y="222" width="194" height="26" rx="10" fill="#e44b3c"/>
+    <rect x="448" y="236" width="194" height="12" fill="#e44b3c"/>
+    <text x="460" y="240" font-size="11.5" font-weight="700" fill="#ffffff">5. 音阶递进音效</text>
+    <text x="460" y="268" font-size="10.5" fill="#252b54">• 墙、板、砖各自清脆区分音色</text>
+    <text x="460" y="288" font-size="10.5" fill="#252b54">• 连击碎砖逐次抬高音调 Pitch</text>
+    <text x="460" y="308" font-size="10" fill="#5d6070">→ 声音占掉一半打击爽快感</text>
+    <text x="460" y="332" font-size="10" font-weight="600" fill="#e44b3c">和声期待 · 放大连击多巴胺</text>
+
+    <rect x="656" y="222" width="194" height="124" rx="10" fill="#ffffff" stroke="#c8dfd3" stroke-width="1.2"/>
+    <rect x="656" y="222" width="194" height="26" rx="10" fill="#2e6b52"/>
+    <rect x="656" y="236" width="194" height="12" fill="#2e6b52"/>
+    <text x="668" y="240" font-size="11.5" font-weight="700" fill="#ffffff">6. 拟人眼神与个性</text>
+    <text x="668" y="268" font-size="10.5" fill="#252b54">• 挡板加双眼实时追看小球</text>
+    <text x="668" y="288" font-size="10.5" fill="#252b54">• 接球眨眼微笑，低成本出角色</text>
+    <text x="668" y="308" font-size="10" fill="#5d6070">→ 世界有意识地回应玩家操作</text>
+    <text x="668" y="332" font-size="10" font-weight="600" fill="#2e6b52">情感连接 · 极简物件活起来</text>
+
+    <!-- Bottom Guardrail Strip -->
+    <rect x="30" y="364" width="820" height="62" rx="10" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="48" y="387" font-size="12" font-weight="700" fill="#e44b3c">工程原则与「过度多汁（Over-juicing）」红线</text>
+    <text x="48" y="408" font-size="11" fill="#252b54">• 原型期即早做参数化开关（兼顾无障碍降震选项）  • 严禁特效/震屏遮挡核心判定可读性  • Juice 是好机制的放大器，救不了坏核心</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>
