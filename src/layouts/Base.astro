@@ -299,21 +299,6 @@ const repoUrl = resolveRepoUrl();
     setRepoLinks();
     document.addEventListener('astro:page-load', setRepoLinks);
 
-    // 滚动期间给根节点打 is-scrolling 标记，停止 160ms 后移除；用于屏蔽卡片 hover，避免快速滚动时的拖影
-    (() => {
-      const root = document.documentElement;
-      let idleTimer = 0;
-      window.addEventListener(
-        'scroll',
-        () => {
-          if (!root.classList.contains('is-scrolling')) root.classList.add('is-scrolling');
-          clearTimeout(idleTimer);
-          idleTimer = window.setTimeout(() => root.classList.remove('is-scrolling'), 160);
-        },
-        { passive: true }
-      );
-    })();
-
     // 浅色（方案 A）/ 深色（方案 D）主题切换：默认跟随系统，手动切换后写入 localStorage
     (() => {
       const mq = window.matchMedia('(prefers-color-scheme: dark)');
