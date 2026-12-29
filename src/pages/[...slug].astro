@@ -50,12 +50,13 @@ const tocItems = [
   ...headings.filter((h) => h.depth >= 2 && h.depth <= 3),
   ...(hasRecap ? [{ depth: 2, slug: 'summary-recap', text: '一句话总结&一图流回顾' }] : []),
 ];
+const sectionCount = tocItems.filter((h) => h.depth === 2).length;
 ---
 
-<Base title={title} description={d.description}>
-  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+<Base title={title} description={d.description} footerAlign="article">
+  <div class="read-progress" id="read-progress" slot="overlay" aria-hidden="true"></div>
   <div class="page-grid">
-    <article class="article">
+    <article class="article" id="main-content">
       <div class="main">
         <a class="back-mobile" href="/"><span class="arrow" aria-hidden="true">←</span> 返回首页</a>
         <ArticleCover
@@ -69,6 +70,24 @@ const tocItems = [
         />
         <Hook insight={d.article.insight} />
         <InfoCard source={d.source} references={d.references} />
+        {tocItems.length > 0 && (
+          <details class="toc-mobile">
+            <summary>
+              <span class="toc-mobile-label">本文目录</span>
+              <span class="toc-mobile-right">
+                <span class="toc-mobile-count">{sectionCount || tocItems.length} 节</span>
+                <svg class="toc-mobile-chevron" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 9l6 6 6-6" />
+                </svg>
+              </span>
+            </summary>
+            <nav aria-label="文章目录">
+              {tocItems.map((h) => (
+                <a href={`#${h.slug}`} class={h.depth === 3 ? 'h3' : ''}>{h.text}</a>
+              ))}
+            </nav>
+          </details>
+        )}
         <div class="prose">
           <Content />
         </div>
@@ -118,18 +137,18 @@ const tocItems = [
       </div>
     </article>
 
-    <aside class="toc">
-        <a class="back" href="/"><span class="arrow" aria-hidden="true">←</span> 返回首页</a>
-        {tocItems.length > 0 && <div class="toc-title">目录</div>}
-        <nav>
-          {tocItems.map((h) => (
-            <a href={`#${h.slug}`} class={h.depth === 3 ? 'h3' : ''}>{h.text}</a>
-          ))}
-        </nav>
+    <aside class="toc" aria-label="文章目录">
+      <a class="back" href="/"><span class="arrow" aria-hidden="true">←</span> 返回首页</a>
+      {tocItems.length > 0 && <div class="toc-title">目录</div>}
+      <nav>
+        {tocItems.map((h) => (
+          <a href={`#${h.slug}`} class={h.depth === 3 ? 'h3' : ''}>{h.text}</a>
+        ))}
+      </nav>
     </aside>
   </div>
 
-  <div class="lightbox" id="img-lightbox" role="dialog" aria-modal="true" aria-label="全屏查看图片" hidden>
+  <div class="lightbox" id="img-lightbox" slot="overlay" role="dialog" aria-modal="true" aria-label="全屏查看图片" hidden>
     <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭全屏预览" title="关闭 (Esc)">✕</button>
     <figure class="lightbox-figure">
       <img id="lightbox-img" alt="" />
@@ -140,144 +159,10 @@ const tocItems = [
 </Base>
 
 <script>
-  import { bindScrollSpy } from '../lib/scrollspy';
+  import { initArticleInteractions, destroyArticleInteractions } from '../lib/article-interactions';
 
-  let cleanup: (() => void) | undefined;
-  let cleanupProgress: (() => void) | undefined;
-  let cleanupLightbox: (() => void) | undefined;
-
-  function bindLightbox(): () => void {
-    const overlay = document.getElementById('img-lightbox');
-    const lbImg = document.getElementById('lightbox-img') as HTMLImageElement | null;
-    const lbCap = document.getElementById('lightbox-caption');
-    const closeBtn = document.getElementById('lightbox-close');
-    if (!overlay || !lbImg || !lbCap || !closeBtn) return () => {};
-
-    let closeTimer = 0;
-    let isOpen = false;
-
-    const unlockScroll = () => {
-      document.documentElement.style.overflow = '';
-    };
-
-    const close = () => {
-      if (!isOpen) return;
-      isOpen = false;
-      overlay.classList.remove('open');
-      unlockScroll();
-      clearTimeout(closeTimer);
-      closeTimer = window.setTimeout(() => {
-        if (!isOpen) {
-          overlay.hidden = true;
-          lbImg.removeAttribute('src');
-        }
-      }, 220);
-    };
-
-    const open = (sourceImg: HTMLImageElement) => {
-      const src = sourceImg.currentSrc || sourceImg.src;
-      if (!src) return;
-      clearTimeout(closeTimer);
-      isOpen = true;
-      const isSvg = /\.svg(?:$|\?)/i.test(src);
-      lbImg.classList.toggle('is-svg', isSvg);
-      lbImg.src = src;
-      lbImg.alt = sourceImg.alt || '';
-      if (sourceImg.alt?.trim()) {
-        lbCap.textContent = sourceImg.alt.trim();
-        lbCap.hidden = false;
-      } else {
-        lbCap.textContent = '';
-        lbCap.hidden = true;
-      }
-      overlay.hidden = false;
-      document.documentElement.style.overflow = 'hidden';
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => overlay.classList.add('open'));
-      });
-    };
-
-    const onDocClick = (ev: Event) => {
-      const target = ev.target;
-      if (!(target instanceof Element)) return;
-      const zoomImg = target.closest<HTMLImageElement>('.prose img, .article-overview img');
-      if (zoomImg) {
-        ev.preventDefault();
-        open(zoomImg);
-      }
-    };
-
-    const onOverlayClick = (ev: Event) => {
-      const target = ev.target;
-      if (target === overlay || target === lbImg || target === closeBtn || (target instanceof Element && target.classList.contains('lightbox-figure'))) {
-        close();
-      }
-    };
-
-    const onKeyDown = (ev: KeyboardEvent) => {
-      if (ev.key === 'Escape' && isOpen) {
-        ev.preventDefault();
-        close();
-      }
-    };
-
-    document.addEventListener('click', onDocClick);
-    overlay.addEventListener('click', onOverlayClick);
-    document.addEventListener('keydown', onKeyDown);
-
-    return () => {
-      clearTimeout(closeTimer);
-      unlockScroll();
-      document.removeEventListener('click', onDocClick);
-      overlay.removeEventListener('click', onOverlayClick);
-      document.removeEventListener('keydown', onKeyDown);
-    };
-  }
-
-  function bindReadProgress(): () => void {
-    const bar = document.getElementById('read-progress');
-    if (!bar) return () => {};
-    // 支持原生 CSS scroll-driven animation 时交由浏览器合成线程驱动，零 JS 开销
-    if (typeof CSS !== 'undefined' && CSS.supports?.('animation-timeline', 'scroll()')) {
-      return () => {};
-    }
-    let rafId = 0;
-    const paint = () => {
-      rafId = 0;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = max > 0 ? Math.min(Math.max(window.scrollY / max, 0), 1) : 0;
-      bar.style.transform = `scaleX(${ratio})`;
-    };
-    const schedule = () => {
-      if (!rafId) rafId = window.requestAnimationFrame(paint);
-    };
-    paint();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule, { passive: true });
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-    };
-  }
-
-  function initArticle() {
-    cleanup?.();
-    cleanupProgress?.();
-    cleanupLightbox?.();
-    cleanup = bindScrollSpy('.toc nav');
-    cleanupProgress = bindReadProgress();
-    cleanupLightbox = bindLightbox();
-  }
-  document.addEventListener('astro:page-load', initArticle);
-  document.addEventListener('astro:before-swap', () => {
-    cleanup?.();
-    cleanup = undefined;
-    cleanupProgress?.();
-    cleanupProgress = undefined;
-    cleanupLightbox?.();
-    cleanupLightbox = undefined;
-  });
+  document.addEventListener('astro:page-load', initArticleInteractions);
+  document.addEventListener('astro:before-swap', destroyArticleInteractions);
 </script>
 
 <style>
@@ -332,26 +217,41 @@ const tocItems = [
   }
   .article-overview {
     margin: 14px 0 0;
+    border-radius: var(--r-card);
+    overflow: hidden;
+    border: 1px solid var(--surface-border);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease;
+  }
+  .article-overview:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
   }
   .article-overview img {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: var(--r-card);
-    border: 1px solid var(--surface-border);
-    box-shadow: var(--shadow-card);
     cursor: zoom-in;
-    transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease;
-  }
-  .article-overview img:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-card-hover);
+    transition: filter 0.25s ease;
   }
   .prose :global(img) {
     cursor: zoom-in;
   }
+  /* 深色模式下对浅底 SVG 示意与一图流做色相保持反相，避免夜读刺眼白块，同时不影响正文实拍/截屏图 */
+  :global(:root[data-theme='dark']) .article-overview img,
+  :global(:root[data-theme='dark']) .prose :global(img[src$='.svg']),
+  :global(:root[data-theme='dark']) .lightbox-figure img.is-svg {
+    filter: invert(0.91) hue-rotate(180deg);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .article-overview img,
+    :global(:root:not([data-theme='light'])) .prose :global(img[src$='.svg']),
+    :global(:root:not([data-theme='light'])) .lightbox-figure img.is-svg {
+      filter: invert(0.91) hue-rotate(180deg);
+    }
+  }
 
-  /* 全屏图片放大灯箱 */
+  /* 全屏图片放大灯箱（挂载在 Base 的 overlay 槽位，位于主题按钮之上） */
   .lightbox {
     position: fixed;
     inset: 0;
@@ -361,7 +261,7 @@ const tocItems = [
     align-items: center;
     justify-content: center;
     padding: 36px 24px 44px;
-    background: rgba(11, 14, 22, 0.84);
+    background: rgba(11, 14, 22, 0.86);
     backdrop-filter: blur(12px) saturate(120%);
     -webkit-backdrop-filter: blur(12px) saturate(120%);
     opacity: 0;
@@ -381,8 +281,8 @@ const tocItems = [
     width: 38px;
     height: 38px;
     border-radius: var(--r-pill);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    background: rgba(255, 255, 255, 0.12);
     color: #f4f6fb;
     font-size: 16px;
     line-height: 1;
@@ -394,8 +294,13 @@ const tocItems = [
   }
   .lightbox-close:hover {
     transform: scale(1.06);
-    background: rgba(255, 255, 255, 0.20);
-    border-color: rgba(255, 255, 255, 0.42);
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.45);
+  }
+  .lightbox-close:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--r-pill);
   }
   .lightbox-close:active {
     transform: scale(0.92);
@@ -441,7 +346,7 @@ const tocItems = [
     left: 50%;
     transform: translateX(-50%);
     font-size: 11.5px;
-    color: rgba(242, 245, 252, 0.52);
+    color: rgba(242, 245, 252, 0.58);
     letter-spacing: 0.4px;
     pointer-events: none;
   }
@@ -509,6 +414,12 @@ const tocItems = [
     background: var(--surface-hover);
     border-color: var(--surface-border-hover);
     box-shadow: var(--shadow-card-hover), var(--surface-highlight);
+  }
+  .rel-card:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: var(--r-card);
+    border-color: var(--surface-border-hover);
   }
   .rel-card:active {
     transform: translateY(-1px) scale(0.992);
@@ -613,6 +524,68 @@ const tocItems = [
   .back-mobile:hover {
     color: var(--primary);
   }
+
+  /* 中小屏折叠目录（当右侧固定目录隐藏时自动显示） */
+  .toc-mobile {
+    display: none;
+    margin: 16px 0 6px;
+    border-radius: var(--r-card);
+    background: var(--surface);
+    border: 1px solid var(--surface-border);
+    box-shadow: var(--shadow-card), var(--surface-highlight);
+    overflow: hidden;
+  }
+  .toc-mobile summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--primary);
+    user-select: none;
+  }
+  .toc-mobile summary::-webkit-details-marker {
+    display: none;
+  }
+  .toc-mobile-right {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--muted);
+    font-weight: 400;
+    font-size: 12.5px;
+  }
+  .toc-mobile-chevron {
+    transition: transform 0.22s var(--ease-out-expo);
+  }
+  .toc-mobile[open] .toc-mobile-chevron {
+    transform: rotate(180deg);
+  }
+  .toc-mobile nav {
+    padding: 4px 18px 14px;
+    border-top: 1px dashed var(--line);
+    max-height: 52vh;
+    overflow-y: auto;
+  }
+  .toc-mobile nav a {
+    display: block;
+    padding: 5px 0;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    transition: color 0.16s ease;
+  }
+  .toc-mobile nav a:hover {
+    color: var(--primary);
+  }
+  .toc-mobile nav a.h3 {
+    padding-left: 14px;
+    font-size: 12.5px;
+  }
+
   @keyframes article-body-in {
     from {
       opacity: 0;
@@ -632,17 +605,16 @@ const tocItems = [
     scroll-margin-top: 32px;
   }
 
-  /* 右侧目录 */
+  /* 右侧目录：顶部预留主题切换按钮空间，杜绝重叠 */
   .toc {
     grid-area: toc;
-    /* 保持左侧锚点，向右利用空白；宽度包含 28px 内边距。 */
     width: min(320px, 100%);
     position: sticky;
-    top: 40px;
+    top: 72px;
     align-self: start;
     justify-self: start;
     padding-left: 28px;
-    max-height: calc(100vh - 80px);
+    max-height: calc(100vh - 96px);
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-gutter: stable;
@@ -712,13 +684,42 @@ const tocItems = [
     padding-left: 12px;
     font-size: 12px;
   }
-  /* 正文 880px + 两侧各 200px + 页面内边距 48px。 */
-  @media (max-width: 1328px) {
+
+  /* 1121px–1360px（常见 1280px 笔记本屏）：切换为两列整体居中，完整保留右侧目录 */
+  @media (max-width: 1360px) and (min-width: 1121px) {
+    .page-grid {
+      grid-template-columns: minmax(0, var(--content-width)) 224px;
+      grid-template-areas: 'main toc';
+      justify-content: center;
+    }
+    .toc {
+      width: 224px;
+      padding-left: 24px;
+    }
+  }
+
+  /* 1120px 及以下：收起右侧目录，启用正文顶部折叠目录与返回链接 */
+  @media (max-width: 1120px) {
+    .page-grid {
+      grid-template-columns: minmax(0, var(--content-width));
+      grid-template-areas: 'main';
+      justify-content: center;
+    }
     .toc {
       display: none;
     }
     .back-mobile {
       display: inline-flex;
+    }
+    .toc-mobile {
+      display: block;
+    }
+  }
+  @media print {
+    .toc,
+    .toc-mobile,
+    .back-mobile {
+      display: none !important;
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -726,12 +727,14 @@ const tocItems = [
       animation: none;
     }
     .article-summary,
+    .article-overview,
     .article-overview img,
     .rel-card,
     .back .arrow,
     .back-mobile .arrow,
     .toc nav a,
     .toc nav a::before,
+    .toc-mobile-chevron,
     .lightbox,
     .lightbox-figure img,
     .lightbox-close {
@@ -739,7 +742,7 @@ const tocItems = [
     }
     .rel-card:hover,
     .rel-card:active,
-    .article-overview img:hover,
+    .article-overview:hover,
     .article-summary:hover {
       transform: none;
     }

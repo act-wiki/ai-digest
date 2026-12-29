@@ -39,12 +39,13 @@ const { title, description, wip = false, category, tags = [], source, slug } = A
   }
   .hero h1 {
     font-family: var(--font-serif);
-    font-size: 34px;
+    font-size: clamp(24px, 4.5vw, 34px);
     font-weight: 700;
     line-height: 1.35;
     margin: 0 0 14px;
     letter-spacing: 0.5px;
     color: var(--ink);
+    text-wrap: balance;
   }
   .hero h1 .wip-badge {
     display: inline-flex;
@@ -67,5 +68,16 @@ const { title, description, wip = false, category, tags = [], source, slug } = A
     font-size: 15px;
     line-height: 1.8;
     margin: 14px 0 0;
+  }
+  @media (max-width: 640px) {
+    .hero {
+      margin: 4px 0 24px;
+    }
+    .meta-top {
+      font-size: 12px;
+    }
+    .sub {
+      font-size: 14.5px;
+    }
   }
 </style>

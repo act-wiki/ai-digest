@@ -53,8 +53,8 @@
 
   /* —— 侧栏年份轴 —— */
   --rail-line: rgba(37, 43, 84, 0.13);
-  --rail-dot: rgba(37, 43, 84, 0.26);
-  --rail-idle: #898c9c;
+  --rail-dot: rgba(37, 43, 84, 0.28);
+  --rail-idle: #5a5e73;
 
   /* —— 浓郁双色模糊背景 + 第三色微光 —— */
   --orb-1: radial-gradient(circle at center, rgba(246, 178, 130, 0.72) 0%, rgba(246, 178, 130, 0) 68%);
@@ -134,8 +134,8 @@
   --code-bg: rgba(226, 234, 255, 0.08);
 
   --rail-line: rgba(226, 234, 255, 0.13);
-  --rail-dot: rgba(226, 234, 255, 0.28);
-  --rail-idle: #6e7790;
+  --rail-dot: rgba(226, 234, 255, 0.30);
+  --rail-idle: #8792ae;
 
   --orb-1: radial-gradient(circle at center, rgba(72, 108, 242, 0.56) 0%, rgba(72, 108, 242, 0) 68%);
   --orb-2: radial-gradient(circle at center, rgba(22, 176, 192, 0.48) 0%, rgba(22, 176, 192, 0) 68%);
@@ -199,8 +199,8 @@
     --code-bg: rgba(226, 234, 255, 0.08);
 
     --rail-line: rgba(226, 234, 255, 0.13);
-    --rail-dot: rgba(226, 234, 255, 0.28);
-    --rail-idle: #6e7790;
+    --rail-dot: rgba(226, 234, 255, 0.30);
+    --rail-idle: #8792ae;
 
     --orb-1: radial-gradient(circle at center, rgba(72, 108, 242, 0.56) 0%, rgba(72, 108, 242, 0) 68%);
     --orb-2: radial-gradient(circle at center, rgba(22, 176, 192, 0.48) 0%, rgba(22, 176, 192, 0) 68%);

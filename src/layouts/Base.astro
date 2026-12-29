@@ -7,8 +7,9 @@ interface Props {
   title?: string;
   description?: string;
   contentWidth?: string;
+  footerAlign?: 'center' | 'home' | 'article';
 }
-const { title, description, contentWidth = '880px' } = Astro.props;
+const { title, description, contentWidth = '880px', footerAlign = 'center' } = Astro.props;
 const fullTitle = title ? `${title} · 动作游戏设计知识库` : '动作游戏设计知识库【AI驱动】';
 
 function lastUpdated() {
@@ -181,6 +182,7 @@ const repoUrl = resolveRepoUrl();
   <ViewTransitions />
 </head>
 <body style={`--content-width: ${contentWidth}`}>
+  <a class="skip-link" href="#main-content">跳至正文</a>
   <div class="ambient-bg" aria-hidden="true" transition:persist="ambient-bg">
     <div class="ambient-orb orb-1"></div>
     <div class="ambient-orb orb-2"></div>
@@ -205,18 +207,35 @@ const repoUrl = resolveRepoUrl();
     </svg>
   </button>
 
+  <button
+    class="back-to-top"
+    id="back-to-top"
+    type="button"
+    aria-label="返回顶部"
+    title="返回顶部"
+    aria-hidden="true"
+    tabindex="-1"
+    transition:persist="back-to-top"
+  >
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
   <div class="page">
     <slot />
 
-    <footer class="site-footer">
+    <footer class:list={['site-footer', footerAlign !== 'center' && `footer-${footerAlign}`]}>
       <div class="inner">
-        <p>喜欢本项目？<a href={repoUrl} data-repo-suffix="" target="_blank" rel="noopener">点个Star </a>吧！</p>
+        <p>喜欢本项目？<a href={repoUrl} data-repo-suffix="" target="_blank" rel="noopener">点个 Star</a> 吧！</p>
         <p>Last updated: <a href={`${repoUrl}/commits/master`} data-repo-suffix="/commits/master" target="_blank" rel="noopener">{updated}</a><span id="visit-count" hidden> | Hits <span id="busuanzi_value_site_pv"></span></span></p>
         <p>Compiled by <a href="https://www.deepseek.com" target="_blank" rel="noopener">DeepSeek-V4-Pro</a> | Powered by <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> + <a href="https://tailwindcss.com" target="_blank" rel="noopener">Tailwind CSS</a> | Hosted on <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a></p>
         <p>Copyright © 2017-2026 <a href="https://design.jskyzero.com/" target="_blank" rel="noopener">设计者笔记</a>. All rights reserved.</p>
       </div>
     </footer>
   </div>
+
+  <slot name="overlay" />
 
   <script>
     // 仅给当前点击/返回的那 1 张主角卡片动态赋予 view-transition-name，
@@ -344,6 +363,33 @@ const repoUrl = resolveRepoUrl();
       });
     })();
 
+    // 返回顶部浮钮：滚过首屏后显现，切换页面时同步显隐状态
+    (() => {
+      let rafId = 0;
+      const sync = () => {
+        rafId = 0;
+        const btn = document.getElementById('back-to-top');
+        if (!btn) return;
+        const show = window.scrollY > 560;
+        btn.classList.toggle('visible', show);
+        btn.setAttribute('aria-hidden', String(!show));
+        btn.tabIndex = show ? 0 : -1;
+      };
+      const schedule = () => {
+        if (!rafId) rafId = window.requestAnimationFrame(sync);
+      };
+      sync();
+      window.addEventListener('scroll', schedule, { passive: true });
+      window.addEventListener('resize', schedule, { passive: true });
+      document.addEventListener('astro:page-load', sync);
+      document.addEventListener('click', (ev) => {
+        const btn = ev.target instanceof Element ? ev.target.closest('#back-to-top') : null;
+        if (!btn) return;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduced ? 'instant' : 'smooth' });
+      });
+    })();
+
     // 访问次数：等待不蒜子异步填充后再显示，避免加载失败时留下空计数
     (() => {
       const wrap = document.getElementById('visit-count');
@@ -362,16 +408,39 @@ const repoUrl = resolveRepoUrl();
 </html>
 
 <style>
+  .skip-link {
+    position: fixed;
+    top: -64px;
+    left: 16px;
+    z-index: 100;
+    padding: 8px 14px;
+    border-radius: var(--r-pill);
+    background: var(--primary);
+    color: var(--bg);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: var(--shadow-card-hover);
+    transition: top 0.16s ease;
+  }
+  .skip-link:focus-visible {
+    top: 14px;
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
   .page {
     position: relative;
     z-index: 1;
     padding: 44px 24px 40px;
   }
-  .theme-toggle {
+  @media (max-width: 640px) {
+    .page {
+      padding: 24px 16px 36px;
+    }
+  }
+  .theme-toggle,
+  .back-to-top {
     position: fixed;
-    top: 18px;
     right: 20px;
-    z-index: 40;
     width: 38px;
     height: 38px;
     border-radius: var(--r-pill);
@@ -385,23 +454,59 @@ const repoUrl = resolveRepoUrl();
     color: var(--primary);
     box-shadow: var(--shadow-card), var(--surface-highlight);
     cursor: pointer;
-    transition: transform 0.22s var(--ease-spring), border-color 0.2s ease, color 0.2s ease, background-color 0.25s ease, box-shadow 0.22s ease;
+    transition: transform 0.22s var(--ease-spring), opacity 0.22s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.25s ease, box-shadow 0.22s ease;
   }
-  .theme-toggle:hover {
+  .theme-toggle {
+    top: 18px;
+    z-index: 40;
+  }
+  .back-to-top {
+    bottom: 24px;
+    z-index: 35;
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+    pointer-events: none;
+  }
+  .back-to-top.visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+  @media (max-width: 640px) {
+    .theme-toggle {
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+    }
+    .back-to-top {
+      right: 14px;
+      bottom: 18px;
+      width: 36px;
+      height: 36px;
+    }
+  }
+  .theme-toggle:hover,
+  .back-to-top.visible:hover {
     transform: translateY(-2px) scale(1.04);
     border-color: var(--surface-border-hover);
     color: var(--accent);
     box-shadow: var(--shadow-card-hover), var(--surface-highlight);
   }
-  .theme-toggle:active {
+  .theme-toggle:active,
+  .back-to-top.visible:active {
     transform: scale(0.92);
     transition-duration: 0.08s;
   }
-  .theme-toggle svg {
+  .theme-toggle svg,
+  .back-to-top svg {
     transition: transform 0.32s var(--ease-spring);
   }
   .theme-toggle:hover svg {
     transform: rotate(-14deg) scale(1.08);
+  }
+  .back-to-top:hover svg {
+    transform: translateY(-2px);
   }
   @keyframes theme-icon-pop {
     from {
@@ -416,9 +521,11 @@ const repoUrl = resolveRepoUrl();
   :global(:root.theme-switching) .theme-toggle svg {
     animation: theme-icon-pop 0.34s var(--ease-spring) both;
   }
-  .theme-toggle:focus-visible {
+  .theme-toggle:focus-visible,
+  .back-to-top:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
+    border-radius: var(--r-pill);
   }
   .theme-toggle .icon-sun {
     display: none;
@@ -438,7 +545,9 @@ const repoUrl = resolveRepoUrl();
     }
   }
   @media print {
-    .theme-toggle {
+    .theme-toggle,
+    .back-to-top,
+    .skip-link {
       display: none !important;
     }
   }
@@ -454,6 +563,58 @@ const repoUrl = resolveRepoUrl();
     max-width: var(--content-width, 880px);
     margin: 0 auto;
   }
+  /* 首页与文章页页脚跟随主内容网格列对齐，避免中屏桌面端产生左右错位 */
+  .site-footer.footer-home {
+    display: grid;
+    grid-template-columns: minmax(224px, 1fr) minmax(0, var(--content-width, 1080px)) minmax(0, 1fr);
+    border-top: 0;
+    padding-top: 0;
+  }
+  .site-footer.footer-home .inner {
+    grid-column: 2;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 960px) {
+    .site-footer.footer-home {
+      display: block;
+    }
+  }
+  .site-footer.footer-article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--content-width, 880px)) minmax(0, 1fr);
+    border-top: 0;
+    padding-top: 0;
+  }
+  .site-footer.footer-article .inner {
+    grid-column: 2;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 1360px) and (min-width: 1121px) {
+    .site-footer.footer-article {
+      grid-template-columns: minmax(0, var(--content-width, 880px)) 224px;
+      justify-content: center;
+    }
+    .site-footer.footer-article .inner {
+      grid-column: 1;
+    }
+  }
+  @media (max-width: 1120px) {
+    .site-footer.footer-article {
+      display: block;
+    }
+    .site-footer.footer-article .inner {
+      max-width: var(--content-width, 880px);
+      margin: 0 auto;
+    }
+  }
   .site-footer p {
     margin: 4px 0;
   }
@@ -465,7 +626,10 @@ const repoUrl = resolveRepoUrl();
   }
   @media (prefers-reduced-motion: reduce) {
     .theme-toggle,
-    .theme-toggle svg {
+    .theme-toggle svg,
+    .back-to-top,
+    .back-to-top svg,
+    .skip-link {
       transition: none !important;
       animation: none !important;
     }

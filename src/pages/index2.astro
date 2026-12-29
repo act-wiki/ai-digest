@@ -36,7 +36,8 @@ const entries = (await getCollection('docs'))
 ---
 
 <Base title="文章表格" contentWidth="880px">
-  <div class="wrap">
+  <main class="wrap" id="main-content">
+    <a class="back-home" href="/"><span class="arrow" aria-hidden="true">←</span> 返回首页</a>
     <header class="hero">
       <h1><span class="title-hl">文章表格</span></h1>
       <p class="sub">当前共 {entries.length} 篇。</p>
@@ -56,7 +57,7 @@ const entries = (await getCollection('docs'))
         </tbody>
       </table>
     ))}
-  </div>
+  </main>
 </Base>
 
 <script>
@@ -75,12 +76,31 @@ const entries = (await getCollection('docs'))
     max-width: var(--content-width);
     margin: 0 auto;
   }
+  .back-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 12px;
+    transition: color 0.16s ease;
+  }
+  .back-home:hover {
+    color: var(--primary);
+  }
+  .back-home .arrow {
+    display: inline-block;
+    transition: transform 0.22s var(--ease-spring);
+  }
+  .back-home:hover .arrow {
+    transform: translateX(-3px);
+  }
   .hero {
     margin: 0 0 28px;
   }
   .hero h1 {
     font-family: var(--font-serif);
-    font-size: 34px;
+    font-size: clamp(26px, 5vw, 34px);
     font-weight: 700;
     margin: 0 0 12px;
     letter-spacing: 1px;

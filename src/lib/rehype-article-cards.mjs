@@ -17,7 +17,11 @@ export default function rehypeArticleCards() {
 
     const children = [];
     let card;
-    for (const node of tree.children) {
+    for (const rawNode of tree.children) {
+      const node =
+        rawNode.type === 'element' && rawNode.tagName === 'table'
+          ? element('div', 'table-wrap', [rawNode])
+          : rawNode;
       if (node.type === 'element' && node.tagName === 'h3') {
         card = element('div', 'article-point', [node]);
         children.push(card);

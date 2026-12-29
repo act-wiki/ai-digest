@@ -92,4 +92,21 @@ const authorBio = source?.authorBio;
   .v .name {
     color: var(--ink);
   }
+  @media (max-width: 540px) {
+    .info {
+      padding: 4px 16px;
+    }
+    .row {
+      flex-direction: column;
+      gap: 3px;
+      padding: 10px 0;
+    }
+    .k {
+      flex: none;
+      font-size: 12px;
+    }
+    .v {
+      font-size: 14px;
+    }
+  }
 </style>
