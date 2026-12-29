@@ -380,7 +380,6 @@ const groupSets = {
         });
       } else {
         const items = groupSets[targetGroup];
-        let displayIdx = 0;
         items.forEach((item, idx) => {
           const group = timeCards.filter((el) => getCardGroupKey(el, targetGroup) === item.name);
           if (!group.length) return;
@@ -394,10 +393,10 @@ const groupSets = {
           divider.appendChild(h2);
           divider.appendChild(span);
           frag.appendChild(divider);
-          for (const el of group) {
-            setCardNum(el, ++displayIdx);
+          group.forEach((el, groupIdx) => {
+            setCardNum(el, groupIdx + 1);
             frag.appendChild(el);
-          }
+          });
         });
       }
 
