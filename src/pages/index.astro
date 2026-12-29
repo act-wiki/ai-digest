@@ -169,6 +169,7 @@ const groupSets = {
             data-order={i}
             id={typeof d.y === 'number' && (i === 0 || entries[i - 1].y !== d.y) ? `year-${d.y}` : undefined}
           >
+            <span class="art-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <div class="art-body">
               <div class="meta-top"><SourceMeta source={d.source} /></div>
               <div class="head">
@@ -358,22 +359,28 @@ const groupSets = {
         }
       }
 
-      // 2. LAST：重排卡片并按需插入/移除分类分隔标
+      // 2. LAST：重排卡片并按需插入/移除分类分隔标，同时按当前展示顺序更新右上角水印编号
       const frag = document.createDocumentFragment();
+      const setCardNum = (el: HTMLAnchorElement, num: number) => {
+        const numEl = el.querySelector<HTMLElement>('.art-num');
+        if (numEl) numEl.textContent = String(num).padStart(2, '0');
+      };
       for (const el of timeCards) el.removeAttribute('id');
 
       if (targetMode === 'time') {
         const seenYears = new Set<string>();
-        for (const el of timeCards) {
+        timeCards.forEach((el, idx) => {
           const y = el.dataset.year;
           if (y && /^\d+$/.test(y) && !seenYears.has(y)) {
             seenYears.add(y);
             el.id = `year-${y}`;
           }
+          setCardNum(el, idx + 1);
           frag.appendChild(el);
-        }
+        });
       } else {
         const items = groupSets[targetGroup];
+        let displayIdx = 0;
         items.forEach((item, idx) => {
           const group = timeCards.filter((el) => getCardGroupKey(el, targetGroup) === item.name);
           if (!group.length) return;
@@ -387,7 +394,10 @@ const groupSets = {
           divider.appendChild(h2);
           divider.appendChild(span);
           frag.appendChild(divider);
-          for (const el of group) frag.appendChild(el);
+          for (const el of group) {
+            setCardNum(el, ++displayIdx);
+            frag.appendChild(el);
+          }
         });
       }
 
@@ -877,7 +887,8 @@ const groupSets = {
   .cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
-    gap: 14px;
+    column-gap: 14px;
+    row-gap: 24px;
   }
 
   /* 按分类模式下的网格内分组分隔标（动态插入，需使用 :global） */
@@ -886,8 +897,9 @@ const groupSets = {
     display: flex;
     align-items: baseline;
     gap: 10px;
-    padding: 18px 2px 4px;
-    margin-top: 8px;
+    padding: 14px 2px 4px;
+    margin-top: 6px;
+    margin-bottom: -8px;
     border-bottom: 1px dashed var(--line);
     scroll-margin-top: 32px;
     animation: divider-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -960,8 +972,31 @@ const groupSets = {
   .art.is-flipping {
     pointer-events: none;
   }
+  .art-num {
+    position: absolute;
+    top: 6px;
+    right: 14px;
+    z-index: 0;
+    font-family: var(--font-serif);
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--card-num);
+    pointer-events: none;
+    user-select: none;
+    -webkit-mask-image: linear-gradient(180deg, #000 32%, rgba(0, 0, 0, 0.32) 100%);
+    mask-image: linear-gradient(180deg, #000 32%, rgba(0, 0, 0, 0.32) 100%);
+    transition: color 0.24s ease, transform 0.28s var(--ease-out-expo);
+  }
+  .art:hover .art-num {
+    color: var(--card-num-hover);
+    transform: translateY(-2px);
+  }
   .art-body {
     position: relative;
+    z-index: 1;
     flex: 1;
     min-width: 0;
     display: flex;
@@ -974,9 +1009,17 @@ const groupSets = {
     padding-top: 8px;
   }
   @media (max-width: 661px) {
+    .cards {
+      row-gap: 18px;
+    }
     .art {
       aspect-ratio: auto;
       min-height: 0;
+    }
+    .art-num {
+      font-size: 44px;
+      top: 8px;
+      right: 12px;
     }
     .art-body :global(.tax-sm) {
       margin-top: 10px;
@@ -1049,11 +1092,13 @@ const groupSets = {
     .rail .line,
     .rail .line :global(.tnode),
     .rail .line :global(.tnode .dot),
-    .art {
+    .art,
+    .art-num {
       transition: none;
     }
     .art:hover,
-    .art:active {
+    .art:active,
+    .art:hover .art-num {
       transform: none;
     }
     .cards :global(.group-divider) {
