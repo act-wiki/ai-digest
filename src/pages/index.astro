@@ -974,25 +974,29 @@ const groupSets = {
   }
   .art-num {
     position: absolute;
-    top: 6px;
+    top: 7px;
     right: 14px;
     z-index: 0;
-    font-family: var(--font-serif);
-    font-size: 52px;
-    font-weight: 700;
-    line-height: 0.92;
-    letter-spacing: -0.04em;
+    font-family: 'Bahnschrift Condensed', 'Bahnschrift', 'Avenir Next Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+    font-stretch: condensed;
+    font-variation-settings: 'wdth' 75, 'wght' 480;
+    font-size: 66px;
+    font-weight: 500;
+    line-height: 0.82;
+    letter-spacing: 0.01em;
     font-variant-numeric: tabular-nums;
     color: var(--card-num);
+    transform-origin: top right;
+    transform: scaleX(0.84);
     pointer-events: none;
     user-select: none;
-    -webkit-mask-image: linear-gradient(180deg, #000 32%, rgba(0, 0, 0, 0.32) 100%);
-    mask-image: linear-gradient(180deg, #000 32%, rgba(0, 0, 0, 0.32) 100%);
+    -webkit-mask-image: linear-gradient(180deg, #000 38%, rgba(0, 0, 0, 0.34) 100%);
+    mask-image: linear-gradient(180deg, #000 38%, rgba(0, 0, 0, 0.34) 100%);
     transition: color 0.24s ease, transform 0.28s var(--ease-out-expo);
   }
   .art:hover .art-num {
     color: var(--card-num-hover);
-    transform: translateY(-2px);
+    transform: translateY(-2px) scaleX(0.84);
   }
   .art-body {
     position: relative;
@@ -1017,8 +1021,8 @@ const groupSets = {
       min-height: 0;
     }
     .art-num {
-      font-size: 44px;
-      top: 8px;
+      font-size: 56px;
+      top: 7px;
       right: 12px;
     }
     .art-body :global(.tax-sm) {
@@ -1097,9 +1101,11 @@ const groupSets = {
       transition: none;
     }
     .art:hover,
-    .art:active,
-    .art:hover .art-num {
+    .art:active {
       transform: none;
+    }
+    .art:hover .art-num {
+      transform: scaleX(0.84);
     }
     .cards :global(.group-divider) {
       animation: none;

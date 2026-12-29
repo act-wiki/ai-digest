@@ -24,8 +24,8 @@
   --surface-border-hover: rgba(228, 75, 60, 0.30);
   --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
   --surface-blur: 18px;
-  --card-num: rgba(37, 43, 84, 0.085);
-  --card-num-hover: rgba(228, 75, 60, 0.18);
+  --card-num: rgba(37, 43, 84, 0.105);
+  --card-num-hover: rgba(228, 75, 60, 0.22);
 
   /* —— 标签 / 分类 / 引用 / 链接 / 章节徽章 —— */
   --cat-bg: rgba(37, 43, 84, 0.09);
@@ -109,8 +109,8 @@
   --surface-border-hover: rgba(255, 123, 84, 0.44);
   --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
   --surface-blur: 22px;
-  --card-num: rgba(216, 225, 255, 0.105);
-  --card-num-hover: rgba(255, 123, 84, 0.24);
+  --card-num: rgba(216, 225, 255, 0.125);
+  --card-num-hover: rgba(255, 123, 84, 0.28);
 
   --cat-bg: rgba(216, 225, 255, 0.13);
   --cat-ink: var(--primary);
@@ -174,8 +174,8 @@
     --surface-border-hover: rgba(255, 123, 84, 0.44);
     --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
     --surface-blur: 22px;
-    --card-num: rgba(216, 225, 255, 0.105);
-    --card-num-hover: rgba(255, 123, 84, 0.24);
+    --card-num: rgba(216, 225, 255, 0.125);
+    --card-num-hover: rgba(255, 123, 84, 0.28);
 
     --cat-bg: rgba(216, 225, 255, 0.13);
     --cat-ink: var(--primary);
