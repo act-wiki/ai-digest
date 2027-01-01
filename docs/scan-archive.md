@@ -19,7 +19,7 @@
 
 - [x] 2017 · [《街霸5》的美术指导：美术在格斗游戏中的作用](../src/content/docs/capcom/2017-street-fighter-5.mdx)
 - [x] 2018 · [《怪物猎人：世界》事后剖析：通过原型与迭代进行概念设计](../src/content/docs/capcom/2018-monster-hunter-world.mdx)
-- [x] 2018 · [从场景与怪物的制作工程解读《怪物猎人：世界》的游戏设计](../src/content/docs/cedec/tokuda-mhw-design.mdx)
+- [x] 2018 · [从场景与怪物的制作工程解读《怪物猎人：世界》的游戏设计](../src/content/docs/capcom/tokuda-mhw-design.mdx)
 - [x] 2019 · [《鬼泣5》：打造一款出类拔萃的动作游戏](../src/content/docs/capcom/2019-dmc5.mdx)
 - [x] 2024 · [《街头霸王 6》拟人化 CPU：用「战术 · 作战 · 执行能力」拆解人类对战行为](../src/content/docs/capcom/2024-sf6-cpu-ai.mdx)
 - [x] 2025 · [《怪物猎人》从世界到荒野：让动作更流畅，也更容易理解](../src/content/docs/capcom/2025-monster-hunter-action-evolution.mdx)
@@ -47,7 +47,7 @@
 
 ## HAL Laboratory
 
-- [x] 2022 · [《星之卡比 探索发现》：程序化地形生成让玩法与美术兼得](../src/content/docs/nintendo/2022-kirby-level.mdx)
+- [x] 2022 · [《星之卡比 探索发现》：程序化地形生成让玩法与美术兼得](../src/content/docs/cedec/2022-kirby-level.mdx)
 
 ## Insomniac Games
 
@@ -61,10 +61,6 @@
 
 - [x] 2014 · [《骷髅女孩》：制作流畅而有力的动画](../src/content/docs/ftg/2014-skullgirls.mdx)
 - [x] 2015 · [《骷髅女孩》：2D 动画的现场演示](../src/content/docs/ftg/2015-skullgirls.mdx)
-
-## Luminous Productions
-
-- [x] 2019 · [《最终幻想15》：用深度学习自动生成敌人 AI](../src/content/docs/cedec/2019-ffxv-ai.mdx)
 
 ## Nintendo
 
@@ -97,7 +93,12 @@
 ## Square Enix
 
 - [x] 2017 · [《最终幻想 XV》AI Graph：把行为树与状态机合一的三层角色决策架构](../src/content/docs/square-enix/2017-ffxv-ai-graph-bt-fsm.mdx)
+- [x] 2019 · [《最终幻想15》：用深度学习自动生成敌人 AI](../src/content/docs/square-enix/2019-ffxv-ai.mdx)
 - [x] 2023 · [《最终幻想16》：为各层次玩家打造的正统动作战斗](../src/content/docs/square-enix/2023-ff16-combat.mdx)
+
+## Sony Interactive Entertainment
+
+- [x] 2016 · [《血源诅咒》的哥特式恐怖音乐](../src/content/docs/gdc/2016-bloodborne.mdx)
 
 ## Sucker Punch Productions
 
@@ -141,7 +142,6 @@
 - [x] 2015 · [智能体反应时间：AI 看到玩家后，究竟应该过几百毫秒才出手？](../src/content/docs/gameaipro/2015-agent-reaction-time.mdx)
 - [x] 2015 · [用简单黑板防止群体动画同步撞车：300ms 黄金窗口与空间豁免](../src/content/docs/gameaipro/2015-preventing-animation-twinning.mdx)
 - [x] 2015 · [AI 与动画的关注点分离（SoC）架构：消灭「隐形第三状态机」与耦合噩梦](../src/content/docs/gameaipro/2015-ai-animation-separation-of-concerns.mdx)
-- [x] 2016 · [《血源诅咒》的哥特式恐怖音乐](../src/content/docs/gdc/2015-bloodborne.mdx)
 - [x] 2017 · [如何多维思考，创造原创性](../src/content/docs/other/kawamori-originality.mdx)
 - [x] 2017 · [利用战斗 AI 命中率平衡难度：动态命中令牌与「好看的打偏」](../src/content/docs/gameaipro/2017-combat-ai-accuracy-balance.mdx)
 - [x] 2017 · [智能的幻觉：为什么游戏 AI 要主动「兜售聪明」，而不只是埋头补算法](../src/content/docs/gameaipro/2017-illusion-of-intelligence.mdx)

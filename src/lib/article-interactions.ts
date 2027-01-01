@@ -58,7 +58,7 @@ function bindLightbox(): () => void {
     clearTimeout(closeTimer);
     returnFocusEl = document.activeElement instanceof HTMLElement ? document.activeElement : sourceImg;
     isOpen = true;
-    const isSvg = /\.svg(?:$|\?)/i.test(src);
+    const isSvg = /\.svg(?:$|[?&])/i.test(src) || /[?&]f=svg(?:$|&)/i.test(src) || /\.svg%3F/i.test(src);
     lbImg.classList.toggle('is-svg', isSvg);
     lbImg.src = src;
     lbImg.alt = sourceImg.alt || '';

@@ -40,26 +40,52 @@ export const CONTROLLED_TAGS = [
 ];
 
 export const CONTROLLED_TAG_NAMES = CONTROLLED_TAGS.map((t) => t.label);
+export const CONTROLLED_TAG_MAP = Object.fromEntries(CONTROLLED_TAGS.map((t) => [t.label, t.icon]));
+
+// 专属公司目录映射（双向一致性校验与构建共用）
+export const COMPANY_DIRS = {
+  Capcom: 'capcom',
+  Cygames: 'cygames',
+  FromSoftware: 'fromsoftware',
+  'Insomniac Games': 'insomniac-games',
+  'Naughty Dog': 'naughty-dog',
+  Nintendo: 'nintendo',
+  PlatinumGames: 'platinumgames',
+  'Santa Monica Studio': 'santa-monica',
+  'Square Enix': 'square-enix',
+  'Sucker Punch Productions': 'sucker-punch',
+  Ubisoft: 'ubisoft',
+};
 
 // Astro 构建与独立校验共用的内容契约。
 export const docsSchema = z.object({
-  status: z.enum(['done', 'wip']),
-  generation: z.string().trim().min(1).optional(),
+  status: z.literal('done'),
+  generation: z.string().trim().min(1, 'generation 为必填字符串（不写日期）'),
   article: z.object({
     title: z.string().trim().min(1),
     category: z.enum(/** @type {[string, ...string[]]} */ (ARTICLE_CATEGORY_NAMES)),
-    insight: z.string().optional(),
-    summary: z.string().trim().min(1).optional(),
+    insight: z.string().trim().min(1, 'article.insight 必填'),
+    summary: z.string().trim().min(1, 'article.summary 必填'),
     tags: z
       .array(
-        z.object({
-          label: z.enum(/** @type {[string, ...string[]]} */ (CONTROLLED_TAG_NAMES)),
-          icon: z.string().optional(),
-        })
+        z
+          .object({
+            label: z.enum(/** @type {[string, ...string[]]} */ (CONTROLLED_TAG_NAMES)),
+            icon: z.string().trim().min(1, 'article.tags[].icon 必填'),
+          })
+          .superRefine((tag, ctx) => {
+            const expected = CONTROLLED_TAG_MAP[tag.label];
+            if (tag.icon !== expected) {
+              ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                path: ['icon'],
+                message: `标签「${tag.label}」图标应为「${expected}」，实际为「${tag.icon}」`,
+              });
+            }
+          })
       )
       .min(1, 'article.tags 至少保留 1 个受控短标签')
-      .max(2, 'article.tags 最多保留 2 个受控短标签')
-      .default([]),
+      .max(2, 'article.tags 最多保留 2 个受控短标签'),
   }),
   source: z
     .object({

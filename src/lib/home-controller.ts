@@ -25,6 +25,7 @@ const MODE_STORAGE_KEY = 'agd-home-mode';
 const GROUP_STORAGE_KEY = 'agd-home-group';
 
 let cleanupSpy: (() => void) | undefined;
+let cleanupMobileSpy: (() => void) | undefined;
 let cleanupPage: (() => void) | undefined;
 
 function bindRailFade(railScroll: HTMLElement | null): () => void {
@@ -44,6 +45,61 @@ function bindRailFade(railScroll: HTMLElement | null): () => void {
   };
 }
 
+function readInitialState(): { mode: ArrangeMode; groupBy: GroupBy; initialHash: string } {
+  const url = new URL(window.location.href);
+  const viewParam = url.searchParams.get('view');
+  const hash = url.hash || '';
+  const grpMatch = hash.match(/^#grp-(topic|source|company)-\d+$/);
+
+  if (viewParam === 'topic' || viewParam === 'source' || viewParam === 'company') {
+    return { mode: 'category', groupBy: viewParam, initialHash: hash };
+  }
+  if (viewParam === 'time') {
+    return { mode: 'time', groupBy: 'topic', initialHash: hash };
+  }
+  if (grpMatch) {
+    return { mode: 'category', groupBy: grpMatch[1] as GroupBy, initialHash: hash };
+  }
+  if (/^#year-\d+$/.test(hash)) {
+    return { mode: 'time', groupBy: 'topic', initialHash: hash };
+  }
+
+  let savedMode: ArrangeMode = 'time';
+  let savedGroup: GroupBy = 'topic';
+  try {
+    if (sessionStorage.getItem(MODE_STORAGE_KEY) === 'category') savedMode = 'category';
+    const rawGroup = sessionStorage.getItem(GROUP_STORAGE_KEY);
+    if (rawGroup === 'source' || rawGroup === 'company' || rawGroup === 'topic') savedGroup = rawGroup;
+  } catch {
+    // ignore
+  }
+  return { mode: savedMode, groupBy: savedGroup, initialHash: hash };
+}
+
+function syncUrlState(nextMode: ArrangeMode, nextGroup: GroupBy): void {
+  try {
+    const url = new URL(window.location.href);
+    if (nextMode === 'category') {
+      url.searchParams.set('view', nextGroup);
+      if (url.hash && !url.hash.startsWith(`#grp-${nextGroup}-`)) {
+        url.hash = '';
+      }
+    } else {
+      url.searchParams.delete('view');
+      if (url.hash && url.hash.startsWith('#grp-')) {
+        url.hash = '';
+      }
+    }
+    const nextHref = `${url.pathname}${url.search}${url.hash}`;
+    const curHref = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (nextHref !== curHref) {
+      window.history.replaceState(window.history.state, '', nextHref);
+    }
+  } catch {
+    // ignore
+  }
+}
+
 export function initHomeController(): void {
   const cardsEl = document.getElementById('cards');
   const railEl = document.getElementById('rail');
@@ -53,10 +109,18 @@ export function initHomeController(): void {
 
   cleanupPage?.();
   cleanupSpy?.();
+  cleanupMobileSpy?.();
 
   const railScroll = document.querySelector<HTMLElement>('.rail-scroll');
   const mobileJumpEl = document.getElementById('mobile-jump');
   let cleanupFade = bindRailFade(railScroll);
+
+  const rebindSpies = () => {
+    cleanupSpy?.();
+    cleanupMobileSpy?.();
+    cleanupSpy = bindScrollSpy('#rail', 'active', railScroll);
+    cleanupMobileSpy = bindScrollSpy('#mobile-jump', 'active', mobileJumpEl);
+  };
 
   const rawGroups = cardsEl.getAttribute('data-groups');
   const groupSets: GroupSets = rawGroups
@@ -185,8 +249,7 @@ export function initHomeController(): void {
       if (railScroll) railScroll.scrollTop = 0;
       cleanupFade();
       cleanupFade = bindRailFade(railScroll);
-      cleanupSpy?.();
-      cleanupSpy = bindScrollSpy('#rail');
+      rebindSpies();
     };
 
     clearTimeout(railSwapTimer);
@@ -316,8 +379,7 @@ export function initHomeController(): void {
         el.style.opacity = '';
         el.classList.remove('is-flipping');
       }
-      cleanupSpy?.();
-      cleanupSpy = bindScrollSpy('#rail');
+      rebindSpies();
     }, 740);
   };
 
@@ -332,6 +394,7 @@ export function initHomeController(): void {
     } catch {
       // ignore
     }
+    syncUrlState(mode, groupBy);
     applyMode(mode, groupBy, withFlip);
   };
 
@@ -374,26 +437,28 @@ export function initHomeController(): void {
   document.addEventListener('click', onClick);
   document.addEventListener('keydown', onKeyDown);
 
-  // 若用户本会话已切到「按分类」及对应二次维度，从文章返回首页时静默保持排布
-  let savedMode: ArrangeMode = 'time';
-  let savedGroup: GroupBy = 'topic';
+  const initial = readInitialState();
+  mode = initial.mode;
+  groupBy = initial.groupBy;
   try {
-    if (sessionStorage.getItem(MODE_STORAGE_KEY) === 'category') savedMode = 'category';
-    const rawGroup = sessionStorage.getItem(GROUP_STORAGE_KEY);
-    if (rawGroup === 'source' || rawGroup === 'company' || rawGroup === 'topic') savedGroup = rawGroup;
+    sessionStorage.setItem(MODE_STORAGE_KEY, mode);
+    sessionStorage.setItem(GROUP_STORAGE_KEY, groupBy);
   } catch {
     // ignore
   }
 
-  groupBy = savedGroup;
-  if (savedMode === 'category') {
-    mode = 'category';
+  if (mode === 'category') {
     syncToggleUi('category', groupBy);
+    syncUrlState('category', groupBy);
     applyMode('category', groupBy, false);
+    if (initial.initialHash.startsWith(`#grp-${groupBy}-`)) {
+      const target = document.getElementById(initial.initialHash.slice(1));
+      if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }));
+    }
   } else {
     syncToggleUi('time', groupBy);
     renderMobileJump(yearNodes);
-    cleanupSpy = bindScrollSpy('#rail');
+    rebindSpies();
   }
 
   cleanupPage = () => {
@@ -410,4 +475,6 @@ export function destroyHomeController(): void {
   cleanupPage = undefined;
   cleanupSpy?.();
   cleanupSpy = undefined;
+  cleanupMobileSpy?.();
+  cleanupMobileSpy = undefined;
 }

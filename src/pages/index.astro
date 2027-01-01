@@ -31,7 +31,6 @@ const rawEntries = (await getCollection('docs'))
       source: e.data.source,
       sourceGroup,
       rawCompany,
-      wip: e.data.status === 'wip',
       slug: e.slug,
       href: `/${e.slug}/`,
     };
@@ -184,7 +183,7 @@ const groupSets = {
             <div class="art-body">
               <div class="meta-top"><SourceMeta source={d.source} /></div>
               <div class="head">
-                <div class="title">{d.wip && <span class="wip-badge">🚧 施工中</span>}<span class="title-text"><span class="title-hl">{d.t}</span></span></div>
+                <div class="title"><span class="title-text"><span class="title-hl">{d.t}</span></span></div>
                 <div class="hook">{d.h}</div>
               </div>
               <TaxonomyRow category={d.c} tags={d.g} size="sm" />

@@ -1,0 +1,99 @@
+---
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  title: string;
+  summary?: string;
+  overviewDiagram?: ImageMetadata;
+}
+
+const { title, summary, overviewDiagram } = Astro.props;
+const hasRecap = Boolean(summary || overviewDiagram);
+---
+
+{hasRecap && (
+  <section id="summary-recap" class="article-recap" aria-label="一句话总结与一图流回顾">
+    {summary && (
+      <div class="article-summary">
+        <p>✦ 一句话总结：{summary}</p>
+      </div>
+    )}
+    {overviewDiagram && (
+      <div class="article-overview">
+        <img
+          src={overviewDiagram.src}
+          width={overviewDiagram.width}
+          height={overviewDiagram.height}
+          alt={`${title} — 一图流回顾`}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    )}
+  </section>
+)}
+
+<style>
+  .article-recap {
+    margin: 28px 0 0;
+    scroll-margin-top: 32px;
+  }
+  .article-summary {
+    padding: 16px 20px;
+    border-radius: var(--r-card);
+    background: var(--quote-bg);
+    color: var(--quote-ink);
+    border: 1px solid var(--quote-border);
+    font-size: 14.5px;
+    line-height: 1.75;
+    transition: transform 0.24s var(--ease-out-expo), box-shadow 0.24s ease;
+  }
+  .article-summary:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-card);
+  }
+  .article-summary p {
+    margin: 0;
+  }
+  .article-overview {
+    margin: 14px 0 0;
+    border-radius: var(--r-card);
+    overflow: hidden;
+    border: 1px solid var(--surface-border);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease;
+  }
+  .article-overview:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .article-overview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: zoom-in;
+    transition: filter 0.25s ease;
+  }
+  /* 深色模式下对浅底 SVG 示意与一图流做色相保持反相，同时兼容 astro dev (/_image?href=...&f=svg) */
+  :global(:root[data-theme='dark']) .article-overview img,
+  :global(:root[data-theme='dark']) :global(.prose) :is(img[src$='.svg'], img[src*='.svg?'], img[src*='f=svg']) {
+    filter: invert(0.91) hue-rotate(180deg);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .article-overview img,
+    :global(:root:not([data-theme='light'])) :global(.prose) :is(img[src$='.svg'], img[src*='.svg?'], img[src*='f=svg']) {
+      filter: invert(0.91) hue-rotate(180deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .article-summary,
+    .article-overview,
+    .article-overview img {
+      transition: none;
+    }
+    .article-overview:hover,
+    .article-summary:hover {
+      transform: none;
+    }
+  }
+</style>

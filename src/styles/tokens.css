@@ -2,75 +2,84 @@
    设计 Token —— 全站视觉的唯一事实来源
    方案 A（浅色）：晨雾暖纸 × 釉蓝微光 + 朱砂珊瑚
    方案 D（深色）：暮夜星云 × 松石微光 + 电光珊瑚金
-   默认跟随系统 prefers-color-scheme，支持手动切换（[data-theme="light"|"dark"]）。
+   使用原生 light-dark() 单源定义双主题色板；默认跟随系统，支持手动切换（[data-theme="light"|"dark"]）。
    ========================================================================== */
 :root {
   color-scheme: light;
 
-  /* —— 方案 A：浅色核心色板 —— */
-  --bg: #f6f3ee;
-  --card: rgba(255, 254, 252, 0.76);
-  --cover: rgba(255, 254, 252, 0.76);
-  --ink: #1e202b;
-  --muted: #5d6070;
-  --line: rgba(38, 45, 76, 0.11);
-  --primary: #252b54;
-  --accent: #e44b3c;
+  /* —— 核心色板 —— */
+  --bg: light-dark(#f6f3ee, #0d1018);
+  --ink: light-dark(#1e202b, #eef0f6);
+  --muted: light-dark(#5d6070, #98a1b8);
+  --line: light-dark(rgba(38, 45, 76, 0.11), rgba(226, 234, 255, 0.11));
+  --primary: light-dark(#252b54, #d8e1ff);
+  --accent: light-dark(#e44b3c, #ff7b54);
 
   /* —— 毛玻璃表面与边框 —— */
-  --surface: rgba(255, 254, 252, 0.8);
-  --surface-hover: rgba(255, 255, 255, 0.90);
-  --surface-border: rgba(255, 255, 255, 0.86);
-  --surface-border-hover: rgba(228, 75, 60, 0.30);
-  --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --surface: light-dark(rgba(255, 254, 252, 0.8), rgba(22, 27, 42, 0.7));
+  --surface-hover: light-dark(rgba(255, 255, 255, 0.9), rgba(31, 38, 58, 0.8));
+  --surface-border: light-dark(rgba(255, 255, 255, 0.86), rgba(226, 234, 255, 0.11));
+  --surface-border-hover: light-dark(rgba(228, 75, 60, 0.3), rgba(255, 123, 84, 0.44));
+  --surface-hi-c: light-dark(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.1));
+  --surface-highlight: inset 0 1px 0 var(--surface-hi-c);
   --surface-blur: 18px;
-  --card-num: rgba(37, 43, 84, 0.06);
-  --card-num-hover: rgba(228, 75, 60, 0.15);
+  --card-num: light-dark(rgba(37, 43, 84, 0.06), rgba(216, 225, 255, 0.072));
+  --card-num-hover: light-dark(rgba(228, 75, 60, 0.15), rgba(255, 123, 84, 0.18));
 
   /* —— 标签 / 分类 / 引用 / 链接 / 章节徽章 —— */
-  --cat-bg: rgba(37, 43, 84, 0.09);
+  --cat-bg: light-dark(rgba(37, 43, 84, 0.09), rgba(216, 225, 255, 0.13));
   --cat-ink: var(--primary);
-  --tag-border: rgba(37, 43, 84, 0.14);
-  --chip-bg: rgba(37, 43, 84, 0.055);
-  --chip-border: rgba(37, 43, 84, 0.09);
-  --chip-ink: #4f5368;
-  --link-underline: rgba(37, 43, 84, 0.25);
+  --tag-border: light-dark(rgba(37, 43, 84, 0.14), rgba(226, 234, 255, 0.16));
+  --chip-bg: light-dark(rgba(37, 43, 84, 0.055), rgba(226, 234, 255, 0.065));
+  --chip-border: light-dark(rgba(37, 43, 84, 0.09), rgba(226, 234, 255, 0.11));
+  --chip-ink: light-dark(#4f5368, #b2bbd1);
+  --link-underline: light-dark(rgba(37, 43, 84, 0.25), rgba(216, 225, 255, 0.28));
 
-  --hook-bg: linear-gradient(135deg, rgba(255, 253, 250, 0.88), rgba(255, 243, 238, 0.74));
-  --hook-accent-tint: rgba(228, 75, 60, 0.14);
-  --quote-bg: rgba(255, 237, 231, 0.80);
-  --quote-ink: #9c3429;
-  --quote-border: rgba(228, 75, 60, 0.24);
-  --hl-bg: linear-gradient(transparent 62%, rgba(228, 75, 60, 0.18) 62%);
-  --hl-bg-hover: linear-gradient(transparent 56%, rgba(228, 75, 60, 0.28) 56%);
+  --hook-c1: light-dark(rgba(255, 253, 250, 0.88), rgba(30, 36, 56, 0.78));
+  --hook-c2: light-dark(rgba(255, 243, 238, 0.74), rgba(50, 31, 35, 0.56));
+  --hook-bg: linear-gradient(135deg, var(--hook-c1), var(--hook-c2));
+  --hook-accent-tint: light-dark(rgba(228, 75, 60, 0.14), rgba(255, 123, 84, 0.2));
+  --quote-bg: light-dark(rgba(255, 237, 231, 0.8), rgba(255, 123, 84, 0.12));
+  --quote-ink: light-dark(#9c3429, #ffb59e);
+  --quote-border: light-dark(rgba(228, 75, 60, 0.24), rgba(255, 123, 84, 0.28));
+  --hl-c: light-dark(rgba(228, 75, 60, 0.18), rgba(255, 123, 84, 0.28));
+  --hl-hover-c: light-dark(rgba(228, 75, 60, 0.28), rgba(255, 123, 84, 0.42));
+  --hl-bg: linear-gradient(transparent 62%, var(--hl-c) 62%);
+  --hl-bg-hover: linear-gradient(transparent 56%, var(--hl-hover-c) 56%);
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
 
-  --sec-badge-bg: var(--primary);
-  --sec-badge-ink: #ffffff;
-  --sec-badge-border: transparent;
-  --code-bg: rgba(37, 43, 84, 0.06);
+  --sec-badge-bg: light-dark(var(--primary), rgba(154, 180, 255, 0.16));
+  --sec-badge-ink: light-dark(#ffffff, #d8e1ff);
+  --sec-badge-border: light-dark(transparent, rgba(154, 180, 255, 0.3));
+  --code-bg: light-dark(rgba(37, 43, 84, 0.06), rgba(226, 234, 255, 0.08));
 
   /* —— 侧栏年份轴 —— */
-  --rail-line: rgba(37, 43, 84, 0.13);
-  --rail-dot: rgba(37, 43, 84, 0.28);
-  --rail-idle: #5a5e73;
+  --rail-line: light-dark(rgba(37, 43, 84, 0.13), rgba(226, 234, 255, 0.13));
+  --rail-dot: light-dark(rgba(37, 43, 84, 0.28), rgba(226, 234, 255, 0.3));
+  --rail-idle: light-dark(#5a5e73, #8792ae);
 
   /* —— 浓郁双色模糊背景 + 第三色微光 —— */
-  --orb-1: radial-gradient(circle at center, rgba(246, 178, 130, 0.72) 0%, rgba(246, 178, 130, 0) 68%);
-  --orb-2: radial-gradient(circle at center, rgba(145, 192, 248, 0.68) 0%, rgba(145, 192, 248, 0) 68%);
-  --orb-3: radial-gradient(circle at center, rgba(232, 92, 74, 0.24) 0%, rgba(232, 92, 74, 0) 66%);
+  --orb-1-c: light-dark(rgba(246, 178, 130, 0.72), rgba(72, 108, 242, 0.56));
+  --orb-1-end: light-dark(rgba(246, 178, 130, 0), rgba(72, 108, 242, 0));
+  --orb-2-c: light-dark(rgba(145, 192, 248, 0.68), rgba(22, 176, 192, 0.48));
+  --orb-2-end: light-dark(rgba(145, 192, 248, 0), rgba(22, 176, 192, 0));
+  --orb-3-c: light-dark(rgba(232, 92, 74, 0.24), rgba(255, 123, 84, 0.3));
+  --orb-3-end: light-dark(rgba(232, 92, 74, 0), rgba(255, 123, 84, 0));
+  --orb-1: radial-gradient(circle at center, var(--orb-1-c) 0%, var(--orb-1-end) 68%);
+  --orb-2: radial-gradient(circle at center, var(--orb-2-c) 0%, var(--orb-2-end) 68%);
+  --orb-3: radial-gradient(circle at center, var(--orb-3-c) 0%, var(--orb-3-end) 66%);
   --grain-opacity: 0.03;
 
   /* —— 主题切换按钮 —— */
-  --toggle-bg: rgba(255, 254, 252, 0.78);
-  --toggle-border: rgba(37, 43, 84, 0.12);
+  --toggle-bg: light-dark(rgba(255, 254, 252, 0.78), rgba(22, 27, 42, 0.76));
+  --toggle-border: light-dark(rgba(37, 43, 84, 0.12), rgba(226, 234, 255, 0.14));
 
   /* —— 导览轴模式切换（通透墨染，无白底，融入暖纸与氛围光） —— */
-  --seg-bg: rgba(37, 43, 84, 0.048);
-  --seg-border: rgba(37, 43, 84, 0.085);
-  --seg-thumb: rgba(37, 43, 84, 0.115);
-  --seg-thumb-border: rgba(37, 43, 84, 0.12);
+  --seg-bg: light-dark(rgba(37, 43, 84, 0.048), rgba(226, 234, 255, 0.055));
+  --seg-border: light-dark(rgba(37, 43, 84, 0.085), rgba(226, 234, 255, 0.1));
+  --seg-thumb: light-dark(rgba(37, 43, 84, 0.115), rgba(216, 225, 255, 0.15));
+  --seg-thumb-border: light-dark(rgba(37, 43, 84, 0.12), rgba(216, 225, 255, 0.16));
 
   /* —— 圆角（苹果风格统一） —— */
   --r-card: 18px;
@@ -90,132 +99,21 @@
   --shadow-card-hover: 0 4px 10px rgba(37, 43, 84, 0.07), 0 22px 42px -12px rgba(37, 43, 84, 0.18);
 }
 
-/* —— 方案 D：深色核心色板（暮夜星云 × 松石微光 + 电光珊瑚金） —— */
+/* —— 深色模式仅覆写非纯色参数，颜色全部由上方 light-dark() 自动切换 —— */
 :root[data-theme='dark'] {
   color-scheme: dark;
-
-  --bg: #0d1018;
-  --card: rgba(22, 27, 42, 0.64);
-  --cover: rgba(22, 27, 42, 0.64);
-  --ink: #eef0f6;
-  --muted: #98a1b8;
-  --line: rgba(226, 234, 255, 0.11);
-  --primary: #d8e1ff;
-  --accent: #ff7b54;
-
-  --surface: rgba(22, 27, 42, 0.7);
-  --surface-hover: rgba(31, 38, 58, 0.80);
-  --surface-border: rgba(226, 234, 255, 0.11);
-  --surface-border-hover: rgba(255, 123, 84, 0.44);
-  --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
   --surface-blur: 22px;
-  --card-num: rgba(216, 225, 255, 0.072);
-  --card-num-hover: rgba(255, 123, 84, 0.18);
-
-  --cat-bg: rgba(216, 225, 255, 0.13);
-  --cat-ink: var(--primary);
-  --tag-border: rgba(226, 234, 255, 0.16);
-  --chip-bg: rgba(226, 234, 255, 0.065);
-  --chip-border: rgba(226, 234, 255, 0.11);
-  --chip-ink: #b2bbd1;
-  --link-underline: rgba(216, 225, 255, 0.28);
-
-  --hook-bg: linear-gradient(135deg, rgba(30, 36, 56, 0.78), rgba(50, 31, 35, 0.56));
-  --hook-accent-tint: rgba(255, 123, 84, 0.20);
-  --quote-bg: rgba(255, 123, 84, 0.12);
-  --quote-ink: #ffb59e;
-  --quote-border: rgba(255, 123, 84, 0.28);
-  --hl-bg: linear-gradient(transparent 62%, rgba(255, 123, 84, 0.28) 62%);
-  --hl-bg-hover: linear-gradient(transparent 56%, rgba(255, 123, 84, 0.42) 56%);
-
-  --sec-badge-bg: rgba(154, 180, 255, 0.16);
-  --sec-badge-ink: #d8e1ff;
-  --sec-badge-border: rgba(154, 180, 255, 0.30);
-  --code-bg: rgba(226, 234, 255, 0.08);
-
-  --rail-line: rgba(226, 234, 255, 0.13);
-  --rail-dot: rgba(226, 234, 255, 0.30);
-  --rail-idle: #8792ae;
-
-  --orb-1: radial-gradient(circle at center, rgba(72, 108, 242, 0.56) 0%, rgba(72, 108, 242, 0) 68%);
-  --orb-2: radial-gradient(circle at center, rgba(22, 176, 192, 0.48) 0%, rgba(22, 176, 192, 0) 68%);
-  --orb-3: radial-gradient(circle at center, rgba(255, 123, 84, 0.30) 0%, rgba(255, 123, 84, 0) 66%);
   --grain-opacity: 0.036;
-
-  --toggle-bg: rgba(22, 27, 42, 0.76);
-  --toggle-border: rgba(226, 234, 255, 0.14);
-
-  --seg-bg: rgba(226, 234, 255, 0.055);
-  --seg-border: rgba(226, 234, 255, 0.10);
-  --seg-thumb: rgba(216, 225, 255, 0.15);
-  --seg-thumb-border: rgba(216, 225, 255, 0.16);
-
-  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.32), 0 14px 32px -10px rgba(0, 0, 0, 0.50);
-  --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.46), 0 24px 52px -12px rgba(255, 123, 84, 0.20);
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.32), 0 14px 32px -10px rgba(0, 0, 0, 0.5);
+  --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.46), 0 24px 52px -12px rgba(255, 123, 84, 0.2);
 }
 
-/* 无 JS 或首帧脚本前按系统偏好兜底深色 */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-
-    --bg: #0d1018;
-    --card: rgba(22, 27, 42, 0.64);
-    --cover: rgba(22, 27, 42, 0.64);
-    --ink: #eef0f6;
-    --muted: #98a1b8;
-    --line: rgba(226, 234, 255, 0.11);
-    --primary: #d8e1ff;
-    --accent: #ff7b54;
-
-    --surface: rgba(22, 27, 42, 0.7);
-    --surface-hover: rgba(31, 38, 58, 0.80);
-    --surface-border: rgba(226, 234, 255, 0.11);
-    --surface-border-hover: rgba(255, 123, 84, 0.44);
-    --surface-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.10);
     --surface-blur: 22px;
-    --card-num: rgba(216, 225, 255, 0.072);
-    --card-num-hover: rgba(255, 123, 84, 0.18);
-
-    --cat-bg: rgba(216, 225, 255, 0.13);
-    --cat-ink: var(--primary);
-    --tag-border: rgba(226, 234, 255, 0.16);
-    --chip-bg: rgba(226, 234, 255, 0.065);
-    --chip-border: rgba(226, 234, 255, 0.11);
-    --chip-ink: #b2bbd1;
-    --link-underline: rgba(216, 225, 255, 0.28);
-
-    --hook-bg: linear-gradient(135deg, rgba(30, 36, 56, 0.78), rgba(50, 31, 35, 0.56));
-    --hook-accent-tint: rgba(255, 123, 84, 0.20);
-    --quote-bg: rgba(255, 123, 84, 0.12);
-    --quote-ink: #ffb59e;
-    --quote-border: rgba(255, 123, 84, 0.28);
-    --hl-bg: linear-gradient(transparent 62%, rgba(255, 123, 84, 0.28) 62%);
-    --hl-bg-hover: linear-gradient(transparent 56%, rgba(255, 123, 84, 0.42) 56%);
-
-    --sec-badge-bg: rgba(154, 180, 255, 0.16);
-    --sec-badge-ink: #d8e1ff;
-    --sec-badge-border: rgba(154, 180, 255, 0.30);
-    --code-bg: rgba(226, 234, 255, 0.08);
-
-    --rail-line: rgba(226, 234, 255, 0.13);
-    --rail-dot: rgba(226, 234, 255, 0.30);
-    --rail-idle: #8792ae;
-
-    --orb-1: radial-gradient(circle at center, rgba(72, 108, 242, 0.56) 0%, rgba(72, 108, 242, 0) 68%);
-    --orb-2: radial-gradient(circle at center, rgba(22, 176, 192, 0.48) 0%, rgba(22, 176, 192, 0) 68%);
-    --orb-3: radial-gradient(circle at center, rgba(255, 123, 84, 0.30) 0%, rgba(255, 123, 84, 0) 66%);
     --grain-opacity: 0.036;
-
-    --toggle-bg: rgba(22, 27, 42, 0.76);
-    --toggle-border: rgba(226, 234, 255, 0.14);
-
-    --seg-bg: rgba(226, 234, 255, 0.055);
-    --seg-border: rgba(226, 234, 255, 0.10);
-    --seg-thumb: rgba(216, 225, 255, 0.15);
-    --seg-thumb-border: rgba(216, 225, 255, 0.16);
-
-    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.32), 0 14px 32px -10px rgba(0, 0, 0, 0.50);
-    --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.46), 0 24px 52px -12px rgba(255, 123, 84, 0.20);
+    --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.32), 0 14px 32px -10px rgba(0, 0, 0, 0.5);
+    --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.46), 0 24px 52px -12px rgba(255, 123, 84, 0.2);
   }
 }

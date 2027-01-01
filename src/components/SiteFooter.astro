@@ -1,0 +1,99 @@
+---
+interface Props {
+  repoUrl: string;
+  updated: string;
+  footerAlign?: 'center' | 'home' | 'article';
+}
+
+const { repoUrl, updated, footerAlign = 'center' } = Astro.props;
+const endYear = Math.max(2027, new Date().getFullYear());
+---
+
+<footer class:list={['site-footer', footerAlign !== 'center' && `footer-${footerAlign}`]}>
+  <div class="inner">
+    <p>喜欢本项目？<a href={repoUrl} data-repo-suffix="" target="_blank" rel="noopener">点个 Star</a> 吧！</p>
+    <p>Last updated: <a href={`${repoUrl}/commits/master`} data-repo-suffix="/commits/master" target="_blank" rel="noopener">{updated}</a><span id="visit-count" hidden> | Hits <span id="busuanzi_value_site_pv"></span></span></p>
+    <p>Compiled via AI Workflow | Powered by <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> + <a href="https://tailwindcss.com" target="_blank" rel="noopener">Tailwind CSS</a> | Hosted on <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a></p>
+    <p>Copyright © 2017-{endYear} <a href="https://design.jskyzero.com/" target="_blank" rel="noopener">设计者笔记</a>. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    text-align: left;
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .site-footer .inner {
+    max-width: var(--content-width, 880px);
+    margin: 0 auto;
+  }
+  /* 首页与文章页页脚跟随主内容网格列对齐，避免中屏桌面端产生左右错位 */
+  .site-footer.footer-home {
+    display: grid;
+    grid-template-columns: minmax(224px, 1fr) minmax(0, var(--content-width, 1080px)) minmax(0, 1fr);
+    border-top: 0;
+    padding-top: 0;
+  }
+  .site-footer.footer-home .inner {
+    grid-column: 2;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 960px) {
+    .site-footer.footer-home {
+      display: block;
+    }
+  }
+  .site-footer.footer-article {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--content-width, 880px)) minmax(0, 1fr);
+    border-top: 0;
+    padding-top: 0;
+  }
+  .site-footer.footer-article .inner {
+    grid-column: 2;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 1360px) and (min-width: 1121px) {
+    .site-footer.footer-article {
+      grid-template-columns: minmax(0, var(--content-width, 880px)) 224px;
+      justify-content: center;
+    }
+    .site-footer.footer-article .inner {
+      grid-column: 1;
+    }
+  }
+  @media (max-width: 1120px) {
+    .site-footer.footer-article {
+      display: block;
+    }
+    .site-footer.footer-article .inner {
+      max-width: var(--content-width, 880px);
+      margin: 0 auto;
+    }
+  }
+  .site-footer p {
+    margin: 4px 0;
+  }
+  .site-footer a {
+    color: var(--primary);
+    text-decoration: none;
+    border-bottom: 1px solid var(--link-underline);
+    transition: color 0.18s ease, border-bottom-color 0.18s ease;
+  }
+  .site-footer a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+</style>

@@ -34,15 +34,11 @@ summary:focus-visible,
   border-radius: 4px;
 }
 
-/* —— 来源 hash 渐变的兜底（组件内会用 JS 内联覆盖） —— */
-.src-grad {
-  background: linear-gradient(140deg, var(--primary) 0%, #3a3a72 100%);
-}
-
 /* —— 文章正文（prose）定制，对标 prototype/article.html —— */
 @counter-style chinese-sec {
-  system: cyclic;
-  symbols: '一' '二' '三' '四' '五' '六' '七' '八' '九' '十' '十一' '十二';
+  system: additive;
+  range: 1 99;
+  additive-symbols: 90 '九十', 80 '八十', 70 '七十', 60 '六十', 50 '五十', 40 '四十', 30 '三十', 20 '二十', 10 '十', 9 '九', 8 '八', 7 '七', 6 '六', 5 '五', 4 '四', 3 '三', 2 '二', 1 '一';
   suffix: '';
 }
 .prose {
@@ -154,6 +150,9 @@ summary:focus-visible,
 .prose .article-point:hover h3::before {
   transform: scale(1.28);
   box-shadow: 0 0 0 4px var(--hook-accent-tint);
+}
+.prose .article-point > :first-child {
+  margin-top: 0;
 }
 .prose .article-point > :last-child {
   margin-bottom: 0;
@@ -352,49 +351,4 @@ summary:focus-visible,
   .prose h2:hover::before {
     transform: none !important;
   }
-}
-
-/* —— 斜文字水印背景（配合 src/lib/watermark.js） —— */
-.sw {
-  position: absolute;
-  inset: -25%;
-  transform: rotate(-12deg);
-  pointer-events: none;
-  user-select: none;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  overflow: hidden;
-}
-.sw-row {
-  line-height: 1.7;
-  white-space: nowrap;
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 21px;
-  color: var(--bg);
-}
-.sw-track {
-  display: inline-block;
-  white-space: nowrap;
-  will-change: transform;
-}
-
-/* hover：奇数行向左、偶数行向右滚动（时长由 --dur 控制，恒定速度） */
-/* 暂时关闭跑马灯：注释掉 hover 动画，水印保持静态 */
-/* .art:hover .sw-track-odd,
-.cover:hover .sw-track-odd {
-  animation: sw-marquee-l var(--dur, 10s) linear infinite;
-}
-.art:hover .sw-track-even,
-.cover:hover .sw-track-even {
-  animation: sw-marquee-r var(--dur, 10s) linear infinite;
-} */
-@keyframes sw-marquee-l {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-@keyframes sw-marquee-r {
-  from { transform: translateX(-50%); }
-  to { transform: translateX(0); }
 }

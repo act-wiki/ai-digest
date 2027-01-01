@@ -2,24 +2,22 @@
 import SourceMeta from './SourceMeta.astro';
 import TaxonomyRow from './TaxonomyRow.astro';
 import type { CollectionEntry } from 'astro:content';
+
 interface Props {
   title: string;
   description?: string;
-  wip?: boolean;
   category?: string;
   tags?: { label: string; icon?: string }[];
   source?: CollectionEntry<'docs'>['data']['source'];
   slug?: string;
 }
-const { title, description, wip = false, category, tags = [], source, slug } = Astro.props;
+
+const { title, description, category, tags = [], source, slug } = Astro.props;
 ---
 
 <header class="hero" data-article-slug={slug} style="view-transition-name: article-hero">
   <div class="meta-top"><SourceMeta source={source} /></div>
-  <h1>
-    {wip && <span class="wip-badge">🚧 施工中</span>}
-    <span class="title-hl">{title}</span>
-  </h1>
+  <h1><span class="title-hl">{title}</span></h1>
   <TaxonomyRow category={category} tags={tags} size="md" />
   {description && <p class="sub">{description}</p>}
 </header>
@@ -46,22 +44,6 @@ const { title, description, wip = false, category, tags = [], source, slug } = A
     letter-spacing: 0.5px;
     color: var(--ink);
     text-wrap: balance;
-  }
-  .hero h1 .wip-badge {
-    display: inline-flex;
-    align-items: center;
-    vertical-align: middle;
-    margin-right: 8px;
-    font-family: var(--font-sans);
-    font-size: 13px;
-    font-weight: 500;
-    line-height: 1;
-    padding: 5px 10px;
-    border-radius: var(--r-pill);
-    background: var(--quote-bg);
-    color: var(--quote-ink);
-    border: 1px solid var(--quote-border);
-    white-space: nowrap;
   }
   .sub {
     color: var(--muted);

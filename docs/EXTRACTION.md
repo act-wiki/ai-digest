@@ -10,86 +10,71 @@
 
 ## 1. 信息密度分层（Information Density Hierarchy）
 
-小红书内容可读性高，核心在于「字数少、视觉重点突出」。AI 总结不能只给纯文本，必须**分层提取**：
-
 | 层级 | 内容 | 呈现 |
 |---|---|---|
 | **一级信息（Hook）** | 1 句抓人眼球的结论/标题 | 大字号（封面/引用块） |
 | **二级信息（Core Points）** | 按材料组织的核心观点（不固定三个） | 图标 + 加粗小标题 |
 | **三级信息（Details）** | 具体解释、例子、数据 | 小字号、浅色字 |
 
-对应 schema：`article.insight`（Hook）· 正文（Details，挂在每个核心观点下）。
+对应 schema：`article.insight`（Hook）· 正文（Details，挂在每个核心观点下）· `article.summary`（文末一句话总结）。
 
 **提取规则**：
-- Hook：只提炼**一句**，能独立成立、让人想点进去看。如果原文没有金句，用一句话概括，不要照抄整段。
+- Hook（`article.insight`）：只提炼**一句**，能独立成立、让人想点进去看，引号统一用中文引号「」。
 - Details：还原设计问题、实现机制、具体案例、迭代与取舍。段落简短不等于全文简短，不以三个小节或固定字数截断材料。
 
 ### 正文卡片、总览图与一句话总结布局
 
-`###` 标题及其后续段落、列表、表格和图片会统一呈现为一张观点卡片，到下一个同级或更高级标题、分隔线或独立引用块结束。正文按内容需要选择段落或列表，无需为背景连续而强行改成列表。
+构建插件 `src/lib/rehype-article-cards.mjs` 会自动把正文包裹为 `.article-point` 毛玻璃卡片：
+- `###` 标题及其后续段落、列表、表格和图片会统一呈现为一张观点卡片，到下一个同级或更高级标题、分隔线或独立引用块结束。
+- 没有 `###` 的单主题 `##` 节，或 `###` 之前包含列表/表格/代码块/图片的前导内容，也会自动包裹为统一卡片（`###` 之前的纯文字引导段保留原样）。
 
-不再在正文中另设 `## 总结` 章节或书写 `*图：本文示意...*` 说明文字，改为由页面模板在正文（`.prose`）之后、`generation` 之前统一渲染 `#summary-recap` 区块，并在右侧目录自动追加「一句话总结&一图流回顾」入口：
-1. **一句话总结**：写入 frontmatter `article.summary`，渲染为独立暖色卡片（`.article-summary`）；
-2. **一图流总览 SVG**：存放于 `src/assets/articles/<slug>/diagram.svg`，紧跟在一句话总结下方渲染（`.article-overview`）。
+不再在正文中另设 `## 总结` / `## 小结` / `## 结语` / `## 回顾` 章节，也不写重复的 `> **核心观点**`、内联 `> ✦ 一句话总结` 或 `*图：本文示意...*` 说明文字；改为由页面模板在正文（`.prose`）之后、`generation` 之前统一渲染 `#summary-recap` 区块（`src/components/ArticleRecap.astro`），并在右侧目录自动追加「一句话总结&一图流回顾」入口：
+1. **一句话总结**：写入 frontmatter 必填字段 `article.summary`，渲染为独立暖色卡片（`.article-summary`）；
+2. **一图流总览 SVG**：存放于 `src/assets/articles/<slugLeaf>/diagram.svg`，紧跟在一句话总结下方渲染（`.article-overview`）。
 
-若未来在明确批准下需要可操作的检查问题，使用以下纯 Markdown 格式，页面会自动呈现暖色自查卡片与逐项方框。方框为阅读标记，不表示可交互或已完成。
+## 2. 通用信息卡片与 Frontmatter 契约
 
-```markdown
-> ✦ 设计自查：<这组问题的具体用途>
->
-> 本文归纳 · <适用情境，区分整理者推论与讲者原话>
->
-> - **<检查对象>**：<可以结合实际设计回答的问题>？
-> - **<检查对象>**：<可以结合实际设计回答的问题>？
-```
+字段唯一真源见 `src/lib/content-schema.mjs`（构建与 `scripts/validate.mjs` 共用）：
 
-有明确检查顺序时可使用有序列表。问题应从正文机制与取舍中归纳，避免通用套话；已有结尾是叙述性结论时，无需强行拆成自查列表。排版调整不更改 `generation` 中的原始署名与首次入库时间。
-
-## 2. 通用信息卡片
-
-信息卡片要兼容不同类型的内容（不只 GDC 演讲），字段语义通用化：
-
-| 字段 | 语义 | GDC 演讲示例 | 普通文章示例 |
-|---|---|---|---|
-| `article.title` | 中文标题 | 街霸 5 的美术设计思路 | 文章标题 |
-| `article.insight` | 一句话结论 | 先读得懂，再求个性 | 文章主旨 |
-| `article.tags` | 标签（可选 emoji 图标） | `[{label: 街霸, icon: 🥊}, …]` | `[{label: 方法论}]` |
-| `source.author` | 作者 / 分享人 | 龟井敏征 · 美术总监 | 某作者 |
-| `source.url` | 源链接 | GDC Vault URL | 文章 URL |
-| `source.year` | 年份 | 2017 | 2024 |
-| `source.type` | 会议 / 平台 | GDC | 知乎 / CEDEC |
-| `source.company` | 厂商 / 来源方 | Capcom | —（可空） |
-| `source.title` | 原标题 | The Art Direction of... | 文章标题 |
-| `generation.model` | 生成正文的实际 AI 模型 | GPT-6 Astra | DeepSeek-V4-Pro |
-| `generation.modelUrl` | 模型官方链接 | https://openai.com/ | https://www.deepseek.com/ |
-| `generation.generatedAt` | 首次入库提交时间（含时区） | ISO 8601 字符串 | ISO 8601 字符串 |
-| `references` | 参考（翻译/延伸） | 中译链接 | 延伸阅读 |
-
-卡片只展示**有值的字段**；留空的字段会自动省略。
+| 字段 | 语义 | 说明 |
+|---|---|---|
+| `status` | 发布状态 | 仅允许 `done` |
+| `article.title` | 中文标题 | 必填 |
+| `article.category` | 一级受控主分类 | 必填，6 选 1：`战斗系统`、`游戏 AI`、`动画手感`、`美学表现`、`关卡设计`、`设计理论` |
+| `article.insight` | 一句话结论（Hook） | 必填，用中文引号「」 |
+| `article.summary` | 文末一句话总结 | 必填 |
+| `article.tags` | 受控二级短标签 | 必填，1~2 个 `{ label, icon }`，必须来自 22 词受控表且图标严格一致 |
+| `source.title` | 原标题 | 演讲标题 / 文章标题 |
+| `source.author` | 作者 / 分享人 | 可选 |
+| `source.authorBio` | 作者简介 | 职位与代表作，可选 |
+| `source.url` | 源链接 | 可选 |
+| `source.year` | 年份 | 数字或字符串 |
+| `source.type` | 来源类型 | 权威信源：`GDC`、`CEDEC`、`Game AI Pro`；其余统一记为 `独立文章` |
+| `source.company` | 厂商 / 来源方 | 如 `Capcom`、`Nintendo`；泛分类填 `其他` |
+| `references` | 参考链接数组 | `[{ label, url, type }]`，`type` ∈ `original`/`translation`/`other` |
+| `description` | 摘要 | 可选；留空时页面 `<meta name="description">` 自动回退使用 `insight` 或 `summary` |
+| `generation` | 生成与修改说明 | 必填纯字符串（不写日期），如 `本文由 Gemini Neon 首次生成` |
 
 ## 3. AI 提取流水线
 
 1. **输入**：URL 或关键词。
-2. **检索**：用公开信息（原视频/文章、翻译稿、官方页面）还原内容。**查找源视频时，优先找 YouTube 链接**——作者会借助 Gemini 总结视频内容并回传，便于更准确地整理正文。
-3. **优先本地源**：若本地有对应 `.xmind`/`.drawio`（如 `GDC.xmind`），**以作者自己的归纳为准**，公开信息只作补充。
-4. **分层提取**：按第 1 节产出 Hook + Details。
-5. **归档**：生成 `.mdx`（frontmatter 结构化字段 + 正文 Details），跑 `npm run validate` 校验，再 `npm run build`。
-6. **缺失补全**：标准字段（如年份、作者、源链接）缺失时，先尝试检索补全；实在找不到，用默认值占位（如年份写 `年份不详`）。
+2. **检索**：用公开信息（原视频/文章、翻译稿、官方页面）还原内容。查找源视频时优先找 YouTube 链接。
+3. **优先本地源**：若本地有对应 `.xmind`/`.drawio`，以作者自己的归纳为准，公开信息只作补充。
+4. **分层提取**：按第 1 节产出 `insight` + 正文 Details + `summary` + 总览图 `diagram.svg`。
+5. **归档**：生成 `.mdx` 并登记 `docs/scan-archive.md`，跑 `npm run validate` 校验，再 `npm run build`。
+6. **缺失补全**：标准字段缺失时先检索补全；实在找不到用默认值占位（如年份写 `年份不详`）。
 
 ## 4. 归类
 
-- 同一实际公司的文章达到 3 篇（`source.company`，先统一同公司别名）时，新建公司专属同级目录，并将该公司的文章统一迁入；公司目录优先于 `gdc`、`cedec`、`other`。已有厂商或专题目录保留；尚无专属目录且不满 3 篇的公司按来源放入 `gdc`、`cedec` 或 `other`。“其他”“设计者笔记”等泛分类不视为公司。目录名用 kebab-case。迁移时更新归档链接和旧 URL 跳转，历史跳转直接指向最终地址，生成时间保持不变。
-
-- `source.company`（厂商/来源方）：沿用现有分组（Capcom / PlatinumGames / Santa Monica Studio / Nintendo / FTG 相关 / 其他 / 非 GDC / 设计者笔记），新内容按「厂商 / 品类 / 来源 / 原创」归入，必要时可新增。
-- `article.tags`：推荐 2~3 个，最多 3 个，优先保留与文章核心动作设计主题直接相关的简短标签，避免卡片标签行过长。
+- 同一实际公司的文章达到 3 篇（`source.company`，先统一同公司别名）时，或经确认的知名厂商，新建公司专属同级目录并将该公司文章统一迁入（目录映射由 `src/lib/content-schema.mjs` 的 `COMPANY_DIRS` 维护并由 `validate.mjs` 双向校验）。
+- 尚无专属目录且不满 3 篇的公司按来源放入 `gdc`、`cedec`、`gameaipro` 或 `other`；已有专题目录 `ftg`、`notes` 保留。目录名用 kebab-case。
+- 迁移时必须同步更新 `docs/scan-archive.md` 与 `astro.config.mjs` 的 `redirects`，所有历史跳转一步直达最终地址，`generation` 保持不变。
 
 ## 5. 发布状态与生成记录
 
 资料不足时，只在 [scan-todo.md](scan-todo.md) 保留讲题、来源与资料缺口，不发布 `wip` 占位文章。完成正文后以 `done` 收录并更新归档。
 
-每篇文章必填 `generation`，记录实际生成正文的模型、官方链接与时间；检索所用模型不替代正文模型。既有文章的 `generatedAt` 从 `git log --follow --diff-filter=A --format=%cI -- <文章路径>` 最早的首次收录提交回填，保留时区。页面在正文末尾以右对齐斜体显示「本文由 [模型](官方链接) 于 YYYY/MM/DD 生成」，日期按北京时间换算。记录依据为首次收录提交，并非精确的模型执行时间。新增文章可预定首次提交时间，并设置相同的 `GIT_COMMITTER_DATE`；日常修改不重置生成记录。
-
-2026-09-20 的迁移中，19 篇由 GPT-6 Astra 生成的文章按实际模型标注，其余 51 篇历史文章按用户指定统一标注 [DeepSeek-V4-Pro](https://www.deepseek.com/)。这不是未来文章的默认署名。
+每篇文章必填 `generation` 纯字符串（不写日期），记录实际生成正文的模型：`本文由 <具体模型> 首次生成`；有实质内容改动再追加 `，由 <模型> 后续修改`，多模型用顿号连接。仅目录迁移、元数据归正或样式调整不修改 `generation`。
 
 ## 6. 从既有详实文章沉淀的复修标准
 
@@ -116,10 +101,10 @@
 - PDF 的文字抽取会遗漏图中对比、布局、曲线和截图里的提示；涉及这些信息时，必须查看原页图像，并记录具体页码。
 - 配图承担解释任务：展示前后变化、空间关系、动作阶段或系统流程。优先少量必要的原始材料图，注明作者、来源页与图意；不转载整套讲义。
 - 自制示意图统一在右下角附加浅灰正体出处落款：`动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest`，不得伪装成开发者原图或引擎数据；正文中不再重复书写 `*图：本文示意...*` 图注。涉及真实游戏画面不使用 AI 生成图充当证据。
-- Markdown 图片必须有说明性替代文本，正文独立解释关键信息，保证脱离图片仍可阅读。使用本地资源并验证构建后的路径。
+- 文章所有配图统一存放在 `src/assets/articles/<slugLeaf>/` 下（与总览图 `diagram.svg` 同目录）。Markdown 图片必须有说明性替代文本，正文独立解释关键信息，保证脱离图片仍可阅读。
 
 ### 复修验收
 
 - 与旧稿对照，指出新补了哪些机制、案例或纠错；只有换措辞、增加小标题不算深度复修。
 - 对照原材料的主要设计段落检查覆盖；节选说明范围，未获取内容登记到 `scan-todo.md`，不声称看过完整录像。
-- 保留首次入库时间及真实模型署名；每篇独立运行 validate 与 build 后提交。推送依照用户授权执行。
+- 保留真实模型署名；运行 `npm run validate` 与 `npm run build` 后提交。推送依照用户授权执行。
