@@ -1,5 +1,6 @@
-/* 首页专属布局与卡片样式（导览轴与切换栏见 home-nav.css） */
+/* 首页专属布局与卡片样式（导览轴见 home-nav.css，搜索与标签筛选见 home-filter.css） */
 @import './home-nav.css';
+@import './home-filter.css';
 
 .home-wrap .hero-grid {
   display: grid;

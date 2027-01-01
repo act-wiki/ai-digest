@@ -74,15 +74,22 @@ const hasRecap = Boolean(summary || overviewDiagram);
     cursor: zoom-in;
     transition: filter 0.25s ease;
   }
-  /* 深色模式下对浅底 SVG 示意与一图流做色相保持反相，同时兼容 astro dev (/_image?href=...&f=svg) */
-  :global(:root[data-theme='dark']) .article-overview img,
-  :global(:root[data-theme='dark']) :global(.prose) :is(img[src$='.svg'], img[src*='.svg?'], img[src*='f=svg']) {
+  /* 深色模式下对一图流回顾 SVG 做色相保持反相（正文 SVG 反相见 global.css） */
+  :global(:root[data-theme='dark']) .article-overview img {
     filter: invert(0.91) hue-rotate(180deg);
   }
   @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .article-overview img,
-    :global(:root:not([data-theme='light'])) :global(.prose) :is(img[src$='.svg'], img[src*='.svg?'], img[src*='f=svg']) {
+    :global(:root:not([data-theme='light'])) .article-overview img {
       filter: invert(0.91) hue-rotate(180deg);
+    }
+  }
+  @media print {
+    .article-summary,
+    .article-overview {
+      break-inside: avoid;
+    }
+    .article-overview img {
+      filter: none !important;
     }
   }
   @media (prefers-reduced-motion: reduce) {

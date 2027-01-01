@@ -117,3 +117,16 @@
     --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.46), 0 24px 52px -12px rgba(255, 123, 84, 0.2);
   }
 }
+
+/* —— 打印模式统一回退到浅色纸面色板与无阴影，保证深色主题下 Ctrl+P 导出 PDF 清晰可读 —— */
+@media print {
+  :root,
+  :root[data-theme='dark'] {
+    color-scheme: light !important;
+    --surface: #ffffff;
+    --surface-border: rgba(38, 45, 76, 0.18);
+    --shadow-card: none;
+    --shadow-card-hover: none;
+    --surface-highlight: none;
+  }
+}

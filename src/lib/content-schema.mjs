@@ -42,6 +42,10 @@ export const CONTROLLED_TAGS = [
 export const CONTROLLED_TAG_NAMES = CONTROLLED_TAGS.map((t) => t.label);
 export const CONTROLLED_TAG_MAP = Object.fromEntries(CONTROLLED_TAGS.map((t) => [t.label, t.icon]));
 
+// 受控来源类型与非独立厂商泛分类
+export const SOURCE_TYPES = ['GDC', 'CEDEC', 'Game AI Pro', '独立文章'];
+export const GENERIC_COMPANY_NAMES = ['其他', '设计者笔记', '旗舰评论'];
+
 // 专属公司目录映射（双向一致性校验与构建共用）
 export const COMPANY_DIRS = {
   Capcom: 'capcom',
@@ -60,7 +64,15 @@ export const COMPANY_DIRS = {
 // Astro 构建与独立校验共用的内容契约。
 export const docsSchema = z.object({
   status: z.literal('done'),
-  generation: z.string().trim().min(1, 'generation 为必填字符串（不写日期）'),
+  generation: z
+    .string()
+    .trim()
+    .min(1, 'generation 为必填字符串（不写日期）')
+    .refine((val) => !/\d{4}[-年/.]\d{1,2}/.test(val), 'generation 不应包含日期')
+    .refine(
+      (val) => /^本文由 .+ 首次生成(?:，由 .+ 后续修改)?$/.test(val),
+      'generation 须符合「本文由 <模型> 首次生成（，由 <模型> 后续修改）」句式'
+    ),
   article: z.object({
     title: z.string().trim().min(1),
     category: z.enum(/** @type {[string, ...string[]]} */ (ARTICLE_CATEGORY_NAMES)),
@@ -87,22 +99,20 @@ export const docsSchema = z.object({
       .min(1, 'article.tags 至少保留 1 个受控短标签')
       .max(2, 'article.tags 最多保留 2 个受控短标签'),
   }),
-  source: z
-    .object({
-      title: z.string().optional(),
-      author: z.string().optional(),
-      authorBio: z.string().optional(),
-      url: z.string().optional(),
-      year: z.union([z.number(), z.string()]).optional(),
-      type: z.string().optional(),
-      company: z.string().optional(),
-    })
-    .optional(),
+  source: z.object({
+    title: z.string().trim().min(1).optional(),
+    author: z.string().trim().min(1).optional(),
+    authorBio: z.string().trim().min(1).optional(),
+    url: z.string().trim().url('source.url 须为有效 URL').optional(),
+    year: z.number({ invalid_type_error: 'source.year 须为整数年份' }).int().min(1970).max(2035),
+    type: z.enum(/** @type {[string, ...string[]]} */ (SOURCE_TYPES)),
+    company: z.string().trim().min(1, 'source.company 必填'),
+  }),
   references: z
     .array(
       z.object({
-        label: z.string(),
-        url: z.string(),
+        label: z.string().trim().min(1),
+        url: z.string().trim().url('references[].url 须为有效 URL'),
         type: z.enum(['original', 'translation', 'other']).default('other'),
       })
     )

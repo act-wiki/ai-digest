@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SourceMeta from '../components/SourceMeta.astro';
 import TaxonomyRow from '../components/TaxonomyRow.astro';
-import { ARTICLE_CATEGORIES } from '../lib/content-schema.mjs';
+import { ARTICLE_CATEGORIES, CONTROLLED_TAGS } from '../lib/content-schema.mjs';
 import '../styles/home.css';
 
 const AUTHORITATIVE_SOURCES = ['GDC', 'CEDEC', 'Game AI Pro'] as const;
@@ -22,11 +22,29 @@ const rawEntries = (await getCollection('docs'))
     const rawType = e.data.source?.type?.trim() ?? '';
     const sourceGroup = (AUTHORITATIVE_SOURCES as readonly string[]).includes(rawType) ? rawType : '其他';
     const rawCompany = e.data.source?.company?.trim() ?? '';
+    const tags = e.data.article.tags ?? [];
+    const tagLabels = tags.map((t) => t.label);
+    const searchIndex = [
+      e.data.article.title,
+      e.data.article.insight,
+      e.data.article.category,
+      rawCompany,
+      e.data.source?.author,
+      e.data.source?.title,
+      rawType,
+      String(e.data.source?.year ?? ''),
+      ...tagLabels,
+    ]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase();
     return {
       t: e.data.article.title,
       c: e.data.article.category,
       h: e.data.article.insight ?? '',
-      g: e.data.article.tags ?? [],
+      g: tags,
+      tagAttr: tagLabels.join('|'),
+      searchIndex,
       y: e.data.source?.year,
       source: e.data.source,
       sourceGroup,
@@ -88,6 +106,18 @@ const companyGroups = Object.entries(companyCounts)
 if (companyCounts['其他']) {
   companyGroups.push({ name: '其他', icon: '', count: companyCounts['其他'] });
 }
+
+// 受控二级短标签计数（按篇数降序排列，供首页筛选抽屉使用）。
+const tagCounts: Record<string, number> = {};
+for (const d of entries) {
+  for (const tag of d.g) {
+    tagCounts[tag.label] = (tagCounts[tag.label] || 0) + 1;
+  }
+}
+const filterTags = CONTROLLED_TAGS
+  .map((t) => ({ label: t.label, icon: t.icon, count: tagCounts[t.label] || 0 }))
+  .filter((t) => t.count > 0)
+  .sort((a, b) => b.count - a.count);
 
 const groupSets = {
   topic: topicGroups,
@@ -157,7 +187,7 @@ const groupSets = {
           <div class="line" id="rail" data-total={entries.length}>
             <div class="tnode total">合计{entries.length}篇</div>
             {years.map((year) => (
-              <a class="tnode" data-year={year} href={`#year-${year}`} title={`${year}年（${yearCounts[year]}篇）`}>
+              <a class="tnode" href={`#year-${year}`} title={`${year}年（${yearCounts[year]}篇）`}>
                 <span class="dot"></span>
                 <span class="tnode-name">{year}年</span>
                 <span class="tnode-count">({yearCounts[year]})</span>
@@ -167,6 +197,69 @@ const groupSets = {
         </div>
       </aside>
       <main id="main-content" class="content-main">
+        <div class="filter-bar" aria-label="搜索与标签筛选">
+          <div class="filter-row">
+            <label class="search-box" for="home-search">
+              <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-3.5-3.5" />
+              </svg>
+              <input
+                id="home-search"
+                type="search"
+                placeholder="搜索标题、观点、厂商、讲者或标签…"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <kbd id="search-kbd" class="search-kbd" aria-hidden="true" title="按 / 快速聚焦">/</kbd>
+              <button type="button" id="search-clear" class="search-clear" aria-label="清空搜索词" hidden>✕</button>
+            </label>
+
+            <span id="active-tag-chip" class="active-tag-chip" hidden>
+              <span id="active-tag-label"></span>
+              <button type="button" id="active-tag-clear" aria-label="取消当前标签筛选" title="取消标签筛选">✕</button>
+            </span>
+
+            <button
+              type="button"
+              id="tag-drawer-toggle"
+              class="tag-drawer-btn"
+              aria-expanded="false"
+              aria-controls="tag-drawer-wrap"
+            >
+              <span>标签</span>
+              <svg class="tag-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9l6 6 6-6" />
+              </svg>
+            </button>
+          </div>
+
+          <div id="tag-drawer-wrap" class="tag-drawer-wrap" data-open="false" aria-hidden="true">
+            <div class="tag-drawer-inner">
+              <div class="tag-drawer" role="group" aria-label="按受控短标签筛选">
+                {filterTags.map((t) => (
+                  <button
+                    type="button"
+                    class="filter-tag-chip"
+                    data-filter-tag={t.label}
+                    data-tag-icon={t.icon}
+                    aria-pressed="false"
+                  >
+                    <span aria-hidden="true">{t.icon}</span>
+                    <span>{t.label}</span>
+                    <span class="ftag-count">{t.count}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="cards-empty" class="cards-empty" hidden>
+          <p>未找到匹配当前筛选条件的文章</p>
+          <button type="button" id="filter-reset" class="filter-reset-btn">清除筛选条件</button>
+        </div>
+
         <div class="cards" id="cards" data-groups={JSON.stringify(groupSets)}>
           {entries.map((d, i) => <a
             class="art"
@@ -176,6 +269,8 @@ const groupSets = {
             data-category={d.c}
             data-source-group={d.sourceGroup}
             data-company-group={d.companyGroup}
+            data-tags={d.tagAttr}
+            data-search={d.searchIndex}
             data-order={i}
             id={typeof d.y === 'number' && (i === 0 || entries[i - 1].y !== d.y) ? `year-${d.y}` : undefined}
           >
@@ -198,6 +293,7 @@ const groupSets = {
 <script>
   import { initHomeController, destroyHomeController } from '../lib/home-controller';
 
+  initHomeController();
   document.addEventListener('astro:after-swap', initHomeController);
   document.addEventListener('astro:page-load', initHomeController);
   document.addEventListener('astro:before-swap', destroyHomeController);

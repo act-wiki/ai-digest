@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
-import { ViewTransitions } from 'astro:transitions';
-import { execSync } from 'node:child_process';
+import { ClientRouter } from 'astro:transitions';
 import SiteFooter from '../components/SiteFooter.astro';
+import { LAST_UPDATED, REPO_URL } from '../lib/site-meta.mjs';
 
 interface Props {
   title?: string;
@@ -25,32 +25,8 @@ const {
 const fullTitle = title ? `${title} · 动作游戏设计知识库` : '动作游戏设计知识库【AI驱动】';
 const faviconSvg =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23252b54'/%3E%3Cpath d='M9 21l5-10 4 6 5-7' fill='none' stroke='%23f6f3ee' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='10' r='2.8' fill='%23e44b3c'/%3E%3C/svg%3E";
-
-function lastUpdated() {
-  try {
-    const iso = execSync('git log -1 --format=%cs', { encoding: 'utf8' }).trim();
-    const [y, m, d] = iso.split('-').map(Number);
-    const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-    return `${months[m - 1]} ${d}, ${y}`;
-  } catch {
-    return '';
-  }
-}
-const updated = lastUpdated();
-
-function resolveRepoUrl() {
-  const envRepo = process.env.GITHUB_REPOSITORY?.trim();
-  if (envRepo && envRepo.includes('/')) return `https://github.com/${envRepo}`;
-  try {
-    const raw = execSync('git remote get-url origin', { encoding: 'utf8' }).trim();
-    const m = raw.match(/github\.com[:/]([^/]+\/[^/]+?)(?:\.git)?$/i);
-    if (m) return `https://github.com/${m[1]}`;
-  } catch {
-    // ignore
-  }
-  return 'https://github.com/act-wiki/ai-digest';
-}
-const repoUrl = resolveRepoUrl();
+const updated = LAST_UPDATED;
+const repoUrl = REPO_URL;
 ---
 
 <!doctype html>
@@ -213,7 +189,7 @@ const repoUrl = resolveRepoUrl();
       })(window, document, "clarity", "script", "zw3vkjxoyn");
     })();
   </script>
-  <ViewTransitions />
+  <ClientRouter />
 </head>
 <body style={`--content-width: ${contentWidth}`}>
   <a class="skip-link" href="#main-content">跳至正文</a>

@@ -1,5 +1,4 @@
 import { defineConfig } from 'astro/config';
-import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import rehypeArticleCards from './src/lib/rehype-article-cards.mjs';
 import relativePaths from './src/lib/relative-paths.mjs';
@@ -7,8 +6,9 @@ import relativePaths from './src/lib/relative-paths.mjs';
 // 产物通过 inlineStylesheets + relativePaths 实现地址自适应：
 // 不写死域名或子路径，无论部署在根路径、/ai-digest/ 还是任意自定义域名与子目录均可正常工作。
 export default defineConfig({
+  outDir: './build',
   build: {
-    // 将站点 CSS 内联到 HTML，既省去一次阻塞请求，又避免 ViewTransitions 跨目录层级预加载相对路径 CSS 错位。
+    // 将站点精简原生 CSS 内联到 HTML，既省去一次阻塞请求，又避免跨目录层级预加载相对路径 CSS 错位。
     inlineStylesheets: 'always',
   },
   // 保留迁移前的旧地址，静态部署生成跳转页（构建后由 relativePaths 自动转为相对跳转）。
@@ -72,8 +72,5 @@ export default defineConfig({
   integrations: [mdx(), relativePaths()],
   markdown: {
     rehypePlugins: [rehypeArticleCards],
-  },
-  vite: {
-    plugins: [tailwindcss()],
   },
 });

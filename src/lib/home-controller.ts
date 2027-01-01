@@ -1,28 +1,18 @@
 import { bindScrollSpy } from './scrollspy';
-
-export interface GroupMeta {
-  name: string;
-  icon: string;
-  count: number;
-}
-
-export type ArrangeMode = 'time' | 'category';
-export type GroupBy = 'topic' | 'source' | 'company';
-
-export interface GroupSets {
-  topic: GroupMeta[];
-  source: GroupMeta[];
-  company: GroupMeta[];
-}
-
-interface RailNode {
-  id: string;
-  name: string;
-  count: number;
-}
-
-const MODE_STORAGE_KEY = 'agd-home-mode';
-const GROUP_STORAGE_KEY = 'agd-home-group';
+import {
+  persistHomeSession,
+  readHomeViewState,
+  syncHomeUrlState,
+  type ArrangeMode,
+  type GroupBy,
+  type GroupSets,
+} from './home-state';
+import {
+  layoutCardsDom,
+  renderRailNodesDom,
+  runFlipAnimation,
+  syncHomeControlsDom,
+} from './home-render';
 
 let cleanupSpy: (() => void) | undefined;
 let cleanupMobileSpy: (() => void) | undefined;
@@ -45,71 +35,42 @@ function bindRailFade(railScroll: HTMLElement | null): () => void {
   };
 }
 
-function readInitialState(): { mode: ArrangeMode; groupBy: GroupBy; initialHash: string } {
-  const url = new URL(window.location.href);
-  const viewParam = url.searchParams.get('view');
-  const hash = url.hash || '';
-  const grpMatch = hash.match(/^#grp-(topic|source|company)-\d+$/);
-
-  if (viewParam === 'topic' || viewParam === 'source' || viewParam === 'company') {
-    return { mode: 'category', groupBy: viewParam, initialHash: hash };
-  }
-  if (viewParam === 'time') {
-    return { mode: 'time', groupBy: 'topic', initialHash: hash };
-  }
-  if (grpMatch) {
-    return { mode: 'category', groupBy: grpMatch[1] as GroupBy, initialHash: hash };
-  }
-  if (/^#year-\d+$/.test(hash)) {
-    return { mode: 'time', groupBy: 'topic', initialHash: hash };
-  }
-
-  let savedMode: ArrangeMode = 'time';
-  let savedGroup: GroupBy = 'topic';
-  try {
-    if (sessionStorage.getItem(MODE_STORAGE_KEY) === 'category') savedMode = 'category';
-    const rawGroup = sessionStorage.getItem(GROUP_STORAGE_KEY);
-    if (rawGroup === 'source' || rawGroup === 'company' || rawGroup === 'topic') savedGroup = rawGroup;
-  } catch {
-    // ignore
-  }
-  return { mode: savedMode, groupBy: savedGroup, initialHash: hash };
+function handleTablistArrowKey(ev: KeyboardEvent): boolean {
+  if (!(ev.target instanceof HTMLButtonElement)) return false;
+  if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(ev.key)) return false;
+  const tablist = ev.target.closest<HTMLElement>('[role="tablist"]');
+  if (!tablist) return false;
+  const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
+  const idx = tabs.indexOf(ev.target);
+  if (idx === -1 || tabs.length < 2) return false;
+  ev.preventDefault();
+  let nextIdx = idx;
+  if (ev.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+  else if (ev.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+  else if (ev.key === 'Home') nextIdx = 0;
+  else if (ev.key === 'End') nextIdx = tabs.length - 1;
+  tabs[nextIdx].click();
+  tabs[nextIdx].focus();
+  return true;
 }
 
-function syncUrlState(nextMode: ArrangeMode, nextGroup: GroupBy): void {
-  try {
-    const url = new URL(window.location.href);
-    if (nextMode === 'category') {
-      url.searchParams.set('view', nextGroup);
-      if (url.hash && !url.hash.startsWith(`#grp-${nextGroup}-`)) {
-        url.hash = '';
-      }
-    } else {
-      url.searchParams.delete('view');
-      if (url.hash && url.hash.startsWith('#grp-')) {
-        url.hash = '';
-      }
-    }
-    const nextHref = `${url.pathname}${url.search}${url.hash}`;
-    const curHref = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-    if (nextHref !== curHref) {
-      window.history.replaceState(window.history.state, '', nextHref);
-    }
-  } catch {
-    // ignore
-  }
+function toggleTagDrawer(forceOpen?: boolean): void {
+  const wrap = document.getElementById('tag-drawer-wrap');
+  const btn = document.getElementById('tag-drawer-toggle');
+  if (!wrap || !btn) return;
+  const next = forceOpen ?? wrap.dataset.open !== 'true';
+  wrap.dataset.open = String(next);
+  wrap.setAttribute('aria-hidden', String(!next));
+  btn.setAttribute('aria-expanded', String(next));
 }
 
 export function initHomeController(): void {
   const cardsEl = document.getElementById('cards');
   const railEl = document.getElementById('rail');
-  if (!cardsEl || !railEl) return;
-  if (cardsEl.dataset.homeInit === '1') return;
+  if (!cardsEl || !railEl || cardsEl.dataset.homeInit === '1') return;
   cardsEl.dataset.homeInit = '1';
 
-  cleanupPage?.();
-  cleanupSpy?.();
-  cleanupMobileSpy?.();
+  destroyHomeController();
 
   const railScroll = document.querySelector<HTMLElement>('.rail-scroll');
   const mobileJumpEl = document.getElementById('mobile-jump');
@@ -123,349 +84,188 @@ export function initHomeController(): void {
   };
 
   const rawGroups = cardsEl.getAttribute('data-groups');
-  const groupSets: GroupSets = rawGroups
-    ? JSON.parse(rawGroups)
-    : { topic: [], source: [], company: [] };
+  const groupSets: GroupSets = rawGroups ? JSON.parse(rawGroups) : { topic: [], source: [], company: [] };
   const totalCount = Number(railEl.getAttribute('data-total') || '0');
-
-  // 保存初始按年份排序的真实卡片节点列表，FLIP 直接复用原 DOM 节点
   const timeCards = Array.from(cardsEl.querySelectorAll<HTMLAnchorElement>('a.art[data-slug]'))
     .sort((a, b) => Number(a.dataset.order || 0) - Number(b.dataset.order || 0));
 
-  const yearNodes: RailNode[] = (() => {
-    const counts = new Map<string, number>();
-    for (const el of timeCards) {
-      const y = el.dataset.year;
-      if (y && /^\d+$/.test(y)) counts.set(y, (counts.get(y) || 0) + 1);
-    }
-    return Array.from(counts.entries()).map(([y, count]) => ({
-      id: `year-${y}`,
-      name: `${y}年`,
-      count,
-    }));
-  })();
-
-  const buildGroupNodes = (by: GroupBy): RailNode[] =>
-    groupSets[by].map((item, idx) => ({
-      id: `grp-${by}-${idx}`,
-      name: item.icon ? `${item.icon} ${item.name}` : item.name,
-      count: item.count,
-    }));
-
-  const getCardGroupKey = (el: HTMLAnchorElement, by: GroupBy): string => {
-    if (by === 'source') return el.dataset.sourceGroup || '其他';
-    if (by === 'company') return el.dataset.companyGroup || '其他';
-    return el.dataset.category || '';
-  };
-
-  let mode: ArrangeMode = 'time';
-  let groupBy: GroupBy = 'topic';
+  const initial = readHomeViewState();
+  let mode: ArrangeMode = initial.mode;
+  let groupBy: GroupBy = initial.groupBy;
+  let query = initial.query;
+  let tag = initial.tag;
   let flipTimer = 0;
   let railSwapTimer = 0;
 
-  const syncToggleUi = (nextMode: ArrangeMode, nextGroup: GroupBy) => {
-    document.querySelectorAll<HTMLElement>('.mode-toggle').forEach((wrap) => {
-      wrap.dataset.mode = nextMode;
-      wrap.querySelectorAll<HTMLButtonElement>('button[data-set-mode]').forEach((btn) => {
-        const isActive = btn.dataset.setMode === nextMode;
-        btn.classList.toggle('active', isActive);
-        btn.setAttribute('aria-selected', String(isActive));
-        btn.tabIndex = isActive ? 0 : -1;
-      });
-    });
+  const applyView = (withFlip: boolean, animateRail: boolean) => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const doFlip = Boolean(withFlip && !reduced);
+    const firstRects = new Map<HTMLElement, DOMRect>();
 
-    const isSubOpen = nextMode === 'category';
-    document.querySelectorAll<HTMLElement>('.sub-toggle-wrap').forEach((wrap) => {
-      wrap.dataset.open = String(isSubOpen);
-      wrap.setAttribute('aria-hidden', String(!isSubOpen));
-      wrap.querySelectorAll<HTMLButtonElement>('button[data-set-group]').forEach((btn) => {
-        const isActive = btn.dataset.setGroup === nextGroup;
-        btn.tabIndex = isSubOpen && isActive ? 0 : -1;
-      });
-    });
+    if (doFlip) {
+      window.clearTimeout(flipTimer);
+      for (const el of timeCards) {
+        el.style.transition = '';
+        el.style.transform = '';
+        el.style.opacity = '';
+        el.classList.remove('is-flipping');
+        if (!el.hidden) firstRects.set(el, el.getBoundingClientRect());
+      }
+    }
 
-    document.querySelectorAll<HTMLElement>('.sub-toggle').forEach((wrap) => {
-      wrap.dataset.group = nextGroup;
-      wrap.querySelectorAll<HTMLButtonElement>('button[data-set-group]').forEach((btn) => {
-        const isActive = btn.dataset.setGroup === nextGroup;
-        btn.classList.toggle('active', isActive);
-        btn.setAttribute('aria-selected', String(isActive));
-      });
-    });
-  };
+    const { railNodes, matchedCount, visibleCards } = layoutCardsDom(
+      document,
+      cardsEl,
+      timeCards,
+      groupSets,
+      { mode, groupBy, query, tag }
+    );
+    syncHomeControlsDom(document, mode, groupBy, query, tag, matchedCount);
 
-  const renderMobileJump = (nodes: RailNode[]) => {
-    if (!mobileJumpEl) return;
-    const frag = document.createDocumentFragment();
-    nodes.forEach((n) => {
-      const a = document.createElement('a');
-      a.className = 'mjump-chip';
-      a.href = `#${n.id}`;
-      a.title = `${n.name}（${n.count}篇）`;
-      const nameSpan = document.createElement('span');
-      nameSpan.textContent = n.name;
-      const countSpan = document.createElement('span');
-      countSpan.className = 'mjump-count';
-      countSpan.textContent = String(n.count);
-      a.appendChild(nameSpan);
-      a.appendChild(countSpan);
-      frag.appendChild(a);
-    });
-    mobileJumpEl.innerHTML = '';
-    mobileJumpEl.appendChild(frag);
-    mobileJumpEl.scrollLeft = 0;
-  };
-
-  const renderRail = (nodes: RailNode[], animate: boolean) => {
-    renderMobileJump(nodes);
-    const paint = () => {
-      const frag = document.createDocumentFragment();
-      const totalDiv = document.createElement('div');
-      totalDiv.className = 'tnode total';
-      totalDiv.textContent = `合计${totalCount}篇`;
-      frag.appendChild(totalDiv);
-
-      nodes.forEach((n) => {
-        const a = document.createElement('a');
-        a.className = 'tnode';
-        a.href = `#${n.id}`;
-        a.title = `${n.name}（${n.count}篇）`;
-        const dot = document.createElement('span');
-        dot.className = 'dot';
-        const nameSpan = document.createElement('span');
-        nameSpan.className = 'tnode-name';
-        nameSpan.textContent = n.name;
-        const countSpan = document.createElement('span');
-        countSpan.className = 'tnode-count';
-        countSpan.textContent = `(${n.count})`;
-        a.appendChild(dot);
-        a.appendChild(nameSpan);
-        a.appendChild(countSpan);
-        frag.appendChild(a);
-      });
-
-      railEl.innerHTML = '';
-      railEl.appendChild(frag);
+    const paintRail = () => {
+      renderRailNodesDom(document, railEl, mobileJumpEl, railNodes, matchedCount, totalCount);
       if (railScroll) railScroll.scrollTop = 0;
       cleanupFade();
       cleanupFade = bindRailFade(railScroll);
       rebindSpies();
     };
 
-    clearTimeout(railSwapTimer);
-    if (!animate) {
+    window.clearTimeout(railSwapTimer);
+    if (!animateRail || reduced) {
       railEl.classList.remove('swapping');
-      paint();
-      return;
-    }
-    railEl.classList.add('swapping');
-    railSwapTimer = window.setTimeout(() => {
-      paint();
-      requestAnimationFrame(() => railEl.classList.remove('swapping'));
-    }, 130);
-  };
-
-  const applyMode = (targetMode: ArrangeMode, targetGroup: GroupBy, withFlip: boolean) => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const animate = Boolean(withFlip && !reduced);
-    const vh = window.innerHeight;
-
-    // 1. FIRST：记录切换前各卡片视口位置
-    const firstRects = new Map<HTMLElement, DOMRect>();
-    if (animate) {
-      clearTimeout(flipTimer);
-      for (const el of timeCards) {
-        el.style.transition = '';
-        el.style.transform = '';
-        el.style.opacity = '';
-        el.classList.remove('is-flipping');
-        firstRects.set(el, el.getBoundingClientRect());
-      }
-    }
-
-    // 2. LAST：重排卡片并按需插入/移除分类分隔标，同时按当前展示顺序更新右上角水印编号
-    const frag = document.createDocumentFragment();
-    const setCardNum = (el: HTMLAnchorElement, num: number) => {
-      const numEl = el.querySelector<HTMLElement>('.art-num');
-      if (numEl) numEl.textContent = String(num).padStart(2, '0');
-    };
-    for (const el of timeCards) el.removeAttribute('id');
-
-    if (targetMode === 'time') {
-      const seenYears = new Set<string>();
-      timeCards.forEach((el, idx) => {
-        const y = el.dataset.year;
-        if (y && /^\d+$/.test(y) && !seenYears.has(y)) {
-          seenYears.add(y);
-          el.id = `year-${y}`;
-        }
-        setCardNum(el, idx + 1);
-        frag.appendChild(el);
-      });
+      paintRail();
     } else {
-      const items = groupSets[targetGroup];
-      items.forEach((item, idx) => {
-        const group = timeCards.filter((el) => getCardGroupKey(el, targetGroup) === item.name);
-        if (!group.length) return;
-        const divider = document.createElement('div');
-        divider.className = 'group-divider';
-        divider.id = `grp-${targetGroup}-${idx}`;
-        const h2 = document.createElement('h2');
-        h2.textContent = item.icon ? `${item.icon} ${item.name}` : item.name;
-        const span = document.createElement('span');
-        span.textContent = `${group.length} 篇`;
-        divider.appendChild(h2);
-        divider.appendChild(span);
-        frag.appendChild(divider);
-        group.forEach((el, groupIdx) => {
-          setCardNum(el, groupIdx + 1);
-          frag.appendChild(el);
-        });
-      });
+      railEl.classList.add('swapping');
+      railSwapTimer = window.setTimeout(() => {
+        paintRail();
+        requestAnimationFrame(() => railEl.classList.remove('swapping'));
+      }, 130);
     }
 
-    cardsEl.innerHTML = '';
-    cardsEl.appendChild(frag);
-    renderRail(targetMode === 'time' ? yearNodes : buildGroupNodes(targetGroup), animate);
-
-    // 3. INVERT & PLAY：仅对视口及相邻区域卡片执行硬件加速 FLIP 重排
-    if (!animate) return;
-
-    const animated: { el: HTMLAnchorElement; delay: number }[] = [];
-    let visibleIdx = 0;
-
-    for (const el of timeCards) {
-      const first = firstRects.get(el);
-      const last = el.getBoundingClientRect();
-      const wasNear = Boolean(first && first.bottom >= -vh * 0.35 && first.top <= vh * 1.35);
-      const isNear = last.bottom >= -vh * 0.35 && last.top <= vh * 1.35;
-      if (!wasNear && !isNear) continue;
-
-      const dx = first ? first.left - last.left : 0;
-      const dy = first ? first.top - last.top : 0;
-      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
-
-      const farJump = !wasNear || Math.abs(dy) > vh * 1.15;
-      const delay = Math.min(visibleIdx * 16, 150);
-      visibleIdx++;
-
-      el.classList.add('is-flipping');
-      el.style.transition = 'none';
-      if (farJump) {
-        const clampedDy = (dy >= 0 ? 1 : -1) * Math.min(Math.abs(dy), 54);
-        el.style.transform = `translate3d(0, ${clampedDy}px, 0) scale(0.965)`;
-        el.style.opacity = '0';
-      } else {
-        el.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
-        el.style.opacity = '1';
-      }
-      animated.push({ el, delay });
+    if (doFlip) {
+      flipTimer = runFlipAnimation(cardsEl, visibleCards, firstRects, rebindSpies);
     }
-
-    cardsEl.getBoundingClientRect();
-
-    requestAnimationFrame(() => {
-      for (const { el, delay } of animated) {
-        el.style.transition = `transform 520ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, opacity 360ms ease ${delay}ms`;
-        el.style.transform = 'translate3d(0, 0, 0) scale(1)';
-        el.style.opacity = '1';
-      }
-    });
-
-    flipTimer = window.setTimeout(() => {
-      for (const { el } of animated) {
-        el.style.transition = '';
-        el.style.transform = '';
-        el.style.opacity = '';
-        el.classList.remove('is-flipping');
-      }
-      rebindSpies();
-    }, 740);
   };
 
-  const setArrange = (nextMode: ArrangeMode, nextGroup: GroupBy, withFlip: boolean) => {
-    if (nextMode === mode && nextGroup === groupBy) return;
+  const commitState = (
+    next: Partial<{ mode: ArrangeMode; groupBy: GroupBy; query: string; tag: string }>,
+    withFlip: boolean,
+    animateRail: boolean
+  ) => {
+    const nextMode = next.mode ?? mode;
+    const nextGroup = next.groupBy ?? groupBy;
+    const nextQuery = next.query ?? query;
+    const nextTag = next.tag ?? tag;
+    if (nextMode === mode && nextGroup === groupBy && nextQuery === query && nextTag === tag) return;
     mode = nextMode;
     groupBy = nextGroup;
-    syncToggleUi(mode, groupBy);
-    try {
-      sessionStorage.setItem(MODE_STORAGE_KEY, mode);
-      sessionStorage.setItem(GROUP_STORAGE_KEY, groupBy);
-    } catch {
-      // ignore
-    }
-    syncUrlState(mode, groupBy);
-    applyMode(mode, groupBy, withFlip);
+    query = nextQuery;
+    tag = nextTag;
+    persistHomeSession(mode, groupBy);
+    syncHomeUrlState({ mode, groupBy, query, tag });
+    applyView(withFlip, animateRail);
   };
 
   const onClick = (ev: Event) => {
     if (!(ev.target instanceof Element)) return;
     const modeBtn = ev.target.closest<HTMLButtonElement>('button[data-set-mode]');
     if (modeBtn) {
-      const nextMode: ArrangeMode = modeBtn.dataset.setMode === 'category' ? 'category' : 'time';
-      setArrange(nextMode, groupBy, true);
+      commitState({ mode: modeBtn.dataset.setMode === 'category' ? 'category' : 'time' }, true, true);
       return;
     }
     const groupBtn = ev.target.closest<HTMLButtonElement>('button[data-set-group]');
     if (groupBtn) {
       const raw = groupBtn.dataset.setGroup;
       const nextGroup: GroupBy = raw === 'source' || raw === 'company' ? raw : 'topic';
-      setArrange('category', nextGroup, true);
+      commitState({ mode: 'category', groupBy: nextGroup }, true, true);
+      return;
+    }
+    if (ev.target.closest('#tag-drawer-toggle')) {
+      toggleTagDrawer();
+      return;
+    }
+    const tagBtn = ev.target.closest<HTMLButtonElement>('button[data-filter-tag]');
+    if (tagBtn) {
+      const clicked = tagBtn.dataset.filterTag || '';
+      commitState({ tag: clicked === tag ? '' : clicked }, true, false);
+      return;
+    }
+    if (ev.target.closest('#active-tag-clear')) {
+      commitState({ tag: '' }, true, false);
+      return;
+    }
+    if (ev.target.closest('#search-clear')) {
+      commitState({ query: '' }, false, false);
+      document.getElementById('home-search')?.focus();
+      return;
+    }
+    if (ev.target.closest('#filter-reset')) {
+      commitState({ query: '', tag: '' }, true, false);
     }
   };
 
-  // ARIA tablist 左右方向键 / Home / End 切换支持
+  const onInput = (ev: Event) => {
+    if (ev.target instanceof HTMLInputElement && ev.target.id === 'home-search') {
+      commitState({ query: ev.target.value }, false, false);
+    }
+  };
+
   const onKeyDown = (ev: KeyboardEvent) => {
-    if (!(ev.target instanceof HTMLButtonElement)) return;
-    if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(ev.key)) return;
-    const tablist = ev.target.closest<HTMLElement>('[role="tablist"]');
-    if (!tablist) return;
-    const tabs = Array.from(tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-    const idx = tabs.indexOf(ev.target);
-    if (idx === -1 || tabs.length < 2) return;
-    ev.preventDefault();
-    let nextIdx = idx;
-    if (ev.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
-    else if (ev.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
-    else if (ev.key === 'Home') nextIdx = 0;
-    else if (ev.key === 'End') nextIdx = tabs.length - 1;
-    const targetTab = tabs[nextIdx];
-    targetTab.click();
-    targetTab.focus();
+    if (handleTablistArrowKey(ev)) return;
+    const searchEl = document.getElementById('home-search') as HTMLInputElement | null;
+    if (ev.key === '/' && searchEl && document.activeElement !== searchEl) {
+      const tagName = (document.activeElement as HTMLElement | null)?.tagName;
+      if (tagName !== 'INPUT' && tagName !== 'TEXTAREA' && !(document.activeElement as HTMLElement | null)?.isContentEditable) {
+        ev.preventDefault();
+        searchEl.focus();
+        searchEl.select();
+      }
+      return;
+    }
+    if (ev.key === 'Escape' && searchEl && document.activeElement === searchEl) {
+      if (searchEl.value) {
+        ev.preventDefault();
+        commitState({ query: '' }, false, false);
+      } else {
+        searchEl.blur();
+      }
+    }
   };
 
   document.addEventListener('click', onClick);
+  document.addEventListener('input', onInput);
   document.addEventListener('keydown', onKeyDown);
 
-  const initial = readInitialState();
-  mode = initial.mode;
-  groupBy = initial.groupBy;
-  try {
-    sessionStorage.setItem(MODE_STORAGE_KEY, mode);
-    sessionStorage.setItem(GROUP_STORAGE_KEY, groupBy);
-  } catch {
-    // ignore
-  }
+  persistHomeSession(mode, groupBy);
+  syncHomeUrlState({ mode, groupBy, query, tag });
 
-  if (mode === 'category') {
-    syncToggleUi('category', groupBy);
-    syncUrlState('category', groupBy);
-    applyMode('category', groupBy, false);
-    if (initial.initialHash.startsWith(`#grp-${groupBy}-`)) {
-      const target = document.getElementById(initial.initialHash.slice(1));
-      if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }));
-    }
+  // 若 astro:before-swap 已完成预排，则跳过重复 DOM 重建，仅绑定高亮与锚点定位
+  if (cardsEl.dataset.prearranged === '1') {
+    delete cardsEl.dataset.prearranged;
+    rebindSpies();
+  } else if (mode === 'category' || query || tag) {
+    applyView(false, false);
   } else {
-    syncToggleUi('time', groupBy);
-    renderMobileJump(yearNodes);
+    syncHomeControlsDom(document, 'time', groupBy, '', '', totalCount);
     rebindSpies();
   }
 
+  if (initial.catJump) {
+    const divider = Array.from(document.querySelectorAll<HTMLElement>('.group-divider')).find(
+      (el) => el.dataset.groupName === initial.catJump
+    );
+    if (divider) requestAnimationFrame(() => divider.scrollIntoView({ behavior: 'instant' }));
+  } else if (mode === 'category' && initial.initialHash.startsWith(`#grp-${groupBy}-`)) {
+    const target = document.getElementById(initial.initialHash.slice(1));
+    if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant' }));
+  }
+
   cleanupPage = () => {
-    clearTimeout(flipTimer);
-    clearTimeout(railSwapTimer);
+    window.clearTimeout(flipTimer);
+    window.clearTimeout(railSwapTimer);
     cleanupFade();
     document.removeEventListener('click', onClick);
+    document.removeEventListener('input', onInput);
     document.removeEventListener('keydown', onKeyDown);
   };
 }

@@ -36,7 +36,7 @@ function rewriteHtml(html, prefix) {
 }
 
 /**
- * 构建后把 dist 中所有 HTML 的站内根路径转为相对路径，
+ * 构建后把 build 中所有 HTML 的站内根路径转为相对路径，
  * 使同一份静态产物可直接部署在任意域名与任意子路径（/、/ai-digest/、多层路径等）。
  */
 export default function relativePaths() {

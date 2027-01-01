@@ -5,9 +5,10 @@ interface Props {
   category?: string;
   tags?: { label: string; icon?: string }[];
   size?: 'sm' | 'md';
+  interactive?: boolean;
 }
 
-const { category, tags = [], size = 'sm' } = Astro.props;
+const { category, tags = [], size = 'sm', interactive = false } = Astro.props;
 const catIcon = category ? ARTICLE_CATEGORY_MAP[category]?.icon : undefined;
 const hasContent = Boolean(category || tags.length > 0);
 ---
@@ -15,20 +16,34 @@ const hasContent = Boolean(category || tags.length > 0);
 {hasContent && (
   <div class:list={['tax-row', `tax-${size}`]}>
     {category && (
-      <span class="tax-cat">
-        {catIcon && <span class="tax-icon" aria-hidden="true">{catIcon}</span>}
-        <span>{category}</span>
-      </span>
+      interactive ? (
+        <a class="tax-cat tax-link" href={`/?cat=${encodeURIComponent(category)}`} title={`在首页按「${category}」分类浏览`}>
+          {catIcon && <span class="tax-icon" aria-hidden="true">{catIcon}</span>}
+          <span>{category}</span>
+        </a>
+      ) : (
+        <span class="tax-cat">
+          {catIcon && <span class="tax-icon" aria-hidden="true">{catIcon}</span>}
+          <span>{category}</span>
+        </span>
+      )
     )}
     {category && tags.length > 0 && <span class="tax-sep" aria-hidden="true"></span>}
     {tags.length > 0 && (
       <span class="tax-tags">
-        {tags.map((t) => (
-          <span class="tax-tag">
-            {t.icon && <span class="tax-icon" aria-hidden="true">{t.icon}</span>}
-            <span>{t.label}</span>
-          </span>
-        ))}
+        {tags.map((t) =>
+          interactive ? (
+            <a class="tax-tag tax-link" href={`/?tag=${encodeURIComponent(t.label)}`} title={`筛选标签：${t.label}`}>
+              {t.icon && <span class="tax-icon" aria-hidden="true">{t.icon}</span>}
+              <span>{t.label}</span>
+            </a>
+          ) : (
+            <span class="tax-tag">
+              {t.icon && <span class="tax-icon" aria-hidden="true">{t.icon}</span>}
+              <span>{t.label}</span>
+            </span>
+          )
+        )}
       </span>
     )}
   </div>
@@ -126,5 +141,15 @@ const hasContent = Boolean(category || tags.length > 0);
   .tax-icon {
     font-size: 0.95em;
     line-height: 1;
+  }
+  .tax-cat.tax-link:hover {
+    transform: translateY(-1px);
+    color: var(--accent);
+  }
+  .tax-tag.tax-link:hover {
+    transform: translateY(-1px);
+    border-color: var(--surface-border-hover);
+    color: var(--ink);
+    background: var(--seg-bg);
   }
 </style>

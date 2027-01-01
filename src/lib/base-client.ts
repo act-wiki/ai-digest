@@ -1,12 +1,43 @@
-// 站点外壳客户端逻辑：ViewTransitions 主角卡片配对、相对路径归一化、主题切换、返回顶部与不蒜子 PV 缓存回填。
+// 站点外壳客户端逻辑：ClientRouter 主角卡片配对、首页预排、相对路径归一化、主题切换、返回顶部与不蒜子 PV 缓存回填。
+import { prepareHomeDocumentBeforeSwap } from './home-render';
 
 let initialized = false;
 let cachedSitePv = '';
-let pvPollTimer = 0;
+let pvObserver: MutationObserver | null = null;
+let pvTimeout = 0;
+
+function normalizeSwapAssetPaths(doc: Document, to: URL): void {
+  const isRelative = (val: string | null) =>
+    Boolean(val) && !val!.startsWith('#') && !val!.startsWith('//') && !/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(val!);
+  const toSitePath = (val: string) => {
+    const resolved = new URL(val, to);
+    return resolved.pathname + resolved.search + resolved.hash;
+  };
+  doc.querySelectorAll('img[src], source[src], script[src], link[href]:not([rel="canonical"])').forEach((el) => {
+    for (const attr of ['src', 'href']) {
+      const raw = el.getAttribute(attr);
+      if (isRelative(raw)) el.setAttribute(attr, toSitePath(raw!));
+    }
+  });
+  doc.querySelectorAll('img[srcset], source[srcset]').forEach((el) => {
+    const srcset = el.getAttribute('srcset');
+    if (!srcset) return;
+    el.setAttribute(
+      'srcset',
+      srcset
+        .split(',')
+        .map((part) => {
+          const m = part.trim().match(/^(\S+)([\s\S]*)$/);
+          if (!m || !isRelative(m[1])) return part;
+          return `${toSitePath(m[1])}${m[2]}`;
+        })
+        .join(', ')
+    );
+  });
+}
 
 function initHeroAndSwap(): void {
-  // 仅给当前点击/返回的那 1 张主角卡片动态赋予 view-transition-name，
-  // 保留「卡片 ↔ 文章封面」主角形变动画，避免首页百张卡片同时生成快照层引发闪烁。
+  // 仅给当前点击/返回的那 1 张主角卡片动态赋予 view-transition-name，避免百张卡片同时生成快照层。
   document.addEventListener('astro:before-preparation', (e) => {
     document.querySelectorAll<HTMLElement>('a.art[data-slug]').forEach((el) => {
       el.style.viewTransitionName = '';
@@ -16,57 +47,29 @@ function initHeroAndSwap(): void {
       const targetPath = e.to.pathname.replace(/\/+$/, '');
       card =
         Array.from(document.querySelectorAll<HTMLAnchorElement>('a.art[data-slug]')).find(
-          (a) => new URL(a.href).pathname.replace(/\/+$/, '') === targetPath
+          (a) => !a.hidden && new URL(a.href).pathname.replace(/\/+$/, '') === targetPath
         ) ?? null;
     }
     if (card) card.style.viewTransitionName = 'article-hero';
   });
 
-  // ViewTransitions 在 pushState 前就会把新文档写入 DOM：
-  // 1) 同步当前主题，避免切页瞬间闪烁；
-  // 2) 从文章页返回首页时为对应 slug 卡片挂上 article-hero 触发反向主角过渡；
-  // 3) 将相对资源路径按目标地址 e.to 归一化，避免跨目录层级切换时图片或脚本相对路径错位。
+  // swap 前同步主题、对首页新文档预排分类/筛选布局、挂接反向主角卡片过渡并归一化相对资源路径。
   document.addEventListener('astro:before-swap', (e) => {
+    clearPvWatcher();
     const to = e.to;
     const doc = e.newDocument;
     if (!doc) return;
     const curTheme = document.documentElement.dataset.theme;
     if (curTheme) doc.documentElement.dataset.theme = curTheme;
+    if (to) prepareHomeDocumentBeforeSwap(doc, to);
     const fromSlug = document.querySelector('[data-article-slug]')?.getAttribute('data-article-slug');
     if (fromSlug) {
       const backCard = Array.from(doc.querySelectorAll<HTMLElement>('a.art[data-slug]')).find(
-        (el) => el.getAttribute('data-slug') === fromSlug
+        (el) => !el.hidden && el.getAttribute('data-slug') === fromSlug
       );
       if (backCard) backCard.style.viewTransitionName = 'article-hero';
     }
-    if (!to) return;
-    const isRelative = (val: string | null) =>
-      Boolean(val) && !val!.startsWith('#') && !val!.startsWith('//') && !/^[a-zA-Z][a-zA-Z\d+.-]*:/.test(val!);
-    const toSitePath = (val: string) => {
-      const resolved = new URL(val, to);
-      return resolved.pathname + resolved.search + resolved.hash;
-    };
-    doc.querySelectorAll('img[src], source[src], script[src], link[href]:not([rel="canonical"])').forEach((el) => {
-      for (const attr of ['src', 'href']) {
-        const raw = el.getAttribute(attr);
-        if (isRelative(raw)) el.setAttribute(attr, toSitePath(raw!));
-      }
-    });
-    doc.querySelectorAll('img[srcset], source[srcset]').forEach((el) => {
-      const srcset = el.getAttribute('srcset');
-      if (!srcset) return;
-      el.setAttribute(
-        'srcset',
-        srcset
-          .split(',')
-          .map((part) => {
-            const m = part.trim().match(/^(\S+)([\s\S]*)$/);
-            if (!m || !isRelative(m[1])) return part;
-            return `${toSitePath(m[1])}${m[2]}`;
-          })
-          .join(', ')
-      );
-    });
+    if (to) normalizeSwapAssetPaths(doc, to);
   });
 }
 
@@ -151,8 +154,16 @@ function initBackToTop(): void {
   });
 }
 
-// 缓存不蒜子异步填充的站点 PV；ViewTransitions 切页重建页脚后立即回填，避免计数永久隐藏。
+function clearPvWatcher(): void {
+  pvObserver?.disconnect();
+  pvObserver = null;
+  window.clearTimeout(pvTimeout);
+  pvTimeout = 0;
+}
+
+// 使用 MutationObserver 替代高频 setInterval 监听不蒜子异步 PV 填充，并在切页重建页脚后立即回填。
 function syncVisitCount(): void {
+  clearPvWatcher();
   const wrap = document.getElementById('visit-count');
   const val = document.getElementById('busuanzi_value_site_pv');
   if (!wrap || !val) return;
@@ -169,21 +180,16 @@ function syncVisitCount(): void {
     return;
   }
 
-  window.clearInterval(pvPollTimer);
-  let elapsed = 0;
-  pvPollTimer = window.setInterval(() => {
-    elapsed += 400;
-    const liveVal = document.getElementById('busuanzi_value_site_pv');
-    const liveWrap = document.getElementById('visit-count');
-    const text = liveVal?.textContent?.trim();
-    if (text && liveWrap) {
+  pvObserver = new MutationObserver(() => {
+    const text = val.textContent?.trim();
+    if (text) {
       cachedSitePv = text;
-      liveWrap.hidden = false;
-      window.clearInterval(pvPollTimer);
-    } else if (elapsed >= 10000) {
-      window.clearInterval(pvPollTimer);
+      wrap.hidden = false;
+      clearPvWatcher();
     }
-  }, 400);
+  });
+  pvObserver.observe(val, { childList: true, characterData: true, subtree: true });
+  pvTimeout = window.setTimeout(clearPvWatcher, 10000);
 }
 
 export function initBaseClient(): void {

@@ -18,7 +18,7 @@ const { title, description, category, tags = [], source, slug } = Astro.props;
 <header class="hero" data-article-slug={slug} style="view-transition-name: article-hero">
   <div class="meta-top"><SourceMeta source={source} /></div>
   <h1><span class="title-hl">{title}</span></h1>
-  <TaxonomyRow category={category} tags={tags} size="md" />
+  <TaxonomyRow category={category} tags={tags} size="md" interactive />
   {description && <p class="sub">{description}</p>}
 </header>
 

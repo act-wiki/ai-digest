@@ -152,4 +152,9 @@ const { items } = Astro.props;
       transform: none;
     }
   }
+  @media print {
+    .related-section {
+      display: none !important;
+    }
+  }
 </style>

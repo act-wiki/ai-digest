@@ -1,4 +1,5 @@
 node_modules/
+build/
 dist/
 .astro/
 .DS_Store

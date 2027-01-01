@@ -13,7 +13,7 @@
 | 文章 | 本轮补充 | 依据与边界 |
 | --- | --- | --- |
 | [阿特柔斯](../src/content/docs/santa-monica/2019-gow-atreus-companion.mdx) | 多轮原型、可见站位、跟进对应、受击层级、符文箭职责 | 官方 104 页讲义，按相关页定位 |
-| [艾莉](../src/content/docs/gdc/2014-last-of-us-ellie-buddy-ai.mdx) | 三组导航射线、跟随平滑、共享掩体、抓取保护、开火许可与提示可靠性 | 作者 Game AI Pro 2 第 35 章，非录像逐字稿 |
+| [艾莉](../src/content/docs/naughty-dog/2014-last-of-us-ellie-buddy-ai.mdx) | 三组导航射线、跟随平滑、共享掩体、抓取保护、开火许可与提示可靠性 | 作者 Game AI Pro 2 第 35 章，非录像逐字稿 |
 | [地平线 AI](../src/content/docs/gdc/2018-horizon-ai-movement.mdx) | 导航迁移、矩形避障、路径曲率、动作表、近战阶段与注视 | 开发者 PPTX；明确回旋线未用于本作 |
 | [Relink 战斗](../src/content/docs/cygames/2026-relink-battle-design.mdx) | 大师风格、两三天原型、多人镜头、行为树与 FSM、辅助输入 | 官方 100 页图像讲义，核读关键流程与截图 |
 | [Relink 特效](../src/content/docs/cygames/2026-relink-vfx-readability.mdx) | 空间锚点、明度分配、余效、近镜头限制与密度分类 | 官方 125 页图像讲义；加入 3 张有来源说明的原页图 |
@@ -25,7 +25,7 @@
 | [战神动画](../src/content/docs/santa-monica/2019-gow-animation-reinvention.mdx) | 旧比例的用途、父子原型、动捕分工、普通斧头迭代与地面动作 | GameRevolution 现场记录；不推断判定与取消参数 |
 | [地平线机器动画](../src/content/docs/gdc/2018-horizon-machine-animation.mdx) | 雷霆牙原型、性格、跨动物参考、鳄鱼方案验证与攻击精修 | 两份现场记录，非逐帧录像分析 |
 | [守望先锋](../src/content/docs/gdc/2017-overwatch-first-person-animation.mdx) | 视野约束、视角变形、步态、换弹性格与功能关系 | Inven 现场记录、官方摘要；不把动画变形当判定变化 |
-| [神秘海域](../src/content/docs/gdc/2010-uncharted-animation-player-control.mdx) | 局部集合、混合与叠加区别、IK、情境资源管理 | GAME Watch 前半，不混入另一场角色管线分享 |
+| [神秘海域](../src/content/docs/naughty-dog/2010-uncharted-animation-player-control.mdx) | 局部集合、混合与叠加区别、IK、情境资源管理 | GAME Watch 前半，不混入另一场角色管线分享 |
 | [怪物猎人](../src/content/docs/capcom/2025-monster-hunter-action-evolution.mdx) | 回复时机代价、两层伤害信息、无缝地图变化与骑乘职责 | Game Makers 系列回顾节选 |
 | [迪士尼关卡](../src/content/docs/gdc/2009-disneyland-level-design.mdx) | 地标接力、灯光、主支路、危险预告、恢复空间与功能辨识 | 原幻灯片视觉核读及现场笔记 |
 | [屏幕震动](../src/content/docs/other/2013-art-of-screenshake.mdx) | 演示步骤、命中链路、镜头分层、停顿、武器延迟与战场痕迹 | 新取得项目镜像并核读脚本；没有执行程序，不冒充原录像逐帧笔记 |

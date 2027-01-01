@@ -1,13 +1,17 @@
-@import 'tailwindcss';
-@plugin '@tailwindcss/typography';
 @import './tokens.css';
 
-/* —— 基础 —— */
-* {
+/* —— 轻量基础重置 —— */
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
 }
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 body {
   margin: 0;
@@ -25,16 +29,28 @@ a {
   color: inherit;
   text-decoration: none;
 }
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+img,
+svg {
+  max-width: 100%;
+}
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
+input:focus-visible,
 [tabindex='0']:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
-/* —— 文章正文（prose）定制，对标 prototype/article.html —— */
+/* —— 文章正文（prose）原生精简排版 —— */
 @counter-style chinese-sec {
   system: additive;
   range: 1 99;
@@ -44,29 +60,18 @@ summary:focus-visible,
 .prose {
   max-width: none;
   counter-reset: sec;
-  color: var(--ink); /* 修复正文 / li 颜色（typography 默认灰） */
-  --tw-prose-body: var(--ink);
-  --tw-prose-headings: var(--primary);
-  --tw-prose-lead: var(--muted);
-  --tw-prose-links: var(--primary);
-  --tw-prose-bold: var(--ink);
-  --tw-prose-counters: var(--muted);
-  --tw-prose-bullets: var(--ink);
-  --tw-prose-hr: var(--line);
-  --tw-prose-quotes: var(--quote-ink);
-  --tw-prose-quote-borders: var(--quote-border);
-  --tw-prose-captions: var(--muted);
-  --tw-prose-code: var(--primary);
-  --tw-prose-pre-code: var(--ink);
-  --tw-prose-pre-bg: var(--code-bg);
-  --tw-prose-th-borders: var(--line);
-  --tw-prose-td-borders: var(--line);
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.75;
 }
-.prose code:not(pre code) {
-  background: var(--code-bg);
-  padding: 0.15em 0.4em;
-  border-radius: 5px;
-  font-size: 0.9em;
+.prose > :first-child {
+  margin-top: 0;
+}
+.prose > :last-child {
+  margin-bottom: 0;
+}
+.prose p {
+  margin: 1.25em 0;
 }
 .prose strong,
 .prose b {
@@ -75,7 +80,7 @@ summary:focus-visible,
 }
 .prose a {
   color: var(--primary);
-  text-decoration: none; /* 去掉下划线 */
+  text-decoration: none;
   border-bottom: 1px solid var(--link-underline);
   transition: color 0.18s ease, border-bottom-color 0.18s ease;
 }
@@ -83,28 +88,90 @@ summary:focus-visible,
   color: var(--accent);
   border-bottom-color: var(--accent);
 }
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  color: var(--primary);
+  font-weight: 500;
+}
+.prose code:not(pre code) {
+  background: var(--code-bg);
+  padding: 0.15em 0.42em;
+  border-radius: 5px;
+  font-size: 0.88em;
+}
+.prose :is(h2, h3, h4, blockquote, thead th) code {
+  color: inherit;
+}
+.prose pre {
+  margin: 1.4em 0;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--code-bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+.prose pre code {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 400;
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 2.4em 0;
+}
+.prose ul,
+.prose ol {
+  margin: 1.15em 0;
+  padding-left: 1.55em;
+}
 .prose ul {
-  list-style-type: disc; /* 恢复圆点图标 */
-  padding-left: 1.5em;
+  list-style-type: disc;
+}
+.prose ul ul {
+  list-style-type: circle;
 }
 .prose ol {
   list-style-type: decimal;
-  padding-left: 1.5em;
+}
+.prose :is(ul, ol) :is(ul, ol) {
+  margin: 0.45em 0;
 }
 .prose li {
   color: var(--ink);
   margin: 5px 0;
+  padding-left: 0.25em;
   font-size: 14.5px;
+}
+.prose li::marker {
+  color: var(--ink);
+}
+.prose ol > li::marker {
+  color: var(--muted);
 }
 .prose h2 {
   counter-increment: sec;
   display: flex;
   align-items: center;
   gap: 12px;
+  margin: 2em 0 0.95em;
   font-family: var(--font-serif);
   color: var(--primary);
   font-weight: 700;
   font-size: 22px;
+  line-height: 1.35;
+}
+.prose > h2:first-child {
+  margin-top: 0;
+}
+.prose :is(h2, h3, h4, hr) + * {
+  margin-top: 0;
 }
 .prose h2::before {
   content: counter(sec, chinese-sec);
@@ -210,11 +277,20 @@ summary:focus-visible,
   margin: 14px auto 8px;
   border-radius: 12px;
   border: 1px solid var(--line);
-  transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease;
+  transition: transform 0.28s var(--ease-out-expo), box-shadow 0.28s ease, filter 0.25s ease;
 }
 .prose img:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-card-hover);
+}
+/* 深色模式下全局生效的正文浅底 SVG 示意图色相保持反相（同时兼容 astro dev /_image?...&f=svg） */
+:root[data-theme='dark'] .prose :is(img[src$='.svg'], img[src*='.svg?'], img[src*='f=svg']) {
+  filter: invert(0.91) hue-rotate(180deg);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .prose :is(img[src$='.svg'], img[src*='.svg?'], img[src*='f=svg']) {
+    filter: invert(0.91) hue-rotate(180deg);
+  }
 }
 .prose .article-point > p:has(> em:only-child),
 .prose > p:has(> img) + p:has(> em:only-child) {
@@ -228,6 +304,7 @@ summary:focus-visible,
   align-items: center;
   gap: 8px;
   font-size: 16px;
+  line-height: 1.5;
   color: var(--primary);
   font-weight: 600;
   padding: 0;
@@ -242,8 +319,12 @@ summary:focus-visible,
   flex-shrink: 0;
   transition: transform 0.24s var(--ease-spring), box-shadow 0.24s ease;
 }
-.prose li::marker {
-  color: var(--ink); /* 对标 prototype：圆点用墨色，不用 accent 红 */
+.prose h4 {
+  margin: 1.25em 0 0.45em;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--primary);
+  font-weight: 600;
 }
 .prose blockquote {
   margin: 20px 0;
@@ -254,11 +335,6 @@ summary:focus-visible,
   border: 1px solid var(--quote-border);
   font-size: 14.5px;
   font-style: normal;
-  quotes: none; /* 去掉 typography 加的引号 */
-}
-.prose blockquote p::before,
-.prose blockquote p::after {
-  content: none; /* 去掉 open/close quote */
 }
 .prose blockquote p {
   margin: 0;
@@ -305,7 +381,6 @@ summary:focus-visible,
   border-radius: 4px;
   box-sizing: border-box;
 }
-/* 有序自查保留序号：把数字放进方框，表示检查顺序而非可勾选状态 */
 .prose .design-checklist > ol {
   counter-reset: design-checklist;
 }
@@ -329,7 +404,7 @@ summary:focus-visible,
   margin-bottom: 0;
 }
 
-/* —— hero 标题高亮下划线（index 卡片与 article 封面共用，对标 prototype .hl） —— */
+/* —— hero 标题高亮下划线（index 卡片与 article 封面共用） —— */
 .title-hl {
   background: var(--hl-bg);
   padding: 0 3px;
@@ -338,7 +413,36 @@ summary:focus-visible,
   transition: background 0.24s ease;
 }
 
+/* —— 打印与导出 PDF 全局保护：去毛玻璃防栅格化、取消深色 SVG 反相、防止标题/图卡跨页截断 —— */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #1e202b !important;
+  }
+  .hook,
+  .info {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    break-inside: avoid;
+  }
+  .prose h2,
+  .prose h3,
+  .prose h4 {
+    break-after: avoid;
+  }
+  .prose img,
+  .prose .table-wrap,
+  .prose blockquote,
+  .prose .design-checklist {
+    filter: none !important;
+    break-inside: avoid;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .prose h2::before,
   .prose .article-point,
   .prose h3::before,

@@ -4,7 +4,7 @@
 
 托管：GitHub Pages 项目站（域名随仓库 owner 变化，不写死）。
 
-技术栈：**Astro 5 + Tailwind CSS v4 + @tailwindcss/typography + MDX**（纯自定义站点）。
+技术栈：**Astro 5 + 原生 CSS Token（`light-dark()`）+ MDX**（纯自定义轻量站点，零 CSS 框架冗余）。
 
 ## 目录结构
 
@@ -16,16 +16,20 @@ src/
 ├── assets/articles/<slugLeaf>/    # 每篇文章总览图 diagram.svg 与配图
 ├── lib/
 │   ├── content-schema.mjs         # 构建与校验共用的 zod 契约、分类/标签与厂商目录映射
+│   ├── site-meta.mjs              # 构建期 Git 更新日期与仓库地址单例缓存
 │   ├── rehype-article-cards.mjs   # 构建期观点卡片与设计自查包裹插件
 │   ├── relative-paths.mjs         # 构建后站内根路径转相对路径集成
-│   ├── base-client.ts             # ViewTransitions、主题切换、返回顶部与 PV 缓存
-│   ├── home-controller.ts         # 首页时间/分类 FLIP 切换与 URL 参数同步
-│   ├── article-interactions.ts    # 文章目录、阅读进度、灯箱与键盘交互
+│   ├── base-client.ts             # ClientRouter、首页预排、主题切换、返回顶部与 PV 监听
+│   ├── home-state.ts              # 首页视图/筛选 URL 参数与会话状态管理
+│   ├── home-render.ts             # 首页卡片排布、导览轴渲染与 FLIP 过渡
+│   ├── home-controller.ts         # 首页排列切换、即时搜索与受控标签筛选控制器
+│   ├── article-interactions.ts    # 文章目录滚动跟随与阅读进度
+│   ├── lightbox.ts                # 全屏图片放大灯箱控制器
 │   ├── related-articles.ts        # 延伸阅读静态推荐算法
 │   └── scrollspy.ts               # 渐进增强滚动高亮与溢出容器自动跟随
 ├── layouts/Base.astro             # 站点外壳（SEO/OG/favicon/异步字体/主题切换）
 ├── components/
-│   ├── ArticleCover.astro         # 文章封面头部
+│   ├── ArticleCover.astro         # 文章封面头部（支持分类与标签反查跳转）
 │   ├── ArticleRecap.astro         # 一句话总结与一图流回顾区块（#summary-recap）
 │   ├── Hook.astro                 # 核心观点卡片
 │   ├── ImageLightbox.astro        # 全屏图片放大灯箱
@@ -35,18 +39,19 @@ src/
 │   ├── SourceMeta.astro           # 共用来源元信息
 │   └── TaxonomyRow.astro          # 主分类与受控短标签行
 ├── pages/
-│   ├── index.astro                # 主页（时间轴 + 类别/来源/厂商分组切换）
+│   ├── index.astro                # 主页（时间轴 + 分类切换 + 即时搜索与标签筛选）
 │   ├── index2.astro               # 自用文章总表页面（noindex）
 │   └── [...slug].astro            # 文章详情页（动态路由）
 └── styles/
     ├── tokens.css                 # 设计 token（light-dark() 单源双主题色板）★ 调视觉优先改这里
-    ├── global.css                 # Tailwind + 基础样式 + 正文 .prose / 卡片样式
+    ├── global.css                 # 基础样式 + 原生 .prose / 卡片样式 + 打印保护
     ├── home.css                   # 首页英雄区与卡片网格样式
-    └── home-nav.css               # 首页导览轴、吸顶切换条与分段开关样式
+    ├── home-nav.css               # 首页导览轴、吸顶切换条与分段开关样式
+    └── home-filter.css            # 首页即时搜索栏与受控标签筛选抽屉样式
 scripts/
-├── validate.mjs                   # 全库一致性校验（schema/目录/SVG水印/归档/重定向）
+├── validate.mjs                   # 全库一致性校验（schema/目录/公司满3篇/SVG水印/孤立资源/断链/重定向）
 ├── convert-xmind.mjs              # .xmind → Markdown 大纲（纯 Node 内置模块，跨平台）
-└── convert-drawio.mjs             # .drawio → Markdown 大纲
+└── convert-drawio.mjs             # .drawio → Markdown 大纲（兼容明文与 deflate 压缩格式）
 AGENTS.md                          # AI 贡献约定（入口）
 docs/
 ├── EXTRACTION.md                  # 内容提取与沉淀规范
@@ -61,8 +66,9 @@ docs/
 ```bash
 npm install          # 安装依赖
 npm run dev          # 本地开发（http://localhost:4321）
-npm run build        # 构建到 dist/
 npm run validate     # 全库一致性校验
+npm run typecheck    # Astro + TypeScript 严格类型检查
+npm run build        # 构建到 build/
 ```
 
 ## 内容模型

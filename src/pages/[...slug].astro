@@ -10,44 +10,46 @@ import RelatedArticles from '../components/RelatedArticles.astro';
 import ImageLightbox from '../components/ImageLightbox.astro';
 import { getRelatedArticles, type RelatedArticleItem } from '../lib/related-articles';
 
-const diagramModules = import.meta.glob<{ default: ImageMetadata }>(
-  '../assets/articles/*/diagram.svg',
-  { eager: true }
-);
-const diagramBySlug = new Map(
-  Object.entries(diagramModules).map(([path, mod]) => {
-    const match = path.match(/\/articles\/([^/]+)\/diagram\.svg$/);
-    return [match?.[1] ?? '', mod.default];
-  })
-);
-
 export async function getStaticPaths() {
+  const diagramModules = import.meta.glob<{ default: ImageMetadata }>(
+    '../assets/articles/*/diagram.svg',
+    { eager: true }
+  );
+  const diagramBySlug = new Map(
+    Object.entries(diagramModules).map(([path, mod]) => {
+      const match = path.match(/\/articles\/([^/]+)\/diagram\.svg$/);
+      return [match?.[1] ?? '', mod.default];
+    })
+  );
   const allDocs = (await getCollection('docs')).filter(
     (e) => e.id !== 'index.mdx' && !e.id.endsWith('/index.mdx')
   );
-  return allDocs.map((e) => ({
-    params: { slug: e.slug },
-    props: {
-      entry: e,
-      related: getRelatedArticles(e, allDocs, 4),
-    },
-  }));
+  return allDocs.map((e) => {
+    const slugLeaf = e.slug.split('/').pop() ?? '';
+    return {
+      params: { slug: e.slug },
+      props: {
+        entry: e,
+        related: getRelatedArticles(e, allDocs, 4),
+        overviewDiagram: diagramBySlug.get(slugLeaf),
+      },
+    };
+  });
 }
 
 interface Props {
   entry: Awaited<ReturnType<typeof getCollection<'docs'>>>[number];
   related: RelatedArticleItem[];
+  overviewDiagram?: ImageMetadata;
 }
 
-const { entry, related } = Astro.props;
+const { entry, related, overviewDiagram } = Astro.props;
 const { Content, headings = [] } = await render(entry);
 const d = entry.data;
 const title = d.article.title;
 const summary = d.article.summary;
 const tags = d.article.tags ?? [];
 const metaDescription = d.description ?? d.article.insight ?? d.article.summary;
-const slugLeaf = entry.slug.split('/').pop() ?? '';
-const overviewDiagram = diagramBySlug.get(slugLeaf);
 const hasRecap = Boolean(summary || overviewDiagram);
 const tocItems = [
   ...headings.filter((h) => h.depth >= 2 && h.depth <= 3),
@@ -120,6 +122,7 @@ const sectionCount = tocItems.filter((h) => h.depth === 2).length;
 <script>
   import { initArticleInteractions, destroyArticleInteractions } from '../lib/article-interactions';
 
+  initArticleInteractions();
   document.addEventListener('astro:page-load', initArticleInteractions);
   document.addEventListener('astro:before-swap', destroyArticleInteractions);
 </script>

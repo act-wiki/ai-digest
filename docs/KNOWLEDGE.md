@@ -14,9 +14,9 @@
 
 | 决策 | 结论 | 原因 |
 |---|---|---|
-| 技术栈 | **Astro 5 + Tailwind CSS v4 + @tailwindcss/typography + MDX** | 需要高密度卡片排版与 ViewTransitions，纯自定义站点最灵活 |
-| 数据层 | Astro 内容集合 + zod schema（`.mdx` 一条目一文件） | AI 友好：纯文本、可校验、可批量生成 |
-| 主页 | 时间轴 / 分类（类别·来源·厂商）双模式导览 + 卡片流 | 支持 `?view=topic\|source\|company` URL 同步与 FLIP 重排 |
+| 技术栈 | **Astro 5 + 原生 CSS Token（`light-dark()`）+ MDX** | 高密度卡片排版与 ClientRouter，移除冗余 Tailwind 依赖使内联 CSS 降幅超 70% |
+| 数据层 | Astro 内容集合 + zod schema（`.mdx` 一条目一文件） | AI 友好：纯文本、强类型契约校验、可批量生成 |
+| 主页 | 时间轴 / 分类（类别·来源·厂商）导览 + 即时搜索与受控标签筛选 | 支持 `?view=` / `?tag=` / `?q=` URL 同步、`/` 快捷搜索与 FLIP 重排 |
 | 辅助表格页 | `/index2/`（`src/pages/index2.astro`，带 `noindex`） | 自用总表导出视图，不纳入搜索引擎索引 |
 | 文章页 | 封面卡 + 核心观点 + 信息卡 + `.article-point` 正文卡片 + `#summary-recap` + 延伸阅读 + 右侧目录 | 信息密度分层呈现，单文件按区块拆分为独立组件 |
 | 正文卡片 | `rehype-article-cards.mjs` 构建期自动包裹 | `###` 小节、无 `###` 的单主题 `##` 节及前置列表/表格均统一呈卡片，无 JS 亦完整呈现 |
@@ -42,24 +42,24 @@
 ## 5. 技术经验与踩坑
 
 - **外置 schema 与开发缓存**：修改 `src/lib/content-schema.mjs` 的字段契约时，同步更新 `src/content.config.ts` 注释说明，触发 Astro 5 内容集合缓存失效。
-- **Tailwind typography `.prose` 默认 `max-width: 65ch`**：已覆盖为 `max-width: none` 让观点卡片占满 880px。
-- **`@counter-style chinese-sec`**：已由 `system: cyclic` 改为 `system: additive`（支持 1～99 节，避免超过 12 节回绕成「一」）。
-- **深色 SVG 反相兼容 dev 与 build**：`astro dev` 下图片路径形如 `/_image?href=...&f=svg`，CSS 与 `article-interactions.ts` 均需同时匹配 `.svg` 后缀与 `f=svg` 参数。
-- **路径自适应部署**：`build.inlineStylesheets: 'always'` + `src/lib/relative-paths.mjs` 在 `astro:build:done` 把所有站内根路径转为相对路径；`src/lib/base-client.ts` 在 `astro:before-swap` 归一化目标文档相对资源路径，并缓存不蒜子 PV 避免切页后访问量消失。
-- **导览轴高亮与容器滚动**：支持原生 `scroll-target-group: auto` 时绝不叠加 JS `.active` 类（避免双高亮），仅在侧栏/移动端横条溢出时由 `scrollspy.ts` 自动微调滚入可视安全区。
-- **跨平台 XMind 提取**：`scripts/convert-xmind.mjs` 已改为纯 Node.js 内置 `zlib` 解析 ZIP，不再依赖外部 `unzip` 或 WSL。
+- **构建期 Git 元信息单例缓存**：`src/lib/site-meta.mjs` 在构建期仅执行 1 次 `git`，避免百余静态页重复派生子进程拖慢构建。
+- **深色 SVG 反相兼容 dev 与 build**：正文 SVG 反相规则统一置于全局 `src/styles/global.css`（避免 Astro scoped 选择器属性隔离失效），同时匹配 `.svg` 后缀与 `f=svg` 参数；`@media print` 强制回退浅色纸面与无滤镜，保证深色主题下导出 PDF 清晰可读。
+- **路径自适应部署与 swap 前预排**：`build.inlineStylesheets: 'always'` + `src/lib/relative-paths.mjs` 在 `astro:build:done` 把所有站内根路径转为相对路径；`src/lib/base-client.ts` 在 `astro:before-swap` 提前预排首页分类/筛选 DOM、归一化相对资源路径，并通过 `MutationObserver` 同步与回填不蒜子 PV。
+- **导览轴与文章目录溢出自动跟随**：支持原生 `scroll-target-group: auto` 时不叠加 JS `.active` 类（避免双高亮），侧栏、移动端横条与文章页右侧长目录均由 `scrollspy.ts` 在溢出时自动微调滚入可视安全区。
+- **跨平台 XMind / Draw.io 提取**：`scripts/convert-xmind.mjs` 与 `scripts/convert-drawio.mjs` 均采用纯 Node.js 内置 `zlib` 解析压缩内容，免外部依赖。
 
 ## 6. 常用命令与脚本
 
 ```bash
 npm run dev          # 本地开发（http://localhost:4321/）
-npm run build        # 构建到 dist/
-npm run validate     # 全库校验（schema、目录双向一致、SVG 水印、正文格式、归档与重定向）
+npm run validate     # 全库校验（schema、目录双向一致、公司满3篇、SVG水印、孤立资源、断链与重定向）
+npm run typecheck    # Astro + TypeScript 类型检查
+npm run build        # 构建到 build/
 node scripts/convert-xmind.mjs  <file.xmind>  [out.md]   # xmind 节点 → markdown 大纲（跨平台）
 node scripts/convert-drawio.mjs <file.drawio> [out.md]   # drawio 节点 → markdown 大纲
 ```
 
 ## 7. 后续待办
 
-- 接入搜索或首页受控标签筛选（可按需选择零依赖标签筛选或 Pagefind 全文索引）。
+- 按需评估是否引入 Pagefind 正文级全文索引（首页标题/观点/厂商/讲者/受控标签即时筛选已就绪）。
 - 持续深化早期短文（见 `docs/scan-todo.md` 末尾深化项）与待补会员墙/未举办讲题。

@@ -7,15 +7,13 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "typecheck": "astro sync && tsc --noEmit",
     "validate": "node scripts/validate.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.14",
-    "@tailwindcss/typography": "^0.5.20",
-    "@tailwindcss/vite": "^4.3.3",
     "astro": "^5.7.13",
     "js-yaml": "^4.3.2",
-    "tailwindcss": "^4.3.3",
     "zod": "^3.25.76"
   }
 }
