@@ -1,4 +1,4 @@
-// 全库一致性校验：schema、目录双向归属与同公司满3篇预警、SVG 水印与孤立资源文件、正文格式、归档/文档断链与重定向。
+// 全库一致性校验：治理文档存在性、schema、目录双向归属与同公司满3篇预警、SVG 水印与孤立资源文件、正文格式、归档/文档断链与重定向。
 // 用法：npm run validate
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -133,6 +133,16 @@ function validateAssetsDirectory(slugLeafMap, referencedAssets, errors) {
   }
 }
 
+const CORE_GOVERNANCE_DOCS = ['INTENT.md', 'AGENTS.md', 'docs/EXTRACTION.md', 'docs/SITE.md'];
+
+function validateCoreDocs(errors) {
+  for (const relDoc of CORE_GOVERNANCE_DOCS) {
+    if (!existsSync(join(ROOT, relDoc))) {
+      errors.push(`${relDoc}: 缺少核心治理文档（INTENT.md > docs/*.md > AGENTS.md > Code）`);
+    }
+  }
+}
+
 function validateArchiveAndMarkdownLinks(docRelPaths, slugs, docFiles, errors) {
   if (existsSync(ARCHIVE_FILE)) {
     const archive = readFileSync(ARCHIVE_FILE, 'utf8');
@@ -153,6 +163,7 @@ function validateArchiveAndMarkdownLinks(docRelPaths, slugs, docFiles, errors) {
 
   const metaMdFiles = [
     join(ROOT, 'README.md'),
+    join(ROOT, 'INTENT.md'),
     join(ROOT, 'AGENTS.md'),
     ...(existsSync(DOCS_META_DIR)
       ? readdirSync(DOCS_META_DIR)
@@ -254,6 +265,7 @@ for (const file of docFiles) {
   validateBodyAndCollectAssets(result.data, parsedParts.body, file, relFromRoot, leaf, referencedAssets, errors);
 }
 
+validateCoreDocs(errors);
 validateCompanyThresholds(companyCounts, errors);
 validateAssetsDirectory(slugLeafMap, referencedAssets, errors);
 validateArchiveAndMarkdownLinks(docRelPaths, slugs, docFiles, errors);

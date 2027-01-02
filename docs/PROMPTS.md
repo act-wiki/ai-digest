@@ -1,5 +1,7 @@
 # PROMPTS.md
 
+> 本模板派生自 [EXTRACTION.md](EXTRACTION.md) 与 [INTENT.md](../INTENT.md)；字段契约以 `src/lib/content-schema.mjs` 为准。
+
 给任意 LLM 用的「整理动作游戏分享」提示词模板。把下面这段（连同要整理的材料）发给 AI，即可产出符合本仓库 `src/lib/content-schema.mjs` 最新契约的条目草稿。
 
 ---
