@@ -4,11 +4,8 @@ function computeLastUpdated() {
   try {
     const iso = execSync('git log -1 --format=%cs', { encoding: 'utf8' }).trim();
     const [y, m, d] = iso.split('-').map(Number);
-    const months = [
-      'January', 'February', 'March', 'April', 'May', 'June',
-      'July', 'August', 'September', 'October', 'November', 'December',
-    ];
-    return `${months[m - 1]} ${d}, ${y}`;
+    if (!y || !m || !d) return '';
+    return `${y}年${m}月${d}日`;
   } catch {
     return '';
   }

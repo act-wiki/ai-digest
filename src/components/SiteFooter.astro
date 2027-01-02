@@ -11,10 +11,11 @@ const endYear = Math.max(2027, new Date().getFullYear());
 
 <footer class:list={['site-footer', footerAlign !== 'center' && `footer-${footerAlign}`]}>
   <div class="inner">
-    <p>喜欢本项目？<a href={repoUrl} data-repo-suffix="" target="_blank" rel="noopener">点个 Star</a> 吧！</p>
-    <p>Last updated: <a href={`${repoUrl}/commits/master`} data-repo-suffix="/commits/master" target="_blank" rel="noopener">{updated}</a><span id="visit-count" hidden> | Hits <span id="busuanzi_value_site_pv"></span></span></p>
-    <p>Compiled via AI Workflow | Powered by <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> + <a href="https://tailwindcss.com" target="_blank" rel="noopener">Tailwind CSS</a> | Hosted on <a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a></p>
-    <p>Copyright © 2017-{endYear} <a href="https://design.jskyzero.com/" target="_blank" rel="noopener">设计者笔记</a>. All rights reserved.</p>
+    <p>作者：jskyzero · 喜欢本项目？<a href={repoUrl} data-repo-suffix="" target="_blank" rel="noopener">点个 Star</a> 或 <a href="https://github.com/jskyzero" target="_blank" rel="noopener">Follow</a> 吧！</p>
+    <p>最近更新：<a href={`${repoUrl}/commits/master`} data-repo-suffix="/commits/master" target="_blank" rel="noopener">{updated}</a><span id="visit-count" hidden> · 访问量：<span id="busuanzi_value_site_pv"></span></span></p>
+    <p>由AI工作流编纂 · 基于<a href="https://astro.build" target="_blank" rel="noopener">Astro</a>构建 · 托管于<a href="https://pages.github.com" target="_blank" rel="noopener">GitHub Pages</a></p>
+    <p>© 2017-{endYear} <a href="https://design.jskyzero.com/" target="_blank" rel="noopener">设计者笔记</a> · 原创整理文稿、图表与站点代码保留权利</p>
+    <p class="footer-disclaimer">非商业教学与研究声明：本站为独立动作游戏设计知识整理与研究项目（AI辅助编纂），非商业运营，与所涉游戏开发商、发行商及会议主办方无任何官方关联或背书。站内引用的商业游戏名称、商标、公开演讲与文章观点及少量讲义配图均归各自权利人所有，仅在评论、学习与教学研究最小必要范围内使用；权利人如有异议请通过邮箱<a href="mailto:jskyzero@outlook.com">jskyzero@outlook.com</a>联系，核实后将第一时间移除对应内容。</p>
   </div>
 </footer>
 
@@ -95,5 +96,13 @@ const endYear = Math.max(2027, new Date().getFullYear());
   .site-footer a:hover {
     color: var(--accent);
     border-bottom-color: var(--accent);
+  }
+  .site-footer .footer-disclaimer {
+    margin: 12px 0 0;
+    padding-top: 12px;
+    border-top: 1px dashed var(--line);
+    font-size: 12px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
   }
 </style>
