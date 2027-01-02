@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《回卷》：2D 横版镜头四层架构与防抖动机制</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">核心哲学：用「不对称性 + 滞回阈值 + 情境感知」取代位置钉死，区分玩家试探抖动与真实意图</text>
+
+    <!-- Top Strip: Anti-pattern vs Principles -->
+    <rect x="30" y="76" width="380" height="62" rx="10" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="46" y="97" font-size="12" font-weight="700" fill="#e44b3c">反例：位置锁定（镜头钉死角色）的三大代价</text>
+    <text x="46" y="116" font-size="11" fill="#252b54">• 小碎步引发背景高频抖动  • 常规跳跃猛拽竖向画面</text>
+    <text x="46" y="131" font-size="11" fill="#5d6070">• 身后已走区域白占 50% 视野，前方危险来不及看</text>
+
+    <line x1="414" y1="107" x2="442" y2="107" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+    <rect x="450" y="76" width="400" height="62" rx="10" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="466" y="97" font-size="12" font-weight="700" fill="#2e6b52">三大设计原则：安静让出视野，只响应真实意图</text>
+    <text x="466" y="116" font-size="11" fill="#252b54">1. 不对称性：前进/下落留足余量  2. 滞回阈值：转向设缓冲</text>
+    <text x="466" y="131" font-size="11" fill="#5d6070">3. 情境感知：允许房间边界与 Boss 锚点临时接管镜头</text>
+
+    <!-- 3 Core Mechanism Cards -->
+    <!-- Card 1: Window & Platform Snapping -->
+    <rect x="30" y="156" width="264" height="196" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="156" width="264" height="30" rx="11" fill="#252b54"/>
+    <rect x="30" y="174" width="264" height="12" fill="#252b54"/>
+    <text x="44" y="176" font-size="12" font-weight="700" fill="#ffffff">1. 噪声过滤：窗口 + 平台吸附</text>
+
+    <!-- Mini Diagram inside Card 1 -->
+    <rect x="46" y="196" width="232" height="68" rx="7" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <rect x="108" y="206" width="96" height="44" rx="4" fill="#eef2fa" stroke="#252b54" stroke-dasharray="4 3"/>
+    <text x="156" y="222" font-size="10" fill="#252b54" text-anchor="middle">相机安全窗口</text>
+    <circle cx="156" cy="238" r="6" fill="#e44b3c"/>
+    <line x1="56" y1="252" x2="268" y2="252" stroke="#2e6b52" stroke-width="2"/>
+    <text x="60" y="248" font-size="9.5" fill="#2e6b52">着陆基线</text>
+
+    <text x="44" y="282" font-size="11" fill="#252b54">• <tspan font-weight="700">推框窗口</tspan>：框内微调不滚屏</text>
+    <text x="44" y="300" font-size="11" fill="#252b54">• <tspan font-weight="700">平台吸附</tspan>：空中不跟、着陆才切</text>
+    <text x="44" y="318" font-size="10.5" fill="#5d6070">  （《马力欧世界》经典竖向防抖）</text>
+    <text x="44" y="338" font-size="10.5" fill="#e44b3c">• 叠加竖向安全护栏防高跳/坠落出屏</text>
+
+    <!-- Card 2: Forward Focus & Lookahead -->
+    <rect x="308" y="156" width="264" height="196" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="308" y="156" width="264" height="30" rx="11" fill="#e44b3c"/>
+    <rect x="308" y="174" width="264" height="12" fill="#e44b3c"/>
+    <text x="322" y="176" font-size="12" font-weight="700" fill="#ffffff">2. 视野前瞻：双焦点与速度提前</text>
+
+    <!-- Mini Diagram inside Card 2 -->
+    <rect x="324" y="196" width="232" height="68" rx="7" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <line x1="382" y1="202" x2="382" y2="258" stroke="#5d6070" stroke-dasharray="3 3"/>
+    <line x1="468" y1="202" x2="468" y2="258" stroke="#5d6070" stroke-dasharray="3 3"/>
+    <circle cx="382" cy="232" r="6" fill="#252b54"/>
+    <line x1="394" y1="232" x2="526" y2="232" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-red)"/>
+    <text x="462" y="220" font-size="10" font-weight="700" fill="#e44b3c" text-anchor="middle">前方留足 2/3 视野</text>
+    <text x="425" y="252" font-size="9.5" fill="#5d6070" text-anchor="middle">转向触发线（滞回带）</text>
+
+    <text x="322" y="282" font-size="11" fill="#252b54">• <tspan font-weight="700">双向前瞻</tspan>：跨过反向线才换焦点</text>
+    <text x="322" y="300" font-size="11" fill="#252b54">• <tspan font-weight="700">速度前瞻</tspan>：高速跑酷按速度推远</text>
+    <text x="322" y="318" font-size="10.5" fill="#5d6070">  （《索尼克》+ 站定长按上下探视）</text>
+    <text x="322" y="338" font-size="10.5" fill="#2e6b52">• 《耀西岛》转向先停顿防甩屏</text>
+
+    <!-- Card 3: Contextual & Smoothing -->
+    <rect x="586" y="156" width="264" height="196" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="586" y="156" width="264" height="30" rx="11" fill="#2e6b52"/>
+    <rect x="586" y="174" width="264" height="12" fill="#2e6b52"/>
+    <text x="600" y="176" font-size="12" font-weight="700" fill="#ffffff">3. 情境接管 + 阻尼平滑</text>
+
+    <!-- Mini Diagram inside Card 3 -->
+    <rect x="602" y="196" width="232" height="68" rx="7" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <rect x="614" y="206" width="110" height="48" rx="5" fill="#eef6f2" stroke="#2e6b52" stroke-width="1.5"/>
+    <text x="669" y="226" font-size="10" font-weight="700" fill="#2e6b52" text-anchor="middle">房间钳制边界</text>
+    <text x="669" y="242" font-size="9.5" fill="#5d6070" text-anchor="middle">遮蔽隐藏区</text>
+    <rect x="734" y="206" width="88" height="48" rx="5" fill="#eef2fa" stroke="#252b54"/>
+    <text x="778" y="226" font-size="10" font-weight="700" fill="#252b54" text-anchor="middle">指数阻尼</text>
+    <text x="778" y="242" font-size="9.5" fill="#5d6070" text-anchor="middle">dt 帧率无关</text>
+
+    <text x="600" y="282" font-size="11" fill="#252b54">• <tspan font-weight="700">边缘钳制</tspan>：隐藏秘道、稳住构图</text>
+    <text x="600" y="300" font-size="11" fill="#252b54">• <tspan font-weight="700">关卡锚点</tspan>：机关/Boss 主动导视</text>
+    <text x="600" y="318" font-size="10.5" fill="#5d6070">• <tspan font-weight="700">阻尼 + 绳索</tspan>：缓动不丢主角</text>
+    <text x="600" y="338" font-size="10.5" fill="#e44b3c">• 白盒期可视化画出所有触发线</text>
+
+    <!-- Bottom Pipeline Summary -->
+    <rect x="30" y="368" width="820" height="58" rx="10" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="48" y="391" font-size="12" font-weight="700" fill="#252b54">镜头管线组装顺序（按品类拼装，无单一银弹）</text>
+    <text x="48" y="412" font-size="11.5" fill="#252b54">角色输入 → [窗口/吸附过滤噪声] → [双焦点/速度前瞻定目标] → [房间边界/关卡锚点覆盖] → [dt 阻尼+绳索平滑输出]</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

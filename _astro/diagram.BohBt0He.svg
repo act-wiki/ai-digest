@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Outer plate -->
+  <rect x="4" y="4" width="872" height="442" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">《恶魔之魂》：死亡成立三条件与五种网络连接的互助闭环</text>
+  <text x="32" y="58" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">死亡不是惩罚终点，而是驱动学习与再次挑战的引擎；网络连接则把陌生人的存在转化为单人探索的支撑</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- LEFT PANEL: 3 Conditions of Acceptable Death -->
+  <rect x="28" y="82" width="420" height="326" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="28" y="82" width="420" height="30" rx="10" fill="#fff1ed"/>
+  <rect x="28" y="100" width="420" height="12" fill="#fff1ed"/>
+  <text x="44" y="102" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#e44b3c">死亡成为重试动力的三个条件（闭环）</text>
+
+  <!-- Step 1: Understandable -->
+  <rect x="48" y="126" width="380" height="62" rx="8" fill="#eef2fa" stroke="#c3cbe3" stroke-width="1.2"/>
+  <circle cx="72" cy="157" r="13" fill="#252b54"/>
+  <text x="72" y="161" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">1</text>
+  <text x="96" y="147" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">能理解（死得讲理）</text>
+  <text x="96" y="165" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">死前有察觉或回避余地，非糟糕操作所致</text>
+  <text x="96" y="180" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">→ 明确下一次可改变的行为方向</text>
+
+  <!-- Arrow 1->2 -->
+  <line x1="238" y1="188" x2="238" y2="206" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
+
+  <!-- Step 2: Willing to Retry -->
+  <rect x="48" y="210" width="380" height="66" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <circle cx="72" cy="243" r="13" fill="#e44b3c"/>
+  <text x="72" y="247" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">2</text>
+  <text x="96" y="231" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#e44b3c">愿意重试（按资源性质分配损失）</text>
+  <text x="96" y="249" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">· 独特性物品不丢失（保留探索成果）</text>
+  <text x="96" y="266" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">· 魂丢失但努力可取回（产生返回失败地的直接动机）</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="238" y1="276" x2="238" y2="294" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
+
+  <!-- Step 3: Can Learn -->
+  <rect x="48" y="298" width="380" height="62" rx="8" fill="#eef6f2" stroke="#9ac4b0" stroke-width="1.2"/>
+  <circle cx="72" cy="329" r="13" fill="#252b54"/>
+  <text x="72" y="333" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">3</text>
+  <text x="96" y="319" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">能学会（损失可发生，知识持续积累）</text>
+  <text x="96" y="337" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">敌人与陷阱位置固定复现，重试是经验验证而非随机考试</text>
+  <text x="96" y="352" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">→ 攻克强敌，收获有分量的成就感</text>
+
+  <!-- Bottom note inside Left Panel -->
+  <text x="238" y="392" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#5d6070">清空一切伤意愿 ✕ ｜ 毫无损失失分量 ✕ ｜ 留成果 + 掉魂可回收 ✓</text>
+
+  <!-- Center bidirectional connector -->
+  <path d="M 450,210 L 474,210" fill="none" stroke="#e44b3c" stroke-width="2" marker-end="url(#arr-a)"/>
+  <path d="M 474,274 L 450,274" fill="none" stroke="#252b54" stroke-width="2" marker-end="url(#arr-p)"/>
+
+  <!-- RIGHT PANEL: 5 Network Connections -->
+  <rect x="478" y="82" width="374" height="326" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="478" y="82" width="374" height="30" rx="10" fill="#eef2fa"/>
+  <rect x="478" y="100" width="374" height="12" fill="#eef2fa"/>
+  <text x="494" y="102" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#252b54">五种网络连接：把他人存在转成具体帮助</text>
+
+  <!-- Sub-group A: Asynchronous (Email-like) -->
+  <text x="494" y="130" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">异步连接（如邮件般低门槛，不破坏单人节奏）</text>
+
+  <rect x="494" y="138" width="342" height="40" rx="6" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1"/>
+  <rect x="502" y="146" width="76" height="24" rx="4" fill="#252b54"/>
+  <text x="540" y="162" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">游荡幻影</text>
+  <text x="588" y="155" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">可见他人身影但不直接干涉</text>
+  <text x="588" y="170" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">→ 孤独危险世界中确认有人同行</text>
+
+  <rect x="494" y="184" width="342" height="40" rx="6" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1"/>
+  <rect x="502" y="192" width="76" height="24" rx="4" fill="#252b54"/>
+  <text x="540" y="208" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">留言与评价</text>
+  <text x="588" y="201" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">定型文本提示（可能真诚也可能谎言）</text>
+  <text x="588" y="216" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">→ 留言助人，获评价可令作者回复生命</text>
+
+  <rect x="494" y="230" width="342" height="40" rx="6" fill="#fff1ed" stroke="#f2c6be" stroke-width="1"/>
+  <rect x="502" y="238" width="76" height="24" rx="4" fill="#e44b3c"/>
+  <text x="540" y="254" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#ffffff">血痕</text>
+  <text x="588" y="247" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">重现他人死亡过程，而非完整攻略</text>
+  <text x="588" y="262" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">→ 他人的失败变成自己的危险警告</text>
+
+  <!-- Sub-group B: Direct Multiplayer -->
+  <text x="494" y="290" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">直接多人互动（仍限制聊天、用有限动作表意）</text>
+
+  <rect x="494" y="298" width="166" height="52" rx="6" fill="#eef6f2" stroke="#9ac4b0" stroke-width="1.1"/>
+  <text x="577" y="317" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">协力（正面互助）</text>
+  <text x="577" y="333" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">助他人攻略作为复活途径</text>
+  <text x="577" y="345" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">死亡让求助与助人有意义</text>
+
+  <rect x="670" y="298" width="166" height="52" rx="6" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.1"/>
+  <text x="753" y="317" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">入侵（互助反面）</text>
+  <text x="753" y="333" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">通过攻击他人争取复活</text>
+  <text x="753" y="345" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.5" fill="#5d6070">衬托他人善意更有分量</text>
+
+  <!-- Bottom note inside Right Panel -->
+  <rect x="494" y="360" width="342" height="36" rx="6" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="665" y="382" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54"><tspan font-weight="700">共同设计留白：</tspan>保留不完整信息，让玩家自行判断危险与陌生人意图</text>
+  <!-- Site Footer -->
+  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">超越「功夫圈」：《阿玛拉王国》双容量网格与舞台总管调度</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">用「占格容量 + 攻击容量」双预算与内外双环取代一次只上一个，兼顾群战节奏、可读性与难度缩放</text>
+
+    <!-- Left Panel: Inner / Outer Concentric Ring Diagram -->
+    <rect x="30" y="78" width="336" height="270" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="78" width="336" height="30" rx="11" fill="#252b54"/>
+    <rect x="30" y="96" width="336" height="12" fill="#252b54"/>
+    <text x="46" y="98" font-size="12" font-weight="700" fill="#ffffff">空间表现：内外双环 + 8 扇区槽位</text>
+
+    <!-- Concentric Circles -->
+    <circle cx="198" cy="218" r="92" fill="#f5f2eb" stroke="#d6d9e6" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <circle cx="198" cy="218" r="52" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.5"/>
+    <!-- Radial Dividers -->
+    <line x1="198" y1="126" x2="198" y2="310" stroke="#e4dfd5" stroke-width="1"/>
+    <line x1="106" y1="218" x2="290" y2="218" stroke="#e4dfd5" stroke-width="1"/>
+    <!-- Center Player -->
+    <circle cx="198" cy="218" r="16" fill="#252b54"/>
+    <text x="198" y="222" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">玩家</text>
+
+    <!-- Enemy 1: Inner Ring Attacking -->
+    <circle cx="232" cy="192" r="11" fill="#e44b3c"/>
+    <text x="232" y="196" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">巨魔</text>
+    <text x="296" y="138" font-size="10" font-weight="700" fill="#e44b3c" text-anchor="middle">内环：攻击中</text>
+    <text x="296" y="152" font-size="9.5" fill="#5d6070" text-anchor="middle">锁定槽位防抢</text>
+
+    <!-- Enemy 2: Outer Ring Approach -->
+    <circle cx="136" cy="170" r="11" fill="#2e6b52"/>
+    <text x="136" y="174" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">兵A</text>
+    <text x="92" y="138" font-size="10" font-weight="700" fill="#2e6b52" text-anchor="middle">外环：逼近待攻</text>
+    <text x="92" y="152" font-size="9.5" fill="#5d6070" text-anchor="middle">已过占格审核</text>
+
+    <!-- Enemy 3: Outside Ring -->
+    <circle cx="316" cy="288" r="11" fill="#8c909e"/>
+    <text x="316" y="292" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">兵B</text>
+    <text x="296" y="320" font-size="10" font-weight="700" fill="#5d6070" text-anchor="middle">圈外：对空槽包抄</text>
+
+    <text x="46" y="336" font-size="10.5" fill="#252b54">无许可怪强制撤出外环 → 视野清晰且不互相挡路</text>
+
+    <!-- Right Panel: Dual Budget & Stage Manager -->
+    <rect x="382" y="78" width="468" height="270" rx="11" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="382" y="78" width="468" height="30" rx="11" fill="#e44b3c"/>
+    <rect x="382" y="96" width="468" height="12" fill="#e44b3c"/>
+    <text x="398" y="98" font-size="12" font-weight="700" fill="#ffffff">两道预算 + 舞台总管（Stage Manager）动态调度</text>
+
+    <!-- Budget 1 -->
+    <rect x="398" y="120" width="212" height="104" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="410" y="140" font-size="11.5" font-weight="700" fill="#252b54">1. 占格容量（Grid Capacity）</text>
+    <text x="410" y="159" font-size="10.5" fill="#252b54">例：玩家容量 = 12</text>
+    <text x="410" y="177" font-size="10.5" fill="#252b54">• 士兵权重 4 + 巨魔权重 8 = 12</text>
+    <text x="410" y="195" font-size="10.5" fill="#e44b3c">• 余量 0 → 兵 B 被拦在圈外</text>
+    <text x="410" y="213" font-size="10" fill="#5d6070">控制同时贴身包围的敌人规模</text>
+
+    <!-- Budget 2 -->
+    <rect x="622" y="120" width="212" height="104" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="634" y="140" font-size="11.5" font-weight="700" fill="#e44b3c">2. 攻击容量（Attack Capacity）</text>
+    <text x="634" y="159" font-size="10.5" fill="#252b54">例：玩家容量 = 10</text>
+    <text x="634" y="177" font-size="10.5" fill="#252b54">• 巨魔选冲锋（权 6）→ 余 4</text>
+    <text x="634" y="195" font-size="10.5" fill="#2e6b52">• 兵 A 放弃突刺（5）改挥剑（3）</text>
+    <text x="634" y="213" font-size="10" fill="#5d6070">防双高危重击叠拍秒杀玩家</text>
+
+    <!-- Stage Manager Rules -->
+    <rect x="398" y="236" width="436" height="98" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="412" y="256" font-size="11.5" font-weight="700" fill="#2e6b52">舞台总管核心防线（应对高速翻滚与高难度）</text>
+    <text x="412" y="276" font-size="10.5" fill="#252b54">• <tspan font-weight="700">每帧查槽 + 动态抢槽</tspan>：玩家翻滚靠近圈外兵时立即转移许可，出招中锁槽</text>
+    <text x="412" y="295" font-size="10.5" fill="#252b54">• <tspan font-weight="700">攻完即交槽轮换</tspan>：持续进出战圈，避免单怪长期霸占攻击机会</text>
+    <text x="412" y="314" font-size="10.5" fill="#252b54">• <tspan font-weight="700">三级冷却防复读</tspan>：个体 + 同怪种 + 全局冷却，错开高难度并发 AOE</text>
+
+    <!-- Bottom Summary Strip -->
+    <rect x="30" y="364" width="820" height="62" rx="10" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="48" y="387" font-size="12" font-weight="700" fill="#252b54">一键难度缩放红利</text>
+    <text x="48" y="408" font-size="11" fill="#252b54">• 无需重调海量怪物个体权重：只需提高玩家的 Grid Capacity（包围密度）与 Attack Capacity（并发火力），即可全局平滑升级挑战</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

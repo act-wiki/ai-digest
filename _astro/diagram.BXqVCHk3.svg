@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#2d7a58"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-size="18" font-weight="700" fill="#252b54">《蔚蓝》模块化房间编排与「一步一挑战」结构</text>
+  <text x="28" y="56" font-size="12" fill="#5d6070">整座山拆成数百个自足房间：先教后考、组合升级、峰谷穿插，用秒复活与可选草莓把高难度包装成乐趣</text>
+  <line x1="28" y1="68" x2="852" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Upper Area: Chapter = Sequence of Room Modules -->
+  <rect x="28" y="80" width="824" height="190" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="44" y="102" font-size="13" font-weight="700" fill="#252b54">章节 = 独立房间模块的排列组合（每章围绕一个新机制，如风 / 羽毛 / 镜子）</text>
+
+  <!-- Optional Strawberry Detour above Room 3 -->
+  <rect x="368" y="110" width="160" height="30" rx="15" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.2" stroke-dasharray="4 2"/>
+  <text x="448" y="129" text-anchor="middle" font-size="11" font-weight="700" fill="#e44b3c">可选草莓分支（不阻断通关）</text>
+  <line x1="448" y1="154" x2="448" y2="142" stroke="#e44b3c" stroke-width="1.6" stroke-dasharray="3 2" marker-end="url(#arrow-accent)"/>
+
+  <!-- Room 1: Safe Tutorial -->
+  <rect x="42" y="156" width="136" height="98" rx="8" fill="#eef6f2" stroke="#c3dfd0" stroke-width="1.4"/>
+  <rect x="52" y="165" width="116" height="22" rx="11" fill="#2d7a58"/>
+  <text x="110" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1. 安全教学房</text>
+  <text x="110" y="205" text-anchor="middle" font-size="11" fill="#252b54">零风险引入新动作</text>
+  <text x="110" y="222" text-anchor="middle" font-size="10" fill="#5d6070">冲刺 / 爬墙跳 / 羽毛</text>
+  <text x="110" y="242" text-anchor="middle" font-size="10" font-weight="600" fill="#2d7a58">先学会，再被考</text>
+
+  <line x1="178" y1="205" x2="198" y2="205" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+  <!-- Room 2: Single Concept Test -->
+  <rect x="204" y="156" width="136" height="98" rx="8" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.4"/>
+  <rect x="214" y="165" width="116" height="22" rx="11" fill="#252b54"/>
+  <text x="272" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">2. 单概念考验房</text>
+  <text x="272" y="205" text-anchor="middle" font-size="11" fill="#252b54">一房只考一个概念</text>
+  <text x="272" y="222" text-anchor="middle" font-size="10" fill="#5d6070">一进房间目标清晰</text>
+  <text x="272" y="242" text-anchor="middle" font-size="10" font-weight="600" fill="#252b54">难在执行，不靠困惑</text>
+
+  <line x1="340" y1="205" x2="360" y2="205" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+  <!-- Room 3: Combination Challenge -->
+  <rect x="366" y="156" width="164" height="98" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.4"/>
+  <rect x="378" y="165" width="140" height="22" rx="11" fill="#e44b3c"/>
+  <text x="448" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">3. 机制组合考验房</text>
+  <text x="448" y="205" text-anchor="middle" font-size="11" fill="#252b54">新机制 + 已学旧机制</text>
+  <text x="448" y="222" text-anchor="middle" font-size="10" fill="#5d6070">排列组合产生深度</text>
+  <text x="448" y="242" text-anchor="middle" font-size="10" font-weight="600" fill="#e44b3c">峰段挑战 + 草莓加料</text>
+
+  <line x1="530" y1="205" x2="550" y2="205" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+  <!-- Room 4: Safe Story Room (Valley) -->
+  <rect x="556" y="156" width="128" height="98" rx="8" fill="#eef6f2" stroke="#c3dfd0" stroke-width="1.4"/>
+  <rect x="566" y="165" width="108" height="22" rx="11" fill="#2d7a58"/>
+  <text x="620" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">4. 安全叙事房</text>
+  <text x="620" y="205" text-anchor="middle" font-size="11" fill="#252b54">剧情对话与休整</text>
+  <text x="620" y="222" text-anchor="middle" font-size="10" fill="#5d6070">穿插在难点之间</text>
+  <text x="620" y="242" text-anchor="middle" font-size="10" font-weight="600" fill="#2d7a58">谷底喘息与情绪沉淀</text>
+
+  <line x1="684" y1="205" x2="704" y2="205" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+  <!-- Room 5: Peak Combination -->
+  <rect x="710" y="156" width="128" height="98" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.4"/>
+  <rect x="720" y="165" width="108" height="22" rx="11" fill="#e44b3c"/>
+  <text x="774" y="180" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">5. 高阶组合房</text>
+  <text x="774" y="205" text-anchor="middle" font-size="11" fill="#252b54">多概念复合检验</text>
+  <text x="774" y="222" text-anchor="middle" font-size="10" fill="#5d6070">诚实、公平、可预期</text>
+  <text x="774" y="242" text-anchor="middle" font-size="10" font-weight="600" fill="#e44b3c">难度即内容</text>
+
+  <!-- Lower Left: Death as Learning Loop -->
+  <rect x="28" y="284" width="424" height="116" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="44" y="307" font-size="13" font-weight="700" fill="#252b54">死亡是学习，不是惩罚（低挫败重试循环）</text>
+
+  <rect x="44" y="320" width="112" height="50" rx="8" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="100" y="341" text-anchor="middle" font-size="11" font-weight="700" fill="#e44b3c">执行失误死亡</text>
+  <text x="100" y="358" text-anchor="middle" font-size="10" fill="#5d6070">而非因为看不懂</text>
+
+  <line x1="156" y1="345" x2="178" y2="345" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+  <rect x="184" y="320" width="112" height="50" rx="8" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="240" y="341" text-anchor="middle" font-size="11" font-weight="700" fill="#2d7a58">秒复活零惩罚</text>
+  <text x="240" y="358" text-anchor="middle" font-size="10" fill="#5d6070">重试成本压到最低</text>
+
+  <line x1="296" y1="345" x2="318" y2="345" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+  <rect x="324" y="320" width="112" height="50" rx="8" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="380" y="341" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">死亡计数可见</text>
+  <text x="380" y="358" text-anchor="middle" font-size="10" fill="#5d6070">转为「变强」证据</text>
+
+  <path d="M 380 370 L 380 388 L 100 388 L 100 376" fill="none" stroke="#2d7a58" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrow-green)"/>
+
+  <!-- Lower Right: Optional Extra Challenge -->
+  <rect x="468" y="284" width="384" height="116" rx="10" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.2"/>
+  <text x="484" y="307" font-size="13" font-weight="700" fill="#252b54">给想挑战的玩家加料（不强迫所有人）</text>
+
+  <rect x="484" y="320" width="170" height="66" rx="8" fill="#ffffff" stroke="#f2c6be"/>
+  <text x="569" y="341" text-anchor="middle" font-size="12" font-weight="700" fill="#e44b3c">草莓（房间内加料）</text>
+  <text x="569" y="359" text-anchor="middle" font-size="10" fill="#5d6070">看得见、够得着、有风险</text>
+  <text x="569" y="375" text-anchor="middle" font-size="10" fill="#5d6070">完全可选，不影响主线进度</text>
+
+  <rect x="666" y="320" width="170" height="66" rx="8" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="751" y="341" text-anchor="middle" font-size="12" font-weight="700" fill="#252b54">B 面（整章重排）</text>
+  <text x="751" y="359" text-anchor="middle" font-size="10" fill="#5d6070">复用 A 面模块化房间</text>
+  <text x="751" y="375" text-anchor="middle" font-size="10" fill="#5d6070">以更苛刻条件满足硬核玩家</text>
+  <!-- Site Footer -->
+  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

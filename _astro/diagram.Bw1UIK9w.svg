@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 460" width="880" height="460">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="4" y="4" width="872" height="452" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="28" y="36" font-size="17" font-weight="700" fill="#252b54">《鬼泣 5》动作设计：成就感四环机制与情感逆向工程</text>
+    <text x="28" y="56" font-size="11.5" fill="#5d6070">30 多年未变的核心乐趣「克服挑战的成就感」× 以「挫折与觉醒」为唯一情感目标的逆向节奏设计</text>
+
+    <!-- Left Zone: 4-Step Achievement Loop -->
+    <rect x="26" y="72" width="516" height="346" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="26" y="72" width="516" height="30" rx="12" fill="#252b54"/>
+    <rect x="26" y="90" width="516" height="12" fill="#252b54"/>
+    <text x="42" y="91" font-size="12" font-weight="700" fill="#ffffff">动作系统：把玩家留在挑战里的成就感四环机制</text>
+
+    <!-- Card 1: Top-Left -->
+    <rect x="40" y="114" width="230" height="136" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+    <text x="52" y="134" font-size="12" font-weight="700" fill="#252b54">1. 找到获胜的秘诀</text>
+    <text x="52" y="154" font-size="10.5" fill="#252b54">• 敌人可观察、风险与回报匹配</text>
+    <text x="52" y="172" font-size="10.5" fill="#5d6070">• 让玩家觉得是「自己发现的」</text>
+    <rect x="52" y="184" width="206" height="54" rx="6" fill="#ffffff" stroke="#d6d9e6"/>
+    <text x="64" y="202" font-size="10.5" font-weight="700" fill="#e44b3c">跨文化威胁外形：红敌 Fury</text>
+    <text x="64" y="222" font-size="10" fill="#5d6070">承袭《魔界村》红魔：红配色+站姿</text>
+
+    <!-- Card 2: Top-Right -->
+    <rect x="298" y="114" width="230" height="136" rx="10" fill="#eef6f2" stroke="#c8dfd3" stroke-width="1.2"/>
+    <text x="310" y="134" font-size="12" font-weight="700" fill="#2e6b52">2. 练习技巧（打破二元成败）</text>
+    <text x="310" y="153" font-size="10.5" fill="#252b54">• 60fps 直接响应 + 渐进关卡引导</text>
+
+    <!-- MAX-ACT Upgrade Sub-box -->
+    <rect x="310" y="162" width="206" height="76" rx="6" fill="#ffffff" stroke="#c8dfd3"/>
+    <text x="320" y="178" font-size="10" font-weight="700" fill="#252b54">MAX-ACT 改造：不降上限、加梯度</text>
+
+    <!-- DMC4 bar -->
+    <text x="320" y="198" font-size="9.5" fill="#5d6070">DMC4</text>
+    <rect x="356" y="187" width="96" height="14" rx="3" fill="#eeeae2"/>
+    <rect x="399" y="187" width="10" height="14" rx="2" fill="#e44b3c"/>
+    <text x="458" y="198" font-size="9.5" fill="#5d6070">1f 二元</text>
+
+    <!-- DMC5 bar -->
+    <text x="320" y="222" font-size="9.5" font-weight="700" fill="#2e6b52">DMC5</text>
+    <rect x="356" y="209" width="96" height="16" rx="3" fill="#eeeae2"/>
+    <rect x="364" y="209" width="16" height="16" rx="2" fill="#c8dfd3"/>
+    <rect x="380" y="209" width="16" height="16" fill="#7eb89c"/>
+    <rect x="396" y="209" width="16" height="16" fill="#e44b3c"/>
+    <rect x="412" y="209" width="16" height="16" fill="#7eb89c"/>
+    <rect x="428" y="209" width="16" height="16" rx="2" fill="#c8dfd3"/>
+    <text x="404" y="220" font-size="8.5" font-weight="700" fill="#ffffff" text-anchor="middle">1f</text>
+    <text x="458" y="221" font-size="9.5" font-weight="700" fill="#2e6b52">小/中/大</text>
+
+    <!-- Card 3: Bottom-Right -->
+    <rect x="298" y="274" width="230" height="130" rx="10" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.2"/>
+    <text x="310" y="294" font-size="12" font-weight="700" fill="#252b54">3. 不让玩家放弃（心理与悬念）</text>
+    <text x="310" y="315" font-size="10.5" fill="#252b54">• 红魂复活「自我下注」：自选血量</text>
+    <text x="310" y="333" font-size="10.5" fill="#e44b3c">  失败怪自己而非怪游戏，立刻重来</text>
+    <text x="310" y="352" font-size="10.5" fill="#252b54">• 但丁登场即切章制造剧情断点</text>
+    <text x="310" y="370" font-size="10.5" fill="#5d6070">• RE Engine 冲击力让练习「值得」</text>
+    <text x="310" y="388" font-size="10.5" fill="#5d6070">• 难度踩在「不轻松赢/惨败」临界</text>
+
+    <!-- Card 4: Bottom-Left (Core) -->
+    <rect x="40" y="274" width="230" height="130" rx="10" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.5"/>
+    <text x="52" y="294" font-size="12" font-weight="700" fill="#e44b3c">4. 克服困难 → 核心成就感</text>
+    <text x="52" y="316" font-size="10.5" fill="#252b54">• 动作游戏 30 多年未变的真理</text>
+    <text x="52" y="336" font-size="10.5" fill="#5d6070">• 懊恼「想扇自己一巴掌」再战</text>
+    <text x="52" y="356" font-size="10.5" fill="#5d6070">• 三主角切换打破高强度疲劳</text>
+    <text x="52" y="382" font-size="11" font-weight="700" fill="#e44b3c">→ 驱动迎接下一轮更高挑战</text>
+
+    <!-- Loop Arrows -->
+    <line x1="272" y1="182" x2="294" y2="182" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+    <line x1="413" y1="252" x2="413" y2="270" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+    <line x1="296" y1="339" x2="274" y2="339" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-red)"/>
+    <line x1="155" y1="272" x2="155" y2="254" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+    <!-- Right Zone: Reverse Engineering Emotion & Full Power Timing -->
+    <rect x="558" y="72" width="296" height="346" rx="12" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="558" y="72" width="296" height="30" rx="12" fill="#e44b3c"/>
+    <rect x="558" y="90" width="296" height="12" fill="#e44b3c"/>
+    <text x="574" y="91" font-size="12" font-weight="700" fill="#ffffff">情感逆向工程与 Full Power 后置</text>
+
+    <!-- Emotion Formula Card -->
+    <rect x="572" y="114" width="268" height="114" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="584" y="133" font-size="11" font-weight="700" fill="#252b54">写实画风=幌子 · 真主题「挫折与觉醒」</text>
+
+    <rect x="584" y="143" width="244" height="24" rx="5" fill="#ffffff" stroke="#d6d9e6"/>
+    <text x="706" y="159" font-size="10.5" font-weight="700" fill="#252b54" text-anchor="middle">情感库：体验「想象 vs 实际」落差</text>
+
+    <line x1="706" y1="168" x2="706" y2="177" stroke="#e44b3c" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+    <rect x="584" y="181" width="110" height="37" rx="5" fill="#ffffff" stroke="#252b54"/>
+    <text x="639" y="196" font-size="10.5" font-weight="700" fill="#252b54" text-anchor="middle">触发要素</text>
+    <text x="639" y="211" font-size="9.5" fill="#5d6070" text-anchor="middle">彻底挫折与绝望</text>
+
+    <text x="706" y="204" font-size="13" font-weight="700" fill="#e44b3c" text-anchor="middle">+</text>
+
+    <rect x="718" y="181" width="110" height="37" rx="5" fill="#ffffff" stroke="#e44b3c"/>
+    <text x="773" y="196" font-size="10.5" font-weight="700" fill="#e44b3c" text-anchor="middle">放大要素</text>
+    <text x="773" y="211" font-size="9.5" fill="#5d6070" text-anchor="middle">尼禄长发等演出</text>
+
+    <!-- Full Power Curve Comparison -->
+    <rect x="572" y="240" width="268" height="164" rx="8" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="584" y="258" font-size="11" font-weight="700" fill="#252b54">Full Power 节点对比：打破中盘定式</text>
+
+    <!-- Legend -->
+    <line x1="584" y1="272" x2="602" y2="272" stroke="#5d6070" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <text x="606" y="276" font-size="9.5" fill="#5d6070">常规(~第12章)</text>
+    <line x1="696" y1="272" x2="714" y2="272" stroke="#e44b3c" stroke-width="2.4"/>
+    <text x="718" y="276" font-size="9.5" font-weight="700" fill="#e44b3c">DMC5(终章觉醒)</text>
+
+    <!-- Axes -->
+    <line x1="594" y1="378" x2="824" y2="378" stroke="#5d6070" stroke-width="1.2"/>
+    <line x1="594" y1="292" x2="594" y2="378" stroke="#5d6070" stroke-width="1.2"/>
+    <text x="594" y="394" font-size="10" fill="#5d6070">开局</text>
+    <text x="709" y="394" font-size="10" fill="#5d6070" text-anchor="middle">中盘(~12章)</text>
+    <text x="824" y="394" font-size="10" font-weight="700" fill="#e44b3c" text-anchor="end">终章结尾</text>
+
+    <!-- Typical curve (peak around ch.12) -->
+    <path d="M 596 364 Q 656 336, 709 308 T 818 346" fill="none" stroke="#5d6070" stroke-width="1.8" stroke-dasharray="5,4"/>
+    <circle cx="709" cy="308" r="3.5" fill="#5d6070"/>
+    <text x="709" y="299" font-size="9.5" fill="#5d6070" text-anchor="middle">传统中盘满力</text>
+
+    <!-- DMC5 curve (setbacks -> climax awakening) -->
+    <path d="M 596 356 C 638 372, 686 370, 728 352 C 766 334, 792 314, 816 298" fill="none" stroke="#e44b3c" stroke-width="2.5"/>
+    <circle cx="816" cy="298" r="4.5" fill="#e44b3c"/>
+    <text x="668" y="357" font-size="9.5" fill="#252b54" text-anchor="middle">三主角挫折铺垫</text>
+    <text x="824" y="290" font-size="9.5" font-weight="700" fill="#e44b3c" text-anchor="end">尼禄终章觉醒</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="447" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

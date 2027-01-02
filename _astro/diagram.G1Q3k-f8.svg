@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《街头霸王 6》拟人化 CPU：三层行为分解与数据解耦架构</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">拒绝超反应读指令：按「战术 · 作战 · 执行能力」逐级映射到 Lv.1~8，且不在招式表硬埋 AI 数据</text>
+
+    <!-- 3 Pillars -->
+    <!-- Card 1: Tactics -->
+    <rect x="30" y="78" width="260" height="202" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="78" width="260" height="30" rx="11" fill="#252b54"/>
+    <rect x="30" y="96" width="260" height="12" fill="#252b54"/>
+    <text x="44" y="98" font-size="12" font-weight="700" fill="#ffffff">1. 战术（Tactics）：情境牌组</text>
+
+    <rect x="44" y="120" width="232" height="58" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="56" y="140" font-size="11.5" font-weight="700" fill="#252b54">把角色招式打包成「战术卡」</text>
+    <text x="56" y="158" font-size="10.5" fill="#5d6070">按对空、起身防守、立回牵制归类</text>
+    <text x="56" y="172" font-size="10" fill="#5d6070">每个角色拥有专属打法武器库</text>
+
+    <text x="46" y="202" font-size="11" fill="#252b54">• <tspan font-weight="700">低难度</tspan>：仅开放基础少量牌</text>
+    <text x="46" y="222" font-size="11" fill="#252b54">• <tspan font-weight="700">高难度</tspan>：逐步解锁完整牌库</text>
+    <text x="46" y="242" font-size="10.5" fill="#5d6070">• 让新手有观察空间、高手有博弈</text>
+    <text x="46" y="264" font-size="10.5" font-weight="600" fill="#252b54">→ 解决「有哪些招可用」</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="294" y1="178" x2="306" y2="178" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+    <!-- Card 2: Strategy -->
+    <rect x="310" y="78" width="260" height="202" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="310" y="78" width="260" height="30" rx="11" fill="#2e6b52"/>
+    <rect x="310" y="96" width="260" height="12" fill="#2e6b52"/>
+    <text x="324" y="98" font-size="12" font-weight="700" fill="#ffffff">2. 作战（Strategy）：套路串联</text>
+
+    <rect x="324" y="120" width="232" height="58" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="336" y="140" font-size="11.5" font-weight="700" fill="#2e6b52">案例：桑吉尔夫螺旋打桩机</text>
+    <text x="336" y="158" font-size="10.5" fill="#252b54">随距离、能量槽与局势串联动作</text>
+    <text x="336" y="172" font-size="10" fill="#5d6070">从单发乱出进化为系统化择点</text>
+
+    <text x="326" y="202" font-size="11" fill="#252b54">• <tspan font-weight="700">低级</tspan>：原地生硬出技易打空</text>
+    <text x="326" y="222" font-size="11" fill="#252b54">• <tspan font-weight="700">中级</tspan>：前进/空跳落地拉近距离</text>
+    <text x="326" y="242" font-size="11" fill="#252b54">• <tspan font-weight="700">高级</tspan>：融入斗气冲刺造有利帧</text>
+    <text x="326" y="264" font-size="10.5" font-weight="600" fill="#2e6b52">→ 解决「如何组合打出角色味」</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <line x1="574" y1="178" x2="586" y2="178" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+    <!-- Card 3: Execution -->
+    <rect x="590" y="78" width="260" height="202" rx="11" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="590" y="78" width="260" height="30" rx="11" fill="#e44b3c"/>
+    <rect x="590" y="96" width="260" height="12" fill="#e44b3c"/>
+    <text x="604" y="98" font-size="12" font-weight="700" fill="#ffffff">3. 执行能力：带压力波动的失误</text>
+
+    <rect x="604" y="120" width="232" height="58" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="616" y="140" font-size="11.5" font-weight="700" fill="#e44b3c">把「想出招」与「按得准」分开</text>
+    <text x="616" y="158" font-size="10.5" fill="#252b54">引入压力系数驱动输入摇摆</text>
+    <text x="616" y="172" font-size="10" fill="#5d6070">消除冷血机器感与超反应读键</text>
+
+    <text x="606" y="202" font-size="11" fill="#252b54">• 决定出指令投但受压搓招失误</text>
+    <text x="606" y="222" font-size="11" fill="#e44b3c">• → 意外暴发「后跳」还原真人手滑</text>
+    <text x="606" y="242" font-size="10.5" fill="#5d6070">• 给玩家抓失误反打的真实快感</text>
+    <text x="606" y="264" font-size="10.5" font-weight="600" fill="#e44b3c">→ 解决「为何像真人对手」</text>
+
+    <!-- Bottom Architecture Bar: Data Separation + Positioning -->
+    <rect x="30" y="298" width="402" height="128" rx="11" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="48" y="322" font-size="12.5" font-weight="700" fill="#252b54">定位切分：单人动作 vs 拟人对战</text>
+    <text x="48" y="344" font-size="11" fill="#252b54">• 单人模式侧重可背板、有固定攻略解法的手感节奏</text>
+    <text x="48" y="364" font-size="11" fill="#252b54">• 对战 CPU 侧重充当「动作范本」与公平立回博弈</text>
+    <text x="48" y="384" font-size="10.5" fill="#5d6070">• 注：此架构为常规 Lv.1~8 规则拟人 CPU（CEDEC 2024），</text>
+    <text x="48" y="402" font-size="10.5" fill="#5d6070">  区别于次年分享的回放快照驱动「V-Rival」（CEDEC 2025）</text>
+
+    <rect x="448" y="298" width="402" height="128" rx="11" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="466" y="322" font-size="12.5" font-weight="700" fill="#252b54">长线维护铁律：招式数据与 AI 完全解耦</text>
+    <text x="466" y="344" font-size="11" fill="#252b54">• <tspan font-weight="700" fill="#e44b3c">绝不</tspan>在角色动作数据里硬埋 AI 专属字段或标签</text>
+    <text x="466" y="364" font-size="11" fill="#252b54">• 动作实现与 AI 决策隔离 → 大幅压缩 DLC 角色适配工时</text>
+    <text x="466" y="384" font-size="11" fill="#252b54">• 版本平衡改帧数/判定时，AI 侧低成本同步维护不腐烂</text>
+    <text x="466" y="404" font-size="10.5" font-weight="600" fill="#2e6b52">→ 可直接复用到各类多角色长线运营动作游戏</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

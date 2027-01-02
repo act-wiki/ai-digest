@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="442" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《怪物猎人》从《世界》到《荒野》：流畅化的三项核心取舍</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">扩展受众不是简单删减限制，而是区分「可以去掉的阻碍」与「必须保留的观察与判断」</text>
+
+    <!-- Row 1: Healing Action -->
+    <rect x="30" y="74" width="820" height="102" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="74" width="128" height="102" rx="10" fill="#252b54"/>
+    <rect x="146" y="74" width="12" height="102" fill="#252b54"/>
+    <text x="94" y="118" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">1. 回复动作</text>
+    <text x="94" y="138" font-size="11" fill="#d6d9e6" text-anchor="middle">停顿与暴露方式</text>
+
+    <rect x="174" y="88" width="276" height="74" rx="8" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="188" y="108" font-size="12" font-weight="700" fill="#5d6070">旧作：固定姿势与原地硬直</text>
+    <text x="188" y="128" font-size="11.5" fill="#252b54">• 位置被锁死，迫使判断安全时机</text>
+    <text x="188" y="148" font-size="11.5" fill="#5d6070">• 缺点：新玩家易感节奏被打断</text>
+
+    <line x1="458" y1="125" x2="496" y2="125" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+    <rect x="504" y="88" width="330" height="74" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="518" y="108" font-size="12" font-weight="700" fill="#252b54">《世界》起：边走边回复（配无缝地图）</text>
+    <text x="518" y="128" font-size="11.5" fill="#252b54">• 去掉位置锁死的阻碍，朝持续行动调整</text>
+    <text x="518" y="148" font-size="11.5" fill="#e44b3c" font-weight="600">• 保留判断：改变暴露方式，仍需选时机与看怪位</text>
+
+    <!-- Row 2: Damage Numbers vs Monster HP Bar -->
+    <rect x="30" y="188" width="820" height="104" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="188" width="128" height="104" rx="10" fill="#e44b3c"/>
+    <rect x="146" y="188" width="12" height="104" fill="#e44b3c"/>
+    <text x="94" y="233" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">2. 战斗反馈</text>
+    <text x="94" y="253" font-size="11" fill="#fff1ed" text-anchor="middle">两层信息分开处理</text>
+
+    <rect x="174" y="202" width="320" height="76" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="188" y="222" font-size="12" font-weight="700" fill="#252b54">表层：本次攻击有无成效 → 公开显示</text>
+    <text x="188" y="242" font-size="11.5" fill="#252b54">• 《世界》加入单次伤害数字</text>
+    <text x="188" y="262" font-size="11.5" fill="#5d6070">• 解决新玩家无法确认基本操作是否有效的问题</text>
+
+    <rect x="510" y="202" width="324" height="76" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="524" y="222" font-size="12" font-weight="700" fill="#e44b3c">深层：怪物整体进度 → 依然隐藏血条</text>
+    <text x="524" y="242" font-size="11.5" fill="#252b54">• 继续通过疲劳、动作、部位破坏判断状态</text>
+    <text x="524" y="262" font-size="11.5" fill="#5d6070">• 不把所有未知都揭开，保留狩猎观察乐趣</text>
+
+    <!-- Row 3: Mobility & Mount Evolution -->
+    <rect x="30" y="304" width="820" height="106" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="304" width="128" height="106" rx="10" fill="#252b54"/>
+    <rect x="146" y="304" width="12" height="106" fill="#252b54"/>
+    <text x="94" y="350" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">3. 移动辅助</text>
+    <text x="94" y="370" font-size="11" fill="#d6d9e6" text-anchor="middle">随空间结构分工</text>
+
+    <rect x="174" y="318" width="192" height="78" rx="8" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="186" y="338" font-size="12" font-weight="700" fill="#252b54">《世界》无缝化起点</text>
+    <text x="186" y="358" font-size="11" fill="#252b54">• 取消区域间加载</text>
+    <text x="186" y="378" font-size="11" fill="#5d6070">• 空间连续性重塑节奏</text>
+
+    <line x1="370" y1="357" x2="394" y2="357" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+    <rect x="402" y="318" width="206" height="78" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="414" y="338" font-size="12" font-weight="700" fill="#252b54">《崛起》立体快速动作</text>
+    <text x="414" y="358" font-size="11" fill="#252b54">• 翔虫 + 牙猎犬（兼顾狩猎）</text>
+    <text x="414" y="378" font-size="11" fill="#5d6070">• 沿途搜集环境生物获强化</text>
+
+    <line x1="612" y1="357" x2="636" y2="357" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+
+    <rect x="644" y="318" width="190" height="78" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="656" y="338" font-size="12" font-weight="700" fill="#e44b3c">《荒野》更大场地分工</text>
+    <text x="656" y="358" font-size="11" fill="#252b54">• 鹭鹰龙：半自动移动支持</text>
+    <text x="656" y="378" font-size="11" fill="#5d6070">• 专注移动，释放操作精力</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

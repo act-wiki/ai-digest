@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《所见非所得》：22 种 AI 对手盲测揭示的玩家心理感知真相</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">实证对照实验：玩家极难看穿沉默的高深算法，却极擅长脑补偏见故事——AI 工时必须投在「看得见的聪明」</text>
+
+    <!-- Left Panel: 4 Shocking Empirical Findings -->
+    <rect x="30" y="78" width="424" height="270" rx="11" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="30" y="78" width="424" height="30" rx="11" fill="#e44b3c"/>
+    <rect x="30" y="96" width="424" height="12" fill="#e44b3c"/>
+    <text x="46" y="98" font-size="12" font-weight="700" fill="#ffffff">1. 反直觉的实证发现（22 种 AI 对照盲测）</text>
+
+    <rect x="46" y="120" width="392" height="50" rx="7" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="58" y="140" font-size="11" font-weight="700" fill="#e44b3c">83% 玩家认不出纯随机 RandomBot</text>
+    <text x="58" y="158" font-size="10" fill="#252b54">胜率仅 23%，却在感知难度与趣味度上双双追平 70% 胜率的蒙特卡洛</text>
+
+    <rect x="46" y="178" width="392" height="50" rx="7" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="58" y="198" font-size="11" font-weight="700" fill="#252b54">胜率第一（76% ShareBear）反被评为「第二简单」</text>
+    <text x="58" y="216" font-size="10" fill="#5d6070">22 种 AI 仅 TK（打队友）与 TopDown（空间顺序）被多数人猜中策略</text>
+
+    <rect x="46" y="236" width="392" height="46" rx="7" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="58" y="255" font-size="11" font-weight="700" fill="#252b54">荒谬策略 LongestName 竟获真实感第 4 名</text>
+    <text x="58" y="272" font-size="10" fill="#5d6070">因龙族名字最长，玩家自动脑补出「全家被龙杀害的复仇者」背景故事</text>
+
+    <rect x="46" y="290" width="392" height="46" rx="7" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="58" y="309" font-size="11" font-weight="700" fill="#2e6b52">善意放水（Hustling）零穿帮，诚实 AI 反被冤开挂</text>
+    <text x="58" y="326" font-size="10" fill="#252b54">领先时悄悄压低伤害骰子无人察觉，胜率 71%→57% 却同样有压迫感</text>
+
+    <!-- Right Panel: Correlation & Actionable Guidelines -->
+    <rect x="470" y="78" width="380" height="270" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="470" y="78" width="380" height="30" rx="11" fill="#252b54"/>
+    <rect x="470" y="96" width="380" height="12" fill="#252b54"/>
+    <text x="486" y="98" font-size="12" font-weight="700" fill="#ffffff">2. 相关性真相与四条高性价比设计法则</text>
+
+    <!-- Correlation Box -->
+    <rect x="486" y="120" width="348" height="66" rx="7" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="498" y="139" font-size="11" font-weight="700" fill="#252b54">实验相关性矩阵（Table 4.6 核心结论）</text>
+    <text x="498" y="157" font-size="10" fill="#252b54">• 感知难度 ↔ 真实感：<tspan font-weight="700" fill="#2e6b52">强相关 0.81</tspan>（实际胜率仅 0.54）</text>
+    <text x="498" y="174" font-size="10" fill="#e44b3c">• 趣味度（Fun）与难度(0.04/-0.19)及真实感(0.18)几乎无关</text>
+
+    <!-- 4 Guidelines -->
+    <text x="486" y="210" font-size="11" fill="#252b54">• <tspan font-weight="700" fill="#e44b3c">喊出来胜过默默算对</tspan>：沉默包抄没人发现，喊出意图</text>
+    <text x="496" y="227" font-size="10" fill="#5d6070">（「先集火高速冰狼！」）立刻拉满感知智商</text>
+    <text x="486" y="250" font-size="11" fill="#252b54">• <tspan font-weight="700">善用汇总指标省工时</tspan>：造价/血量常与复杂公式同效</text>
+    <text x="486" y="273" font-size="11" fill="#252b54">• <tspan font-weight="700">严控「可见错误严重度」</tspan>：绝不犯业余级低级蠢错</text>
+    <text x="496" y="290" font-size="10" fill="#5d6070">（反例：台球 AI 进神球却连丢三杆贴袋球直接劝退）</text>
+    <text x="486" y="313" font-size="11" fill="#2e6b52">• <tspan font-weight="700">投资偏见与欲望外壳</tspan>：少卷极限胜率，多塑鲜明性格</text>
+
+    <!-- Bottom Strip -->
+    <rect x="30" y="364" width="820" height="62" rx="10" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="48" y="386" font-size="12" font-weight="700" fill="#252b54">给 AI 设计师的底层提醒</text>
+    <text x="48" y="408" font-size="11" fill="#252b54">• 玩家天生善于读「情绪、动机与偏见」，而非反推数学公式——先确保游戏机制留出策略差异，再把 AI 的想法演给玩家看</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

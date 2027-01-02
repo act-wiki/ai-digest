@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456" role="img" aria-label="DOOM 2016 前推战斗全文知识总览：移除掩体换弹与自动回血，以资源绑定进攻、三级受击反应、AI 攻击令牌池与 360 度滑板公园竞技场协同运转">
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Header -->
+    <text x="28" y="36" font-size="17.5" font-weight="700" fill="#252b54">《DOOM》(2016) 前推战斗全文总览：把贴脸进攻做成唯一生路</text>
+    <text x="28" y="56" font-size="11.5" fill="#5d6070">推翻早期掩体射击废案，用四大咬合系统把玩家从「残血躲掩体」推向「越危急越前压」</text>
+    <line x1="28" y1="66" x2="852" y2="66" stroke="#e4dfd5" stroke-width="1"/>
+
+    <!-- Top Mission Filter -->
+    <rect x="24" y="76" width="832" height="32" rx="8" fill="#252b54"/>
+    <text x="440" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">唯一准入筛子：「此机制是鼓励向前移动并进攻，还是诱导减速躲掩体？」 → 取消掩体 · 换弹 · 自动回血</text>
+
+    <!-- 2x2 Pillars -->
+    <!-- P1: Resource Inversion -->
+    <rect x="24" y="120" width="408" height="128" rx="10" fill="#ffffff" stroke="#f2c6be" stroke-width="1.3"/>
+    <rect x="24" y="120" width="408" height="28" rx="10" fill="#fff1ed"/>
+    <rect x="24" y="136" width="408" height="12" fill="#fff1ed"/>
+    <text x="40" y="139" font-size="12.5" font-weight="700" fill="#c9382a">一、反转生存循环：血包与弹药长在恶魔身上</text>
+    <text x="40" y="168" font-size="10.8" fill="#252b54">• 四大基石：持续移动 · 动态评估 · 时间膨胀即兴 · 压敌入守势</text>
+    <text x="40" y="188" font-size="10.8" fill="#c9382a" font-weight="700">• 残血 → 蓝橙失衡 + 壮烈击杀：回血 + 无敌帧 + 全局 AI 暂停</text>
+    <text x="40" y="208" font-size="10.8" fill="#252b54">• 缺弹 → 燃料格电锯贴脸处决：喷出全武器通用弹药，消灭囤弹</text>
+    <text x="40" y="228" font-size="10.4" fill="#5d6070">武器与恶魔双向倒逼：超级霰弹贴脸、小魔火球罚站桩、粉红魔逼绕背</text>
+
+    <!-- P2: 3-Tier Hit Reactions -->
+    <rect x="448" y="120" width="408" height="128" rx="10" fill="#ffffff" stroke="#c8d1e8" stroke-width="1.3"/>
+    <rect x="448" y="120" width="408" height="28" rx="10" fill="#eef2fa"/>
+    <rect x="448" y="136" width="408" height="12" fill="#eef2fa"/>
+    <text x="464" y="139" font-size="12.5" font-weight="700" fill="#252b54">二、三级受击阶梯：用持续火力把恶魔打进守势</text>
+    <text x="464" y="168" font-size="10.8" fill="#252b54">• 1. 抽搐（Twitch）：轻击微晃姿态与准度，不打断行为，保射击反馈</text>
+    <text x="464" y="188" font-size="10.8" fill="#252b54">• 2. 踉跄（Falter）：高爆发硬直，直接打断攻击并重置 AI 决策树</text>
+    <text x="464" y="208" font-size="10.8" fill="#e44b3c" font-weight="700">• 3. 失衡（Stagger）：移出常规 AI、亮蓝橙高光，化作移动血包</text>
+    <text x="464" y="228" font-size="10.4" fill="#5d6070">叠加恶魔误伤内斗（Demon Infighting），在高压混战中制造局部牵制</text>
+
+    <!-- P3: AI Attack Token Pool -->
+    <rect x="24" y="260" width="408" height="118" rx="10" fill="#ffffff" stroke="#bedbc9" stroke-width="1.3"/>
+    <rect x="24" y="260" width="408" height="28" rx="10" fill="#eef6f2"/>
+    <rect x="24" y="276" width="408" height="12" fill="#eef6f2"/>
+    <text x="40" y="279" font-size="12.5" font-weight="700" fill="#2e6b52">三、AI 攻击令牌池：同屏混战兼顾公平与压迫</text>
+    <text x="40" y="307" font-size="10.8" fill="#252b54">• 分类令牌池（近战/远程/蓄力）+ 归还冷却：杜绝失控弹幕地狱</text>
+    <text x="40" y="326" font-size="10.8" fill="#252b54">• 无令牌不发呆：持续侧翼包抄与走位施压，维持被包围的张力</text>
+    <text x="40" y="345" font-size="10.8" fill="#2e6b52" font-weight="700">• 令牌抢占（Token Stealing）：近处高威胁恶魔夺走远处受阻令牌</text>
+    <text x="40" y="364" font-size="10.4" fill="#5d6070">高难度同步放宽并发上限与攻击频率，而非只靠堆血牛刮痧</text>
+
+    <!-- P4: 360 Skatepark Arena -->
+    <rect x="448" y="260" width="408" height="118" rx="10" fill="#ffffff" stroke="#dfd7c6" stroke-width="1.3"/>
+    <rect x="448" y="260" width="408" height="28" rx="10" fill="#f5f2eb"/>
+    <rect x="448" y="276" width="408" height="12" fill="#f5f2eb"/>
+    <text x="464" y="279" font-size="12.5" font-weight="700" fill="#252b54">四、360° 滑板公园竞技场：空间配合高速穿插</text>
+    <text x="464" y="307" font-size="10.8" fill="#c9382a">✕ 淘汰方盒子与掩体走廊（防止机械倒退开枪或外圈风筝）</text>
+    <text x="464" y="326" font-size="10.8" fill="#252b54">• 多层立体环路 + 跳板/传送门：任意方向前冲皆有二次切入路线</text>
+    <text x="464" y="345" font-size="10.8" fill="#252b54">• 矮墙新职责：临时切断远程视线 + 充当翻越起跳的进攻踏板</text>
+    <text x="464" y="364" font-size="10.4" fill="#5d6070">取舍代价：强力排斥稳健阵地玩家，高频处决动画后期易产生疲劳</text>
+
+    <!-- Bottom Summary Strip -->
+    <rect x="24" y="388" width="832" height="30" rx="8" fill="#eef2fa" stroke="#c8d1e8"/>
+    <text x="440" y="407" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">系统合力：拆掉退路（无掩体回血）+ 贴脸给赏（处决补给与无敌）+ 令牌控公平 + 立体环路保穿插</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

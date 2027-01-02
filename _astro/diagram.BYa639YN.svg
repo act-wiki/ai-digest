@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">智能体反应时间：基于认知心理学的战斗 AI 延迟标尺</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">告别零延迟「作弊感」：先按认知负荷定 0.2s / 0.4s+ 基准，再叠加三类真实战场修正耗时</text>
+
+    <!-- Upper Section: 3 Reaction Tiers -->
+    <!-- Tier 1 -->
+    <rect x="30" y="78" width="262" height="174" rx="11" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="30" y="78" width="262" height="30" rx="11" fill="#e44b3c"/>
+    <rect x="30" y="96" width="262" height="12" fill="#e44b3c"/>
+    <text x="44" y="98" font-size="12" font-weight="700" fill="#ffffff">1. 简单反应 ≈ 0.2 秒（下限）</text>
+    <text x="44" y="130" font-size="11" font-weight="700" fill="#252b54">场景：死架门洞，确信来者必为敌</text>
+    <text x="44" y="150" font-size="10.5" fill="#252b54">• 听觉实证均值：0.16 秒</text>
+    <text x="44" y="168" font-size="10.5" fill="#252b54">• 视觉实证均值：0.19 ~ 0.22 秒</text>
+    <text x="44" y="186" font-size="10.5" fill="#5d6070">• 仅适用已瞄准且高度专注状态</text>
+    <rect x="44" y="202" width="234" height="36" rx="7" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="161" y="224" font-size="10.5" font-weight="600" fill="#e44b3c" text-anchor="middle">快于 0.2s 易触发「AI 开挂」观感</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="295" y1="165" x2="306" y2="165" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+    <!-- Tier 2 -->
+    <rect x="309" y="78" width="262" height="174" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="309" y="78" width="262" height="30" rx="11" fill="#252b54"/>
+    <rect x="309" y="96" width="262" height="12" fill="#252b54"/>
+    <text x="323" y="98" font-size="12" font-weight="700" fill="#ffffff">2. 辨识（Go/No-Go）≈ 0.4 秒</text>
+    <text x="323" y="130" font-size="11" font-weight="700" fill="#252b54">场景：需先甄别来者是友军还是敌人</text>
+    <text x="323" y="150" font-size="10.5" fill="#252b54">• 视觉辨识实证均值：0.38 秒</text>
+    <text x="323" y="168" font-size="10.5" fill="#252b54">• 多出「识别归类」神经处理耗时</text>
+    <text x="323" y="186" font-size="10.5" fill="#5d6070">• 贴合混战、潜行与伪装常规交火</text>
+    <rect x="323" y="202" width="234" height="36" rx="7" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="440" y="224" font-size="10.5" font-weight="600" fill="#252b54" text-anchor="middle">多数常规动作敌人推荐默认起点</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <line x1="574" y1="165" x2="585" y2="165" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+    <!-- Tier 3 -->
+    <rect x="588" y="78" width="262" height="174" rx="11" fill="#ffffff" stroke="#c8dfd3" stroke-width="1.2"/>
+    <rect x="588" y="78" width="262" height="30" rx="11" fill="#2e6b52"/>
+    <rect x="588" y="96" width="262" height="12" fill="#2e6b52"/>
+    <text x="602" y="98" font-size="12" font-weight="700" fill="#ffffff">3. 复杂多选决策 &gt; 0.4 秒</text>
+    <text x="602" y="130" font-size="11" font-weight="700" fill="#252b54">场景：在射击/扔雷/找掩体间权衡</text>
+    <text x="602" y="150" font-size="10.5" fill="#252b54">• 选项越多，大脑决策耗时越长</text>
+    <text x="602" y="168" font-size="10.5" fill="#252b54">• 切忌把复杂战术压进简单反射</text>
+    <text x="602" y="186" font-size="10.5" fill="#5d6070">• 须结合实机手感与前摇实测微调</text>
+    <rect x="602" y="202" width="234" height="36" rx="7" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="719" y="224" font-size="10.5" font-weight="600" fill="#2e6b52" text-anchor="middle">把思考停顿转化成玩家可读窗口</text>
+
+    <!-- Lower Section: 3 Additional Modifiers -->
+    <rect x="30" y="270" width="820" height="156" rx="11" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.2"/>
+    <text x="48" y="295" font-size="12.5" font-weight="700" fill="#252b54">最终实战延迟 = 上述基准 + 三项必叠的真实世界增量</text>
+
+    <rect x="48" y="310" width="248" height="98" rx="8" fill="#ffffff" stroke="#d6d9e6"/>
+    <text x="62" y="332" font-size="11.5" font-weight="700" fill="#252b54">+ 1. 弱刺激衰减（Luce）</text>
+    <text x="62" y="352" font-size="10.5" fill="#252b54">远距离、昏暗阴影、部分遮挡</text>
+    <text x="62" y="370" font-size="10.5" fill="#5d6070">信号强度越低，大脑确认越慢</text>
+    <text x="62" y="392" font-size="10" font-weight="600" fill="#252b54">→ 远暗处拉长，近亮处缩短</text>
+
+    <rect x="316" y="310" width="248" height="98" rx="8" fill="#ffffff" stroke="#f2c6be"/>
+    <text x="330" y="332" font-size="11.5" font-weight="700" fill="#e44b3c">+ 2. 物理转身与瞄准耗时</text>
+    <text x="330" y="352" font-size="10.5" fill="#252b54">0.2s/0.4s 仅含「枪已架好」</text>
+    <text x="330" y="370" font-size="10.5" fill="#5d6070">巡逻转身、举枪追踪须单独累加</text>
+    <text x="330" y="392" font-size="10" font-weight="600" fill="#e44b3c">→ 杜绝 0.2s 结束瞬间 180° 甩狙</text>
+
+    <rect x="584" y="310" width="248" height="98" rx="8" fill="#ffffff" stroke="#c8dfd3"/>
+    <text x="598" y="332" font-size="11.5" font-weight="700" fill="#2e6b52">+ 3. 注意力走神与个体方差</text>
+    <text x="598" y="352" font-size="10.5" fill="#252b54">长时间巡逻易短暂分神走神</text>
+    <text x="598" y="370" font-size="10.5" fill="#5d6070">叠加随机方差拆散群体同帧起手</text>
+    <text x="598" y="392" font-size="10" font-weight="600" fill="#2e6b52">→ 为潜行先手留出真实人性空隙</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

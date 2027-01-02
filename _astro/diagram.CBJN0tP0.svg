@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《漫威蜘蛛侠》十年程序化管线：点云数据总线与三代演进</text>
+  <text x="32" y="58" font-size="12" fill="#5d6070">流式加载架构决定创作方案：以预烘焙为主、点云作跨工具数据总线，把纽约从 726 个 Tile 生到 1,794 个</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Top Section: Point Cloud Data Bus Pipeline -->
+  <!-- Box 1: Engine / Zone JSON -->
+  <rect x="32" y="106" width="146" height="114" rx="10" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.3"/>
+  <text x="105" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#252b54">引擎与关卡数据</text>
+  <text x="105" y="152" text-anchor="middle" font-size="11" fill="#5d6070">按 Tile 分块处理</text>
+  <text x="105" y="170" text-anchor="middle" font-size="11" fill="#5d6070">.zone JSON 引用资产</text>
+  <text x="105" y="190" text-anchor="middle" font-size="10.5" fill="#252b54">运行时加载当前 Tile</text>
+  <text x="105" y="206" text-anchor="middle" font-size="10.5" fill="#252b54">及周围 9 个 Tile</text>
+
+  <line x1="178" y1="163" x2="198" y2="163" stroke="#252b54" stroke-width="1.7" marker-end="url(#arr-p)"/>
+
+  <!-- Box 2: Python + Houdini HDA -->
+  <rect x="202" y="106" width="136" height="114" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.3"/>
+  <text x="270" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#252b54">Python + HDA</text>
+  <text x="270" y="152" text-anchor="middle" font-size="11" fill="#5d6070">解析 .zone JSON</text>
+  <text x="270" y="170" text-anchor="middle" font-size="11" fill="#5d6070">递归遍历场景引用</text>
+  <text x="270" y="190" text-anchor="middle" font-size="10.5" fill="#252b54">PDG 按 Tile 批处理</text>
+  <text x="270" y="206" text-anchor="middle" font-size="10.5" fill="#252b54">数据预烘焙入库</text>
+
+  <line x1="338" y1="163" x2="358" y2="163" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-a)"/>
+
+  <!-- Central Hub: Point Cloud -->
+  <rect x="362" y="96" width="154" height="134" rx="12" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.8"/>
+  <text x="439" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="#e44b3c">点云数据总线</text>
+  <text x="439" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">「多功能折叠刀」</text>
+  <line x1="378" y1="154" x2="500" y2="154" stroke="#f2c6be" stroke-width="1"/>
+  <text x="439" y="174" text-anchor="middle" font-size="11" fill="#5d6070">区域内每个模型实例的</text>
+  <text x="439" y="192" text-anchor="middle" font-size="11.5" font-weight="700" fill="#252b54">轴心坐标 + 属性数据</text>
+  <text x="439" y="214" text-anchor="middle" font-size="10.5" fill="#5d6070">支撑多部门共用与扩展</text>
+
+  <!-- Branching lines from Point Cloud Hub to 4 Outputs -->
+  <path d="M 516 126 L 534 126 L 534 99 L 550 99" fill="none" stroke="#252b54" stroke-width="1.5" marker-end="url(#arr-p)"/>
+  <path d="M 516 148 L 534 148 L 534 141 L 550 141" fill="none" stroke="#252b54" stroke-width="1.5" marker-end="url(#arr-p)"/>
+  <path d="M 516 176 L 534 176 L 534 183 L 550 183" fill="none" stroke="#252b54" stroke-width="1.5" marker-end="url(#arr-p)"/>
+  <path d="M 516 198 L 534 198 L 534 225 L 550 225" fill="none" stroke="#252b54" stroke-width="1.5" marker-end="url(#arr-p)"/>
+
+  <!-- 4 Downstream Output Bars -->
+  <rect x="554" y="82" width="294" height="34" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="566" y="103" font-size="11.5" fill="#252b54"><tspan font-weight="700">建筑与穿梭标记：</tspan>套件实例化 · 悬挂/窗台/爬行体</text>
+
+  <rect x="554" y="124" width="294" height="34" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="566" y="145" font-size="11.5" fill="#252b54"><tspan font-weight="700">街道与音频：</tspan>路网/交通/标志 · 混响体积随时更新</text>
+
+  <rect x="554" y="166" width="294" height="34" rx="7" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="566" y="187" font-size="11" fill="#252b54"><tspan font-weight="700">&gt;256m 远景：</tspan>Impostor（单 Draw Call）+ Hibernation</text>
+
+  <rect x="554" y="208" width="294" height="34" rx="7" fill="#eef6f2" stroke="#b7d9c8" stroke-width="1.2"/>
+  <text x="566" y="229" font-size="11.5" fill="#252b54"><tspan font-weight="700">程序 + 人工兜底：</tspan>插曲规则放置 · 碰撞分析人工审</text>
+
+  <!-- Divider to Evolution Section -->
+  <line x1="32" y1="258" x2="848" y2="258" stroke="#e4dfd5" stroke-width="1" stroke-dasharray="4,4"/>
+  <text x="32" y="278" font-size="12" font-weight="700" fill="#5d6070">三代《漫威蜘蛛侠》规模扩展与核心系统演进（2013–2024，TA 团队从 1 人起步）</text>
+
+  <!-- Gen 1 Card -->
+  <rect x="32" y="288" width="256" height="110" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.3"/>
+  <text x="48" y="311" font-size="13.5" font-weight="700" fill="#252b54">《蜘蛛侠 1》· 726 Tile</text>
+  <text x="48" y="331" font-size="11.5" fill="#5d6070">· 工具从零搭建，支撑 8,300 座建筑</text>
+  <text x="48" y="350" font-size="11.5" fill="#5d6070">· 灰盒→建筑套件、路网与音频管线</text>
+  <text x="48" y="369" font-size="11.5" fill="#5d6070">· 早期世界状态：Overlay + 顶点色</text>
+  <text x="48" y="388" font-size="11" fill="#252b54" font-weight="700">128m Tile 切 16 块 · 远景 1 Draw Call</text>
+
+  <line x1="288" y1="343" x2="308" y2="343" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
+
+  <!-- Gen 2 Card -->
+  <rect x="312" y="288" width="256" height="110" rx="10" fill="#eef6f2" stroke="#b7d9c8" stroke-width="1.3"/>
+  <text x="328" y="311" font-size="13.5" font-weight="700" fill="#252b54">《迈尔斯》· 735 Tile</text>
+  <text x="328" y="331" font-size="11.5" fill="#5d6070">· 冬季「换肤」：路沿雪堆与建筑雪裙</text>
+  <text x="328" y="350" font-size="11.5" fill="#5d6070">· 顶点色红通道控制结冰路面方向</text>
+  <text x="328" y="369" font-size="11.5" fill="#5d6070">· 程序化生成敌人屋顶跳跃 3D 轨迹</text>
+  <text x="328" y="388" font-size="11" fill="#252b54" font-weight="700">曲线转模型 HDA 开放给美术师直控</text>
+
+  <line x1="568" y1="343" x2="588" y2="343" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-a)"/>
+
+  <!-- Gen 3 Card -->
+  <rect x="592" y="288" width="256" height="110" rx="10" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.4"/>
+  <text x="608" y="311" font-size="13.5" font-weight="700" fill="#e44b3c">《蜘蛛侠 2》· 1,794 Tile</text>
+  <text x="608" y="331" font-size="11.5" fill="#5d6070">· 游玩区域近翻倍，系统全面换代</text>
+  <text x="608" y="350" font-size="11.5" fill="#5d6070">· Load Hint 取代 Overlay（沙裙/共生体）</text>
+  <text x="608" y="369" font-size="11.5" fill="#5d6070">· Color Volume 材质采样替代顶点色</text>
+  <text x="608" y="388" font-size="11" fill="#e44b3c" font-weight="700">自动资产标签 HDA + 粒子蒙皮高逼真蛛网</text>
+  <!-- Site Footer -->
+  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

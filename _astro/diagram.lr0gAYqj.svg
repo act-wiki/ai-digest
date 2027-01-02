@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450" role="img" aria-label="《星之卡比 探索发现》程序化地形生成工作流与部件修形示意图">
+  <defs>
+    <marker id="arr-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2e6b52"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#7d8396"/>
+    </marker>
+    <style>
+      text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+    </style>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="442" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#252b54">《星之卡比 探索发现》：程序化地形生成管线（约 230 / 250 张地图）</text>
+  <text x="440" y="57" text-anchor="middle" font-size="12" fill="#5d6070">解耦「方块玩法布局」与「美术主题数据」，让关卡设计师可改到开发末期、美术不再反复返工</text>
+
+  <!-- TOP PANEL: Old Workflow -->
+  <rect x="24" y="72" width="832" height="84" rx="10" fill="#f5f2eb" stroke="#ddd6c9" stroke-width="1.2"/>
+  <rect x="38" y="82" width="196" height="22" rx="5" fill="#e6e0d4"/>
+  <text x="136" y="97" text-anchor="middle" font-size="11.5" font-weight="700" fill="#5d6070">旧流程（双方绑手绑脚）</text>
+
+  <rect x="38" y="110" width="218" height="36" rx="7" fill="#ffffff" stroke="#c8c2b4" stroke-width="1.1"/>
+  <text x="147" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#5d6070">关卡设计师：方块设计图</text>
+
+  <line x1="256" y1="128" x2="296" y2="128" stroke="#7d8396" stroke-width="1.8" marker-end="url(#arr-muted)"/>
+
+  <rect x="302" y="110" width="224" height="36" rx="7" fill="#ffffff" stroke="#c8c2b4" stroke-width="1.1"/>
+  <text x="414" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#5d6070">美术：逐张手工制作 3D 模型</text>
+
+  <line x1="526" y1="128" x2="566" y2="128" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-accent)"/>
+
+  <rect x="572" y="110" width="268" height="36" rx="7" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <text x="706" y="133" text-anchor="middle" font-size="12" font-weight="700" fill="#e44b3c">痛点：改关卡 = 美术返工，后期难微调</text>
+
+  <!-- BOTTOM PANEL: New Procedural Pipeline -->
+  <rect x="24" y="170" width="832" height="236" rx="12" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.5"/>
+  <rect x="38" y="182" width="290" height="24" rx="5" fill="#252b54"/>
+  <text x="183" y="198" text-anchor="middle" font-size="11.5" font-weight="700" fill="#fcfbf8">新流程：方块布局 + 主题数据 → 一键自动生成</text>
+
+  <!-- Left Top Input: Level Designer -->
+  <rect x="38" y="216" width="320" height="106" rx="9" fill="#ffffff" stroke="#252b54" stroke-width="1.4"/>
+  <text x="52" y="236" font-size="12.5" font-weight="700" fill="#252b54">1. 关卡设计师（5–10 人 · Unity 地图编辑器）</text>
+  <text x="52" y="256" font-size="11" fill="#5d6070">摆方块定玩法结构，并叠加 4 类修形手段打破方块感：</text>
+
+  <rect x="50" y="266" width="144" height="22" rx="4" fill="#eef6f2"/>
+  <text x="122" y="281" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2e6b52">顶点色彩标道路（共用 UV）</text>
+
+  <rect x="202" y="266" width="144" height="22" rx="4" fill="#eef6f2"/>
+  <text x="274" y="281" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2e6b52">山丘部件 + 边缘顶点扭曲</text>
+
+  <rect x="50" y="293" width="144" height="22" rx="4" fill="#fff1ed"/>
+  <text x="122" y="308" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e44b3c">崩坏挖洞（负向/布尔运算）</text>
+
+  <rect x="202" y="293" width="144" height="22" rx="4" fill="#eef2fa"/>
+  <text x="274" y="308" text-anchor="middle" font-size="10.5" font-weight="700" fill="#252b54">硬边倒角 + 拐角顶点色</text>
+
+  <!-- Left Bottom Input: Artists -->
+  <rect x="38" y="330" width="320" height="62" rx="9" fill="#ffffff" stroke="#2e6b52" stroke-width="1.4"/>
+  <text x="52" y="350" font-size="12.5" font-weight="700" fill="#2e6b52">2. 美术（2 人 · Maya Curve Warp）</text>
+  <text x="52" y="369" font-size="11" fill="#5d6070">准备约 40 种主题数据：毛边「モコ」、可替换外观部件、</text>
+  <text x="52" y="384" font-size="11" fill="#5d6070">自然墙壁（草原 / 沙漠 / 大楼 / 水泥 / 商场等）</text>
+
+  <!-- Arrows merging into Generator -->
+  <path d="M 358 268 L 386 268 L 386 300 L 408 300" fill="none" stroke="#252b54" stroke-width="2" marker-end="url(#arr-navy)"/>
+  <path d="M 358 361 L 386 361 L 386 318 L 408 318" fill="none" stroke="#2e6b52" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- Center: Generator Engine -->
+  <rect x="414" y="246" width="152" height="122" rx="10" fill="#252b54"/>
+  <text x="490" y="276" text-anchor="middle" font-size="14" font-weight="700" fill="#fcfbf8">一键自动生成</text>
+  <text x="490" y="298" text-anchor="middle" font-size="11" fill="#d9e0f5">识别方块与修形部件</text>
+  <text x="490" y="316" text-anchor="middle" font-size="11" fill="#d9e0f5">自动配碰撞与材质</text>
+  <rect x="430" y="330" width="120" height="24" rx="5" fill="#e44b3c"/>
+  <text x="490" y="346" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">约 230 张成品图</text>
+
+  <!-- Arrow to Outputs -->
+  <line x1="566" y1="308" x2="600" y2="308" stroke="#e44b3c" stroke-width="2" marker-end="url(#arr-accent)"/>
+
+  <!-- Right Output Panel -->
+  <rect x="606" y="216" width="234" height="176" rx="9" fill="#ffffff" stroke="#e44b3c" stroke-width="1.5"/>
+  <text x="723" y="238" text-anchor="middle" font-size="13" font-weight="700" fill="#e44b3c">成品地形与工程收益</text>
+
+  <rect x="620" y="250" width="206" height="42" rx="6" fill="#eef6f2"/>
+  <text x="723" y="268" text-anchor="middle" font-size="11.5" font-weight="700" fill="#2e6b52">玩法调整可留到开发末期</text>
+  <text x="723" y="284" text-anchor="middle" font-size="10.5" fill="#5d6070">移动挖洞部件即可直接改门位置</text>
+
+  <rect x="620" y="300" width="206" height="42" rx="6" fill="#eef2fa"/>
+  <text x="723" y="318" text-anchor="middle" font-size="11.5" font-weight="700" fill="#252b54">保留形状、自由更换外观</text>
+  <text x="723" y="334" text-anchor="middle" font-size="10.5" fill="#5d6070">例：早期洞窟关卡 → 换主题变游乐园</text>
+
+  <rect x="620" y="350" width="206" height="32" rx="6" fill="#f5f2eb"/>
+  <text x="723" y="370" text-anchor="middle" font-size="10.2" fill="#5d6070">取舍：反固定相机隐藏 UV 中断；有输出耗时</text>
+  <!-- Site Footer -->
+  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

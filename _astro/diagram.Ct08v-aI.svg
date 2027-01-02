@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《往日不再》小队协调：「五级信心值」×「动态战线与通道」</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">用信心值决定攻守进退并反向适配玩家打法，用带中立带、通道与幽灵占位的战线消除开放世界混战混乱</text>
+
+    <!-- Left Panel: Confidence System -->
+    <rect x="30" y="78" width="388" height="270" rx="11" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="30" y="78" width="388" height="30" rx="11" fill="#e44b3c"/>
+    <rect x="30" y="96" width="388" height="12" fill="#e44b3c"/>
+    <text x="46" y="98" font-size="12" font-weight="700" fill="#ffffff">1. 信心系统（Confidence）：驱动小队攻守决策</text>
+
+    <!-- 5 Levels Bar -->
+    <rect x="46" y="120" width="68" height="24" rx="5" fill="#fff1ed" stroke="#e44b3c"/>
+    <text x="80" y="136" font-size="10" font-weight="700" fill="#e44b3c" text-anchor="middle">恐慌</text>
+    <rect x="118" y="120" width="68" height="24" rx="5" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="152" y="136" font-size="10" fill="#252b54" text-anchor="middle">担忧</text>
+    <rect x="190" y="120" width="68" height="24" rx="5" fill="#f5f2eb" stroke="#d6d9e6"/>
+    <text x="224" y="136" font-size="10" fill="#252b54" text-anchor="middle">中立</text>
+    <rect x="262" y="120" width="68" height="24" rx="5" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="296" y="136" font-size="10" fill="#2e6b52" text-anchor="middle">自信</text>
+    <rect x="334" y="120" width="68" height="24" rx="5" fill="#2e6b52"/>
+    <text x="368" y="136" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">英勇</text>
+
+    <text x="116" y="160" font-size="10" fill="#e44b3c" text-anchor="middle">← 交替掩护撤退</text>
+    <text x="224" y="160" font-size="10" fill="#5d6070" text-anchor="middle">相持</text>
+    <text x="332" y="160" font-size="10" fill="#2e6b52" text-anchor="middle">前压 + 侧翼包抄 →</text>
+
+    <rect x="46" y="172" width="356" height="74" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="58" y="191" font-size="11" font-weight="700" fill="#252b54">战力比 + 恐慌传染 + 跨战伤亡记忆</text>
+    <text x="58" y="210" font-size="10" fill="#252b54">• (友军战力 + 击杀敌力) ÷ (敌军战力 + 友军损失)</text>
+    <text x="58" y="227" font-size="10" fill="#e44b3c">• 恐慌成员的战力直接加到敌方分母 → 极易拉崩全队</text>
+
+    <rect x="46" y="256" width="356" height="78" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="58" y="275" font-size="11" font-weight="700" fill="#e44b3c">针对玩家的反向动态适配（遇缩则紧、遇强则让）</text>
+    <text x="58" y="294" font-size="10" fill="#252b54">• 玩家原地龟缩掩体 → AI 信心快涨，主动逼压包抄</text>
+    <text x="58" y="311" font-size="10" fill="#252b54">• 玩家冲锋/近战/锁瞄 → AI 信心骤降，奖励进攻打法</text>
+
+    <!-- Right Panel: Frontline Anatomy & Stabilizers -->
+    <rect x="434" y="78" width="416" height="270" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="434" y="78" width="416" height="30" rx="11" fill="#252b54"/>
+    <rect x="434" y="96" width="416" height="12" fill="#252b54"/>
+    <text x="450" y="98" font-size="12" font-weight="700" fill="#ffffff">2. 动态战线（Frontline）结构与防抖机制</text>
+
+    <!-- Mini Frontline Schematic -->
+    <rect x="450" y="118" width="384" height="114" rx="8" fill="#fcfbf8" stroke="#e4dfd5"/>
+    <!-- Lanes -->
+    <rect x="466" y="142" width="128" height="24" fill="#eef2fa" stroke="#d6d9e6" stroke-dasharray="3 2"/>
+    <rect x="466" y="166" width="128" height="24" fill="#eef2fa" stroke="#d6d9e6" stroke-dasharray="3 2"/>
+    <rect x="466" y="190" width="128" height="24" fill="#eef2fa" stroke="#d6d9e6" stroke-dasharray="3 2"/>
+    <text x="530" y="135" font-size="9.5" font-weight="700" fill="#252b54" text-anchor="middle">单兵通道（Lanes 防挡枪线）</text>
+    <!-- Ghost & Allies -->
+    <circle cx="566" cy="154" r="6" fill="none" stroke="#252b54" stroke-dasharray="2 2"/>
+    <text x="518" y="157" font-size="9" fill="#5d6070">幽灵占位</text>
+    <circle cx="546" cy="178" r="6" fill="#252b54"/>
+    <circle cx="562" cy="202" r="6" fill="#252b54"/>
+    <!-- Flanker Arrow -->
+    <path d="M 574 150 Q 618 122 694 128" fill="none" stroke="#e44b3c" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+    <circle cx="704" cy="128" r="5" fill="#e44b3c"/>
+    <text x="716" y="132" font-size="9" font-weight="700" fill="#e44b3c">侧翼包抄（留后路）</text>
+    <!-- Frontline Thick Line -->
+    <line x1="596" y1="140" x2="596" y2="216" stroke="#252b54" stroke-width="3"/>
+    <!-- Neutral Area -->
+    <rect x="598" y="142" width="56" height="72" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="626" y="176" font-size="9" font-weight="700" fill="#5d6070" text-anchor="middle">中立</text>
+    <text x="626" y="189" font-size="9" fill="#5d6070" text-anchor="middle">缓冲带</text>
+    <!-- Enemy Area -->
+    <rect x="654" y="142" width="166" height="72" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="737" y="158" font-size="9.5" font-weight="700" fill="#e44b3c" text-anchor="middle">敌方控制区</text>
+    <rect x="680" y="170" width="10" height="10" fill="#e44b3c"/>
+    <rect x="734" y="188" width="10" height="10" fill="#e44b3c"/>
+    <rect x="782" y="168" width="10" height="10" fill="#e44b3c"/>
+
+    <!-- Stabilizers List -->
+    <rect x="450" y="242" width="384" height="92" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="462" y="261" font-size="11" font-weight="700" fill="#2e6b52">防战线抖动五大工程细节</text>
+    <text x="462" y="279" font-size="10" fill="#252b54">• 排除狙击手与冲锋怪；更新设阈值且掩体探头锚定原槽位</text>
+    <text x="462" y="296" font-size="10" fill="#252b54">• 友方包抄留「幽灵」稳重心；敌方包抄延时宽容再转线</text>
+    <text x="462" y="313" font-size="10" fill="#252b54">• 滑动窗口遇剧变加速翻转；玩家高速狂奔时原地集火不乱追</text>
+
+    <!-- Bottom Strip: 3 Designer Markups -->
+    <rect x="30" y="364" width="820" height="62" rx="10" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="48" y="386" font-size="12" font-weight="700" fill="#252b54">3. 关卡设计师的三种软约束空间标注（免写死脚本）</text>
+    <text x="48" y="408" font-size="11" fill="#252b54">• <tspan font-weight="700">防区（Defend）</tspan>：出界缓扣信心自然退回  • <tspan font-weight="700">老家（Home）</tspan>：背靠目标不撤离，被断后则死战  • <tspan font-weight="700">要塞（Fortification）</tspan>：定向杀伤区卡点</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

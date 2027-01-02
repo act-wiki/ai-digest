@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《四海兄弟 III》开放世界敌人 AI：模块化胶水架构与四大核心子系统</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">行为树只做执行胶水，决策树选意图、动态掩体缝合车辆、三级漏斗选位 + 每帧射击校验共同撑起写实枪战</text>
+
+    <!-- Top-Left: Data & Behavior Glue -->
+    <rect x="30" y="78" width="264" height="270" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="78" width="264" height="30" rx="11" fill="#252b54"/>
+    <rect x="30" y="96" width="264" height="12" fill="#252b54"/>
+    <text x="44" y="98" font-size="12" font-weight="700" fill="#ffffff">1. 数据继承与 BT/DT 分权</text>
+
+    <rect x="44" y="120" width="236" height="62" rx="7" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="56" y="139" font-size="11" font-weight="700" fill="#252b54">18 基础原型 → 120 种变体</text>
+    <text x="56" y="157" font-size="10" fill="#252b54">• 配置继承 + 游戏内热重载</text>
+    <text x="56" y="172" font-size="10" fill="#5d6070">• 战术拆成 6 独立块按需拼装</text>
+
+    <rect x="44" y="192" width="236" height="66" rx="7" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="56" y="211" font-size="11" font-weight="700" fill="#252b54">决策树（选什么）× 行为树（怎么做）</text>
+    <text x="56" y="229" font-size="10" fill="#252b54">• DT 决定躲/探头/换弹意图</text>
+    <text x="56" y="245" font-size="10" fill="#5d6070">• 新增战术无需改动 BT 主干</text>
+
+    <rect x="44" y="268" width="236" height="68" rx="7" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="56" y="287" font-size="11" font-weight="700" fill="#e44b3c">每帧射击校验（非 BT 决定）</text>
+    <text x="56" y="305" font-size="10" fill="#252b54">• 风格：狙击强制瞄 2s 给闪避窗</text>
+    <text x="56" y="321" font-size="10" fill="#5d6070">• 友军枪线保护 + 演出玩家保护</text>
+
+    <!-- Middle: Tiered Position Selection -->
+    <rect x="308" y="78" width="268" height="270" rx="11" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="308" y="78" width="268" height="30" rx="11" fill="#e44b3c"/>
+    <rect x="308" y="96" width="268" height="12" fill="#e44b3c"/>
+    <text x="322" y="98" font-size="12" font-weight="700" fill="#ffffff">2. 三级漏斗选位与防抽搐</text>
+
+    <!-- Funnel Steps -->
+    <rect x="324" y="118" width="236" height="34" rx="6" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="442" y="139" font-size="10.5" font-weight="700" fill="#252b54" text-anchor="middle">约 300 候选点 → 廉价分段曲线连乘初筛</text>
+
+    <line x1="442" y1="152" x2="442" y2="164" stroke="#e44b3c" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+    <rect x="342" y="166" width="200" height="32" rx="6" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="442" y="186" font-size="10.5" font-weight="700" fill="#e44b3c" text-anchor="middle">Top 50 跑视线射线（Raycast）</text>
+
+    <line x1="442" y1="198" x2="442" y2="210" stroke="#e44b3c" stroke-width="1.5" marker-end="url(#arrow-red)"/>
+
+    <rect x="360" y="212" width="164" height="32" rx="6" fill="#eef6f2" stroke="#2e6b52"/>
+    <text x="442" y="232" font-size="10.5" font-weight="700" fill="#2e6b52" text-anchor="middle">Top 20 跑完整寻路选最优</text>
+
+    <rect x="324" y="256" width="236" height="80" rx="7" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="336" y="275" font-size="10.5" font-weight="700" fill="#252b54">动态变局与反抽搐铁律</text>
+    <text x="336" y="293" font-size="10" fill="#252b54">• 全搜 12s/次，当前点 5次/秒 单独复检</text>
+    <text x="336" y="309" font-size="10" fill="#e44b3c">• 途中分跌 50%：停步开火，拒边跑边换</text>
+    <text x="336" y="325" font-size="10" fill="#5d6070">• 开发期「误删断言」+ 极简精简曲线</text>
+
+    <!-- Right: Dynamic Cover & Honest Stealth -->
+    <rect x="590" y="78" width="260" height="270" rx="11" fill="#ffffff" stroke="#c8dfd3" stroke-width="1.2"/>
+    <rect x="590" y="78" width="260" height="30" rx="11" fill="#2e6b52"/>
+    <rect x="590" y="96" width="260" height="12" fill="#2e6b52"/>
+    <text x="604" y="98" font-size="12" font-weight="700" fill="#ffffff">3. 动静掩体缝合 + 潜行感知</text>
+
+    <rect x="604" y="120" width="232" height="102" rx="7" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="616" y="139" font-size="11" font-weight="700" fill="#2e6b52">动静掩体实时无缝拼接</text>
+    <text x="616" y="157" font-size="10" fill="#252b54">• 1m 槽位：64位4点轮廓拟合车盖</text>
+    <text x="616" y="173" font-size="10" fill="#252b54">• 32位防护角掩码 + 左右邻接链</text>
+    <text x="616" y="189" font-size="10" fill="#252b54">• 停车重贴人行道地面防露头穿帮</text>
+    <text x="616" y="205" font-size="10" fill="#5d6070">• 扫掠伸缩受阻静槽并连入车体槽</text>
+
+    <rect x="604" y="232" width="232" height="104" rx="7" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="616" y="251" font-size="11" font-weight="700" fill="#252b54">五点视觉与务实潜行设计</text>
+    <text x="616" y="269" font-size="10" fill="#252b54">• 掩体态 5 点收拢胸口防手肘穿帮</text>
+    <text x="616" y="285" font-size="10" fill="#e44b3c">• 砍掉「马路蹲走更难看见」违和乘数</text>
+    <text x="616" y="301" font-size="10" fill="#252b54">• 口哨屏幕空间选人 + 帮派援军不破潜</text>
+    <text x="616" y="317" font-size="10" fill="#5d6070">• 独立听觉引擎：枪瞬战、脚步累计触发</text>
+
+    <!-- Bottom Strip -->
+    <rect x="30" y="364" width="820" height="62" rx="10" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="48" y="386" font-size="12" font-weight="700" fill="#252b54">研发复盘的核心经验</text>
+    <text x="48" y="408" font-size="11" fill="#252b54">• 喂给决策层的世界信息越准，行为树就越简洁；坚持子系统边界清晰 + 3D 球体实时可视化调试 + 敢删冗余曲线（Less is More）</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

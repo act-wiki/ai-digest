@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">AI 与动画的关注点分离（SoC）：用执行层解耦决策与混合树</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">把埋在玩法里的「隐形动画驱动状态机」抽离为独立执行层，以发后即忘指令与共享句柄双向隔离</text>
+
+    <!-- Left Column: Layered SoC Stack -->
+    <rect x="30" y="78" width="430" height="270" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="78" width="430" height="28" rx="11" fill="#252b54"/>
+    <rect x="30" y="94" width="430" height="12" fill="#252b54"/>
+    <text x="46" y="97" font-size="12" font-weight="700" fill="#ffffff">三层解耦架构（执行层严禁反向访问玩法状态）</text>
+
+    <!-- Layer 1: Gameplay -->
+    <rect x="46" y="116" width="398" height="38" rx="7" fill="#eef2fa" stroke="#252b54"/>
+    <text x="245" y="139" font-size="11.5" font-weight="700" fill="#252b54" text-anchor="middle">玩法决策层（AI / 玩家 / 过场演出 — 仅发物理单位与指令）</text>
+
+    <!-- Bidirectional Arrows between Gameplay & Controller -->
+    <line x1="196" y1="154" x2="196" y2="176" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+    <text x="188" y="169" font-size="9.5" font-weight="700" fill="#252b54" text-anchor="end">Animation Order（发后即忘）</text>
+    <line x1="276" y1="176" x2="276" y2="154" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+    <text x="284" y="169" font-size="9.5" font-weight="700" fill="#e44b3c" text-anchor="start">Behavior Handle（shared_ptr）</text>
+
+    <!-- Layer 2: Actuation (Controller + Behaviors) -->
+    <rect x="46" y="180" width="398" height="106" rx="8" fill="#fff1ed" stroke="#e44b3c"/>
+    <text x="60" y="199" font-size="11.5" font-weight="700" fill="#e44b3c">执行层：Animation Controller（双轨调度器）</text>
+
+    <rect x="60" y="208" width="180" height="66" rx="6" fill="#ffffff" stroke="#f2c6be"/>
+    <text x="72" y="226" font-size="10.5" font-weight="700" fill="#252b54">全身行为轨（2 槽队列）</text>
+    <text x="72" y="244" font-size="9.5" fill="#252b54">• 同类合并（目标 A→B 无缝改）</text>
+    <text x="72" y="260" font-size="9.5" fill="#5d6070">• 异类旧槽 Stop + 交叉淡出</text>
+
+    <rect x="250" y="208" width="180" height="66" rx="6" fill="#ffffff" stroke="#c8dfd3"/>
+    <text x="262" y="226" font-size="10.5" font-weight="700" fill="#2e6b52">叠层行为轨（多活并发）</text>
+    <text x="262" y="244" font-size="9.5" fill="#252b54">• 注视 / 换弹 / 挥手自由叠加</text>
+    <text x="262" y="260" font-size="9.5" fill="#5d6070">• 共享 AnimGraph View 工具库</text>
+
+    <!-- Arrow to AnimGraph -->
+    <line x1="245" y1="286" x2="245" y2="300" stroke="#2e6b52" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+    <!-- Layer 3: Animation System -->
+    <rect x="46" y="302" width="398" height="36" rx="7" fill="#eef6f2" stroke="#2e6b52"/>
+    <text x="245" y="324" font-size="11" font-weight="700" fill="#2e6b52" text-anchor="middle">底层 AnimGraph（内嵌参数归一化/阻尼换算，收原始角度与 m/s）</text>
+
+    <!-- Right Column: Lifecycle & 3 Engineering Wins -->
+    <rect x="476" y="78" width="374" height="270" rx="11" fill="#ffffff" stroke="#c8dfd3" stroke-width="1.2"/>
+    <rect x="476" y="78" width="374" height="28" rx="11" fill="#2e6b52"/>
+    <rect x="476" y="94" width="374" height="12" fill="#2e6b52"/>
+    <text x="492" y="97" font-size="12" font-weight="700" fill="#ffffff">动画行为生命周期 + 三大工程红利</text>
+
+    <!-- Lifecycle 4 Pills -->
+    <rect x="492" y="118" width="76" height="34" rx="6" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="530" y="139" font-size="10.5" font-weight="700" fill="#252b54" text-anchor="middle">Start</text>
+    <text x="576" y="139" font-size="11" fill="#252b54" text-anchor="middle">→</text>
+    <rect x="584" y="118" width="76" height="34" rx="6" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="622" y="139" font-size="10.5" font-weight="700" fill="#e44b3c" text-anchor="middle">Execute</text>
+    <text x="668" y="139" font-size="11" fill="#252b54" text-anchor="middle">→</text>
+    <rect x="676" y="118" width="66" height="34" rx="6" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="709" y="139" font-size="10.5" font-weight="700" fill="#2e6b52" text-anchor="middle">Stop</text>
+    <rect x="752" y="118" width="82" height="34" rx="6" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="793" y="139" font-size="10" font-weight="700" fill="#5d6070" text-anchor="middle">+Post(IK)</text>
+
+    <!-- 3 Engineering Wins -->
+    <rect x="492" y="164" width="342" height="50" rx="7" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="504" y="183" font-size="11" font-weight="700" fill="#252b54">红利 1 · 独立自动化测试</text>
+    <text x="504" y="201" font-size="10" fill="#5d6070">AI 接假控制器排障；动画用独立脚本发指令回归验证</text>
+
+    <rect x="492" y="222" width="342" height="50" rx="7" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="504" y="241" font-size="11" font-weight="700" fill="#252b54">红利 2 · 无损 A/B 重构与跨系统复用</text>
+    <text x="504" y="259" font-size="10" fill="#5d6070">新旧动作并排运行时热切对比；过场直发爬梯指令零耦合 AI</text>
+
+    <rect x="492" y="280" width="342" height="56" rx="7" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="504" y="299" font-size="11" font-weight="700" fill="#2e6b52">红利 3 · 无感动态动画 LOD</text>
+    <text x="504" y="317" font-size="10" fill="#252b54">高 LOD(全套+IK) → 中 LOD(关 IK) → 屏外(时间沿路径估算)</text>
+
+    <!-- Bottom Guardrail Strip -->
+    <rect x="30" y="364" width="820" height="62" rx="10" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="48" y="386" font-size="12" font-weight="700" fill="#e44b3c">渐进落地路径与 QA 防坑提醒</text>
+    <text x="48" y="408" font-size="11" fill="#252b54">• 后期项目可先将参数换算移进 AnimGraph 立刻减耦；队列自动合并会遮蔽玩法震荡 Bug，务必配套「指令刷屏检测」供 QA 报警</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

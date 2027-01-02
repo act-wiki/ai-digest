@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">用简单黑板防止群体动画撞车（Animation Twinning）</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">无需海量堆资产：一张固定环形队列黑板 + 300ms 黄金错峰 + 空间距离豁免，低成本拯救 30+ 群体动画真实感</text>
+
+    <!-- Left Panel: Circular Queue Blackboard -->
+    <rect x="30" y="78" width="424" height="270" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="78" width="424" height="30" rx="11" fill="#252b54"/>
+    <rect x="30" y="96" width="424" height="12" fill="#252b54"/>
+    <text x="46" y="98" font-size="12" font-weight="700" fill="#ffffff">1. 全局 AnimBlackboard（零分配固定环形队列）</text>
+
+    <!-- Entry Fields -->
+    <rect x="46" y="120" width="392" height="72" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="60" y="140" font-size="11.5" font-weight="700" fill="#252b54">单条记录（AnimBlackboardEntry）四字段</text>
+    <rect x="60" y="152" width="82" height="28" rx="5" fill="#ffffff" stroke="#252b54"/>
+    <text x="101" y="170" font-size="10" font-weight="700" fill="#252b54" text-anchor="middle">animId 哈希</text>
+    <rect x="150" y="152" width="82" height="28" rx="5" fill="#ffffff" stroke="#252b54"/>
+    <text x="191" y="170" font-size="10" font-weight="700" fill="#252b54" text-anchor="middle">起播时间戳</text>
+    <rect x="240" y="152" width="88" height="28" rx="5" fill="#ffffff" stroke="#2e6b52"/>
+    <text x="284" y="170" font-size="10" font-weight="700" fill="#2e6b52" text-anchor="middle">世界坐标 Vec3</text>
+    <rect x="336" y="152" width="88" height="28" rx="5" fill="#ffffff" stroke="#e44b3c"/>
+    <text x="380" y="170" font-size="10" font-weight="700" fill="#e44b3c" text-anchor="middle">双档优先级</text>
+
+    <!-- Check Flow -->
+    <rect x="46" y="204" width="392" height="130" rx="8" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="60" y="224" font-size="11.5" font-weight="700" fill="#252b54">CanPlayAnim 查询与懒清理流程</text>
+    <text x="60" y="245" font-size="10.5" fill="#252b54">① 从队头 front 扫至队尾 back：超时旧条目直接推进队头丢弃</text>
+    <text x="60" y="265" font-size="10.5" fill="#252b54">② 匹配到同 animId → 查 (now - time) &lt; 该优先级最小延迟</text>
+    <text x="60" y="285" font-size="10.5" fill="#e44b3c">③ 若距离过近则返回 false 拦下撞车；远距则按需空间豁免</text>
+    <text x="60" y="305" font-size="10.5" fill="#2e6b52">④ 获批起播后写入队尾，免去 30+ 角色间的 O(N²) 两两互查</text>
+    <text x="60" y="324" font-size="10" fill="#5d6070">注：Locomotion 移动动画因操作响应需求不延迟，专治环境与反应</text>
+
+    <!-- Right Panel: Golden Timing & Animator Traps -->
+    <rect x="470" y="78" width="380" height="270" rx="11" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="470" y="78" width="380" height="30" rx="11" fill="#e44b3c"/>
+    <rect x="470" y="96" width="380" height="12" fill="#e44b3c"/>
+    <text x="486" y="98" font-size="12" font-weight="700" fill="#ffffff">2. 实测延迟甜点与动画师协作避坑</text>
+
+    <!-- Timing Spectrum -->
+    <rect x="486" y="120" width="348" height="100" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="500" y="140" font-size="11.5" font-weight="700" fill="#e44b3c">双档优先级延迟区间（REACTION 窗口极窄）</text>
+    <rect x="500" y="152" width="98" height="28" rx="5" fill="#f5f2eb" stroke="#d6d9e6"/>
+    <text x="549" y="170" font-size="10" fill="#5d6070" text-anchor="middle">&lt;200ms 仍显撞车</text>
+    <rect x="606" y="152" width="110" height="28" rx="5" fill="#2e6b52"/>
+    <text x="661" y="170" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">300ms 反应甜点</text>
+    <rect x="724" y="152" width="96" height="28" rx="5" fill="#fff1ed" stroke="#e44b3c"/>
+    <text x="772" y="170" font-size="10" fill="#e44b3c" text-anchor="middle">&gt;500ms 反应发呆</text>
+    <text x="500" y="204" font-size="10.5" fill="#252b54">• <tspan font-weight="700">NORMAL 常态环境动作</tspan>（看书/吃东西）：约 <tspan font-weight="700">1 秒</tspan> 即可</text>
+
+    <rect x="486" y="232" width="348" height="102" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="500" y="252" font-size="11.5" font-weight="700" fill="#2e6b52">两项极易踩坑的落地细节</text>
+    <text x="500" y="272" font-size="10.5" fill="#252b54">• <tspan font-weight="700">动画前 0.5 秒不能静止</tspan>：若起手半秒几乎无动作，</text>
+    <text x="510" y="288" font-size="10" fill="#5d6070">错开 300ms 仍会同时僵住，须与动画师对齐起手变化</text>
+    <text x="500" y="308" font-size="10.5" fill="#252b54">• <tspan font-weight="700">20+ 人群聚必开坐标豁免</tspan>：公园长椅全员惊起时，</text>
+    <text x="510" y="324" font-size="10" fill="#5d6070">优先禁近邻同播、放行远处复用，少资产也能出好群戏</text>
+
+    <!-- Bottom Strip -->
+    <rect x="30" y="364" width="820" height="62" rx="10" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="48" y="386" font-size="12" font-weight="700" fill="#252b54">核心价值</text>
+    <text x="48" y="408" font-size="11" fill="#252b54">• 换皮不换骨最容易被同步动画出卖——花半天接入固定环形队列动画黑板，就能在有限动画库下大幅抬升开放世界与群战真实感</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《F.E.A.R.》AI 架构：三状态执行层 + GOAP 实时规划 + 语音协同</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">把庞大状态机拆解为「极简执行 + 实时规划 + 感知黑板」，让战术包抄与高智商错觉自然涌现</text>
+
+    <!-- Left Column: Perception & Blackboard -->
+    <rect x="30" y="78" width="222" height="270" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="78" width="222" height="30" rx="11" fill="#2e6b52"/>
+    <rect x="30" y="96" width="222" height="12" fill="#2e6b52"/>
+    <text x="44" y="98" font-size="12" font-weight="700" fill="#ffffff">1. 个体感知与工作记忆</text>
+
+    <rect x="44" y="120" width="194" height="58" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="56" y="140" font-size="11.5" font-weight="700" fill="#2e6b52">传感器写入个体黑板</text>
+    <text x="56" y="158" font-size="10.5" fill="#252b54">视觉 / 听觉 / 受击方向</text>
+    <text x="56" y="172" font-size="10" fill="#5d6070">无上帝视角，带时间衰减</text>
+
+    <line x1="141" y1="180" x2="141" y2="198" stroke="#252b54" stroke-width="1.6" marker-end="url(#arrow-navy)"/>
+
+    <rect x="44" y="204" width="194" height="62" rx="8" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="56" y="224" font-size="11.5" font-weight="700" fill="#252b54">小队协同与通信同步</text>
+    <text x="56" y="242" font-size="10.5" fill="#252b54">分配压制 / 侧翼角色</text>
+    <text x="56" y="257" font-size="10" fill="#5d6070">同步信息至队友黑板</text>
+
+    <line x1="141" y1="268" x2="141" y2="284" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+
+    <rect x="44" y="290" width="194" height="46" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="56" y="310" font-size="11.5" font-weight="700" fill="#e44b3c">无线电语音外化意图</text>
+    <text x="56" y="326" font-size="10" fill="#252b54">喊出包抄/换弹 → 造就智商感</text>
+
+    <!-- Arrow Col 1 -> Col 2 -->
+    <line x1="256" y1="212" x2="278" y2="212" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+    <!-- Middle Column: GOAP Real-time Planner -->
+    <rect x="286" y="78" width="322" height="270" rx="11" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="286" y="78" width="322" height="30" rx="11" fill="#e44b3c"/>
+    <rect x="286" y="96" width="322" height="12" fill="#e44b3c"/>
+    <text x="300" y="98" font-size="12" font-weight="700" fill="#ffffff">2. GOAP 决策层：A* 动态拼出行动计划</text>
+
+    <rect x="302" y="120" width="290" height="48" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="316" y="140" font-size="11.5" font-weight="700" fill="#252b54">目标评估（Goals）</text>
+    <text x="316" y="157" font-size="10.5" fill="#5d6070">挑选最高优先级目标：KillEnemy / DodgeThreat / Cover</text>
+
+    <line x1="447" y1="170" x2="447" y2="186" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+
+    <rect x="302" y="192" width="290" height="84" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="316" y="212" font-size="11.5" font-weight="700" fill="#e44b3c">STRIPS 行动库 + 实时 A* 倒推</text>
+    <text x="316" y="230" font-size="10.5" fill="#252b54">每条行动只声明：前置条件 + 效果 + 代价</text>
+    <!-- Mini Plan Chain -->
+    <rect x="314" y="242" width="54" height="22" rx="4" fill="#ffffff" stroke="#d6d9e6"/>
+    <text x="341" y="257" font-size="10" fill="#252b54" text-anchor="middle">找掩体</text>
+    <text x="377" y="257" font-size="11" fill="#e44b3c" text-anchor="middle">→</text>
+    <rect x="386" y="242" width="52" height="22" rx="4" fill="#ffffff" stroke="#d6d9e6"/>
+    <text x="412" y="257" font-size="10" fill="#252b54" text-anchor="middle">换弹</text>
+    <text x="447" y="257" font-size="11" fill="#e44b3c" text-anchor="middle">→</text>
+    <rect x="456" y="242" width="58" height="22" rx="4" fill="#ffffff" stroke="#d6d9e6"/>
+    <text x="485" y="257" font-size="10" fill="#252b54" text-anchor="middle">探身射击</text>
+    <text x="523" y="257" font-size="11" fill="#e44b3c" text-anchor="middle">→</text>
+    <rect x="532" y="242" width="48" height="22" rx="4" fill="#252b54"/>
+    <text x="556" y="257" font-size="10" fill="#ffffff" text-anchor="middle">达成</text>
+
+    <rect x="302" y="288" width="290" height="48" rx="8" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="316" y="308" font-size="11" font-weight="700" fill="#252b54">环境剧变即刻重规划（Re-plan）</text>
+    <text x="316" y="325" font-size="10.5" fill="#5d6070">玩家扔雷/关门/碎掩体 → 前置失效 → 自动换路翻窗</text>
+
+    <!-- Arrow Col 2 -> Col 3 -->
+    <line x1="612" y1="212" x2="634" y2="212" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+    <!-- Right Column: 3-State FSM -->
+    <rect x="642" y="78" width="208" height="270" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="642" y="78" width="208" height="30" rx="11" fill="#252b54"/>
+    <rect x="642" y="96" width="208" height="12" fill="#252b54"/>
+    <text x="656" y="98" font-size="12" font-weight="700" fill="#ffffff">3. 极简三状态执行层</text>
+
+    <rect x="656" y="122" width="180" height="58" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="670" y="143" font-size="12" font-weight="700" fill="#252b54">Goto（移动）</text>
+    <text x="670" y="162" font-size="10.5" fill="#5d6070">导航至掩体、武器或侧翼点</text>
+
+    <rect x="656" y="194" width="180" height="58" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="670" y="215" font-size="12" font-weight="700" fill="#252b54">Animate（播动作）</text>
+    <text x="670" y="234" font-size="10.5" fill="#5d6070">射击、换弹、闪避、掷雷</text>
+
+    <rect x="656" y="266" width="180" height="68" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="670" y="287" font-size="12" font-weight="700" fill="#2e6b52">UseSmartObject</text>
+    <text x="670" y="305" font-size="10.5" fill="#252b54">数据驱动版 Animate：</text>
+    <text x="670" y="321" font-size="10" fill="#5d6070">从窗/桌读取翻越与掩体动作</text>
+
+    <!-- Bottom Strip: Engineering Trade-offs -->
+    <rect x="30" y="364" width="820" height="62" rx="10" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="48" y="387" font-size="12" font-weight="700" fill="#252b54">工程落地的四道防线（规避 GOAP 常见坑）</text>
+    <text x="48" y="408" font-size="11" fill="#252b54">• 分帧时间片控 A* 开销  • 配兜底低阶目标防规划死胡同  • 造可视化 Planner 调试器查涌现 Bug  • 严守布尔状态正交，防退化成隐形 FSM</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

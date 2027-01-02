@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="4" y="4" width="872" height="442" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="36" font-size="18" font-weight="700" fill="#252b54">《血源诅咒》哥特恐怖配乐的动态反差与编制分层</text>
+  <text x="28" y="56" font-size="12" fill="#5d6070">以统一「风格指南」统合 6 位作曲家，用静默对比、极限合唱、弦乐分轨与低频加固构建亚南声场</text>
+  <line x1="28" y1="68" x2="852" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- Top Section: Silence vs Music Contrast -->
+  <text x="28" y="92" font-size="13" font-weight="700" fill="#252b54">一、游戏流程的静默与爆发反差</text>
+
+  <rect x="28" y="102" width="256" height="84" rx="10" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.2"/>
+  <text x="44" y="124" font-size="13" font-weight="700" fill="#252b54">关卡探索（大多无 BGM）</text>
+  <line x1="44" y1="142" x2="264" y2="142" stroke="#9aa0b4" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <text x="44" y="160" font-size="11" fill="#5d6070">仅保留阴森环境声景</text>
+  <text x="44" y="176" font-size="11" fill="#5d6070">刻意留白，为 Boss 战蓄积反差</text>
+
+  <line x1="284" y1="144" x2="306" y2="144" stroke="#5d6070" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+  <rect x="312" y="102" width="256" height="84" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="328" y="124" font-size="13" font-weight="700" fill="#252b54">安全屋 Hunter's Dream</text>
+  <path d="M 328 144 Q 354 134 380 144 T 432 144 T 484 144 T 548 144" fill="none" stroke="#252b54" stroke-width="1.8"/>
+  <text x="328" y="162" font-size="11" fill="#252b54"><tspan font-weight="700">中提琴独奏</tspan>（非大提琴）</text>
+  <text x="328" y="177" font-size="11" fill="#5d6070">音色更沙哑、收敛，传递压抑情绪</text>
+
+  <line x1="568" y1="144" x2="590" y2="144" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-accent)"/>
+
+  <rect x="596" y="102" width="256" height="84" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <text x="612" y="124" font-size="13" font-weight="700" fill="#e44b3c">Boss 战（静默骤破）</text>
+  <path d="M 612 144 L 622 132 L 632 154 L 642 130 L 652 156 L 664 134 L 674 152 L 686 130 L 698 156 L 710 134 L 724 144 L 832 144" fill="none" stroke="#e44b3c" stroke-width="2"/>
+  <text x="612" y="162" font-size="11" fill="#252b54">全编制管弦 + 极限合唱轰然响起</text>
+  <text x="612" y="177" font-size="11" fill="#b63a2e">每个 Boss 拥有独立音乐人格</text>
+
+  <!-- Bottom Left: Orchestration Stack -->
+  <text x="28" y="212" font-size="13" font-weight="700" fill="#252b54">二、限定编制模板与录音分层（6 人声音统一）</text>
+
+  <!-- Top layer: Choir -->
+  <rect x="28" y="224" width="468" height="56" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <rect x="40" y="238" width="96" height="28" rx="6" fill="#e44b3c"/>
+  <text x="88" y="256" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">极限合唱层</text>
+  <text x="150" y="247" font-size="12" font-weight="700" fill="#252b54">32 人 · 最多分 8 声部 · 极端音域</text>
+  <text x="150" y="266" font-size="11" fill="#5d6070">音簇、滑音、修道院圣咏、低语（Boss 战签名）</text>
+
+  <!-- Mid layer: Strings & Effects -->
+  <rect x="28" y="288" width="468" height="58" rx="8" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <rect x="40" y="303" width="96" height="28" rx="6" fill="#252b54"/>
+  <text x="88" y="321" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">弦乐与效果层</text>
+  <text x="150" y="311" font-size="12" font-weight="700" fill="#252b54">弦乐分轨录制（Striping）+ 采样库补效果</text>
+  <text x="150" y="330" font-size="11" fill="#5d6070">旋律与节奏 ostinato 分开录；DLC 靠前景/中景/背景维持声场</text>
+
+  <!-- Bottom layer: Low Brass -->
+  <rect x="28" y="354" width="468" height="56" rx="8" fill="#eef6f2" stroke="#c3dfd0" stroke-width="1.2"/>
+  <rect x="40" y="368" width="96" height="28" rx="6" fill="#2d7a58"/>
+  <text x="88" y="386" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">低频加固层</text>
+  <text x="150" y="377" font-size="12" font-weight="700" fill="#252b54">低铜管加低音长号 + cimbasso</text>
+  <text x="150" y="396" font-size="11" fill="#5d6070">稳住底层频段，压住沉重游戏音效与 foley，避免被盖过</text>
+
+  <!-- Bottom Right: Harmony Ladder -->
+  <text x="518" y="212" font-size="13" font-weight="700" fill="#252b54">三、不协和和声的层层叠起（非乱砸琴键）</text>
+
+  <rect x="518" y="224" width="334" height="186" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+
+  <!-- Step 4 (Top) -->
+  <rect x="536" y="236" width="298" height="32" rx="6" fill="#fff1ed" stroke="#f2c6be"/>
+  <text x="685" y="256" text-anchor="middle" font-size="11" font-weight="700" fill="#e44b3c">4. 印象派 / 表现主义不协和（音簇 · wall of sound）</text>
+
+  <!-- Step 3 -->
+  <rect x="536" y="276" width="298" height="32" rx="6" fill="#eef2fa" stroke="#d6d9e6"/>
+  <text x="685" y="296" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">3. 复合和弦叠加（增强张力与密度）</text>
+
+  <!-- Step 2 -->
+  <rect x="536" y="316" width="298" height="32" rx="6" fill="#eef6f2" stroke="#c3dfd0"/>
+  <text x="685" y="336" text-anchor="middle" font-size="11" font-weight="700" fill="#2d7a58">2. 中古调式（Lydian 赋予天体感 / Phrygian）</text>
+
+  <!-- Step 1 (Base) -->
+  <rect x="536" y="356" width="298" height="32" rx="6" fill="#252b54"/>
+  <text x="685" y="376" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">1. 清晰调性中心（底层锚点，保证恐怖仍可听懂）</text>
+
+  <!-- Small upward arrows on left margin inside harmony box -->
+  <line x1="528" y1="372" x2="528" y2="252" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+  <!-- Site Footer -->
+  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

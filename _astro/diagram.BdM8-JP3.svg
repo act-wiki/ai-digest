@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456" role="img" aria-label="宫本茂 1999 GDC 设计系统三角与从街机卖时间到走出封闭世界的演进路径">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-sage" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2e6b52"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Paper Plate -->
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Header -->
+    <text x="28" y="36" font-size="17.5" font-weight="700" fill="#252b54">宫本茂 1999 GDC：设计系统三角与「走出封闭世界」演进路径</text>
+    <text x="28" y="56" font-size="11.5" fill="#5d6070">吃透硬件边界 × 占位快跑与最后一年抛光 × 互动商品思维，把游戏带向更广阔的现实生活</text>
+    <line x1="28" y1="66" x2="852" y2="66" stroke="#e4dfd5" stroke-width="1"/>
+
+    <!-- LEFT PANEL: Design System Triangle -->
+    <rect x="24" y="76" width="444" height="340" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
+    <rect x="24" y="76" width="444" height="30" rx="10" fill="#eef2fa"/>
+    <rect x="24" y="94" width="444" height="12" fill="#eef2fa"/>
+    <text x="40" y="96" font-size="13" font-weight="700" fill="#252b54">一、核心设计体系：硬件约束 × 交互抛光 × 互动商品</text>
+
+    <!-- Card 1: Hardware & Budget -->
+    <rect x="38" y="116" width="416" height="86" rx="8" fill="#eef2fa" stroke="#c8d1e8" stroke-width="1.1"/>
+    <rect x="50" y="125" width="122" height="22" rx="11" fill="#252b54"/>
+    <text x="111" y="140" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">① 硬件与预算约束</text>
+    <text x="182" y="140" font-size="11.5" font-weight="700" fill="#252b54">先吃透底层算力，再写系统与剧本</text>
+    <text x="50" y="166" font-size="11" fill="#252b54">• 任天堂要求美术也读懂 RAM Map，与程序共用同一本内存账</text>
+    <text x="50" y="186" font-size="11" fill="#5d6070">• 海拉鲁平原共享内存反塑剧本：猫头鹰退场后马拉松男才出场</text>
+
+    <!-- Card 2: Interaction & Final Year Polish -->
+    <rect x="38" y="214" width="416" height="90" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.1"/>
+    <rect x="50" y="223" width="122" height="22" rx="11" fill="#e44b3c"/>
+    <text x="111" y="238" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">② 交互优先与抛光</text>
+    <text x="182" y="238" font-size="11.5" font-weight="700" fill="#c9382a">系统齐全 ≠ 好玩，最后一年定胜负</text>
+    <text x="50" y="264" font-size="11" fill="#252b54">• 占位快跑：《马力欧》早期配《越野摩托》音效先调通交互接口</text>
+    <text x="50" y="284" font-size="11" fill="#5d6070">• 《时之笛》提前一年做齐要素仍「不好玩」，靠最后一年磨成经典</text>
+
+    <!-- Card 3: Interactive Commodity & Warning -->
+    <rect x="38" y="316" width="416" height="88" rx="8" fill="#eef6f2" stroke="#bedbc9" stroke-width="1.1"/>
+    <rect x="50" y="325" width="122" height="22" rx="11" fill="#2e6b52"/>
+    <text x="111" y="340" text-anchor="middle" font-size="10.8" font-weight="700" fill="#ffffff">③ 互动商品与警醒</text>
+    <text x="182" y="340" font-size="11.5" font-weight="700" fill="#2e6b52">拒绝「电影导演」类比，用户反应至上</text>
+    <text x="50" y="366" font-size="11" fill="#252b54">• 避坑：切勿把乐趣押注在未完工的新技术上（炫技事后必悔）</text>
+    <text x="50" y="386" font-size="11" fill="#5d6070">• 警醒：《超级马力欧 64》曾「输给」20 像素融入日常的拓麻歌子</text>
+
+    <!-- RIGHT PANEL: Evolution Path -->
+    <rect x="484" y="76" width="372" height="340" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
+    <rect x="484" y="76" width="372" height="30" rx="10" fill="#f5f2eb"/>
+    <rect x="484" y="94" width="372" height="12" fill="#f5f2eb"/>
+    <text x="500" y="96" font-size="13" font-weight="700" fill="#252b54">二、从「卖时间」走向更广阔的现实世界</text>
+
+    <!-- Stage 1 -->
+    <rect x="500" y="116" width="340" height="66" rx="8" fill="#f5f2eb" stroke="#dfd7c6" stroke-width="1.1"/>
+    <rect x="512" y="125" width="106" height="20" rx="10" fill="#5d6070"/>
+    <text x="565" y="139" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">街机时代</text>
+    <text x="628" y="139" font-size="11.5" font-weight="700" fill="#252b54">卖游玩时间（Selling Play Time）</text>
+    <text x="512" y="165" font-size="10.8" fill="#5d6070">受制于单次投币；25 美分内须让新手立刻领会乐趣</text>
+
+    <line x1="670" y1="182" x2="670" y2="198" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+    <!-- Stage 2 -->
+    <rect x="500" y="202" width="340" height="66" rx="8" fill="#eef2fa" stroke="#c8d1e8" stroke-width="1.1"/>
+    <rect x="512" y="211" width="106" height="20" rx="10" fill="#252b54"/>
+    <text x="565" y="225" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">FC / NES 家用机</text>
+    <text x="628" y="225" font-size="11.5" font-weight="700" fill="#252b54">卖玩法本身（Selling Game Play）</text>
+    <text x="512" y="251" font-size="10.8" fill="#5d6070">放弃专用大机台、收束到双手手柄，聚焦耐玩交互体验</text>
+
+    <line x1="670" y1="268" x2="670" y2="284" stroke="#2e6b52" stroke-width="1.8" marker-end="url(#arrow-sage)"/>
+
+    <!-- Stage 3 -->
+    <rect x="500" y="288" width="340" height="72" rx="8" fill="#eef6f2" stroke="#bedbc9" stroke-width="1.1"/>
+    <rect x="512" y="297" width="106" height="20" rx="10" fill="#2e6b52"/>
+    <text x="565" y="311" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">跨设备融入日常</text>
+    <text x="628" y="311" font-size="11.5" font-weight="700" fill="#2e6b52">打通客厅主机、掌机与现实</text>
+    <text x="512" y="335" font-size="10.6" fill="#252b54">• N64 联动 GB / 宝可梦与震动包，延续随身情绪连接</text>
+    <text x="512" y="352" font-size="10.6" fill="#5d6070">• 现场演示 Talent Maker：GB Camera 拍脸贴上 3D 角色起舞</text>
+
+    <!-- Bottom Goal Pill -->
+    <rect x="500" y="370" width="340" height="34" rx="8" fill="#252b54"/>
+    <text x="670" y="391" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">呼吁：绝不让游戏沦为与外界隔绝的孤立封闭世界</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

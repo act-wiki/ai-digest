@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Outer plate -->
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="34" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">白金动作游戏模型：被动「状况—响应」与步调损耗</text>
+  <text x="440" y="54" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">稻叶敦志（GDC 2016）· 持续制造状况考验应对能力，并以「玩家感受曲线」校准关卡步调</text>
+
+  <!-- Top Left: Passive Situation-Response Loop -->
+  <rect x="28" y="68" width="404" height="164" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.4"/>
+  <text x="230" y="90" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">动作游戏本质：被动的「状况 → 响应」</text>
+
+  <!-- 3 pairs -->
+  <rect x="44" y="102" width="114" height="24" rx="5" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="101" y="118" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#252b54">敌人不动</text>
+  <line x1="162" y1="114" x2="210" y2="114" stroke="#252b54" stroke-width="1.6" marker-end="url(#arrow-navy)"/>
+  <rect x="216" y="102" width="200" height="24" rx="5" fill="#252b54"/>
+  <text x="316" y="118" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">攻击（把握输出窗口）</text>
+
+  <rect x="44" y="132" width="114" height="24" rx="5" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="101" y="148" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#252b54">敌人攻击</text>
+  <line x1="162" y1="144" x2="210" y2="144" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arrow-red)"/>
+  <rect x="216" y="132" width="200" height="24" rx="5" fill="#e44b3c"/>
+  <text x="316" y="148" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">闪躲（即时回避危险）</text>
+
+  <rect x="44" y="162" width="114" height="24" rx="5" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="101" y="178" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#252b54">敌人防御</text>
+  <line x1="162" y1="174" x2="210" y2="174" stroke="#252b54" stroke-width="1.6" marker-end="url(#arrow-navy)"/>
+  <rect x="216" y="162" width="200" height="24" rx="5" fill="#252b54"/>
+  <text x="316" y="178" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">破盾（瓦解防守状态）</text>
+
+  <rect x="44" y="194" width="372" height="28" rx="5" fill="#ffffff" stroke="#d6d9e6"/>
+  <text x="230" y="212" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">对照「主动型」（冒险/恐怖）：输入直接改变世界（坍塌/触发事件）</text>
+
+  <!-- Top Right: 3 Knobs + Methodology -->
+  <rect x="448" y="68" width="404" height="164" rx="10" fill="#f5f2eb" stroke="#dfd7c8" stroke-width="1.4"/>
+  <text x="650" y="90" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">难度三旋钮与白金设计构成</text>
+
+  <!-- 3 Knobs -->
+  <rect x="462" y="102" width="118" height="44" rx="6" fill="#ffffff" stroke="#e44b3c" stroke-width="1.2"/>
+  <text x="521" y="120" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">旋钮 1</text>
+  <text x="521" y="137" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#252b54">状况的数量</text>
+
+  <rect x="591" y="102" width="118" height="44" rx="6" fill="#ffffff" stroke="#e44b3c" stroke-width="1.2"/>
+  <text x="650" y="120" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">旋钮 2</text>
+  <text x="650" y="137" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#252b54">持续的时间</text>
+
+  <rect x="720" y="102" width="118" height="44" rx="6" fill="#ffffff" stroke="#e44b3c" stroke-width="1.2"/>
+  <text x="779" y="120" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">旋钮 3</text>
+  <text x="779" y="137" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#252b54">留给玩家的反应</text>
+
+  <!-- Pillars & Method -->
+  <rect x="462" y="156" width="376" height="66" rx="6" fill="#ffffff" stroke="#dfd7c8"/>
+  <text x="472" y="175" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• <tspan font-weight="700">构成三要素</tspan>：≥3 个独特卖点（魔女时间）+ 扩张性 + 深度</text>
+  <text x="472" y="194" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• <tspan font-weight="700">角色设计</tspan>：先定应对状况再赋能力（状况优先于功能）</text>
+  <text x="472" y="213" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">• <tspan font-weight="700">故事作用</tspan>：合理串联状况与动机，紧张间留出放松节奏</text>
+
+  <!-- Bottom Wide Chart: Design vs Perceived Difficulty -->
+  <rect x="28" y="246" width="824" height="156" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.4"/>
+  <text x="440" y="268" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">步调编排：实际设计难度 ≠ 玩家感受难度（文中数据示意）</text>
+
+  <!-- Chart axes and gridlines -->
+  <!-- Y scale: 9->286, 8->302, 7->318, 6->334, 5->350, 4->366 -->
+  <line x1="88" y1="286" x2="530" y2="286" stroke="#eceae4" stroke-width="1"/>
+  <line x1="88" y1="302" x2="530" y2="302" stroke="#eceae4" stroke-width="1"/>
+  <line x1="88" y1="318" x2="530" y2="318" stroke="#eceae4" stroke-width="1"/>
+  <line x1="88" y1="334" x2="530" y2="334" stroke="#eceae4" stroke-width="1"/>
+  <line x1="88" y1="350" x2="530" y2="350" stroke="#eceae4" stroke-width="1"/>
+  <line x1="88" y1="366" x2="530" y2="366" stroke="#5d6070" stroke-width="1.2"/>
+  <line x1="88" y1="280" x2="88" y2="366" stroke="#5d6070" stroke-width="1.2"/>
+
+  <!-- Y-axis labels -->
+  <text x="78" y="306" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">8</text>
+  <text x="78" y="322" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">7</text>
+  <text x="78" y="338" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">6</text>
+  <text x="78" y="354" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">5</text>
+  <text x="50" y="326" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">难度</text>
+
+  <!-- X-axis labels -->
+  <text x="135" y="384" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">阶段 1</text>
+  <text x="250" y="384" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">阶段 2</text>
+  <text x="365" y="384" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">阶段 3</text>
+  <text x="480" y="384" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">阶段 4</text>
+
+  <!-- Shaded loss region between stage 2 and stage 4 -->
+  <polygon points="192,342 250,334 365,318 480,302 480,334 365,350 250,350" fill="#fff1ed" opacity="0.8"/>
+
+  <!-- Designed difficulty line: 5, 6, 7, 8 -->
+  <polyline points="135,350 250,334 365,318 480,302" fill="none" stroke="#252b54" stroke-width="2.4"/>
+  <circle cx="135" cy="350" r="4.5" fill="#252b54"/>
+  <circle cx="250" cy="334" r="4.5" fill="#252b54"/>
+  <circle cx="365" cy="318" r="4.5" fill="#252b54"/>
+  <circle cx="480" cy="302" r="4.5" fill="#252b54"/>
+
+  <text x="135" y="364" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">5</text>
+  <text x="250" y="325" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">6</text>
+  <text x="365" y="309" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">7</text>
+  <text x="480" y="293" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">8</text>
+
+  <!-- Perceived difficulty line: 6, 5, 5, 6 -->
+  <polyline points="135,334 250,350 365,350 480,334" fill="none" stroke="#e44b3c" stroke-width="2.4" stroke-dasharray="6 3"/>
+  <circle cx="135" cy="334" r="4.5" fill="#ffffff" stroke="#e44b3c" stroke-width="2.2"/>
+  <circle cx="250" cy="350" r="4.5" fill="#ffffff" stroke="#e44b3c" stroke-width="2.2"/>
+  <circle cx="365" cy="350" r="4.5" fill="#ffffff" stroke="#e44b3c" stroke-width="2.2"/>
+  <circle cx="480" cy="334" r="4.5" fill="#ffffff" stroke="#e44b3c" stroke-width="2.2"/>
+
+  <text x="135" y="324" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">6</text>
+  <text x="250" y="364" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">5</text>
+  <text x="365" y="364" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">5</text>
+  <text x="480" y="349" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">6</text>
+
+  <!-- Loss annotation -->
+  <line x1="422" y1="312" x2="422" y2="340" stroke="#e44b3c" stroke-width="1.2" stroke-dasharray="2 2"/>
+  <text x="422" y="330" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#e44b3c">感受损耗</text>
+
+  <!-- Right Legend & Key Takeaway -->
+  <rect x="556" y="282" width="280" height="108" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <line x1="572" y1="302" x2="604" y2="302" stroke="#252b54" stroke-width="2.4"/>
+  <text x="612" y="306" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">实际设计难度（5 → 6 → 7 → 8）</text>
+
+  <line x1="572" y1="322" x2="604" y2="322" stroke="#e44b3c" stroke-width="2.4" stroke-dasharray="5 3"/>
+  <text x="612" y="326" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">玩家感受难度（6 → 5 → 5 → 6）</text>
+
+  <line x1="570" y1="338" x2="822" y2="338" stroke="#f2c6be" stroke-width="1"/>
+  <text x="572" y="357" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">设计值与感知值之间存在「损耗」，</text>
+  <text x="572" y="375" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#252b54">编排步调必须以<tspan font-weight="700" fill="#e44b3c">玩家感受曲线</tspan>为基准。</text>
+  <!-- Site Footer -->
+  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

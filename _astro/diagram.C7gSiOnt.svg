@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456" role="img" aria-label="最后生还者第二部远程战斗手感全文知识总览：围绕准星为王原则，汇总相机反算、瞄准历史缓冲、弓箭延迟重力与腿部硬直拆分及调试视图">
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Header -->
+    <text x="28" y="36" font-size="17.5" font-weight="700" fill="#252b54">《最后生还者 第二部》远程手感全文总览：「准星为王」工程体系</text>
+    <text x="28" y="56" font-size="11.5" fill="#5d6070">解决 TPS「明明瞄准却打空」：当真实物理或解剖碰撞与玩家感知冲突时，果断站在玩家直觉这边</text>
+    <line x1="28" y1="66" x2="852" y2="66" stroke="#e4dfd5" stroke-width="1"/>
+
+    <!-- Top Principle Banner -->
+    <rect x="24" y="76" width="832" height="32" rx="8" fill="#252b54"/>
+    <text x="440" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">核心准则「Reticle is King」｜ 即时命中本质 = 单帧探测（拖尾火光皆反馈）｜ 单机宽容哲学优先服务主观意图</text>
+
+    <!-- 2x2 Engineering Cards -->
+    <!-- Q1: Camera Parallax Correction -->
+    <rect x="24" y="120" width="408" height="126" rx="10" fill="#ffffff" stroke="#c8d1e8" stroke-width="1.3"/>
+    <rect x="24" y="120" width="408" height="28" rx="10" fill="#eef2fa"/>
+    <rect x="24" y="136" width="408" height="12" fill="#eef2fa"/>
+    <text x="40" y="139" font-size="12.5" font-weight="700" fill="#252b54">一、空间补偿：相机预测 + 枪口轨迹反算</text>
+    <text x="40" y="168" font-size="10.8" fill="#c9382a">痛点：越肩相机准星与角色枪口错位，贴掩体易「准星对人却打墙」</text>
+    <text x="40" y="188" font-size="10.8" fill="#252b54">• Step 1：先由相机发射预测探测，锁定准星所指的预期碰撞点</text>
+    <text x="40" y="207" font-size="10.8" fill="#252b54">• Step 2：再从角色枪口反算实际轨迹汇向落点，消除视差背叛</text>
+    <text x="40" y="226" font-size="10.5" fill="#2e6b52" font-weight="700">• 辅助：碰撞层过滤近相机遮挡，防身侧掩体误截无遮挡射击</text>
+
+    <!-- Q2: Aim History Buffer -->
+    <rect x="448" y="120" width="408" height="126" rx="10" fill="#ffffff" stroke="#bedbc9" stroke-width="1.3"/>
+    <rect x="448" y="120" width="408" height="28" rx="10" fill="#eef6f2"/>
+    <rect x="448" y="136" width="408" height="12" fill="#eef6f2"/>
+    <text x="464" y="139" font-size="12.5" font-weight="700" fill="#2e6b52">二、时间补偿：瞄准历史缓冲（Aim History）</text>
+    <text x="464" y="168" font-size="10.8" fill="#c9382a">痛点：帧率、渲染与输入延迟叠加，快速甩枪易出现边界擦空</text>
+    <text x="464" y="188" font-size="10.8" fill="#252b54">• 多探针采样：每帧向准星周围发多条探针算目标重叠百分比</text>
+    <text x="464" y="207" font-size="10.8" fill="#252b54">• 滚动历史缓冲：持续记录近期帧的准星与目标重叠比例</text>
+    <text x="464" y="226" font-size="10.5" fill="#2e6b52" font-weight="700">• 开火回溯追认：当前帧擦空但近期重叠达标 → 追认本次命中</text>
+
+    <!-- Q3: Bow Overhaul -->
+    <rect x="24" y="258" width="408" height="120" rx="10" fill="#ffffff" stroke="#f2c6be" stroke-width="1.3"/>
+    <rect x="24" y="258" width="408" height="28" rx="10" fill="#fff1ed"/>
+    <rect x="24" y="274" width="408" height="12" fill="#fff1ed"/>
+    <text x="40" y="277" font-size="12.5" font-weight="700" fill="#c9382a">三、弓箭重构：延迟重力 + 球体扫掠检测</text>
+    <text x="40" y="305" font-size="10.8" fill="#c9382a">前作痛点：榴弹式恒定抛物线按 10m 调校 → &lt;5m 近距越顶射飞</text>
+    <text x="40" y="324" font-size="10.8" fill="#252b54">• 初始数帧 0 重力沿准星直飞：保证近距真正「指哪打哪」</text>
+    <text x="40" y="343" font-size="10.8" fill="#252b54">• 随后渐变混入重力：中远距依然保留弧线下坠与预判乐趣</text>
+    <text x="40" y="362" font-size="10.5" fill="#2e6b52" font-weight="700">• 球体检测（Sphere Cast）替代零厚度射线：大幅减少擦边判空</text>
+
+    <!-- Q4: Leg Hitbox Split & Debug -->
+    <rect x="448" y="258" width="408" height="120" rx="10" fill="#ffffff" stroke="#dfd7c6" stroke-width="1.3"/>
+    <rect x="448" y="258" width="408" height="28" rx="10" fill="#f5f2eb"/>
+    <rect x="448" y="274" width="408" height="12" fill="#f5f2eb"/>
+    <text x="464" y="277" font-size="12.5" font-weight="700" fill="#252b54">四、腿部硬直区拆分 × 调试视图与边界</text>
+    <text x="464" y="305" font-size="10.8" fill="#252b54">• 试玩发现：玩家想打腿触发硬直时，本能瞄准位置其实是膝盖</text>
+    <text x="464" y="324" font-size="10.8" fill="#2e6b52" font-weight="700">• 拆分大腿胶囊体：上段归入核心躯干，下段并入小腿硬直区</text>
+    <text x="464" y="343" font-size="10.8" fill="#252b54">• 引擎内可视化：实时叠画延迟重力对比曲线、反算连线与重叠热区</text>
+    <text x="464" y="362" font-size="10.4" fill="#5d6070">边界取舍：偏向射手主观意图的宽容策略适合单机，不宜照搬 PvP</text>
+
+    <!-- Bottom Summary Strip -->
+    <rect x="24" y="388" width="832" height="30" rx="8" fill="#eef2fa" stroke="#c8d1e8"/>
+    <text x="440" y="407" text-anchor="middle" font-size="11" font-weight="700" fill="#252b54">四维闭环：相机反算消视差 · 历史缓冲消延迟 · 延迟重力+球体改弓箭 · 拆分膝盖判定合直觉</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

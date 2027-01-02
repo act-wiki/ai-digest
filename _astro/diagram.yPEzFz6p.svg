@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2d7a5e"/>
+    </marker>
+  </defs>
+
+  <!-- Outer plate -->
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="440" y="34" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">MDA 框架：双向视角、消费循环与调参闭环</text>
+  <text x="440" y="54" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">Robin Hunicke / Marc LeBlanc / Robert Zubek（2004）· 设计师从机制向上造，玩家从美学向下体验</text>
+
+  <!-- Top Designer Direction Banner -->
+  <line x1="60" y1="80" x2="812" y2="80" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <rect x="242" y="67" width="396" height="24" rx="12" fill="#eef2fa" stroke="#252b54" stroke-width="1"/>
+  <text x="440" y="83" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">设计师视角（自下而上）：写规则 → 跑出动态 → 唤起情感</text>
+
+  <!-- Card M: Mechanics -->
+  <rect x="28" y="102" width="248" height="142" rx="10" fill="#eef2fa" stroke="#252b54" stroke-width="1.5"/>
+  <text x="152" y="126" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="700" fill="#252b54">Mechanics · 机制</text>
+  <line x1="48" y1="136" x2="256" y2="136" stroke="#d6d9e6" stroke-width="1"/>
+  <text x="152" y="158" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#252b54">底层规则、数据表示与算法逻辑</text>
+  <text x="152" y="178" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#5d6070">游戏的组件与数值代码</text>
+  <rect x="52" y="198" width="200" height="30" rx="6" fill="#252b54"/>
+  <text x="152" y="218" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="600" fill="#ffffff">三层中唯一可直接编写与控制</text>
+
+  <!-- Arrows M <-> D -->
+  <line x1="278" y1="158" x2="310" y2="158" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <line x1="314" y1="186" x2="282" y2="186" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <!-- Card D: Dynamics -->
+  <rect x="316" y="102" width="248" height="142" rx="10" fill="#f5f2eb" stroke="#b5a892" stroke-width="1.5"/>
+  <text x="440" y="126" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="700" fill="#252b54">Dynamics · 动态</text>
+  <line x1="336" y1="136" x2="544" y2="136" stroke="#dfd7c8" stroke-width="1"/>
+  <text x="440" y="158" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#252b54">机制在玩家输入与时间推进下</text>
+  <text x="440" y="178" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#252b54">「跑起来」涌现的运行时行为</text>
+  <rect x="342" y="198" width="196" height="30" rx="6" fill="#ffffff" stroke="#b5a892" stroke-width="1"/>
+  <text x="440" y="218" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="600" fill="#252b54">连接规则与体验的中间桥梁</text>
+
+  <!-- Arrows D <-> A -->
+  <line x1="566" y1="158" x2="598" y2="158" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+  <line x1="602" y1="186" x2="570" y2="186" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <!-- Card A: Aesthetics -->
+  <rect x="604" y="102" width="248" height="142" rx="10" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.5"/>
+  <text x="728" y="126" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="15" font-weight="700" fill="#e44b3c">Aesthetics · 美学</text>
+  <line x1="624" y1="136" x2="832" y2="136" stroke="#f2c6be" stroke-width="1"/>
+  <text x="728" y="155" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="600" fill="#252b54">玩家真正消费的可欲情感（八类）</text>
+  <!-- 8 Aesthetics mini pills (2 rows of 4) -->
+  <rect x="616" y="166" width="52" height="22" rx="4" fill="#ffffff" stroke="#f2c6be"/>
+  <text x="642" y="181" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">感官</text>
+  <rect x="673" y="166" width="52" height="22" rx="4" fill="#ffffff" stroke="#f2c6be"/>
+  <text x="699" y="181" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">幻想</text>
+  <rect x="730" y="166" width="52" height="22" rx="4" fill="#ffffff" stroke="#f2c6be"/>
+  <text x="756" y="181" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">叙事</text>
+  <rect x="787" y="166" width="52" height="22" rx="4" fill="#ffffff" stroke="#f2c6be"/>
+  <text x="813" y="181" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">挑战</text>
+
+  <rect x="616" y="195" width="52" height="22" rx="4" fill="#ffffff" stroke="#f2c6be"/>
+  <text x="642" y="210" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">社交</text>
+  <rect x="673" y="195" width="52" height="22" rx="4" fill="#ffffff" stroke="#f2c6be"/>
+  <text x="699" y="210" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">探索</text>
+  <rect x="730" y="195" width="52" height="22" rx="4" fill="#ffffff" stroke="#f2c6be"/>
+  <text x="756" y="210" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">表达</text>
+  <rect x="787" y="195" width="52" height="22" rx="4" fill="#ffffff" stroke="#f2c6be"/>
+  <text x="813" y="210" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">消遣</text>
+
+  <text x="728" y="234" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">多数游戏混合多种，通常 1~2 项主导</text>
+
+  <!-- Player Direction Banner -->
+  <line x1="820" y1="266" x2="68" y2="266" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-red)"/>
+  <rect x="234" y="253" width="412" height="24" rx="12" fill="#fff1ed" stroke="#e44b3c" stroke-width="1"/>
+  <text x="440" y="269" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">玩家视角（自上而下）：先感受情感 → 摸清动态 → 间接理解机制</text>
+
+  <!-- Bottom Left: Consumption Mode -->
+  <rect x="28" y="290" width="402" height="110" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.3"/>
+  <text x="229" y="312" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#252b54">消费模式（输入—输出循环）</text>
+
+  <rect x="44" y="326" width="104" height="36" rx="6" fill="#eef2fa" stroke="#d6d9e6"/>
+  <text x="96" y="342" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">玩家动作</text>
+  <text x="96" y="356" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">Input</text>
+
+  <line x1="148" y1="344" x2="173" y2="344" stroke="#252b54" stroke-width="1.5" marker-end="url(#arrow-navy)"/>
+
+  <rect x="177" y="326" width="104" height="36" rx="6" fill="#f5f2eb" stroke="#dfd7c8"/>
+  <text x="229" y="342" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#252b54">游戏呈现</text>
+  <text x="229" y="356" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">Output</text>
+
+  <line x1="281" y1="344" x2="306" y2="344" stroke="#252b54" stroke-width="1.5" marker-end="url(#arrow-navy)"/>
+
+  <rect x="310" y="326" width="104" height="36" rx="6" fill="#fff1ed" stroke="#f2c6be"/>
+  <text x="362" y="342" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#e44b3c">消化理解</text>
+  <text x="362" y="356" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">Assimilation</text>
+
+  <!-- Return arrow -->
+  <path d="M 362 362 L 362 384 L 96 384 L 96 366" fill="none" stroke="#5d6070" stroke-width="1.4" marker-end="url(#arrow-navy)"/>
+  <text x="229" y="380" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">引发下一次新动作，体验随时间演进</text>
+
+  <!-- Bottom Right: Design & Tuning Loop -->
+  <rect x="450" y="290" width="402" height="110" rx="10" fill="#eef6f2" stroke="#c5ddd2" stroke-width="1.3"/>
+  <text x="651" y="312" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#252b54">实战方法：目标倒推与 Tuning（调参）</text>
+
+  <rect x="466" y="326" width="104" height="36" rx="6" fill="#ffffff" stroke="#e44b3c"/>
+  <text x="518" y="342" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">① 定 Aesthetics</text>
+  <text x="518" y="356" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">想让玩家感受什么</text>
+
+  <line x1="570" y1="344" x2="595" y2="344" stroke="#2d7a5e" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <rect x="599" y="326" width="104" height="36" rx="6" fill="#ffffff" stroke="#b5a892"/>
+  <text x="651" y="342" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">② 造 Dynamics</text>
+  <text x="651" y="356" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">设计对应系统行为</text>
+
+  <line x1="703" y1="344" x2="728" y2="344" stroke="#2d7a5e" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <rect x="732" y="326" width="104" height="36" rx="6" fill="#ffffff" stroke="#252b54"/>
+  <text x="784" y="342" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">③ 写 Mechanics</text>
+  <text x="784" y="356" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">落成规则数值代码</text>
+
+  <path d="M 518 362 L 518 386 L 784 386 L 784 366" fill="none" stroke="#2d7a5e" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow-green)"/>
+  <text x="651" y="382" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#2d7a5e">实测情感不符 → 回头检视 Dynamics → 下沉调参 Mechanics</text>
+  <!-- Site Footer -->
+  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

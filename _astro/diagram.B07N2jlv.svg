@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《Dreamscaper》：3 人小团队做出高质感战斗的「手感 + 管线」模型</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">不拼 3A 重资产堆量，把有限预算集中在高杠杆手感支柱，再用系统叠乘与模块化工具放大深度</text>
+
+    <!-- Upper Section: 3 Combat Feel Pillars -->
+    <text x="32" y="88" font-size="12.5" font-weight="700" fill="#252b54">上层体验：把稀缺工时砸在「玩家每帧都会摸到」的三根手感支柱</text>
+
+    <!-- Pillar 1: Telegraphing -->
+    <rect x="30" y="98" width="262" height="162" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="98" width="262" height="28" rx="11" fill="#252b54"/>
+    <rect x="30" y="114" width="262" height="12" fill="#252b54"/>
+    <text x="44" y="117" font-size="12" font-weight="700" fill="#ffffff">1. 三层预兆（可读性与公平）</text>
+    <text x="44" y="146" font-size="11" fill="#252b54">• <tspan font-weight="700">动作剪影</tspan>：区分轻快与重击前摇</text>
+    <text x="44" y="168" font-size="11" fill="#252b54">• <tspan font-weight="700">听觉提示</tspan>：覆盖屏外与遮挡威胁</text>
+    <text x="44" y="190" font-size="11" fill="#252b54">• <tspan font-weight="700">视觉层级</tspan>：克制特效，突出主威胁</text>
+    <rect x="44" y="210" width="234" height="36" rx="7" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="161" y="232" font-size="10.5" font-weight="600" fill="#252b54" text-anchor="middle">让混战变成可预判的「攻防舞蹈」</text>
+
+    <!-- Pillar 2: Cancels & Buffering -->
+    <rect x="309" y="98" width="262" height="162" rx="11" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="309" y="98" width="262" height="28" rx="11" fill="#e44b3c"/>
+    <rect x="309" y="114" width="262" height="12" fill="#e44b3c"/>
+    <text x="323" y="117" font-size="12" font-weight="700" fill="#ffffff">2. 取消与缓存（操作跟手）</text>
+    <text x="323" y="146" font-size="11" fill="#252b54">• <tspan font-weight="700">防御打断</tspan>：收招期及时闪避脱身</text>
+    <text x="323" y="168" font-size="11" fill="#252b54">• <tspan font-weight="700">输入缓存</tspan>：承接略提前的连贯按键</text>
+    <text x="323" y="190" font-size="11" fill="#252b54">• <tspan font-weight="700">避免锁死</tspan>：消除操作发粘与卡顿感</text>
+    <rect x="323" y="210" width="234" height="36" rx="7" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="440" y="232" font-size="10.5" font-weight="600" fill="#e44b3c" text-anchor="middle">始终尊重并即时兑现玩家意图</text>
+
+    <!-- Pillar 3: Hitstop -->
+    <rect x="588" y="98" width="262" height="162" rx="11" fill="#ffffff" stroke="#c8dfd3" stroke-width="1.2"/>
+    <rect x="588" y="98" width="262" height="28" rx="11" fill="#2e6b52"/>
+    <rect x="588" y="114" width="262" height="12" fill="#2e6b52"/>
+    <text x="602" y="117" font-size="12" font-weight="700" fill="#ffffff">3. 差异化顿帧（低成本重量感）</text>
+    <text x="602" y="146" font-size="11" fill="#252b54">• <tspan font-weight="700">轻武器</tspan>：极短停顿保高速利落</text>
+    <text x="602" y="168" font-size="11" fill="#252b54">• <tspan font-weight="700">重武器</tspan>：拉长定格卖出厚重冲击</text>
+    <text x="602" y="190" font-size="11" fill="#252b54">• <tspan font-weight="700">性价比极高</tspan>：免堆海量受击动画</text>
+    <rect x="602" y="210" width="234" height="36" rx="7" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="719" y="232" font-size="10.5" font-weight="600" fill="#2e6b52" text-anchor="middle">微调停帧即可拉出武器手感层级</text>
+
+    <!-- Upward Support Arrows -->
+    <line x1="161" y1="290" x2="161" y2="264" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+    <line x1="440" y1="290" x2="440" y2="264" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arrow-red)"/>
+    <line x1="719" y1="290" x2="719" y2="264" stroke="#252b54" stroke-width="1.8" marker-end="url(#arrow-navy)"/>
+
+    <!-- Lower Section: Indie Production Workflow -->
+    <rect x="30" y="294" width="820" height="132" rx="11" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.2"/>
+    <text x="48" y="318" font-size="12.5" font-weight="700" fill="#252b54">底层管线：3 人团队以小博大的三项工程杠杆</text>
+
+    <rect x="48" y="332" width="248" height="78" rx="8" fill="#ffffff" stroke="#d6d9e6"/>
+    <text x="62" y="352" font-size="11.5" font-weight="700" fill="#252b54">系统叠乘（System Stacking）</text>
+    <text x="62" y="371" font-size="10.5" fill="#252b54">元素 × 攻击 × 异常状态正交组合</text>
+    <text x="62" y="389" font-size="10" fill="#5d6070">小幅新增模块即可撬出成倍构筑深度</text>
+
+    <rect x="316" y="332" width="248" height="78" rx="8" fill="#ffffff" stroke="#d6d9e6"/>
+    <text x="330" y="352" font-size="11.5" font-weight="700" fill="#252b54">模块化资产复用</text>
+    <text x="330" y="371" font-size="10.5" fill="#252b54">敌人模板、受击态、VFX 全组件化</text>
+    <text x="330" y="389" font-size="10" fill="#5d6070">跨生态区域快速混编新敌人变体</text>
+
+    <rect x="584" y="332" width="248" height="78" rx="8" fill="#ffffff" stroke="#d6d9e6"/>
+    <text x="598" y="352" font-size="11.5" font-weight="700" fill="#e44b3c">设计驱动的统一调优工具</text>
+    <text x="598" y="371" font-size="10.5" fill="#252b54">策划直调顿帧、前摇与取消窗口</text>
+    <text x="598" y="389" font-size="10" fill="#5d6070">零工程排队，高频迭代核心 30 秒循环</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

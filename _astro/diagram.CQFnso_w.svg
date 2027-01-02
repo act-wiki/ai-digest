@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 440" width="880" height="440">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Background Plate -->
+  <rect x="4" y="4" width="872" height="432" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">重启《战神》的骨架：玩法金字塔与「父与子」双向教学</text>
+  <text x="32" y="57" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">用「角色成长」咬合三要素，把顶角「剧情」替换为「父与子」，打破旧续作套路</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- LEFT PANEL: Gameplay Pyramid -->
+  <rect x="28" y="82" width="430" height="314" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="46" y="106" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">玩法金字塔（2014 年确立核心结构）</text>
+
+  <!-- Main Triangle -->
+  <polygon points="243,134 94,352 392,352" fill="#eef2fa" fill-opacity="0.65" stroke="#252b54" stroke-width="2"/>
+  <!-- Internal lines to center core -->
+  <line x1="243" y1="168" x2="243" y2="254" stroke="#252b54" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="128" y1="336" x2="206" y2="288" stroke="#252b54" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <line x1="358" y1="336" x2="280" y2="288" stroke="#252b54" stroke-width="1.4" stroke-dasharray="4,3"/>
+
+  <!-- Top Vertex: Story -> Father & Son -->
+  <rect x="148" y="118" width="190" height="50" rx="8" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.6"/>
+  <text x="243" y="138" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">原「剧情」→ 2014 替换为</text>
+  <text x="243" y="158" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="14" font-weight="700" fill="#e44b3c">父与子（关系核心）</text>
+
+  <!-- Center Interlocking Core: Character Growth -->
+  <ellipse cx="243" cy="276" rx="68" ry="30" fill="#252b54"/>
+  <text x="243" y="273" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">角色成长</text>
+  <text x="243" y="290" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#eef2fa">四者咬合 · 抵消割裂感</text>
+
+  <!-- Bottom-Left Vertex: Combat -->
+  <rect x="44" y="328" width="144" height="54" rx="8" fill="#ffffff" stroke="#252b54" stroke-width="1.4"/>
+  <text x="116" y="348" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#252b54">战斗</text>
+  <text x="116" y="365" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">战斗即情节过渡</text>
+  <text x="116" y="378" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">（非孤立打斗）</text>
+
+  <!-- Bottom-Right Vertex: Exploration -->
+  <rect x="298" y="328" width="144" height="54" rx="8" fill="#ffffff" stroke="#252b54" stroke-width="1.4"/>
+  <text x="370" y="348" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#252b54">探索</text>
+  <text x="370" y="365" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">无缝读取世界</text>
+  <text x="370" y="378" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">长出「一镜到底」</text>
+
+  <!-- RIGHT PANEL TOP: Reboot vs Sequel -->
+  <rect x="478" y="82" width="374" height="146" rx="10" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.2"/>
+  <text x="496" y="106" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">定位转换：不是老粉丝续作，而是系列革命</text>
+
+  <!-- Rejected Old Keywords -->
+  <rect x="496" y="118" width="338" height="44" rx="7" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.1"/>
+  <text x="512" y="137" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#e44b3c">✕ 摈弃旧关键词：「史诗」「残忍」</text>
+  <text x="512" y="154" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">不扔掉旧词就会滑回老套路（继续堆砌新神话人物）</text>
+
+  <!-- Adopted Reboot Formula -->
+  <rect x="496" y="170" width="338" height="46" rx="7" fill="#eef6f2" stroke="#c5dfd1" stroke-width="1.1"/>
+  <text x="512" y="189" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">✓ 保留标志角色，推进时间轴与世界</text>
+  <text x="512" y="206" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">「简单故事 + 复杂角色」；前 7 部只是奎托斯的第一章</text>
+
+  <!-- RIGHT PANEL BOTTOM: Father & Son Two-Way Teaching -->
+  <rect x="478" y="242" width="374" height="154" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="496" y="266" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">核心关系机制：父与子的「双向教学」</text>
+
+  <!-- Kratos Card -->
+  <rect x="494" y="286" width="110" height="72" rx="8" fill="#eef2fa" stroke="#252b54" stroke-width="1.3"/>
+  <text x="549" y="310" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#252b54">奎托斯</text>
+  <text x="549" y="330" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">压抑野性</text>
+  <text x="549" y="346" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">打破诅咒循环</text>
+
+  <!-- Atreus Card -->
+  <rect x="726" y="286" width="110" height="72" rx="8" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.3"/>
+  <text x="781" y="310" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#e44b3c">儿子</text>
+  <text x="781" y="330" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">灵感受启发于</text>
+  <text x="781" y="346" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">《末日危途》</text>
+
+  <!-- Top Arrow: Kratos -> Son -->
+  <path d="M 608 308 Q 665 288 720 308" fill="none" stroke="#252b54" stroke-width="1.8" marker-end="url(#arr-p)"/>
+  <text x="665" y="293" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#252b54">教儿子成为神</text>
+
+  <!-- Bottom Arrow: Son -> Kratos -->
+  <path d="M 720 338 Q 665 358 608 338" fill="none" stroke="#e44b3c" stroke-width="1.8" marker-end="url(#arr-a)"/>
+  <text x="665" y="366" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">教父亲像人类一样生活</text>
+
+  <text x="496" y="386" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">把剧本融进表演，让玩家与两个人的成长产生共鸣</text>
+  <!-- Site Footer -->
+  <text x="852" y="427" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#2e6b52"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect x="0" y="0" width="880" height="456" rx="12" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">驾驭空间查询：自然站位选择的四大故障与工程对策</text>
+  <text x="28" y="54" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" fill="#5d6070">防抖滞回 · 响应曲线平滑权重 · 非钳制归一化防反转 · 图像形态学后处理恢复区域结构</text>
+  <line x1="28" y1="64" x2="852" y2="64" stroke="#e4dfd5" stroke-width="1.2"/>
+
+  <!-- Card 1: Top-Left - Oscillation -->
+  <rect x="28" y="78" width="402" height="162" rx="8" fill="#f5f1e8" stroke="#dcd5c7" stroke-width="1.2"/>
+  <rect x="28" y="78" width="402" height="28" rx="8" fill="#252b54"/>
+  <rect x="28" y="96" width="402" height="10" fill="#252b54"/>
+  <text x="42" y="97" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#fcfbf8">1. 治理目的地震荡（左右对称抖动）</text>
+
+  <text x="42" y="126" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#e44b3c">坑点：包抄圆环左右同分，AI 反复横跳反成直线冲脸</text>
+
+  <rect x="42" y="138" width="116" height="88" rx="6" fill="#fcfbf8" stroke="#c8c0b0" stroke-width="1"/>
+  <text x="50" y="156" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">对称破缺</text>
+  <text x="50" y="173" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#5d6070">单侧 +5% 常量</text>
+  <text x="50" y="189" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#5d6070">只破纯对称，难</text>
+  <text x="50" y="204" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#5d6070">解多测试竞争</text>
+
+  <rect x="170" y="138" width="118" height="88" rx="6" fill="#fcfbf8" stroke="#c8c0b0" stroke-width="1"/>
+  <text x="178" y="156" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">近旧点偏置</text>
+  <text x="178" y="173" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#5d6070">适合移动目标平滑</text>
+  <text x="178" y="189" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#e44b3c">注意：总分变大时</text>
+  <text x="178" y="204" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#e44b3c">黏性占比会被稀释</text>
+
+  <rect x="300" y="138" width="118" height="88" rx="6" fill="#eef4f0" stroke="#2e6b52" stroke-width="1.2"/>
+  <text x="308" y="156" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#2e6b52">显式滞回</text>
+  <text x="308" y="173" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#5d6070">旧点重入池打分</text>
+  <text x="308" y="189" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#5d6070">新点高出 10~20%</text>
+  <text x="308" y="204" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#2e6b52">才换点，掩体极稳</text>
+
+  <!-- Card 2: Top-Right - Artificial Behavior Boundaries -->
+  <rect x="450" y="78" width="402" height="162" rx="8" fill="#f5f1e8" stroke="#dcd5c7" stroke-width="1.2"/>
+  <rect x="450" y="78" width="402" height="28" rx="8" fill="#252b54"/>
+  <rect x="450" y="96" width="402" height="10" fill="#252b54"/>
+  <text x="464" y="97" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#fcfbf8">2. 消除行为硬边界（运行时动态权重）</text>
+
+  <text x="464" y="126" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#e44b3c">坑点：停滞 5 秒硬切两棵行为树，全员瞬间变脸露馅</text>
+
+  <!-- Mini Curve Plot -->
+  <rect x="464" y="138" width="174" height="88" rx="6" fill="#fcfbf8" stroke="#c8c0b0" stroke-width="1"/>
+  <line x1="482" y1="208" x2="624" y2="208" stroke="#8c909e" stroke-width="1"/>
+  <line x1="482" y1="208" x2="482" y2="152" stroke="#8c909e" stroke-width="1"/>
+  <!-- Sigmoid curve -->
+  <path d="M 484 205 C 516 205, 532 156, 620 156" fill="none" stroke="#252b54" stroke-width="2"/>
+  <!-- Cubic curve -->
+  <path d="M 484 205 C 546 205, 588 194, 620 156" fill="none" stroke="#e44b3c" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="492" y="164" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#252b54">Sigmoid 磁吸黏性</text>
+  <text x="536" y="198" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.2" fill="#e44b3c">Cubic 缓收快散</text>
+  <text x="554" y="221" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9" fill="#5d6070">玩家均速 / 最大速度</text>
+
+  <rect x="650" y="138" width="188" height="88" rx="6" fill="#fcfbf8" stroke="#2e6b52" stroke-width="1.2"/>
+  <text x="660" y="156" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#2e6b52">单查询连续融合</text>
+  <text x="660" y="174" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#5d6070">• 奔跑→1.0（分散拦截）</text>
+  <text x="660" y="190" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#5d6070">• 停滞/绕圈→0.0（收紧围攻）</text>
+  <text x="660" y="206" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#5d6070">• 可纵向叠加难度与性格因子</text>
+
+  <!-- Card 3: Bottom-Left - Priority Inversion -->
+  <rect x="28" y="256" width="402" height="168" rx="8" fill="#f5f1e8" stroke="#dcd5c7" stroke-width="1.2"/>
+  <rect x="28" y="256" width="402" height="28" rx="8" fill="#e44b3c"/>
+  <rect x="28" y="274" width="402" height="10" fill="#e44b3c"/>
+  <text x="42" y="275" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#fcfbf8">3. 杜绝归一化优先级反转（最隐蔽陷阱）</text>
+
+  <!-- Contrast box: Relative trap -->
+  <rect x="42" y="294" width="182" height="118" rx="6" fill="#fdf2f1" stroke="#e44b3c" stroke-width="1"/>
+  <text x="52" y="312" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#e44b3c">✗ 相对归一化反例</text>
+  <text x="52" y="329" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#5d6070">视线 +1.0 / 遇敌 -2.0</text>
+  <text x="52" y="346" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#5d6070">1 敌：单圈 = 100% → -2.0</text>
+  <text x="52" y="363" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#e44b3c">3 敌重叠：单圈仅 33% → -0.67</text>
+  <text x="52" y="381" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" font-weight="700" fill="#e44b3c">结果：+1.0 反超，射手送人头！</text>
+  <text x="52" y="399" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.3" fill="#5d6070">仅限单测试内部排序，勿跨项混用</text>
+
+  <!-- Contrast box: Safe normalizations -->
+  <rect x="234" y="294" width="184" height="118" rx="6" fill="#eef4f0" stroke="#2e6b52" stroke-width="1"/>
+  <text x="244" y="312" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#2e6b52">✓ 正确归一化选型</text>
+  <text x="244" y="331" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" font-weight="700" fill="#252b54">非钳制 Unclamped（推荐）</text>
+  <text x="244" y="346" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.6" fill="#5d6070">1/2/3 敌记 -2/-4/-6，绝不反转</text>
+  <text x="244" y="365" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" font-weight="700" fill="#252b54">钳制 Clamped</text>
+  <text x="244" y="380" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.6" fill="#5d6070">固定区间，谨防超限全 0 盲选</text>
+  <text x="244" y="399" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" font-weight="700" fill="#252b54">目标峰值 Targeted（如 30m 射程）</text>
+
+  <!-- Card 4: Bottom-Right - Morphological Post-Processing -->
+  <rect x="450" y="256" width="402" height="168" rx="8" fill="#f5f1e8" stroke="#dcd5c7" stroke-width="1.2"/>
+  <rect x="450" y="256" width="402" height="28" rx="8" fill="#2e6b52"/>
+  <rect x="450" y="274" width="402" height="10" fill="#2e6b52"/>
+  <text x="464" y="275" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#fcfbf8">4. 形态学后处理恢复区域结构（四叉/八叉树加速）</text>
+
+  <!-- 4 operator pills -->
+  <rect x="464" y="294" width="180" height="50" rx="6" fill="#fcfbf8" stroke="#c8c0b0" stroke-width="1"/>
+  <text x="474" y="312" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">腐蚀 Erosion / 膨胀 Dilation</text>
+  <text x="474" y="330" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.6" fill="#5d6070">内缩安全区留缓冲 / 外扩禁区</text>
+
+  <rect x="656" y="294" width="182" height="50" rx="6" fill="#fcfbf8" stroke="#c8c0b0" stroke-width="1"/>
+  <text x="666" y="312" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">梯度 Gradient / 高斯模糊</text>
+  <text x="666" y="330" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.6" fill="#5d6070">抠边界 / 推向腹地且保次优兜底</text>
+
+  <!-- Chaining recipes -->
+  <rect x="464" y="354" width="374" height="58" rx="6" fill="#eef4f0" stroke="#2e6b52" stroke-width="1.2"/>
+  <text x="476" y="372" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#2e6b52">算子串联实战配方：</text>
+  <text x="476" y="390" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#252b54">• 不可见 → 腐蚀 → 梯度：藏住全身且一步就能探头开火的黄金埋伏点</text>
+  <text x="476" y="405" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="9.8" fill="#252b54">• 危险区 → 膨胀 → 高斯模糊：生成柔和衰减梯度，自然弧线绕行</text>
+
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

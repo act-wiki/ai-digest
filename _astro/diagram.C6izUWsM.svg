@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450">
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#252b54"/>
+    </marker>
+    <marker id="arr-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <!-- Background Plate -->
+  <rect x="4" y="4" width="872" height="442" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="18" font-weight="700" fill="#252b54">《战神》关卡架构：车轮轴心循环、节奏切分与空间指标</text>
+  <text x="32" y="57" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5d6070">以「战斗 · 剧情 · 探索」定方向，用九界之湖串联「新能力解锁 → 练习 → 推进」</text>
+  <line x1="32" y1="68" x2="848" y2="68" stroke="#e4dfd5" stroke-width="1"/>
+
+  <!-- LEFT PANEL: Hub-and-Spoke Core Area Loop -->
+  <rect x="28" y="82" width="430" height="324" rx="10" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="46" y="106" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">核心区域循环（车轮轴心，而非开放世界）</text>
+
+  <!-- Spokes connecting hub to outer nodes -->
+  <line x1="154" y1="168" x2="210" y2="214" stroke="#d6d9e6" stroke-width="2"/>
+  <line x1="332" y1="168" x2="276" y2="214" stroke="#d6d9e6" stroke-width="2"/>
+  <line x1="154" y1="336" x2="210" y2="288" stroke="#d6d9e6" stroke-width="2"/>
+  <line x1="332" y1="336" x2="276" y2="288" stroke="#d6d9e6" stroke-width="2"/>
+
+  <!-- Irregular Lake Shape (Explicitly NOT a perfect circle!) -->
+  <path d="M 190 222 C 216 202, 274 206, 296 226 C 314 244, 306 278, 280 290 C 254 302, 206 298, 186 278 C 172 264, 174 236, 190 222 Z" fill="#eef2fa" stroke="#252b54" stroke-width="1.8"/>
+  <text x="242" y="246" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#252b54">九界之湖</text>
+  <text x="242" y="264" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#5d6070">核心区域（轴心）</text>
+  <text x="242" y="280" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#e44b3c">刻意做不规则形状</text>
+
+  <!-- Node 1: Top-Left (Major Path Level e.g. Stone Mason) -->
+  <rect x="44" y="122" width="166" height="58" rx="8" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.3"/>
+  <text x="127" y="142" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#e44b3c">① 主要路径（石匠关卡）</text>
+  <text x="127" y="160" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">每 90~120 分钟解锁新能力</text>
+  <text x="127" y="174" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">例：阿特柔斯电箭</text>
+
+  <!-- Node 2: Bottom-Left (Small Practice Areas) -->
+  <rect x="44" y="322" width="166" height="60" rx="8" fill="#eef6f2" stroke="#c5dfd1" stroke-width="1.3"/>
+  <text x="127" y="342" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">② 周边小区域练习</text>
+  <text x="127" y="360" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">休息间歇 · 自主探索秘密</text>
+  <text x="127" y="374" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">红色水晶等视觉标记引导</text>
+
+  <!-- Node 3: Top-Right (Next Major Level) -->
+  <rect x="276" y="122" width="166" height="58" rx="8" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.3"/>
+  <text x="359" y="142" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">③ 下一主要关卡</text>
+  <text x="359" y="160" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">熟练后用新能力推主线</text>
+  <text x="359" y="174" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">解谜 · 秘密空间 · 战斗变化</text>
+
+  <!-- Node 4: Bottom-Right (Late-Game Combined Level) -->
+  <rect x="276" y="322" width="166" height="60" rx="8" fill="#f5f2eb" stroke="#e4dfd5" stroke-width="1.3"/>
+  <text x="359" y="342" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12" font-weight="700" fill="#252b54">④ 后期综合关卡</text>
+  <text x="359" y="360" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" fill="#252b54">叠加此前所有已学玩法</text>
+  <text x="359" y="374" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">返回核心，循环往复</text>
+
+  <!-- Curved Loop Arrows -->
+  <path d="M 105 182 Q 86 250 105 318" fill="none" stroke="#e44b3c" stroke-width="1.6" marker-end="url(#arr-r)"/>
+  <text x="53" y="248" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#e44b3c">返回</text>
+  <text x="53" y="262" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#e44b3c">核心</text>
+  <path d="M 214 352 Q 243 340 272 352" fill="none" stroke="#252b54" stroke-width="1.5" stroke-dasharray="3,2"/>
+  <path d="M 380 318 Q 398 250 380 184" fill="none" stroke="#252b54" stroke-width="1.6" marker-end="url(#arr-b)"/>
+  <text x="394" y="248" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#252b54">学新</text>
+  <text x="394" y="262" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" font-weight="700" fill="#252b54">能力</text>
+
+  <!-- RIGHT PANEL TOP: Three Core Pillars -->
+  <rect x="476" y="82" width="376" height="100" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+  <text x="494" y="105" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">三大核心要素（方向先行）</text>
+  <rect x="494" y="116" width="104" height="36" rx="7" fill="#ffffff" stroke="#252b54" stroke-width="1.2"/>
+  <text x="546" y="139" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">战斗</text>
+  <rect x="612" y="116" width="104" height="36" rx="7" fill="#ffffff" stroke="#252b54" stroke-width="1.2"/>
+  <text x="664" y="139" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">剧情</text>
+  <rect x="730" y="116" width="104" height="36" rx="7" fill="#ffffff" stroke="#252b54" stroke-width="1.2"/>
+  <text x="782" y="139" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="12.5" font-weight="700" fill="#252b54">探索</text>
+  <text x="494" y="171" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">注：历时 2 年半确认——解谜很重要，但不列为核心要素</text>
+
+  <!-- RIGHT PANEL MIDDLE: Stone Mason Pacing Split -->
+  <rect x="476" y="194" width="376" height="96" rx="10" fill="#fff1ed" stroke="#f2c6be" stroke-width="1.2"/>
+  <text x="494" y="217" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">石匠关卡节奏切分（清晰的探索间歇）</text>
+  <!-- Segmented Bar -->
+  <rect x="494" y="229" width="210" height="30" rx="6" fill="#252b54"/>
+  <text x="599" y="248" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">前 3/4：电箭应用与探索</text>
+  <rect x="708" y="229" width="76" height="30" rx="6" fill="#e44b3c"/>
+  <text x="746" y="248" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#ffffff">1/4 Boss</text>
+  <rect x="788" y="229" width="48" height="30" rx="6" fill="#eef6f2" stroke="#252b54" stroke-width="1.1"/>
+  <text x="812" y="248" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">休息区</text>
+  <text x="494" y="278" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" fill="#5d6070">让玩家自己判断「何时探索、何时推主线」，明确时间投入</text>
+
+  <!-- RIGHT PANEL BOTTOM: Spatial Metrics Ruler -->
+  <rect x="476" y="302" width="376" height="104" rx="10" fill="#eef6f2" stroke="#c5dfd1" stroke-width="1.2"/>
+  <text x="494" y="325" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="13.5" font-weight="700" fill="#252b54">《关卡打造密码》空间指标（砖块标准）</text>
+  <!-- Stepped blocks 1m, 2m, 3m, Bush boundary -->
+  <rect x="498" y="372" width="46" height="18" rx="3" fill="#ffffff" stroke="#252b54" stroke-width="1.2"/>
+  <text x="521" y="385" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">1m</text>
+
+  <rect x="554" y="356" width="54" height="34" rx="3" fill="#ffffff" stroke="#252b54" stroke-width="1.2"/>
+  <text x="581" y="377" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10.5" font-weight="700" fill="#252b54">2m</text>
+
+  <rect x="618" y="340" width="96" height="50" rx="4" fill="#252b54"/>
+  <text x="666" y="362" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">3m 攀爬上限</text>
+  <text x="666" y="379" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#eef2fa">跨区奖励感</text>
+
+  <rect x="726" y="340" width="110" height="50" rx="4" fill="#fff1ed" stroke="#e44b3c" stroke-width="1.2" stroke-dasharray="4,3"/>
+  <text x="781" y="362" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="11" font-weight="700" fill="#e44b3c">灌木丛边缘</text>
+  <text x="781" y="379" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#5d6070">不可通行边界</text>
+  <!-- Site Footer -->
+  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

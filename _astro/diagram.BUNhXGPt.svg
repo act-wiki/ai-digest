@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 456" width="880" height="456">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="448" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Title -->
+    <text x="32" y="38" font-size="18" font-weight="700" fill="#252b54">《光环 3》狙击枪 0.5→0.7 秒：强度旋钮 vs 节奏旋钮</text>
+    <text x="32" y="59" font-size="12" fill="#5d6070">修改不足 0.00001% 游戏数据：不动核心威力幻想，用「过冲再回调」的节奏微调重塑对抗博弈</text>
+
+    <!-- Top Half: Two Kinds of Knobs -->
+    <!-- Left Card: Strength Knobs -->
+    <rect x="30" y="78" width="400" height="148" rx="11" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="78" width="400" height="30" rx="11" fill="#252b54"/>
+    <rect x="30" y="96" width="400" height="12" fill="#252b54"/>
+    <text x="46" y="98" font-size="12" font-weight="700" fill="#ffffff">强度旋钮（Strength Knobs）— 武器灵魂，尽量不动</text>
+
+    <text x="46" y="130" font-size="11.5" font-weight="700" fill="#252b54">定义狙击枪核心身份的底线参数：</text>
+    <text x="46" y="150" font-size="11" fill="#252b54">• 一枪爆头必杀、两枪身体击杀、超远瞬发高精度</text>
+    <text x="46" y="170" font-size="11" fill="#e44b3c">• 反例代价：一旦削弱伤害或精度，数据虽平衡但灵魂尽毁</text>
+    <text x="46" y="190" font-size="11" fill="#5d6070">• 正确定位下（精准第一枪）的爽感必须 100% 保留</text>
+    <text x="46" y="210" font-size="10.5" fill="#2e6b52" font-weight="600">→ 保护武器身份（Identity），避免全盘降级体验</text>
+
+    <!-- Right Card: Flow Knobs -->
+    <rect x="450" y="78" width="400" height="148" rx="11" fill="#ffffff" stroke="#f2c6be" stroke-width="1.2"/>
+    <rect x="450" y="78" width="400" height="30" rx="11" fill="#e44b3c"/>
+    <rect x="450" y="96" width="400" height="12" fill="#e44b3c"/>
+    <text x="466" y="98" font-size="12" font-weight="700" fill="#ffffff">节奏旋钮（Flow Knobs）— 切掉越界滥用的手术刀</text>
+
+    <text x="466" y="130" font-size="11.5" font-weight="700" fill="#e44b3c">不动单发威力，只调节奏与容错窗口：</text>
+    <text x="466" y="150" font-size="11" fill="#252b54">• 射击间隔、换弹时长、开镜速率、后摇衔接节奏</text>
+    <text x="466" y="170" font-size="11" fill="#252b54">• 精准打击「近距连点两发打身子」的越界容错</text>
+    <text x="466" y="190" font-size="11" fill="#5d6070">• 第一枪打偏后，给对手腾出 0.2s 缩掩体 / 反打窗口</text>
+    <text x="466" y="210" font-size="10.5" fill="#2e6b52" font-weight="600">→ 逼出第一枪含金量，同时为中近距武器腾出生存空间</text>
+
+    <!-- Bottom Half: Iterative Overshoot & Convergence -->
+    <rect x="30" y="242" width="820" height="184" rx="11" fill="#ffffff" stroke="#e4dfd5" stroke-width="1.2"/>
+    <text x="48" y="268" font-size="13" font-weight="700" fill="#252b54">实战调优路径：先大胆过冲摸清「坏手感边界」，再折返锁定甜点</text>
+
+    <!-- Timeline Box 1: 0.5s -->
+    <rect x="48" y="284" width="234" height="124" rx="9" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="165" y="308" font-size="14" font-weight="700" fill="#e44b3c" text-anchor="middle">0.5 秒（初版过快）</text>
+    <text x="64" y="332" font-size="11" fill="#252b54">• 连发过快，容错过高</text>
+    <text x="64" y="352" font-size="11" fill="#252b54">• 贴脸两发打身子无解</text>
+    <text x="64" y="372" font-size="11" fill="#5d6070">• 对手几乎无反制/撤退窗口</text>
+    <text x="64" y="394" font-size="10.5" font-weight="700" fill="#e44b3c">结果：挤压中近距沙盒生态</text>
+
+    <!-- Arrow 0.5 -> 0.9 -->
+    <line x1="286" y1="346" x2="318" y2="346" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+    <text x="302" y="335" font-size="10" fill="#5d6070" text-anchor="middle">过冲</text>
+
+    <!-- Timeline Box 2: 0.9s -->
+    <rect x="326" y="284" width="234" height="124" rx="9" fill="#f5f2eb" stroke="#d6d9e6"/>
+    <text x="443" y="308" font-size="14" font-weight="700" fill="#252b54" text-anchor="middle">0.9 秒（测试过头）</text>
+    <text x="342" y="332" font-size="11" fill="#252b54">• 故意大跨度拉长以暴露变化</text>
+    <text x="342" y="352" font-size="11" fill="#252b54">• 开枪后等待过久产生「卡壳感」</text>
+    <text x="342" y="372" font-size="11" fill="#5d6070">• 切断武器流畅度与连贯节奏</text>
+    <text x="342" y="394" font-size="10.5" font-weight="700" fill="#5d6070">价值：明确摸到了手感底线</text>
+
+    <!-- Arrow 0.9 -> 0.7 -->
+    <line x1="564" y1="346" x2="596" y2="346" stroke="#e44b3c" stroke-width="2" marker-end="url(#arrow-red)"/>
+    <text x="580" y="335" font-size="10" fill="#e44b3c" text-anchor="middle">回调</text>
+
+    <!-- Timeline Box 3: 0.7s -->
+    <rect x="604" y="284" width="230" height="124" rx="9" fill="#eef6f2" stroke="#2e6b52" stroke-width="1.5"/>
+    <text x="719" y="308" font-size="14" font-weight="700" fill="#2e6b52" text-anchor="middle">0.7 秒（最终甜点）</text>
+    <text x="620" y="332" font-size="11" fill="#252b54">• 爆头一击必杀 100% 保留</text>
+    <text x="620" y="352" font-size="11" fill="#252b54">• 节奏利落不卡手</text>
+    <text x="620" y="372" font-size="11" fill="#252b54">• 中弹方获得掩体反制间隙</text>
+    <text x="620" y="394" font-size="10.5" font-weight="700" fill="#2e6b52">结果：手感与竞技平衡双赢</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="443" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>

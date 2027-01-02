@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 450" width="880" height="450">
+  <defs>
+    <marker id="arrow-navy" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#252b54"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#e44b3c"/>
+    </marker>
+  </defs>
+
+  <rect x="4" y="4" width="872" height="442" rx="14" fill="#fcfbf8" stroke="#e4dfd5" stroke-width="1.5"/>
+
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+    <!-- Header -->
+    <text x="32" y="40" font-size="18" font-weight="700" fill="#252b54">《怪物猎人：世界》两阶段实机原型验证与迭代流程</text>
+    <text x="32" y="61" font-size="12" fill="#5d6070">不急着先做战斗：先用无武器原型验证「活的无缝世界」，再验证大型怪物行为、生态互动与技术上限</text>
+
+    <!-- Stage 1: Concept & Storyboard -->
+    <rect x="30" y="80" width="218" height="272" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="30" y="80" width="218" height="32" rx="12" fill="#252b54"/>
+    <rect x="30" y="100" width="218" height="12" fill="#252b54"/>
+    <text x="44" y="101" font-size="12.5" font-weight="700" fill="#ffffff">阶段 0：立项边界与故事版</text>
+
+    <rect x="44" y="124" width="190" height="72" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="54" y="143" font-size="11.5" font-weight="700" fill="#252b54">系列三大核心</text>
+    <text x="54" y="162" font-size="11" fill="#252b54">• 正宗狩猎动作 + 多人社交</text>
+    <text x="54" y="180" font-size="11" fill="#5d6070">• 狩猎→取材→做装→更强怪</text>
+
+    <rect x="44" y="206" width="190" height="68" rx="8" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="54" y="225" font-size="11.5" font-weight="700" fill="#252b54">下一代无缝大地图</text>
+    <text x="54" y="244" font-size="11" fill="#252b54">• 更少但更大、更高密度的区域</text>
+    <text x="54" y="262" font-size="11" fill="#5d6070">• 实时天气昼夜 + 领地互扰</text>
+
+    <rect x="44" y="284" width="190" height="56" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="54" y="303" font-size="11.5" font-weight="700" fill="#252b54">先用故事版对齐团队</text>
+    <text x="54" y="322" font-size="11" fill="#5d6070">沼泽埋雷→引怪→藏身→触发</text>
+
+    <!-- Arrow 1 -> 2 -->
+    <line x1="252" y1="216" x2="274" y2="216" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+    <!-- Stage 2: Prototype 1 (Living Environment, No Weapons) -->
+    <rect x="282" y="80" width="268" height="272" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="282" y="80" width="268" height="32" rx="12" fill="#e44b3c"/>
+    <rect x="282" y="100" width="268" height="12" fill="#e44b3c"/>
+    <text x="296" y="101" font-size="12.5" font-weight="700" fill="#ffffff">原型一：无武器·让环境先活起来</text>
+
+    <rect x="296" y="124" width="240" height="68" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="308" y="143" font-size="11.5" font-weight="700" fill="#252b54">保留：小型生物 + 探索感</text>
+    <text x="308" y="161" font-size="11" fill="#252b54">• 蜘蛛网惊散蜘蛛、树上壁虎逃窜</text>
+    <text x="308" y="179" font-size="11" fill="#252b54">• 引导虫带路，无大怪也有活世界</text>
+
+    <rect x="296" y="202" width="240" height="64" rx="8" fill="#eef6f2" stroke="#c8dfd3"/>
+    <text x="308" y="221" font-size="11.5" font-weight="700" fill="#252b54">保留：无武器躲藏与脱身</text>
+    <text x="308" y="239" font-size="11" fill="#252b54">• 草丛隐藏 + 孢子烟雾摆脱小怪群</text>
+    <text x="308" y="256" font-size="11" fill="#5d6070">→ 躲藏→逃脱机制沿用至正式版</text>
+
+    <rect x="296" y="276" width="240" height="64" rx="8" fill="#fff1ed" stroke="#f2c6be"/>
+    <text x="308" y="295" font-size="11.5" font-weight="700" fill="#e44b3c">舍弃教训：自制发光道具</text>
+    <text x="308" y="313" font-size="11" fill="#252b54">• 提前暴露怪物、破坏发现乐趣</text>
+    <text x="308" y="330" font-size="11" fill="#5d6070">• 灯光技术冲突 → 正式版调亮场景光</text>
+
+    <!-- Arrow 2 -> 3 -->
+    <line x1="554" y1="216" x2="576" y2="216" stroke="#252b54" stroke-width="2" marker-end="url(#arrow-navy)"/>
+
+    <!-- Stage 3: Prototype 2 (Large Monster Behavior) -->
+    <rect x="584" y="80" width="266" height="272" rx="12" fill="#ffffff" stroke="#d6d9e6" stroke-width="1.2"/>
+    <rect x="584" y="80" width="266" height="32" rx="12" fill="#252b54"/>
+    <rect x="584" y="100" width="266" height="12" fill="#252b54"/>
+    <text x="598" y="101" font-size="12.5" font-weight="700" fill="#ffffff">原型二：大型怪物行为与生态</text>
+
+    <rect x="598" y="124" width="238" height="66" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="610" y="143" font-size="11.5" font-weight="700" fill="#252b54">1. AI 寻路与复杂地形突破</text>
+    <text x="610" y="161" font-size="11" fill="#252b54">• 撞断树木、爬墙、测最窄通道</text>
+    <text x="610" y="178" font-size="11" fill="#5d6070">• 解决旧引擎多怪同场易卡死问题</text>
+
+    <rect x="598" y="198" width="238" height="66" rx="8" fill="#eef2fa" stroke="#d6d9e6"/>
+    <text x="610" y="217" font-size="11.5" font-weight="700" fill="#252b54">2. 动作化骑乘与倒地生态</text>
+    <text x="610" y="235" font-size="11" fill="#252b54">• 选头/尾骑乘 + 条件自动操作降门槛</text>
+    <text x="610" y="252" font-size="11" fill="#5d6070">• 大怪倒地后，围观小怪一拥而上</text>
+
+    <rect x="598" y="272" width="238" height="68" rx="8" fill="#f5f2eb" stroke="#e4dfd5"/>
+    <text x="610" y="291" font-size="11.5" font-weight="700" fill="#252b54">3. 环境机关与战斗节奏</text>
+    <text x="610" y="309" font-size="11" fill="#252b54">• 闪光虫 / 藤蔓震动 / 投射器脱困</text>
+    <text x="610" y="327" font-size="11" fill="#5d6070">• 怪物互斗、水库破坏(同步验证多人)</text>
+
+    <!-- Bottom Iteration Loop Bar -->
+    <rect x="30" y="368" width="820" height="40" rx="10" fill="#eef2fa" stroke="#d6d9e6" stroke-width="1.2"/>
+    <text x="440" y="393" font-size="12.5" font-weight="700" fill="#252b54" text-anchor="middle">实机验证闭环：概念 → 原型 → 实测 → 迭代（用原型验证技术上限与制作标准，再决定做不做）</text>
+  </g>
+  <!-- Site Footer -->
+  <text x="852" y="437" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="10" fill="#8c909e">动作游戏设计知识库 · AI驱动 | jsky.wiki/ai-digest</text>
+</svg>
