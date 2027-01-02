@@ -8,20 +8,18 @@ AI驱动的动作游戏设计知识库：基于AI工作流整理GDC、CEDEC、Ga
 
 ## 文档与治理架构
 
-本仓库严格遵循四层优先级，冲突时上位优先：
+本仓库严格遵循三层优先级，冲突时上位优先：
 
-`INTENT.md` > `docs/*.md` > `AGENTS.md` > `Code`
+`AGENTS.md` > `docs/specs/*.md` > `Code`
 
-- 长期目标、收录边界与合规约束：[INTENT.md](INTENT.md)（维护者主写，AI默认只读）
-- 内容提取与复修规范：[docs/EXTRACTION.md](docs/EXTRACTION.md)
-- 站点技术与界面规范：[docs/SITE.md](docs/SITE.md)
-- AI协作入口与工作流：[AGENTS.md](AGENTS.md)
+- 顶层设计目的（维护者主写，AI默认只读）与AI协作入口：[AGENTS.md](AGENTS.md)
+- 内容提取与复修规范：[docs/specs/EXTRACTION.md](docs/specs/EXTRACTION.md)
+- 站点技术与界面规范：[docs/specs/SITE.md](docs/specs/SITE.md)
 
 ## 目录结构
 
 ```
-INTENT.md                          # 顶层意图、边界与核心不变量
-AGENTS.md                          # AI 协作入口、模型分工、工作流与防错红线
+AGENTS.md                          # 顶层设计目的、AI协作入口、模型分工、工作流与防错红线
 src/
 ├── content.config.ts              # Astro 内容集合注册（复用 lib/content-schema.mjs）
 ├── content/docs/                  # 唯一数据源（纯文本，一条目一 .mdx）
@@ -37,8 +35,9 @@ scripts/
 ├── convert-xmind.mjs              # .xmind → Markdown 大纲（纯 Node 内置模块，跨平台）
 └── convert-drawio.mjs             # .drawio → Markdown 大纲（兼容明文与 deflate 压缩格式）
 docs/
-├── EXTRACTION.md                  # 内容提取与复修规范
-├── SITE.md                        # 站点技术架构与界面规范
+├── specs/                         # 模块规范层（与参考/运维文档隔离）
+│   ├── EXTRACTION.md              #   内容提取与复修规范
+│   └── SITE.md                    #   站点技术架构与界面规范
 ├── PROMPTS.md                     # AI 整理条目提示词模板
 ├── KNOWLEDGE.md                   # 架构决策（ADR）与技术踩坑记录
 ├── scan-archive.md                # 已收录文章归档索引

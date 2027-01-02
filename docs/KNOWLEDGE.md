@@ -1,12 +1,12 @@
 # 关键架构决策与踩坑记录
 
-> 文档层级：`[INTENT.md](../INTENT.md)` > `docs/*.md` > `[AGENTS.md](../AGENTS.md)` > `Code`。本文记录关键架构决策（ADR）与技术踩坑；长期目标见 [INTENT.md](../INTENT.md)，内容提取规则见 [EXTRACTION.md](EXTRACTION.md)，站点架构、视觉Token、页脚与门禁细则见 [SITE.md](SITE.md)。
+> 文档层级：[AGENTS.md](../AGENTS.md) > `docs/specs/*.md` > `Code`。本文为架构决策（ADR）与技术踩坑参考记录；设计目的与顶层约束见[AGENTS.md](../AGENTS.md)，内容提取规范见[EXTRACTION.md](specs/EXTRACTION.md)，站点架构、视觉Token、页脚与门禁细则见[SITE.md](specs/SITE.md)。
 
 ## 1. 关键架构决策
 
 | 决策 | 结论 | 原因 |
 |---|---|---|
-| 文档治理 | 四层优先级：`INTENT.md` > `docs/*.md` > `AGENTS.md` > `Code` | 分离长期意图、模块规范、AI协作入口与实现细节，减少重复抄写与规范漂移 |
+| 文档治理 | 三层优先级：`AGENTS.md` > `docs/specs/*.md` > `Code` | 顶层设计目的与AI协作入口收拢在`AGENTS.md`，具体规范隔离在`docs/specs/`，与`docs/`下参考文档和实现分层解耦 |
 | 技术栈 | Astro 5 + 原生CSS Token（`light-dark()`）+ MDX | 满足高密度卡片排版与ClientRouter；移除冗余Tailwind依赖使内联CSS降幅超70% |
 | 数据层 | Astro内容集合 + zod schema（`.mdx`一条目一文件） | 纯文本AI友好，强类型契约同时服务构建与`scripts/validate.mjs` |
 | 正文卡片 | `rehype-article-cards.mjs`构建期自动包裹 | 无JS亦可完整呈现`.article-point`卡片，减少作者手写模板负担 |

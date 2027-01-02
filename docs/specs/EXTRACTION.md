@@ -1,6 +1,6 @@
 # 内容提取与沉淀规范
 
-> 文档层级：`[INTENT.md](../INTENT.md)` > `docs/*.md` > `[AGENTS.md](../AGENTS.md)` > `Code`。本文是内容规范层，定义 AI 从分享/文章提取并沉淀知识的统一逻辑，字段约束与[content-schema.mjs](../src/lib/content-schema.mjs)、[validate.mjs](../scripts/validate.mjs)保持严格一致。
+> 文档层级：[AGENTS.md](../../AGENTS.md) > `docs/specs/*.md` > `Code`。本文是内容模块规范，定义 AI 从分享/文章提取并沉淀知识的统一逻辑，字段约束与[content-schema.mjs](../../src/lib/content-schema.mjs)、[validate.mjs](../../scripts/validate.mjs)保持严格一致。
 
 本文定义「动作游戏设计知识库 · AI 驱动」中，AI 从一篇分享/文章（URL 或关键词）提取并沉淀知识的**统一逻辑**。目标是让内容可读性高、可检索、可复用。
 
@@ -64,7 +64,7 @@
 3. **优先本地源**：若本地有对应 `.xmind`/`.drawio`，以作者自己的归纳为准，公开信息只作补充。
 4. **分层提取**：按第 1 节产出 `insight` + 正文 Details + `summary` + 总览图 `diagram.svg`。
 5. **归档**：生成 `.mdx` 并登记 `docs/scan-archive.md`，跑 `npm run validate` 校验，再 `npm run build`。
-6. **缺失补全**：标准必填字段（含年份与厂商）缺失时先检索一手来源补全；若连核心出处或年份都无从核实，则留在 [scan-todo.md](scan-todo.md) 待补，不建文。
+6. **缺失补全**：标准必填字段（含年份与厂商）缺失时先检索一手来源补全；若连核心出处或年份都无从核实，则留在 [scan-todo.md](../scan-todo.md) 待补，不建文。
 
 ## 4. 归类
 
@@ -74,7 +74,7 @@
 
 ## 5. 发布状态与生成记录
 
-资料不足时，只在 [scan-todo.md](scan-todo.md) 保留讲题、来源与资料缺口，不发布 `wip` 占位文章。完成正文后以 `done` 收录并更新归档。
+资料不足时，只在 [scan-todo.md](../scan-todo.md) 保留讲题、来源与资料缺口，不发布 `wip` 占位文章。完成正文后以 `done` 收录并更新归档。
 
 每篇文章必填 `generation` 纯字符串（不写日期），记录实际生成正文的模型：`本文由 <具体模型> 首次生成`；有实质内容改动再追加 `，由 <模型> 后续修改`，多模型用顿号连接。仅目录迁移、元数据归正或样式调整不修改 `generation`。
 
@@ -108,5 +108,5 @@
 ### 复修验收
 
 - 与旧稿对照，指出新补了哪些机制、案例或纠错；只有换措辞、增加小标题不算深度复修。
-- 对照原材料的主要设计段落检查覆盖；节选说明范围，未获取内容登记到 `scan-todo.md`，不声称看过完整录像。
+- 对照原材料的主要设计段落检查覆盖；节选说明范围，未获取内容登记到 `docs/scan-todo.md`，不声称看过完整录像。
 - 保留真实模型署名；运行 `npm run validate` 与 `npm run build` 后提交。推送依照用户授权执行。

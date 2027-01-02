@@ -1,6 +1,6 @@
 # PROMPTS.md
 
-> 本模板派生自 [EXTRACTION.md](EXTRACTION.md) 与 [INTENT.md](../INTENT.md)；字段契约以 `src/lib/content-schema.mjs` 为准。
+> 本模板派生自[EXTRACTION.md](specs/EXTRACTION.md)与[AGENTS.md](../AGENTS.md)；字段契约以`src/lib/content-schema.mjs`为准。
 
 给任意 LLM 用的「整理动作游戏分享」提示词模板。把下面这段（连同要整理的材料）发给 AI，即可产出符合本仓库 `src/lib/content-schema.mjs` 最新契约的条目草稿。
 
@@ -73,7 +73,7 @@ generation: 本文由 <实际具体模型名> 首次生成
 
 ### 要求
 
-1. **信息密度分层**（详见 [`EXTRACTION.md`](EXTRACTION.md)）：
+1. **信息密度分层**（详见 [`docs/specs/EXTRACTION.md`](specs/EXTRACTION.md)）：
    - `article.insight` 只提炼**一句**，能独立成立；用中文引号「」。
    - 正文用 `## 分节 + ### 小节 + - **加粗**：细节` 组织；保留失败原型、触发条件、实现步骤、代价与反例，宁可详实不可略写。
    - **禁止**在正文顶部重复写 `> **核心观点**：...`，**禁止**在正文另立 `## 总结` / `## 小结` / `## 结语` / `## 回顾`，**禁止**在正文内联 `> ✦ 一句话总结`，**禁止**写 `*图：本文示意...*` 图注。

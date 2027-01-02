@@ -133,12 +133,12 @@ function validateAssetsDirectory(slugLeafMap, referencedAssets, errors) {
   }
 }
 
-const CORE_GOVERNANCE_DOCS = ['INTENT.md', 'AGENTS.md', 'docs/EXTRACTION.md', 'docs/SITE.md'];
+const CORE_GOVERNANCE_DOCS = ['AGENTS.md', 'docs/specs/EXTRACTION.md', 'docs/specs/SITE.md'];
 
 function validateCoreDocs(errors) {
   for (const relDoc of CORE_GOVERNANCE_DOCS) {
     if (!existsSync(join(ROOT, relDoc))) {
-      errors.push(`${relDoc}: 缺少核心治理文档（INTENT.md > docs/*.md > AGENTS.md > Code）`);
+      errors.push(`${relDoc}: 缺少核心治理文档（AGENTS.md > docs/specs/*.md > Code）`);
     }
   }
 }
@@ -163,13 +163,8 @@ function validateArchiveAndMarkdownLinks(docRelPaths, slugs, docFiles, errors) {
 
   const metaMdFiles = [
     join(ROOT, 'README.md'),
-    join(ROOT, 'INTENT.md'),
     join(ROOT, 'AGENTS.md'),
-    ...(existsSync(DOCS_META_DIR)
-      ? readdirSync(DOCS_META_DIR)
-          .map((n) => join(DOCS_META_DIR, n))
-          .filter((p) => statSync(p).isFile() && p.endsWith('.md'))
-      : []),
+    ...(existsSync(DOCS_META_DIR) ? [...walkDocs(DOCS_META_DIR)] : []),
     ...docFiles,
   ].filter(existsSync);
 

@@ -6,7 +6,7 @@
 
 旧稿普遍把复杂分享压成三个小节，省略失败方案、具体条件、实现步骤和代价。部分官方长讲义已有公开入口，但正文仍只留下少量概括；仅抽取 PDF 文本还会漏掉图中的前后对比。
 
-已将核读、章节组织、事实与推论区分、图像阅读及复修验收写入 [EXTRACTION.md 第 6 节](EXTRACTION.md#6-从既有详实文章沉淀的复修标准)，同步修正 [PROMPTS.md](PROMPTS.md) 中“未写详细笔记也标 done”的错误，以及 [KNOWLEDGE.md](KNOWLEDGE.md) 中把历史模型视觉限制泛化的表述。
+已将核读、章节组织、事实与推论区分、图像阅读及复修验收写入 [EXTRACTION.md 第 6 节](specs/EXTRACTION.md#6-从既有详实文章沉淀的复修标准)，同步修正 [PROMPTS.md](PROMPTS.md) 中“未写详细笔记也标 done”的错误，以及 [KNOWLEDGE.md](KNOWLEDGE.md) 中把历史模型视觉限制泛化的表述。
 
 ## 逐篇新增的有效信息
 
